@@ -548,9 +548,9 @@ export default function AboutPage() {
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold text-sm transition-colors">
                   <MessageCircle size={14} /> 카카오톡 문의
                 </a>
-                <a href="tel:010-7541-9054"
+                <a href="tel:010-7905-3788"
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] text-white font-bold text-sm transition-colors">
-                  <Phone size={14} /> 010-7541-9054
+                  <Phone size={14} /> 010-7905-3788
                 </a>
               </div>
             </div>

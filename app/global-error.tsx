@@ -98,7 +98,7 @@ export default function GlobalError({
           </button>
 
           <p style={{ fontSize: "13px", color: "#989BA2", margin: "24px 0 0" }}>
-            하랑마케팅 010-7541-9054
+            하랑마케팅 010-7905-3788
           </p>
 
           {error.digest && (

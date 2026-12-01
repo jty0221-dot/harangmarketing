@@ -1825,9 +1825,9 @@ export default function HomePage() {
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold text-base transition-all">
                 <MessageCircle size={16} /> 카카오톡 상담
               </a>
-              <a href="tel:010-7541-9054"
+              <a href="tel:010-7905-3788"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border border-white/15 hover:border-white/30 text-white font-medium text-base transition-all">
-                <Phone size={16} /> 010-7541-9054
+                <Phone size={16} /> 010-7905-3788
               </a>
             </div>
 

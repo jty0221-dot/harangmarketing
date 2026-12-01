@@ -387,11 +387,11 @@ export default function FAQPage() {
                 카카오톡으로 바로 질문하기
               </a>
               <a
-                href="tel:010-7541-9054"
+                href="tel:010-7905-3788"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-white font-bold text-sm transition-colors"
               >
                 <Phone size={15} strokeWidth={2.5} />
-                010-7541-9054
+                010-7905-3788
               </a>
               <Link
                 href="/contact"

@@ -103,11 +103,11 @@ export default function FloatingCTA() {
                 <span className="text-[11px] text-gray-600">문의 접수</span>
               </a>
               <a
-                href="tel:010-7541-9054"
+                href="tel:010-7905-3788"
                 className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-gray-900 text-white font-bold text-sm hover:bg-gray-800 transition-colors"
               >
                 <Phone size={14} strokeWidth={2.5} />
-                <span className="flex-1">010-7541-9054</span>
+                <span className="flex-1">010-7905-3788</span>
               </a>
               <Link
                 href="/free-check"

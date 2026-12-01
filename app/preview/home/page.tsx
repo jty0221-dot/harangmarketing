@@ -109,7 +109,7 @@ export default function HomeComparePage() {
               style={{ background: "rgba(255,255,255,0.12)", color: "#fff", border: "1px solid rgba(255,255,255,0.28)" }}
             >
               <Phone size={15} strokeWidth={2.5} />
-              010-7541-9054
+              010-7905-3788
             </span>
           </div>
         </div>

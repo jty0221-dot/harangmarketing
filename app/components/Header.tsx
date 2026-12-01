@@ -349,11 +349,11 @@ export default function Header() {
               {/* SNS스토어 최상위 항목이 들어오며 1280~1535px 폭이 빠듯해졌다.
                   번호는 상단 공지·카카오 버튼·푸터에도 있어 2xl 부터만 보인다. */}
               <a
-                href="tel:010-7541-9054"
+                href="tel:010-7905-3788"
                 className={`hidden 2xl:flex items-center gap-1.5 whitespace-nowrap px-3 py-2 rounded-lg text-sm transition-colors ${scrolled || !isHome || open ? "text-gray-500 hover:text-gray-900" : "text-gray-400 hover:text-white"}`}
               >
                 <Phone size={13} strokeWidth={2} />
-                <span className="font-semibold text-xs">010-7541-9054</span>
+                <span className="font-semibold text-xs">010-7905-3788</span>
               </a>
               <a
                 href="https://pf.kakao.com/_MuUkG/chat"
@@ -443,7 +443,7 @@ export default function Header() {
                   <MessageCircle size={13} strokeWidth={2.5} />카카오 상담
                 </a>
                 <a
-                  href="tel:010-7541-9054"
+                  href="tel:010-7905-3788"
                   className="flex items-center justify-center gap-1.5 py-3 rounded-xl bg-gray-900 text-white font-bold text-sm"
                 >
                   <Phone size={13} strokeWidth={2.5} />전화 상담

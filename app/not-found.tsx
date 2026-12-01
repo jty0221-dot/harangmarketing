@@ -86,7 +86,7 @@ export default function NotFound() {
             <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-gray-400">
               <span className="flex items-center gap-1.5">
                 <Phone size={11} className="text-blue-500" strokeWidth={2.5} />
-                010-7541-9054
+                010-7905-3788
               </span>
               <span>상담 비용 0원</span>
               <span>카카오톡 24시간 접수</span>

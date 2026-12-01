@@ -200,13 +200,13 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
             <div>
               <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-4">연락처</h4>
               <div className="space-y-2 mb-4">
-                <a href="tel:010-7541-9054"
+                <a href="tel:010-7905-3788"
                   className="flex items-center gap-2.5 group bg-white/5 hover:bg-white/10 border border-white/8 rounded-xl px-3 py-2.5 transition-colors">
                   <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--h-navy)" }}>
                     <Phone size={12} className="text-white" />
                   </div>
                   <div>
-                    <div className="text-white text-sm font-bold group-hover:text-blue-300 transition-colors">010-7541-9054</div>
+                    <div className="text-white text-sm font-bold group-hover:text-blue-300 transition-colors">010-7905-3788</div>
                     <div className="text-[11px] text-gray-400">전화 상담</div>
                   </div>
                 </a>
@@ -308,7 +308,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
             <p>대표: 전태영 · 사업자등록번호: 706-68-00281 · 통신판매업신고: 2020-서울강서-1482</p>
             <p>개인정보보호책임자: 전태영</p>
             {/* 상호 혼선 안내 — 동명의 콜백문자 서비스 업체와 구분 (Q-0024) */}
-            <p>같은 이름을 쓰는 콜백문자 서비스 회사와는 별개 회사입니다. 하랑마케팅 공식 연락처는 010-7541-9054 한 곳입니다.</p>
+            <p>같은 이름을 쓰는 콜백문자 서비스 회사와는 별개 회사입니다. 하랑마케팅 공식 연락처는 010-7905-3788 한 곳입니다.</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-400">
             <Link href="/terms" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-white transition-colors">이용약관</Link>

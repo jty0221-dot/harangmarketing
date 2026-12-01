@@ -123,11 +123,11 @@ export default function FreeCheckPage() {
           <span className="text-white font-black text-[15px]">하랑<span className="text-[var(--w-blue-70)]">마케팅</span></span>
         </Link>
         <a
-          href="tel:010-7541-9054"
+          href="tel:010-7905-3788"
           className="flex items-center gap-1.5 min-h-11 text-sm text-gray-400 hover:text-white transition-colors"
         >
           <Phone size={12} strokeWidth={2.5} />
-          010-7541-9054
+          010-7905-3788
         </a>
       </div>
 
@@ -241,9 +241,9 @@ export default function FreeCheckPage() {
                     className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-3 rounded-xl bg-yellow-400 text-gray-900 font-bold text-sm hover:bg-yellow-300 transition-colors">
                     <MessageCircle size={15} />카카오톡으로 보내기
                   </a>
-                  <a href="tel:010-7541-9054"
+                  <a href="tel:010-7905-3788"
                     className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-3 rounded-xl bg-gray-900 text-white font-bold text-sm hover:bg-gray-800 transition-colors">
-                    <Phone size={15} />010-7541-9054
+                    <Phone size={15} />010-7905-3788
                   </a>
                 </div>
               </div>
