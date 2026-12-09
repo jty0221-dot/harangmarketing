@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   CheckCircle2, ArrowRight, Phone, MessageCircle,
-  Search, TrendingUp, Star, Shield, Clock, Users,
-  MapPin, BarChart3, AlertCircle, Handshake,
+  Search, TrendingUp, Star, Shield, Clock,
+  MapPin, BarChart3, AlertCircle, Handshake, Store, FileText, Loader2,
 } from "lucide-react";
 
 import { best, fmt } from "../lib/rank-records";
@@ -14,12 +14,42 @@ import { GA_EVENTS, newEventId } from "../components/Analytics";
 import { attributionLabel } from "../lib/attribution";
 import KakaoSendNotice from "../components/KakaoSendNotice";
 const CHECKS = [
-  { icon: Search, label: "플레이스 현재 순위", desc: "주요 키워드 Top 10 진입 여부" },
-  { icon: Star, label: "리뷰 수·평점 분석", desc: "경쟁사 대비 리뷰 부족분 파악" },
-  { icon: BarChart3, label: "콘텐츠 포화도", desc: "블로그·SNS 노출 공백 확인" },
-  { icon: Users, label: "경쟁사 3곳 비교", desc: "정보 정비 경쟁사 전략 분석" },
-  { icon: TrendingUp, label: "목표 기간 산정", desc: "이 상권이 어느 정도 걸리는 자리인지" },
+  { icon: MapPin, label: "플레이스 10칸 점검", desc: "영업시간부터 결제수단까지 칸마다 채워졌는지" },
+  { icon: Search, label: "손님이 찾는 말", desc: "키워드마다 실제 월 검색량과 휴대폰 비중" },
+  { icon: Star, label: "같은 검색 결과의 가게와 차이", desc: "리뷰 수와 사진 수를 나란히" },
+  { icon: BarChart3, label: "채널 현황", desc: "플레이스 · 블로그 · 인스타 · 당근 · 홈페이지" },
+  { icon: TrendingUp, label: "먼저 할 일 순서", desc: "5분 · 하루 · 한 달로 나눠서" },
 ];
+
+/*
+ * 리포트 예시. 시안이고 업체명과 숫자는 가상이다 (C-52 · 실제 업체 이름을 쓰지 않는다).
+ * 칸과 순서는 harang-diagnosis-report 스킬의 양식과 같다. 양식이 바뀌면 여기도 같이 고친다.
+ */
+const SAMPLE = {
+  name: "○○필라테스 A",
+  headline: "가격표 칸이 비어 있습니다. 수업 이름과 시작 가격을 넣는 일이 가장 먼저입니다.",
+  bar: [
+    { label: "잘 돼 있음", n: 5, color: "bg-[var(--w-primary)]", text: "text-[var(--w-primary)]" },
+    { label: "손볼 곳", n: 3, color: "bg-amber-400", text: "text-amber-600" },
+    { label: "비어 있음", n: 2, color: "bg-red-500", text: "text-red-500" },
+  ],
+  todos: [
+    { when: "5분", todo: "가격표에 수업 이름과 시작 가격을 넣습니다", check: "플레이스 홈에 가격이 보입니다" },
+    { when: "하루", todo: "최근 리뷰 10건에 답글을 답니다", check: "리뷰 맨 위 10건에 답글이 붙어 있습니다" },
+    { when: "한 달", todo: "동네 이름이 들어간 키워드로 글을 쌓습니다", check: "검색 첫 화면에 가게 이름이 든 글이 보입니다" },
+  ],
+};
+
+/** /api/free-check/instant 응답 · 단계마다 따로 비어 있을 수 있다 */
+type Instant = {
+  measuredAt: string;
+  place: { status: "ok"; name: string; category: string; address: string } | { status: "not_found" | "unavailable" };
+  keywords:
+    | { status: "ok"; items: { keyword: string; pc: number | null; mobile: number | null; total: number; use: string }[] }
+    | { status: "unavailable" | "skipped" };
+  blog: { status: "ok"; total: number } | { status: "unavailable" };
+};
+const n = (v: number) => v.toLocaleString("ko-KR");
 
 /*
  * 숫자 정본은 app/lib/rank-records.ts — 손으로 고치지 않는다.
@@ -45,14 +75,46 @@ const CASES = [
 });
 
 const STEPS = [
-  { n: "1", text: "아래 폼 또는 카카오로 매장명·업종 전달" },
-  { n: "2", text: "1영업일 내 무료 진단 리포트 전송" },
+  { n: "1", text: "업체명과 지역을 넣으면 주요 키워드를 바로 보여 드립니다" },
+  { n: "2", text: "1영업일 내 진단 리포트를 링크 한 장으로 전송" },
   { n: "3", text: "전략 제안 및 맞춤 견적 안내 (강요 없음)" },
 ];
 
 export default function FreeCheckPage() {
   const [name, setName] = useState("");
-  const [business, setBusiness] = useState("");
+  const [shop, setShop] = useState("");
+  const [region, setRegion] = useState("");
+  const [trap, setTrap] = useState("");
+  const [diag, setDiag] = useState<Instant | null>(null);
+  const [diagLoading, setDiagLoading] = useState(false);
+  const [diagError, setDiagError] = useState("");
+  // 기존 접수(/api/contact · 카톡)에 넘기는 매장 정보 · 업체명은 다시 묻지 않는다
+  const business = [shop.trim(), region.trim() && `지역 ${region.trim()}`, diag?.place.status === "ok" ? diag.place.category : ""]
+    .filter(Boolean)
+    .join(" · ");
+
+  const runDiag = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (diagLoading) return;
+    setDiagLoading(true);
+    setDiagError("");
+    try {
+      const res = await fetch("/api/free-check/instant", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: shop, region, website: trap }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setDiag(null);
+        setDiagError(data.error || "지금은 바로 보여 드리지 못했습니다.");
+      } else setDiag(data as Instant);
+    } catch {
+      setDiag(null);
+      setDiagError("지금은 바로 보여 드리지 못했습니다.");
+    }
+    setDiagLoading(false);
+  };
   const [phone, setPhone] = useState("");
   const [rank, setRank] = useState("");
   const [sent, setSent] = useState(false);
@@ -66,6 +128,11 @@ export default function FreeCheckPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (sending) return;
+    if (!shop.trim()) {
+      setDiagError("위 칸에 업체명을 먼저 넣어 주세요.");
+      document.getElementById("check-shop")?.focus();
+      return;
+    }
     setSending(true);
     const rankInfo = rank ? `\n현재 플레이스 순위: ${rank}위권` : "";
     const plain = `[무료 진단 신청]\n대표님 성함: ${name}\n매장명·업종: ${business}\n연락처: ${phone}${rankInfo}`;
@@ -147,9 +214,16 @@ export default function FreeCheckPage() {
             </h1>
 
             <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
-              네이버 플레이스 순위, 리뷰, 경쟁사 3곳 비교까지 해 드립니다.
+              누구나 볼 수 있는 화면에서 직접 잰 숫자로 정리해 드립니다.
+              추측으로 채우지 않고, 재지 못한 칸은 그대로 알려 드립니다.
               진단 비용 0원, 계약 강요 없습니다.
             </p>
+            <a
+              href="#instant"
+              className="lg:hidden -mt-4 mb-8 inline-flex items-center justify-center gap-2 min-h-11 px-5 py-3 rounded-xl bg-[var(--w-primary)] text-white font-bold text-sm"
+            >
+              <Search size={15} />업체명으로 바로 진단하기
+            </a>
 
             {/* What we check */}
             <div className="mb-8">
@@ -190,17 +264,49 @@ export default function FreeCheckPage() {
               <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">진단 후 받게 되는 것</p>
               <div className="space-y-2">
                 {[
-                  "플레이스 키워드별 현재 순위 PDF 리포트",
-                  "경쟁 상위 3곳과 내 매장 비교 분석표",
-                  "리뷰·콘텐츠 부족분 및 우선순위 정리",
-                  "업종·상권 기준 현실적인 목표 기간",
-                  "업종 맞춤 마케팅 전략 요약 1페이지",
+                  "휴대폰에서 바로 열리는 링크 한 장",
+                  "가장 먼저 고칠 한 가지와 그 이유",
+                  "5분 · 하루 · 한 달로 나눈 할 일과 끝났는지 보는 법",
+                  "숫자마다 붙은 잰 날짜",
+                  "한 달 뒤 직접 다시 세어 볼 숫자 3개",
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 size={14} className="text-blue-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                     <p className="text-sm text-gray-300">{item}</p>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* Sample report */}
+            <div className="mb-8">
+              <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">리포트는 이렇게 나갑니다</p>
+              <div className="bg-white rounded-2xl p-4 md:p-6 shadow-sm max-w-xl">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <p className="text-sm font-bold text-gray-500 truncate">{SAMPLE.name} · 마케팅 진단 리포트</p>
+                  <span className="shrink-0 text-xs font-bold text-gray-500 bg-gray-100 rounded-lg px-2 py-1">시안 · 가상</span>
+                </div>
+                <p className="text-base md:text-lg font-bold text-gray-900 leading-snug mb-4">{SAMPLE.headline}</p>
+                <div className="flex h-3 rounded-full overflow-hidden bg-gray-100 mb-2">
+                  {SAMPLE.bar.map((b) => (
+                    <span key={b.label} className={b.color} style={{ width: `${b.n * 10}%` }} />
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 mb-5">
+                  {SAMPLE.bar.map((b) => (
+                    <span key={b.label} className={`text-sm font-bold ${b.text}`}>{b.label} {b.n}칸</span>
+                  ))}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {SAMPLE.todos.map((t) => (
+                    <div key={t.when} className="border border-gray-200 rounded-xl p-3">
+                      <p className="text-sm font-black text-[var(--w-primary)] mb-1.5">{t.when} 안에 되는 일</p>
+                      <p className="text-sm font-semibold text-gray-900 leading-snug">{t.todo}</p>
+                      <p className="text-sm text-gray-500 mt-1.5 leading-snug">끝났는지 보는 법 : {t.check}</p>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-gray-500 mt-4">시안 화면입니다. 업체명과 숫자는 가상입니다.</p>
               </div>
             </div>
 
@@ -274,7 +380,69 @@ export default function FreeCheckPage() {
                   <p className="text-blue-200 text-sm mt-1">비용 0원 · 계약 강요 없음 · 1영업일 내 결과</p>
                 </div>
 
+                {/* 1단계 · 업체명과 지역만으로 바로 보여 준다 */}
+                <form id="instant" onSubmit={runDiag} className="p-6 space-y-4 border-b border-gray-100 scroll-mt-6">
+                  <p className="text-sm font-black text-gray-900">1. 업체명으로 바로 진단</p>
+                  <div>
+                    <label htmlFor="check-shop" className="block text-sm font-bold text-gray-700 mb-1.5">업체명</label>
+                    <input
+                      id="check-shop"
+                      type="text"
+                      value={shop}
+                      onChange={(e) => setShop(e.target.value)}
+                      placeholder="예: ○○필라테스 A"
+                      autoComplete="organization"
+                      maxLength={40}
+                      required
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="check-region" className="block text-sm font-bold text-gray-700 mb-1.5">지역 (동 또는 역)</label>
+                    <input
+                      id="check-region"
+                      type="text"
+                      value={region}
+                      onChange={(e) => setRegion(e.target.value)}
+                      placeholder="예: 상동"
+                      maxLength={20}
+                      required
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition-colors"
+                    />
+                  </div>
+                  {/* 봇 트랩 · 사람 눈에는 안 보인다 */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={trap}
+                    onChange={(e) => setTrap(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+                  <button
+                    type="submit"
+                    disabled={diagLoading}
+                    className="w-full min-h-11 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-black text-sm transition-colors shadow-sm flex items-center justify-center gap-2"
+                  >
+                    {diagLoading ? <><Loader2 size={15} className="animate-spin" />재는 중</> : <>바로 진단하기 <Search size={15} /></>}
+                  </button>
+
+                  <div aria-live="polite">
+                    {diagError && !diag && (
+                      <p className="text-sm text-gray-600 leading-relaxed bg-gray-50 rounded-lg p-3">
+                        {diagError} 연락처를 남기시면 직접 재서 보내드립니다.
+                      </p>
+                    )}
+                    {diag && <InstantResult d={diag} />}
+                  </div>
+                </form>
+
                 <form onSubmit={handleSubmit} className="p-6 space-y-4">
+                  <p className="text-sm font-black text-gray-900 leading-snug">
+                    2. 플레이스 10칸 점검까지 들어간 전체 리포트를 1영업일 안에 링크로 받기
+                  </p>
                   <div>
                     <label htmlFor="check-name" className="block text-sm font-bold text-gray-700 mb-1.5">대표님 성함</label>
                     <input
@@ -284,19 +452,6 @@ export default function FreeCheckPage() {
                       onChange={(e) => setName(e.target.value)}
                       placeholder="홍길동"
                       autoComplete="name"
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="check-business" className="block text-sm font-bold text-gray-700 mb-1.5">매장명 · 업종</label>
-                    <input
-                      id="check-business"
-                      type="text"
-                      value={business}
-                      onChange={(e) => setBusiness(e.target.value)}
-                      placeholder="예: 하랑카페 / 카페"
-                      autoComplete="organization"
                       required
                       className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition-colors"
                     />
@@ -392,5 +547,90 @@ export default function FreeCheckPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+/** 즉시 진단 결과 · 단계마다 비어 있으면 그 단계만 비었다고 적는다 */
+function InstantResult({ d }: { d: Instant }) {
+  const p = d.place;
+  const k = d.keywords;
+  return (
+    <div className="mt-1 space-y-4 rounded-xl border border-gray-200 p-4">
+      <div className="flex items-start gap-2.5">
+        <div className="w-8 h-8 rounded-lg bg-[var(--w-primary)] flex items-center justify-center shrink-0">
+          <Store size={14} className="text-white" strokeWidth={2.5} />
+        </div>
+        <div className="min-w-0">
+          <p className="text-xs font-bold text-gray-500">업체 확인</p>
+          {p.status === "ok" ? (
+            <>
+              <p className="text-sm font-bold text-gray-900">{p.name}</p>
+              <p className="text-sm text-gray-600">{p.category}</p>
+              <p className="text-sm text-gray-500">{p.address}</p>
+            </>
+          ) : (
+            <p className="text-sm text-gray-600 leading-relaxed">
+              {p.status === "not_found"
+                ? "입력하신 이름과 지역으로는 업체를 찾지 못했습니다. 지역을 동 이름으로 바꿔 보시거나, 아래에 연락처를 남기시면 직접 재서 보내드립니다."
+                : "지금은 바로 보여 드리지 못했습니다. 연락처를 남기시면 직접 재서 보내드립니다."}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {p.status === "ok" && (
+        <div>
+          <p className="text-xs font-bold text-gray-500 mb-2">손님이 찾는 말</p>
+          {k.status === "ok" && k.items.length > 0 ? (
+            <table className="w-full table-fixed text-[13px]">
+              <thead>
+                <tr className="text-left text-gray-500 border-b border-gray-100">
+                  <th className="py-1.5 font-bold w-[38%]">키워드</th>
+                  <th className="py-1.5 font-bold text-right">월 검색</th>
+                  <th className="py-1.5 font-bold text-right">휴대폰</th>
+                  <th className="py-1.5 pl-2 font-bold w-[28%]">쓸 곳</th>
+                </tr>
+              </thead>
+              <tbody>
+                {k.items.map((r) => (
+                  <tr key={r.keyword} className="border-b border-gray-50 align-top">
+                    <td className="py-1.5 font-semibold text-gray-900 break-keep [overflow-wrap:anywhere]">{r.keyword}</td>
+                    <td className="py-1.5 text-right text-gray-800">{r.total > 0 ? n(r.total) : "10 미만"}</td>
+                    <td className="py-1.5 text-right text-gray-600">
+                      {r.total > 0 && r.mobile !== null ? `${Math.round((r.mobile / r.total) * 100)}%` : "-"}
+                    </td>
+                    <td className="py-1.5 pl-2 text-gray-600 break-keep">{r.use}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p className="text-sm text-gray-600 leading-relaxed">
+              지금은 바로 보여 드리지 못했습니다. 연락처를 남기시면 직접 재서 보내드립니다.
+            </p>
+          )}
+          <p className="text-xs text-gray-500 mt-1.5">월 검색은 네이버 PC와 휴대폰을 더한 최근 한 달 숫자입니다. 맛집이 든 말은 플레이스 대표키워드로 등록되지 않아 블로그에 씁니다.</p>
+        </div>
+      )}
+
+      <div className="flex items-start gap-2.5">
+        <div className="w-8 h-8 rounded-lg bg-[var(--w-primary)] flex items-center justify-center shrink-0">
+          <FileText size={14} className="text-white" strokeWidth={2.5} />
+        </div>
+        <div className="min-w-0">
+          <p className="text-xs font-bold text-gray-500">블로그 글 수</p>
+          {d.blog.status === "ok" ? (
+            <>
+              <p className="text-sm font-bold text-gray-900">{n(d.blog.total)}건</p>
+              <p className="text-xs text-gray-500">업체명으로 찾은 네이버 블로그 글 수입니다. 이름이 비슷한 다른 글이 섞일 수 있습니다.</p>
+            </>
+          ) : (
+            <p className="text-sm text-gray-600">지금은 바로 보여 드리지 못했습니다.</p>
+          )}
+        </div>
+      </div>
+
+      <p className="text-xs text-gray-500">잰 날짜 {d.measuredAt} · 네이버 공개 검색 기준</p>
+    </div>
   );
 }
