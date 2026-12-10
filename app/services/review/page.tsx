@@ -198,18 +198,18 @@ export default function ReviewServicePage() {
 
       <main className="pt-[104px] md:pt-[108px]">
         {/* 히어로 */}
-        <section className="bg-gray-950 py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-1.5 mb-6">
-              <Users size={14} className="text-blue-300" strokeWidth={2.5} />
-              <span className="text-xs md:text-[13px] font-bold text-blue-200">체험단 · 리뷰 마케팅</span>
+            <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-200 px-3 py-1.5 mb-6">
+              <Users size={14} className="text-blue-700" strokeWidth={2.5} />
+              <span className="text-xs md:text-[13px] font-bold text-blue-700">체험단 · 리뷰 마케팅</span>
             </div>
 
-            <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-5">
+            <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-tight mb-5">
               블로그 체험단 ·<br className="md:hidden" /> 인플루언서 체험단 모집 대행
             </h1>
 
-            <p className="speakable text-base md:text-lg text-gray-300 leading-relaxed mb-8 max-w-3xl">
+            <p className="speakable text-base md:text-lg text-gray-700 leading-relaxed mb-8 max-w-3xl">
               실제로 방문한 사람이 쓴 글만 남깁니다. 블로거·인플루언서 섭외부터 방문 일정, 올라온 글 확인까지 하랑 대표가 직접 합니다.
             </p>
 
@@ -225,19 +225,19 @@ export default function ReviewServicePage() {
                 href={KAKAO_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-base font-bold text-white ring-1 ring-white/20 hover:bg-white/15 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-gray-200 px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-base font-bold text-gray-900 ring-1 ring-gray-200 hover:bg-gray-100 transition-colors"
               >
                 <Phone size={18} strokeWidth={2.5} />
                 카카오톡으로 문의
               </a>
             </div>
             <p className="mt-4 text-sm">
-              <Link href="/services#pricing" className="inline-flex items-center min-h-11 text-gray-300 underline underline-offset-4 hover:text-white transition-colors">
+              <Link href="/services#pricing" className="inline-flex items-center min-h-11 text-gray-700 underline underline-offset-4 hover:text-gray-900 transition-colors">
                 항목별 비용 보기
               </Link>
             </p>
 
-            <p className="mt-6 text-xs md:text-[13px] text-gray-400">
+            <p className="mt-6 text-xs md:text-[13px] text-gray-600">
               매장을 운영하시는 대표님께 드리는 안내입니다. 체험단 참여를 찾아오셨다면 이 페이지가 아닙니다.
             </p>
           </div>
@@ -376,12 +376,12 @@ export default function ReviewServicePage() {
         </section>
 
         {/* 하지 않는 것 */}
-        <section className="py-14 md:py-20 bg-gray-950">
+        <section className="py-14 md:py-20 bg-[var(--w-blue-99)]">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
               하지 않는 것
             </h2>
-            <p className="text-sm md:text-base text-gray-400 leading-relaxed mb-8 md:mb-10 max-w-2xl">
+            <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-8 md:mb-10 max-w-2xl">
               체험단은 잘못 굴리면 매장이 손해를 봅니다. 그래서 무엇을 파는지보다
               무엇을 안 하는지를 먼저 말씀드립니다.
             </p>
@@ -390,20 +390,20 @@ export default function ReviewServicePage() {
               {NEVER.map((n) => (
                 <div
                   key={n.title}
-                  className="rounded-2xl bg-white/5 ring-1 ring-white/10 p-5 md:p-6"
+                  className="rounded-2xl bg-white border border-gray-200 ring-1 ring-gray-200 p-5 md:p-6"
                 >
                   <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center mb-4">
-                    <n.icon size={16} className="text-white" strokeWidth={2.5} />
+                    <n.icon size={16} className="text-gray-900" strokeWidth={2.5} />
                   </div>
-                  <h3 className="text-base md:text-lg font-bold text-white mb-2">{n.title}</h3>
-                  <p className="text-sm text-gray-400 leading-relaxed">{n.body}</p>
+                  <h3 className="text-base md:text-lg font-bold text-gray-900 mb-2">{n.title}</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{n.body}</p>
                 </div>
               ))}
             </div>
 
             <p className="mt-8 text-xs md:text-[13px] text-gray-500 leading-relaxed">
               병원과 의원 마케팅은 체험단 대신 다른 방법으로 진행합니다.{" "}
-              <Link href="/services/clinic" className="text-blue-400 font-semibold hover:text-blue-300">
+              <Link href="/services/clinic" className="text-blue-700 font-semibold hover:text-blue-700">
                 의원 · 한의원 · 피부과 안내 보기
               </Link>
             </p>
@@ -418,12 +418,12 @@ export default function ReviewServicePage() {
         />
 
         {/* CTA */}
-        <section className="py-14 md:py-16 bg-gray-950">
+        <section className="py-14 md:py-16 bg-[var(--w-blue-99)]">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-4">
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-4">
               몇 명을 언제 부를지부터 같이 정합니다
             </h2>
-            <p className="text-sm md:text-base text-gray-400 leading-relaxed mb-8 max-w-2xl mx-auto">
+            <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-8 max-w-2xl mx-auto">
               업종과 지역, 하루에 받을 수 있는 팀 수를 알려주시면 구성안을 정리해 드립니다.
               상담과 진단은 0원이고, 상담한 사람이 그대로 끝까지 맡습니다.
             </p>
@@ -437,7 +437,7 @@ export default function ReviewServicePage() {
               </Link>
               <a
                 href={`tel:${SITE.phone}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-6 py-3.5 text-sm md:text-base font-bold text-white ring-1 ring-white/20 hover:bg-white/15 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-gray-200 px-6 py-3.5 text-sm md:text-base font-bold text-gray-900 ring-1 ring-gray-200 hover:bg-gray-100 transition-colors"
               >
                 <Phone size={18} strokeWidth={2.5} />
                 {SITE.phone}

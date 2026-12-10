@@ -93,7 +93,7 @@ export default function LocationHubPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCATION_LD) }} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
-        <section className="bg-gray-950 py-16 md:py-24 relative overflow-hidden">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
@@ -103,15 +103,15 @@ export default function LocationHubPage() {
             }}
           />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 mb-6">
-              <MapPin size={12} className="text-blue-400" />
-              <span className="text-gray-400 text-xs font-medium">전국 어디든</span>
+            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
+              <MapPin size={12} className="text-blue-700" />
+              <span className="text-gray-600 text-xs font-medium">전국 어디든</span>
             </div>
-            <h1 className="text-[36px] md:text-[52px] font-black text-white leading-tight mb-5">
+            <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
               지역마다 검색하는 말이<br />
-              <span className="text-blue-400">다릅니다</span>
+              <span className="text-blue-700">다릅니다</span>
             </h1>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
+            <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
               같은 업종이라도 일산에서 찾는 말과 강남에서 찾는 말이 다릅니다.
               지역 상권을 먼저 보고 키워드를 잡습니다. 경기 북서부는 방문 상담도 가능합니다.
             </p>
@@ -124,7 +124,7 @@ export default function LocationHubPage() {
               </Link>
               <Link
                 href="/free-check"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-white/15 hover:border-white/30 text-white font-medium text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors"
               >
                 내 매장 무료 진단
               </Link>

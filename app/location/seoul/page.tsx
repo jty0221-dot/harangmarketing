@@ -82,18 +82,18 @@ export default function SeoulPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SEOUL_LD) }} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
-        <section className="bg-gray-950 py-16 md:py-24 relative overflow-hidden">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 mb-6">
-              <Building2 size={12} className="text-blue-400" />
-              <span className="text-gray-400 text-xs font-medium">서울 전 지역 · 방문 상담 가능</span>
+            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
+              <Building2 size={12} className="text-blue-700" />
+              <span className="text-gray-600 text-xs font-medium">서울 전 지역 · 방문 상담 가능</span>
             </div>
-            <h1 className="text-[36px] md:text-[52px] font-black text-white leading-tight mb-5">
+            <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
               서울 소상공인<br />
-              <span className="text-blue-400">마케팅 대행사</span>
+              <span className="text-blue-700">마케팅 대행사</span>
             </h1>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
+            <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
               강남·강서·마포·성수·홍대·목동 등 서울 전 지역을 맡고 있습니다.
               서울 상권의 치열한 경쟁 구도를 정확히 이해하고 있습니다.
             </p>
@@ -103,9 +103,9 @@ export default function SeoulPage() {
                 { val: `${companyYear()}년차`, label: "2020년 개업" },
                 { val: "10년", label: "경력" },
               ].map(s => (
-                <div key={s.label} className="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
-                  <div className="text-xl font-black text-white mb-0.5">{s.val}</div>
-                  <div className="text-[11px] text-gray-400">{s.label}</div>
+                <div key={s.label} className="bg-white border border-gray-200 rounded-2xl p-3 text-center">
+                  <div className="text-xl font-black text-gray-900 mb-0.5">{s.val}</div>
+                  <div className="text-[11px] text-gray-600">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -115,7 +115,7 @@ export default function SeoulPage() {
                 서울 무료 상담 신청 <ArrowRight size={15} />
               </Link>
               <Link href="/free-check"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-white/15 hover:border-white/30 text-white font-medium text-sm transition-colors">
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors">
                 내 매장 무료 진단
               </Link>
             </div>
@@ -192,10 +192,10 @@ export default function SeoulPage() {
           </div>
         </section>
 
-        <section className="py-14 md:py-20 bg-gray-950">
+        <section className="py-14 md:py-20 bg-[var(--w-blue-99)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">서울 매장, 무료로 진단받으세요</h2>
-            <p className="text-gray-400 text-sm mb-7">지역 경쟁사 분석부터 맞춤 전략까지 비용 0원.</p>
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">서울 매장, 무료로 진단받으세요</h2>
+            <p className="text-gray-600 text-sm mb-7">지역 경쟁사 분석부터 맞춤 전략까지 비용 0원.</p>
             <Link href="/contact?region=서울"
               className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-7 py-3.5 rounded-xl transition-colors text-sm">
               무료 상담 신청 <ArrowRight size={15} />

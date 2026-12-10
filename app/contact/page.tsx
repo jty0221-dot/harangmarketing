@@ -178,22 +178,22 @@ export default function ContactPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         {/* Hero */}
-        <section className="bg-[var(--h-dark)] py-14 md:py-20 relative overflow-hidden">
+        <section className="bg-[var(--w-blue-99)] border-b border-blue-100 py-14 md:py-20 relative overflow-hidden">
           <div className="absolute top-0 right-1/4 w-72 h-72 bg-blue-600/8 rounded-full blur-3xl pointer-events-none" />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             {checklistCount >= 3 && (
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-500/20 border border-blue-500/30 mb-5">
-                <span className="w-2 h-2 rounded-full bg-blue-400" />
-                <span className="text-blue-200 text-sm font-bold">자가진단에서 {checklistCount}가지 문제를 확인하셨군요. 지금 바로 해결해드립니다.</span>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-50 border border-blue-200 mb-5">
+                <span className="w-2 h-2 rounded-full bg-blue-600" />
+                <span className="text-blue-800 text-sm font-bold">자가진단에서 {checklistCount}가지 문제를 확인하셨군요. 지금 바로 해결해드립니다.</span>
               </div>
             )}
-            <p className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-4">Contact</p>
-            <h1 className="text-3xl md:text-4xl font-black text-white mb-4 leading-tight">
+            <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-4">Contact</p>
+            <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-4 leading-tight">
               무료 전략 진단 신청
             </h1>
-            <p className="text-gray-300 text-base md:text-lg leading-relaxed max-w-xl mb-6">
+            <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-xl mb-6">
               업종과 목표를 알려주시면 맞춤 마케팅 전략을 무료로 분석해드립니다.<br />
-              <span className="text-blue-300 font-semibold">실패를 경험한 하랑 대표가 직접 대표님 매장을 분석합니다.</span>
+              <span className="text-blue-700 font-semibold">실패를 경험한 하랑 대표가 직접 대표님 매장을 분석합니다.</span>
             </p>
             <div className="flex flex-wrap gap-3 text-sm">
               {[
@@ -202,8 +202,8 @@ export default function ContactPage() {
                 { icon: Clock, text: "신청 24시간 접수 · 하랑 대표 직접 연락" },
                 { icon: CheckCircle2, text: "게시 URL 전체 전달" },
               ].map(({ icon: Icon, text }) => (
-                <span key={text} className="flex items-center gap-1.5 text-gray-300">
-                  <Icon size={14} className="text-blue-400" strokeWidth={2.5} /> {text}
+                <span key={text} className="flex items-center gap-1.5 text-gray-600">
+                  <Icon size={14} className="text-blue-600" strokeWidth={2.5} /> {text}
                 </span>
               ))}
             </div>

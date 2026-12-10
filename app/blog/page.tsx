@@ -42,14 +42,14 @@ export default async function BlogPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         {/* Hero */}
-        <section className="bg-[var(--h-dark)] py-14 md:py-20 relative overflow-hidden">
-          <div className="absolute top-0 right-1/3 w-72 h-72 bg-blue-600/8 rounded-full blur-3xl pointer-events-none" />
+        <section className="bg-[var(--w-blue-99)] py-14 md:py-20 relative overflow-hidden">
+          <div className="absolute top-0 right-1/3 w-72 h-72 bg-blue-50 rounded-full blur-3xl pointer-events-none" />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <p className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-4">Blog</p>
-            <h1 className="text-3xl md:text-4xl font-black text-white mb-4 leading-tight">
-              마케팅 인사이트,<br /><span className="text-blue-400">무료로 공유합니다</span>
+            <p className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-4">Blog</p>
+            <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-4 leading-tight">
+              마케팅 인사이트,<br /><span className="text-blue-700">무료로 공유합니다</span>
             </h1>
-            <p className="text-gray-300 text-base md:text-lg leading-relaxed max-w-xl mb-6">
+            <p className="text-gray-700 text-base md:text-lg leading-relaxed max-w-xl mb-6">
               10년 경력 실무진이 직접 쓰는 소상공인 마케팅 노하우.
               이론이 아니라 실제 진행하며 확인한 방법만 정리합니다.
             </p>
@@ -66,7 +66,7 @@ export default async function BlogPage() {
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/15 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-900 font-semibold text-sm hover:bg-gray-100 transition-colors"
               >
                 맞춤 전략 무료 상담 <ArrowRight size={13} />
               </Link>

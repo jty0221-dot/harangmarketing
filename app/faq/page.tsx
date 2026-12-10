@@ -266,14 +266,14 @@ export default function FAQPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         {/* Hero */}
-        <section className="bg-[var(--h-dark)] py-14 md:py-20 relative overflow-hidden">
-          <div className="absolute top-0 right-1/3 w-72 h-72 bg-blue-600/8 rounded-full blur-3xl pointer-events-none" />
+        <section className="bg-[var(--w-blue-99)] py-14 md:py-20 relative overflow-hidden">
+          <div className="absolute top-0 right-1/3 w-72 h-72 bg-blue-50 rounded-full blur-3xl pointer-events-none" />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <p className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-4">FAQ</p>
-            <h1 className="text-3xl md:text-4xl font-black text-white mb-4 leading-tight">
-              상담 전 궁금한 것들,<br /><span className="text-blue-400">미리 확인하세요</span>
+            <p className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-4">FAQ</p>
+            <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-4 leading-tight">
+              상담 전 궁금한 것들,<br /><span className="text-blue-700">미리 확인하세요</span>
             </h1>
-            <p className="text-gray-300 text-base md:text-lg leading-relaxed max-w-xl mb-6">
+            <p className="text-gray-700 text-base md:text-lg leading-relaxed max-w-xl mb-6">
               하랑 대표가 10년 동안 상담에서 가장 많이 받은 질문들을 주제별로 정리했습니다.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -281,7 +281,7 @@ export default function FAQPage() {
                 const Icon = cat.icon;
                 return (
                   <a key={cat.id} href={`#${cat.id}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-11 md:min-h-0 rounded-xl bg-white/10 border border-white/15 text-white text-xs font-semibold hover:bg-white/20 transition-colors">
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-11 md:min-h-0 rounded-xl bg-white border border-gray-200 text-gray-900 text-xs font-semibold hover:bg-gray-100 transition-colors">
                     <Icon size={11} />
                     {cat.label}
                   </a>

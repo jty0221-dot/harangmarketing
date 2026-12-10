@@ -348,7 +348,7 @@ const TICKER = [
 function TrustTicker() {
   const [paused, setPaused] = React.useState(false);
   return (
-    <div className="flex items-stretch" style={{ background: "var(--h-navy)" }}>
+    <div className="flex items-stretch" style={{ background: "var(--h-blue)" }}>
       <div className="flex-1 min-w-0 overflow-hidden py-3">
         <div
           className="flex animate-marquee whitespace-nowrap"
@@ -612,37 +612,37 @@ export default function HomePage() {
         {/* ══ SNS 부스트 스토어 배너 ══ */}
         {/* 스토어를 감춘 동안에는 배너도 내린다 (app/lib/feature-flags.ts) */}
         {SNS_STORE_ENABLED && (
-          <section className="py-10 md:py-14" style={{ background: "var(--h-dark)" }}>
+          <section className="py-10 md:py-14" style={{ background: "var(--w-blue-99)" }}>
             <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#002966] via-[#16224a] to-[#003E9C] ring-1 ring-white/10 px-6 py-8 md:px-10 md:py-10">
+              <div className="relative overflow-hidden rounded-3xl bg-white border border-blue-100 px-6 py-8 md:px-10 md:py-10">
                 <div className="dot-grid-navy absolute inset-0 opacity-40" aria-hidden />
                 <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-center">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-black text-blue-300 ring-1 ring-white/15">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-gray-200 px-3 py-1.5 text-[11px] font-black text-blue-700 ring-1 ring-gray-200">
                       <Star size={12} strokeWidth={2.5} />
                       NEW · 회원가입 없이 건당 주문
                     </div>
-                    <h2 className="mt-4 text-2xl md:text-[32px] font-black text-white leading-tight" style={{ letterSpacing: "-0.03em" }}>
+                    <h2 className="mt-4 text-2xl md:text-[32px] font-black text-gray-900 leading-tight" style={{ letterSpacing: "-0.03em" }}>
                       SNS 부스트 스토어
                     </h2>
-                    <p className="mt-2.5 text-sm md:text-[15px] leading-relaxed text-gray-300 max-w-xl">
+                    <p className="mt-2.5 text-sm md:text-[15px] leading-relaxed text-gray-700 max-w-xl">
                       인스타·유튜브·틱톡·네이버 등 8개 플랫폼의 팔로워·좋아요·조회수를
                       대행 계약 없이 필요한 만큼만 주문하세요. 비밀번호 없이 링크만으로 진행되고,
                       주문번호로 진행 상황을 조회할 수 있습니다.
                     </p>
                     <div className="mt-5 flex items-center gap-2.5 flex-wrap">
                       {(["instagram", "youtube", "tiktok", "threads", "naver", "x", "facebook", "telegram", "kakao"] as PlatformId[]).map((id) => (
-                        <PlatformLogo key={id} id={id} size={32} className="ring-2 ring-white/10" />
+                        <PlatformLogo key={id} id={id} size={32} className="ring-2 ring-gray-200" />
                       ))}
                     </div>
                     <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
                       <Link href="/sns"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-400 text-gray-900 font-black text-sm transition hover:bg-blue-300 shadow-sm">
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 text-white font-black text-sm transition hover:bg-blue-700 shadow-sm">
                         스토어 구경하기
                         <ArrowRight size={15} strokeWidth={2.5} />
                       </Link>
                       <Link href="/sns/track"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 text-white font-black text-sm ring-1 ring-white/20 transition hover:bg-white/20">
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-gray-200 text-gray-900 font-black text-sm ring-1 ring-gray-200 transition hover:bg-gray-100">
                         주문 조회
                       </Link>
                     </div>
@@ -654,7 +654,7 @@ export default function HomePage() {
                       { logo: "youtube" as PlatformId, name: "한국인 조회수", price: "15원", unit: "회" },
                       { logo: "naver" as PlatformId, name: "플레이스 저장", price: "100원", unit: "개" },
                     ].map((r) => (
-                      <div key={r.name} className="flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-lg">
+                      <div key={r.name} className="flex items-center gap-3 rounded-2xl bg-white border border-gray-200 px-4 py-3 shadow-lg">
                         <PlatformLogo id={r.logo} size={36} />
                         <div className="flex-1 min-w-0">
                           <p className="text-[13px] font-black text-gray-900 truncate">{r.name}</p>
@@ -678,7 +678,7 @@ export default function HomePage() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-8 h-[2px]" style={{ background: "var(--h-navy)" }} />
+                    <div className="w-8 h-[2px]" style={{ background: "var(--h-blue)" }} />
                     <p className="text-[11px] font-black uppercase tracking-[0.22em]" style={{ color: "var(--h-navy)" }}>업종별 진행 기록</p>
                   </div>
                   <h2 className="text-2xl md:text-4xl font-black leading-tight" style={{ color: "var(--h-dark)", letterSpacing: "-0.03em" }}>
@@ -704,7 +704,7 @@ export default function HomePage() {
                     {/* Result ribbon */}
                     <div className="px-5 pt-5 pb-4 flex items-start justify-between" style={{ borderBottom: "1px solid var(--h-border)" }}>
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: "var(--h-navy)" }}>
+                        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: "var(--h-blue)" }}>
                           <Icon size={17} className="text-white" strokeWidth={2} />
                         </div>
                         <div>
@@ -754,7 +754,7 @@ export default function HomePage() {
                       <ul className="space-y-1.5 mb-4">
                         {ind.points.map((p) => (
                           <li key={p} className="flex items-center gap-2 text-[11px]" style={{ color: "var(--h-muted)" }}>
-                            <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--h-navy)" }} />
+                            <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--h-blue)" }} />
                             {p}
                           </li>
                         ))}
@@ -774,7 +774,7 @@ export default function HomePage() {
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-bold text-sm transition-opacity hover:opacity-90 shadow-sm"
-                style={{ background: "var(--h-navy)" }}
+                style={{ background: "var(--h-blue)" }}
               >
                 내 업종 무료 진단 받기
                 <ArrowRight size={15} strokeWidth={2.5} />
@@ -1058,7 +1058,7 @@ export default function HomePage() {
             <div className="mt-8">
               <Link href="/free-check"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold transition-opacity hover:opacity-90"
-                style={{ background: "var(--h-dark)", color: "white" }}>
+                style={{ background: "var(--h-blue)", color: "white" }}>
                 무료 플레이스 진단 신청
                 <ArrowRight size={15} />
               </Link>
@@ -1122,7 +1122,7 @@ export default function HomePage() {
             <div className="mt-10">
               <Link href="/contact"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-white font-black text-sm transition-opacity hover:opacity-90"
-                style={{ background: "var(--h-dark)" }}>
+                style={{ background: "var(--h-blue)" }}>
                 01 무료 상담 시작하기
                 <ArrowRight size={15} />
               </Link>
@@ -1147,7 +1147,7 @@ export default function HomePage() {
               </div>
               <Link href="/blog"
                 className="shrink-0 inline-flex items-center gap-1.5 px-4 py-3 md:py-2.5 rounded-xl text-white text-sm font-bold transition-colors shadow-sm hover:opacity-90"
-                style={{ background: "var(--h-dark)" }}>
+                style={{ background: "var(--h-blue)" }}>
                 인사이트 전체보기 <ArrowRight size={13} />
               </Link>
             </div>
@@ -1213,7 +1213,7 @@ export default function HomePage() {
                 </div>
                 <p className="font-black text-sm mb-1" style={{ color: "var(--h-dark)" }}>인사이트 더 보기</p>
                 <p className="text-xs mb-4" style={{ color: "var(--h-muted)" }}>10년 노하우 전략 · 업종별 성공 공식</p>
-                <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-colors" style={{ background: "var(--h-dark)", color: "white" }}>
+                <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-colors" style={{ background: "var(--h-blue)", color: "white" }}>
                   전체 글 보기 <ArrowRight size={11} />
                 </div>
               </Link>
@@ -1307,7 +1307,7 @@ export default function HomePage() {
             <div className="mt-10 flex flex-col sm:flex-row gap-3">
               <Link href="/contact"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-white font-black text-sm transition-opacity hover:opacity-90"
-                style={{ background: "var(--h-dark)" }}>
+                style={{ background: "var(--h-blue)" }}>
                 업종별 맞춤 전략 무료 진단 <ArrowRight size={15} />
               </Link>
               <Link href="/services"
@@ -1345,7 +1345,7 @@ export default function HomePage() {
                     <div key={f.rank} className="bg-gray-50 rounded-xl p-4 border border-gray-100">
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-black text-white rounded-full w-5 h-5 flex items-center justify-center" style={{ background: "var(--h-navy)" }}>{f.rank.charAt(0)}</span>
+                          <span className="text-xs font-black text-white rounded-full w-5 h-5 flex items-center justify-center" style={{ background: "var(--h-blue)" }}>{f.rank.charAt(0)}</span>
                           <span className="text-sm font-bold text-gray-900">{f.factor}</span>
                         </div>
                       </div>
@@ -1385,7 +1385,7 @@ export default function HomePage() {
                 </div>
                 <Link href="/contact"
                   className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl text-white font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{ background: "var(--h-navy)" }}>
+                  style={{ background: "var(--h-blue)" }}>
                   내 매장 플레이스 무료 진단받기 <ArrowRight size={14} />
                 </Link>
               </div>
@@ -1432,13 +1432,13 @@ export default function HomePage() {
                 <div key={pkg.name} className={`relative rounded-2xl overflow-hidden card-hover ${pkg.popular ? "shadow-xl" : "shadow-sm"}`}
                   style={{ border: pkg.popular ? "2px solid var(--h-navy)" : "1px solid var(--h-border)" }}>
                   {pkg.popular && (
-                    <div className="text-white text-xs font-black text-center py-2 tracking-wider uppercase" style={{ background: "var(--h-navy)" }}>
+                    <div className="text-white text-xs font-black text-center py-2 tracking-wider uppercase" style={{ background: "var(--h-blue)" }}>
                       하랑 대표 추천
                     </div>
                   )}
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-3">
-                      <div className="inline-flex px-3 py-1.5 rounded-full text-white text-xs font-black" style={{ background: "var(--h-navy)" }}>
+                      <div className="inline-flex px-3 py-1.5 rounded-full text-white text-xs font-black" style={{ background: "var(--h-blue)" }}>
                         {pkg.name}
                       </div>
                       <span className="text-[11px] font-black px-2 py-1 rounded-lg" style={{ color: "var(--h-navy)", background: "var(--h-surface)", border: "1px solid var(--h-border)" }}>{pkg.roi}</span>
@@ -1454,7 +1454,7 @@ export default function HomePage() {
                     </ul>
                     <Link href="/contact"
                       className={`block text-center py-3 rounded-xl font-bold text-sm transition-opacity hover:opacity-90 ${pkg.popular ? "text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}
-                      style={pkg.popular ? { background: "var(--h-navy)" } : {}}>
+                      style={pkg.popular ? { background: "var(--h-blue)" } : {}}>
                       이 구성으로 문의하기
                     </Link>
                   </div>
@@ -1486,8 +1486,8 @@ export default function HomePage() {
             {/* Desktop table */}
             <div className="hidden md:block rounded-2xl overflow-hidden shadow-lg border border-gray-100">
               <div className="grid grid-cols-[160px_1fr_1fr]">
-                <div className="p-5 text-xs font-bold uppercase tracking-wider flex items-end" style={{ background: "var(--h-dark)", color: "#99A1AF" }}>구분</div>
-                <div className="p-5 text-center" style={{ background: "var(--h-navy)" }}>
+                <div className="p-5 text-xs font-bold uppercase tracking-wider flex items-end" style={{ background: "var(--w-blue-99)", color: "var(--h-muted)" }}>구분</div>
+                <div className="p-5 text-center" style={{ background: "var(--h-blue)" }}>
                   <div className="text-white font-black text-sm tracking-wide">하랑마케팅</div>
                   <div className="text-[11px] mt-0.5" style={{ color: "rgba(255,255,255,0.5)" }}>10년 경력 · 데이터 기반</div>
                 </div>
@@ -1501,7 +1501,7 @@ export default function HomePage() {
                   <div className="p-4 md:p-5 font-black text-gray-600 text-xs flex items-center border-r border-gray-100">{item.category}</div>
                   <div className="p-4 md:p-5 border-r" style={{ background: "rgba(12,35,81,0.03)", borderColor: "var(--h-border)" }}>
                     <div className="flex items-start gap-2">
-                      <div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5" style={{ background: "var(--h-navy)" }}>
+                      <div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5" style={{ background: "var(--h-blue)" }}>
                         <CheckCircle2 size={10} className="text-white" strokeWidth={3} />
                       </div>
                       <span className="text-gray-800 text-xs md:text-sm leading-relaxed font-medium">{item.harang}</span>
@@ -1521,7 +1521,7 @@ export default function HomePage() {
               ))}
               <div className="grid grid-cols-[160px_1fr_1fr] border-t border-gray-200">
                 <div className="bg-gray-50 p-4" />
-                <div className="p-4 text-center" style={{ background: "var(--h-navy)" }}>
+                <div className="p-4 text-center" style={{ background: "var(--h-blue)" }}>
                   <Link href="/contact" className="inline-flex items-center gap-1.5 text-white text-xs font-black bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition-colors">
                     무료 상담 신청 <ArrowRight size={11} />
                   </Link>
@@ -1534,10 +1534,10 @@ export default function HomePage() {
             <div className="md:hidden space-y-3">
               {COMPARE_ITEMS.map((item) => (
                 <div key={item.category} className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
-                  <div className="px-4 py-2.5 text-xs font-black" style={{ background: "var(--h-dark)", color: "#9CA3AF" }}>{item.category}</div>
+                  <div className="px-4 py-2.5 text-xs font-black" style={{ background: "var(--w-blue-99)", color: "var(--h-muted)" }}>{item.category}</div>
                   <div className="divide-y divide-gray-100">
                     <div className="flex items-start gap-3 p-4 bg-blue-50/50">
-                      <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5" style={{ background: "var(--h-navy)" }}>
+                      <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5" style={{ background: "var(--h-blue)" }}>
                         <CheckCircle2 size={11} className="text-white" strokeWidth={3} />
                       </div>
                       <div>
@@ -1560,7 +1560,7 @@ export default function HomePage() {
                 </div>
               ))}
               <Link href="/contact" className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl text-white text-sm font-black mt-2 transition-opacity hover:opacity-90"
-                style={{ background: "var(--h-navy)" }}>
+                style={{ background: "var(--h-blue)" }}>
                 무료 상담 신청 <ArrowRight size={14} />
               </Link>
             </div>
@@ -1588,7 +1588,7 @@ export default function HomePage() {
                 return (
                   <div key={c.industry} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow">
                     {/* 비주얼 헤더 (사진 대체) — 그라데이션을 쓰지 않는다 (WDS) */}
-                    <div className="px-5 py-6 relative overflow-hidden" style={{ backgroundColor: "var(--h-navy)" }}>
+                    <div className="px-5 py-6 relative overflow-hidden" style={{ backgroundColor: "var(--h-blue)" }}>
                       <div className="absolute -right-4 -top-4 w-20 h-20 bg-white/10 rounded-full" />
                       <div className="absolute -right-2 -bottom-6 w-14 h-14 bg-white/8 rounded-full" />
                       <div className="relative">
@@ -1693,17 +1693,17 @@ export default function HomePage() {
         </>)}
 
         {/* ══ 지역 커버리지 ══ */}
-        <section className="py-12 md:py-16 bg-gray-950 border-t border-white/5">
+        <section className="py-12 md:py-16 bg-[var(--w-blue-99)] border-t border-gray-200">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
-                <p className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-2">전국 서비스</p>
-                <h2 className="text-xl md:text-2xl font-black text-white mb-1">어디든 달려갑니다</h2>
-                <p className="text-gray-400 text-sm">온라인 진행 기본, 수도권 현장 방문 가능</p>
+                <p className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-2">전국 서비스</p>
+                <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-1">어디든 달려갑니다</h2>
+                <p className="text-gray-600 text-sm">온라인 진행 기본, 수도권 현장 방문 가능</p>
                 {/* 지역 허브는 sitemap 에만 있고 들어갈 링크가 없어 고립돼 있었다 */}
                 <Link
                   href="/location"
-                  className="mt-2 inline-flex items-center gap-1 min-h-11 md:min-h-0 text-xs font-bold text-blue-400 hover:text-blue-300 transition-colors"
+                  className="mt-2 inline-flex items-center gap-1 min-h-11 md:min-h-0 text-xs font-bold text-blue-700 hover:text-blue-700 transition-colors"
                 >
                   지역별 안내 자세히 보기 <ArrowRight size={12} />
                 </Link>
@@ -1718,7 +1718,7 @@ export default function HomePage() {
                   { name: "전국", href: "/contact" },
                 ].map(r => (
                   <Link key={r.name} href={r.href}
-                    className="inline-flex items-center px-3 py-1.5 min-h-11 md:min-h-0 rounded-lg bg-white/5 border border-white/10 text-gray-300 text-xs font-bold hover:bg-white/10 hover:text-white transition-colors">
+                    className="inline-flex items-center px-3 py-1.5 min-h-11 md:min-h-0 rounded-lg bg-white border border-gray-200 text-gray-700 text-xs font-bold hover:bg-gray-100 hover:text-gray-900 transition-colors">
                     {r.name}
                   </Link>
                 ))}
@@ -1793,25 +1793,25 @@ export default function HomePage() {
         </>)}
 
         {/* ══ 최종 CTA ══ */}
-        <section className="py-12 md:py-20 bg-gray-950 relative overflow-hidden">
+        <section className="py-12 md:py-20 bg-[var(--w-blue-99)] relative overflow-hidden">
           {/* Background elements */}
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-blue-600/8 blur-3xl rounded-full" />
+            <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-blue-50 blur-3xl rounded-full" />
             <div className="absolute bottom-0 right-1/4 w-[400px] h-[250px] bg-indigo-600/8 blur-3xl rounded-full" />
             <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
           </div>
 
           <div className="relative max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 mb-8">
-              <span className="text-gray-400 text-xs font-medium">상담 신청 24시간 접수</span>
+            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-8">
+              <span className="text-gray-600 text-xs font-medium">상담 신청 24시간 접수</span>
             </div>
 
-            <h2 className="text-[36px] md:text-[52px] font-black text-white leading-tight mb-5">
+            <h2 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
               계약 전에,<br />
-              <span className="text-blue-400">지금 무엇부터 볼지</span> 확인하세요
+              <span className="text-blue-700">지금 무엇부터 볼지</span> 확인하세요
             </h2>
 
-            <p className="text-gray-400 text-base md:text-lg mb-10 leading-relaxed max-w-xl mx-auto">
+            <p className="text-gray-600 text-base md:text-lg mb-10 leading-relaxed max-w-xl mx-auto">
               업종과 지역을 남겨주시면 현재 상태를 확인한 뒤<br className="hidden md:block" />
               먼저 할 일과 다음에 확인할 숫자를 하랑 대표가 설명합니다.
             </p>
@@ -1826,7 +1826,7 @@ export default function HomePage() {
                 <MessageCircle size={16} /> 카카오톡 상담
               </a>
               <a href="tel:010-7905-3788"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border border-white/15 hover:border-white/30 text-white font-medium text-base transition-all">
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-base transition-all">
                 <Phone size={16} /> 010-7905-3788
               </a>
             </div>
@@ -1839,7 +1839,7 @@ export default function HomePage() {
                 { icon: Clock, text: "카카오톡 문의 24시간 접수 · 하랑 대표 직접 연락" },
                 { icon: Star, text: "10년 경력 누적 500건" },
               ].map(({ icon: Icon, text }) => (
-                <span key={text} className="flex items-center gap-1.5 text-xs text-gray-400">
+                <span key={text} className="flex items-center gap-1.5 text-xs text-gray-600">
                   <Icon size={12} className="text-blue-500" strokeWidth={2} />
                   {text}
                 </span>

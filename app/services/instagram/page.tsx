@@ -353,22 +353,22 @@ export default function InstagramServicePage() {
 
       <main className="pt-[104px] md:pt-[108px]">
         {/* 히어로 */}
-        <section className="bg-gray-950 py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-1.5 mb-6">
-              <AtSign size={14} className="text-blue-400" strokeWidth={2.5} />
-              <span className="text-xs md:text-[13px] font-semibold text-blue-200">
+            <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-200 px-3 py-1.5 mb-6">
+              <AtSign size={14} className="text-blue-700" strokeWidth={2.5} />
+              <span className="text-xs md:text-[13px] font-semibold text-blue-700">
                 인스타그램 · 계정 운영
               </span>
             </div>
 
-            <h1 className="text-2xl md:text-4xl font-black text-white leading-snug tracking-tight">
+            <h1 className="text-2xl md:text-4xl font-black text-gray-900 leading-snug tracking-tight">
               숫자를 늘리기 전에
               <br />
               계정부터 고칩니다
             </h1>
 
-            <p className="mt-5 text-sm md:text-base text-gray-300 leading-relaxed max-w-2xl">
+            <p className="mt-5 text-sm md:text-base text-gray-700 leading-relaxed max-w-2xl">
               프로필에 들어온 사람이 나가는 이유는 대개 게시물이 아니라 세팅입니다. 뭐 하는 곳인지 바로 안 보이고, 하이라이트가 비었고, 링크가 상담으로 안 이어집니다. 업체에 맞는 항목을 골라 막힌 곳부터 찾습니다.
             </p>
 
@@ -384,7 +384,7 @@ export default function InstagramServicePage() {
                 href={KAKAO_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/20"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-gray-200 px-5 py-3 text-sm font-bold text-gray-900 transition-colors hover:bg-gray-100"
               >
                 <MessageCircle size={16} strokeWidth={2.5} />
                 카카오톡으로 묻기
@@ -915,12 +915,12 @@ export default function InstagramServicePage() {
         />
 
         {/* CTA */}
-        <section className="bg-gray-950 py-14 md:py-20">
+        <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
           <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
-            <h2 className="text-xl md:text-3xl font-black text-white leading-snug tracking-tight">
+            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
               지금 계정이 어디가 막혀 있는지부터 재 드립니다
             </h2>
-            <p className="mt-4 text-sm md:text-base text-gray-300 leading-relaxed">
+            <p className="mt-4 text-sm md:text-base text-gray-700 leading-relaxed">
               계정 아이디만 알려 주시면 로그인 없이 되는 범위까지 먼저 재 봅니다.
               진단서를 보고 진행 여부를 정하시면 됩니다.
               상담하는 사람이 그대로 끝까지 맡습니다.
@@ -936,7 +936,7 @@ export default function InstagramServicePage() {
               </Link>
               <a
                 href={`tel:${SITE.phone}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/20"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-gray-200 px-5 py-3 text-sm font-bold text-gray-900 transition-colors hover:bg-gray-100"
               >
                 <Phone size={16} strokeWidth={2.5} />
                 전화로 묻기

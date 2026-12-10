@@ -117,22 +117,22 @@ export default function PlaceRankCasesPage() {
       <JsonLd data={CRUMB_LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
-        <section className="bg-gray-950 py-14 md:py-20">
+        <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-400 mb-4">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-700 mb-4">
               <LineChart size={13} strokeWidth={2.5} />
               Place Rank
             </p>
-            <h1 className="text-2xl md:text-4xl font-black text-white leading-tight">
+            <h1 className="text-2xl md:text-4xl font-black text-gray-900 leading-tight">
               네이버 플레이스 순위,
               <br />
               잰 그대로 적었습니다
             </h1>
-            <p className="mt-5 text-sm md:text-base text-gray-300 leading-relaxed max-w-2xl">
+            <p className="mt-5 text-sm md:text-base text-gray-700 leading-relaxed max-w-2xl">
               하랑마케팅이 관리하는 매장의 네이버 플레이스 순위를 정해진 시각에 재서 남긴 기록입니다.
               시작 순위와 확인된 순위, 걸린 일수만 적었습니다.
             </p>
-            <p className="mt-3 text-xs md:text-sm text-gray-400 leading-relaxed max-w-2xl">
+            <p className="mt-3 text-xs md:text-sm text-gray-600 leading-relaxed max-w-2xl">
               {PLACE_RANK_LABEL_NOTE}
             </p>
           </div>

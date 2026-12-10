@@ -164,32 +164,32 @@ export default function StudioPage() {
         </section>
 
         {/* ───────────────────────── 측정값 ───────────────────────── */}
-        <section className="bg-gray-900 py-10 md:py-14">
+        <section className="bg-[var(--w-blue-95)] py-10 md:py-14">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-lg font-black text-white md:text-xl">
+            <h2 className="text-lg font-black text-gray-900 md:text-xl">
               사무실 노트북으로 직접 재봤습니다
             </h2>
-            <p className="mt-1.5 text-sm text-gray-400">
+            <p className="mt-1.5 text-sm text-gray-600">
               말로만 하면 믿기 어려우니 같은 일을 손으로 했을 때와 나란히 두었습니다.
             </p>
 
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {MEASURED.map((m) => (
-                <div key={m.job} className="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10 md:p-5">
-                  <div className="text-sm font-bold text-white">{m.job}</div>
+                <div key={m.job} className="rounded-2xl bg-white border border-gray-200 p-4 ring-1 ring-gray-200 md:p-5">
+                  <div className="text-sm font-bold text-gray-900">{m.job}</div>
                   <div className="mt-3 flex items-center gap-3">
                     <div className="flex-1">
-                      <div className="text-[11px] font-black uppercase tracking-wider text-gray-400">
+                      <div className="text-[11px] font-black uppercase tracking-wider text-gray-600">
                         손으로
                       </div>
-                      <div className="mt-0.5 text-sm text-gray-400 line-through">{m.manual}</div>
+                      <div className="mt-0.5 text-sm text-gray-600 line-through">{m.manual}</div>
                     </div>
-                    <ArrowRight size={16} className="shrink-0 text-blue-400" strokeWidth={2.2} />
+                    <ArrowRight size={16} className="shrink-0 text-blue-700" strokeWidth={2.2} />
                     <div className="flex-1">
-                      <div className="text-[11px] font-black uppercase tracking-wider text-blue-400">
+                      <div className="text-[11px] font-black uppercase tracking-wider text-blue-700">
                         프로그램
                       </div>
-                      <div className="mt-0.5 text-base font-black text-white">{m.withApp}</div>
+                      <div className="mt-0.5 text-base font-black text-gray-900">{m.withApp}</div>
                     </div>
                   </div>
                 </div>

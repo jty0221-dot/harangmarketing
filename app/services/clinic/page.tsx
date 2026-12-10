@@ -210,17 +210,17 @@ export default function ClinicLandingPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         {/* Hero */}
-        <section className="bg-[var(--h-dark)] py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-500/30 text-blue-300 text-xs font-bold px-3 py-1.5 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold px-3 py-1.5 rounded-full mb-6">
               <Stethoscope size={12} strokeWidth={2.5} />
               의원 · 한의원 마케팅
             </div>
-            <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-4">
+            <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-tight mb-4">
               병원 검색 마케팅은<br />
-              <span className="text-blue-400">잰 숫자로 말합니다</span>
+              <span className="text-blue-700">잰 숫자로 말합니다</span>
             </h1>
-            <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto mb-8">
+            <p className="text-gray-700 text-base md:text-lg max-w-2xl mx-auto mb-8">
               의료법 제56조와 제57조를 기준으로 원고를 검수합니다.<br />
               순위는 저장해 둔 스냅샷 그대로 월 리포트로 보여드립니다.
             </p>
@@ -233,13 +233,13 @@ export default function ClinicLandingPage() {
               </Link>
               <Link
                 href="/free-check"
-                className="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/40 text-white font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
+                className="inline-flex items-center justify-center gap-2 border border-gray-200 hover:border-gray-200 text-gray-900 font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
               >
                 내 의원 무료 진단
               </Link>
             </div>
             <p className="mt-4 text-sm">
-              <Link href="/services#pricing" className="inline-flex items-center min-h-11 text-gray-300 underline underline-offset-4 hover:text-white transition-colors">
+              <Link href="/services#pricing" className="inline-flex items-center min-h-11 text-gray-700 underline underline-offset-4 hover:text-gray-900 transition-colors">
                 항목별 비용 보기
               </Link>
             </p>

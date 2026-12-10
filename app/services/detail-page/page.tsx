@@ -280,7 +280,7 @@ export default function DetailPageServicePage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         {/* 히어로 */}
-        <section className="bg-gray-950 py-16 md:py-24 relative overflow-hidden">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
@@ -290,16 +290,16 @@ export default function DetailPageServicePage() {
             }}
           />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 mb-6">
-              <Layers size={12} className="text-blue-400" />
-              <span className="text-gray-400 text-xs font-medium">스마트스토어 상세페이지 제작</span>
+            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
+              <Layers size={12} className="text-blue-700" />
+              <span className="text-gray-600 text-xs font-medium">스마트스토어 상세페이지 제작</span>
             </div>
-            <h1 className="text-[32px] md:text-[52px] font-black text-white leading-tight mb-5">
+            <h1 className="text-[32px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
               이미지를 파는 게 아니라
               <br />
-              <span className="text-blue-400">순서를 팝니다</span>
+              <span className="text-blue-700">순서를 팝니다</span>
             </h1>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
+            <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
               같은 상품도 어떤 불안을 몇 번째 화면에서 지우느냐로 결과가 갈립니다. 그래서 예쁘게 만들기 전에 순서부터 정합니다.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -313,13 +313,13 @@ export default function DetailPageServicePage() {
                 href={KAKAO_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-white/15 hover:border-white/30 text-white font-medium text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors"
               >
                 카카오톡으로 문의
               </a>
               <Link
                 href={REF_HREF}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-white/15 hover:border-white/30 text-white font-medium text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors"
               >
                 제작 사례 {REF_TOTAL}건 보기 <ArrowRight size={15} />
               </Link>
@@ -576,31 +576,31 @@ export default function DetailPageServicePage() {
 
 
             {/* 앵커 — 상품 하나가 아니라 스토어 하나 */}
-            <div className="mt-4 rounded-2xl border border-gray-900 bg-gray-900 p-5 md:p-6 shadow-sm">
+            <div className="mt-4 rounded-2xl border border-blue-200 bg-[var(--w-blue-95)] p-5 md:p-6 shadow-sm">
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10">
-                      <Layers size={14} className="text-white" strokeWidth={2.5} />
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white border border-gray-200">
+                      <Layers size={14} className="text-blue-600" strokeWidth={2.5} />
                     </span>
-                    <h3 className="font-black text-white text-base">{PACKAGE.name}</h3>
+                    <h3 className="font-black text-gray-900 text-base">{PACKAGE.name}</h3>
                   </div>
-                  <p className="text-[13px] text-gray-400 mb-3">{PACKAGE.summary}</p>
+                  <p className="text-[13px] text-gray-600 mb-3">{PACKAGE.summary}</p>
                   <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
                     {PACKAGE.includes.map((it) => (
                       <li key={it} className="flex items-center gap-1.5">
-                        <Check size={13} className="text-blue-400 shrink-0" strokeWidth={3} />
-                        <span className="text-xs md:text-[13px] text-gray-200">{it}</span>
+                        <Check size={13} className="text-blue-700 shrink-0" strokeWidth={3} />
+                        <span className="text-xs md:text-[13px] text-gray-700">{it}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div className="shrink-0 md:text-right">
-                  <div className="text-2xl font-black text-white">{PACKAGE.price}</div>
-                  <p className="text-xs text-gray-400 mb-3">{PACKAGE.lead} · 부가세 별도</p>
+                  <div className="text-2xl font-black text-gray-900">{PACKAGE.price}</div>
+                  <p className="text-xs text-gray-600 mb-3">{PACKAGE.lead} · 부가세 별도</p>
                   <Link
                     href={`${CTA_HREF}&plan=${PACKAGE.key}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-gray-100 px-4 py-2.5 text-sm font-bold text-gray-900 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-gray-300 hover:bg-gray-100 px-4 py-2.5 text-sm font-bold text-gray-900 transition-colors"
                   >
                     이 구성으로 문의
                   </Link>
@@ -774,10 +774,10 @@ export default function DetailPageServicePage() {
         </section>
 
         {/* CTA */}
-        <section className="py-14 md:py-16 bg-gray-950">
+        <section className="py-14 md:py-16 bg-[var(--w-blue-99)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">상품 이야기부터 들려주세요</h2>
-            <p className="text-gray-400 text-sm mb-7 leading-relaxed">
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">상품 이야기부터 들려주세요</h2>
+            <p className="text-gray-600 text-sm mb-7 leading-relaxed">
               사진이 아직 없어도 됩니다. 무엇을 파시는지, 어떤 분들이 사시는지만 알려주시면
               어떤 순서로 만들면 좋을지부터 정리해 드립니다. 상담과 견적은 0원입니다.
             </p>
@@ -792,7 +792,7 @@ export default function DetailPageServicePage() {
                 href={KAKAO_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border border-white/15 hover:border-white/30 text-white font-medium px-7 py-3.5 rounded-xl transition-colors text-sm"
+                className="inline-flex items-center justify-center gap-2 border border-gray-200 hover:border-gray-200 text-gray-900 font-medium px-7 py-3.5 rounded-xl transition-colors text-sm"
               >
                 카카오톡 문의
               </a>

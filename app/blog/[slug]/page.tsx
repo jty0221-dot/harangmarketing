@@ -800,24 +800,24 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <ScrollProgressBar />
         <Header />
         <main className="pt-[104px] md:pt-[108px]">
-          <section className="bg-[var(--h-dark)] py-12 md:py-20">
+          <section className="bg-[var(--w-blue-99)] py-12 md:py-20">
             <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
-              <Link href="/blog" className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-gray-400 hover:text-white text-xs mb-6 transition-colors">
+              <Link href="/blog" className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-gray-600 hover:text-gray-900 text-xs mb-6 transition-colors">
                 <ArrowLeft size={13} /> 블로그 목록으로
               </Link>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border mb-4 bg-blue-50 text-blue-700 border-blue-200">
                 <BookOpen size={10} strokeWidth={2.5} /> 마케팅 인사이트
               </span>
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-white leading-tight mb-5">
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-gray-900 leading-tight mb-5">
                 {dynamicPost.title}
               </h1>
-              <div className="flex items-center gap-4 text-xs text-gray-400 mb-6">
+              <div className="flex items-center gap-4 text-xs text-gray-600 mb-6">
                 <span className="flex items-center gap-1.5">
                   <Clock size={12} strokeWidth={2} /> {dynamicPost.date}
                 </span>
               </div>
               {dynamicPost.excerpt && (
-                <p className="text-gray-300 text-base leading-relaxed">{dynamicPost.excerpt}</p>
+                <p className="text-gray-700 text-base leading-relaxed">{dynamicPost.excerpt}</p>
               )}
             </div>
           </section>
@@ -880,26 +880,26 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         {/* Hero */}
-        <section className="bg-[var(--h-dark)] py-12 md:py-20">
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-20">
           <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
-            <Link href="/blog" className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-gray-400 hover:text-white text-xs mb-6 transition-colors">
+            <Link href="/blog" className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-gray-600 hover:text-gray-900 text-xs mb-6 transition-colors">
               <ArrowLeft size={13} /> 블로그 목록으로
             </Link>
             <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border mb-4 ${post.tagColor}`}>
               <BookOpen size={10} strokeWidth={2.5} /> {post.tag}
             </span>
-            <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-white leading-tight mb-5">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-gray-900 leading-tight mb-5">
               {post.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-gray-400 mb-6">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-gray-600 mb-6">
               <span className="flex items-center gap-1.5">
                 <Clock size={12} strokeWidth={2} /> 읽는 시간 {post.readTime}
               </span>
-              <span className="flex items-center gap-1.5 text-blue-400 font-bold">
+              <span className="flex items-center gap-1.5 text-blue-700 font-bold">
                 <TrendingUp size={12} strokeWidth={2.5} /> {post.result}
               </span>
             </div>
-            <p className="text-gray-300 text-base leading-relaxed">{post.summary}</p>
+            <p className="text-gray-700 text-base leading-relaxed">{post.summary}</p>
           </div>
         </section>
 

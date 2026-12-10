@@ -27,7 +27,7 @@ function isNewBadgeActive(): boolean {
 export default function Footer({ bands = true }: { bands?: boolean } = {}) {
   const showNewBadge = isNewBadgeActive();
   return (
-    <footer className="bg-gray-950 text-gray-400">
+    <footer className="bg-gray-50 text-gray-500 border-t border-gray-200">
       {bands && (<>
       {/* 배포 상품 띠배너 — 모든 페이지 하단에서 상세페이지로 보내는 진입점 */}
       <Link
@@ -62,25 +62,25 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
       </Link>
 
       {/* Pre-footer CTA strip */}
-      <div style={{ background: "var(--h-dark)" }}>
+      <div style={{ background: "var(--w-blue-95)" }}>
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-10">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
             <div>
               <div className="flex items-center gap-1.5 mb-2">
-                <Handshake size={13} className="text-yellow-300" strokeWidth={2.5} />
-                <span className="text-xs" style={{ color: "rgba(255,255,255,0.62)" }}>10년 경력 누적 500건 프로젝트</span>
+                <Handshake size={13} strokeWidth={2.5} style={{ color: "var(--h-blue)" }} />
+                <span className="text-xs" style={{ color: "var(--h-navy)" }}>10년 경력 누적 500건 프로젝트</span>
               </div>
-              <h3 className="text-lg md:text-xl font-black text-white mb-1">
+              <h3 className="text-lg md:text-xl font-black text-gray-900 mb-1">
                 지금 바로 무료 전략 진단을 받아보세요
               </h3>
-              <p className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
+              <p className="text-sm" style={{ color: "var(--h-muted)" }}>
                 상담 비용 없음 · 계약 강요 없음 · 카카오톡 24시간 접수
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
               <Link href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 md:py-2.5 rounded-xl bg-white font-bold text-sm hover:bg-gray-100 transition-colors shadow-sm"
-                style={{ color: "var(--h-navy)" }}>
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 md:py-2.5 rounded-xl text-white font-bold text-sm hover:opacity-90 transition-opacity shadow-sm"
+                style={{ background: "var(--h-blue)" }}>
                 무료 진단 신청 <ArrowRight size={14} />
               </Link>
               <a href="https://pf.kakao.com/_MuUkG/chat" target="_blank" rel="noopener noreferrer"
@@ -95,16 +95,16 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
       </>)}
 
       {/* Top band */}
-      <div className="border-b border-white/5">
+      <div className="border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-10">
             {/* Brand */}
             <div className="md:col-span-1">
               <Link href="/" className="flex items-center gap-2.5 mb-4 w-fit min-h-11">
-                <img src="/harang-icon-on-dark.svg" alt="하랑마케팅 로고" width={32} height={32} className="w-8 h-8" />
-                <span className="font-black text-white text-[17px]">하랑마케팅</span>
+                <img src="/harang-icon.svg" alt="하랑마케팅 로고" width={32} height={32} className="w-8 h-8" />
+                <span className="font-black text-gray-900 text-[17px]">하랑마케팅</span>
               </Link>
-              <p className="text-sm text-gray-400 leading-relaxed mb-5">
+              <p className="text-sm text-gray-500 leading-relaxed mb-5">
                 상생을 기반으로 한 마케팅.<br />
                 10년 경력, 직접 담당합니다.
               </p>
@@ -132,7 +132,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
 
             {/* Links */}
             <div>
-              <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-4">서비스</h4>
+              <h4 className="text-gray-900 text-xs font-bold uppercase tracking-widest mb-4">서비스</h4>
               <ul className="space-y-0.5 md:space-y-2.5 text-sm">
                 {[
                   ["SNS 부스트 스토어 (셀프 주문)", "/sns", true],
@@ -146,13 +146,13 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                     <Link
                       href={href as string}
                       className={`inline-flex items-center gap-1.5 min-h-11 md:min-h-0 transition-colors ${
-                        isNew ? "font-bold text-gray-300 hover:text-white" : "text-gray-400 hover:text-white"
+                        isNew ? "font-bold text-gray-700 hover:text-gray-900" : "text-gray-500 hover:text-gray-900"
                       }`}
                     >
                       {label}
                       {isNew && (
                         <span className="rounded px-1.5 py-0.5 text-[11px] font-black leading-none text-white"
-                          style={{ background: "var(--h-navy)" }}>
+                          style={{ background: "var(--h-blue)" }}>
                           NEW
                         </span>
                       )}
@@ -163,7 +163,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
             </div>
 
             <div>
-              <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-4">바로가기</h4>
+              <h4 className="text-gray-900 text-xs font-bold uppercase tracking-widest mb-4">바로가기</h4>
               <ul className="space-y-0.5 md:space-y-2.5 text-sm">
                 {[
                   ["회사소개", "/about"],
@@ -177,7 +177,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                   ["상담신청", "/contact"],
                 ].map(([label, href]) => (
                   <li key={label}>
-                    <Link href={href} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-white transition-colors text-gray-300">
+                    <Link href={href} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-gray-900 transition-colors text-gray-700">
                       {label}
                     </Link>
                   </li>
@@ -187,7 +187,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                     href="https://blog.naver.com/harangmarketing"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 min-h-11 md:min-h-0 hover:text-white transition-colors text-gray-300"
+                    className="flex items-center gap-1 min-h-11 md:min-h-0 hover:text-gray-900 transition-colors text-gray-700"
                   >
                     네이버 블로그
                     <ExternalLink size={11} />
@@ -198,44 +198,44 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
 
             {/* Contact */}
             <div>
-              <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-4">연락처</h4>
+              <h4 className="text-gray-900 text-xs font-bold uppercase tracking-widest mb-4">연락처</h4>
               <div className="space-y-2 mb-4">
                 <a href="tel:010-7905-3788"
-                  className="flex items-center gap-2.5 group bg-white/5 hover:bg-white/10 border border-white/8 rounded-xl px-3 py-2.5 transition-colors">
-                  <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--h-navy)" }}>
+                  className="flex items-center gap-2.5 group bg-white hover:bg-gray-100 border border-gray-200 rounded-xl px-3 py-2.5 transition-colors">
+                  <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--h-blue)" }}>
                     <Phone size={12} className="text-white" />
                   </div>
                   <div>
-                    <div className="text-white text-sm font-bold group-hover:text-blue-300 transition-colors">010-7905-3788</div>
-                    <div className="text-[11px] text-gray-400">전화 상담</div>
+                    <div className="text-gray-900 text-sm font-bold group-hover:text-blue-600 transition-colors">010-7905-3788</div>
+                    <div className="text-[11px] text-gray-500">전화 상담</div>
                   </div>
                 </a>
                 <a href="https://pf.kakao.com/_MuUkG/chat" target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 group bg-yellow-500/10 hover:bg-yellow-500/15 border border-yellow-500/20 rounded-xl px-3 py-2.5 transition-colors">
+                  className="flex items-center gap-2.5 group bg-yellow-50 hover:bg-yellow-100 border border-yellow-200 rounded-xl px-3 py-2.5 transition-colors">
                   <div className="w-7 h-7 rounded-lg bg-yellow-400 flex items-center justify-center shrink-0">
                     <MessageCircle size={12} className="text-gray-900" />
                   </div>
                   <div>
-                    <div className="text-yellow-300 text-sm font-bold">카카오톡 상담</div>
-                    <div className="text-[11px] text-gray-400">빠른 답변</div>
+                    <div className="text-gray-900 text-sm font-bold">카카오톡 상담</div>
+                    <div className="text-[11px] text-gray-500">빠른 답변</div>
                   </div>
                 </a>
                 <a href="mailto:harangmarketing@naver.com"
-                  className="flex items-center gap-2.5 group bg-white/5 hover:bg-white/10 border border-white/8 rounded-xl px-3 py-2.5 transition-colors">
-                  <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style={{ background: "rgba(12,35,81,0.3)" }}>
+                  className="flex items-center gap-2.5 group bg-white hover:bg-gray-100 border border-gray-200 rounded-xl px-3 py-2.5 transition-colors">
+                  <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--h-blue)" }}>
                     <Mail size={12} className="text-white" />
                   </div>
                   {/* min-w-0 이 없으면 이메일 주소가 flex 아이템의 최소 너비를 밀어올려
                       태블릿 폭(768px)에서 푸터 컬럼 밖으로 삐져나간다 */}
                   <div className="min-w-0">
-                    <div className="truncate text-gray-300 text-xs group-hover:text-gray-100 transition-colors">harangmarketing@naver.com</div>
-                    <div className="text-[11px] text-gray-400">이메일 문의</div>
+                    <div className="truncate text-gray-700 text-xs group-hover:text-gray-900 transition-colors">harangmarketing@naver.com</div>
+                    <div className="text-[11px] text-gray-500">이메일 문의</div>
                   </div>
                 </a>
               </div>
               <div className="flex items-start gap-2">
-                <MapPin size={11} className="text-gray-400 shrink-0 mt-0.5" />
-                <span className="text-gray-400 text-[11px] leading-relaxed">
+                <MapPin size={11} className="text-gray-500 shrink-0 mt-0.5" />
+                <span className="text-gray-500 text-[11px] leading-relaxed">
                   경기 고양시 일산동구 장백로19<br />더루벤투스카운티 501호
                 </span>
               </div>
@@ -248,7 +248,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
           업종 6개 페이지는 /services 한 곳에서만, 지역 3개는 홈 한 곳에서만 닿았고
           /location 허브는 sitemap 에만 있고 들어갈 링크가 한 곳도 없어 고립돼 있었다.
           모든 화면 하단에서 열리도록 여기에 둔다. */}
-      <div className="border-b border-white/5">
+      <div className="border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-6 space-y-3">
           {[
             {
@@ -282,7 +282,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
             },
           ].map((row) => (
             <div key={row.title} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-              <span className="shrink-0 text-[11px] font-bold tracking-widest text-gray-400 sm:w-12">
+              <span className="shrink-0 text-[11px] font-bold tracking-widest text-gray-500 sm:w-12">
                 {row.title}
               </span>
               <div className="flex flex-wrap gap-x-4 gap-y-0.5">
@@ -290,7 +290,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="inline-flex items-center min-h-11 sm:min-h-0 text-[13px] text-gray-300 hover:text-white transition-colors"
+                    className="inline-flex items-center min-h-11 sm:min-h-0 text-[13px] text-gray-700 hover:text-gray-900 transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -304,19 +304,19 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
       {/* Bottom */}
       <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <div className="text-xs text-gray-400 space-y-1">
+          <div className="text-xs text-gray-500 space-y-1">
             <p>대표: 전태영 · 사업자등록번호: 706-68-00281 · 통신판매업신고: 2020-서울강서-1482</p>
             <p>개인정보보호책임자: 전태영</p>
             {/* 상호 혼선 안내 — 동명의 콜백문자 서비스 업체와 구분 (Q-0024) */}
             <p>같은 이름을 쓰는 콜백문자 서비스 회사와는 별개 회사입니다. 하랑마케팅 공식 연락처는 010-7905-3788 한 곳입니다.</p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-400">
-            <Link href="/terms" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-white transition-colors">이용약관</Link>
-            <Link href="/privacy" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-white transition-colors font-semibold text-gray-200">개인정보처리방침</Link>
-            <Link href="/refund" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-white transition-colors">환불/취소 정책</Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
+            <Link href="/terms" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-gray-900 transition-colors">이용약관</Link>
+            <Link href="/privacy" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-gray-900 transition-colors font-semibold text-gray-800">개인정보처리방침</Link>
+            <Link href="/refund" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-gray-900 transition-colors">환불/취소 정책</Link>
           </div>
         </div>
-        <div className="mt-5 pt-4 border-t border-white/5 flex flex-wrap gap-x-6 gap-y-1 text-[11px] text-gray-400">
+        <div className="mt-5 pt-4 border-t border-gray-200 flex flex-wrap gap-x-6 gap-y-1 text-[11px] text-gray-500">
           {[
             ["2020년 개업", `${companyYear()}년차`],
             ["상담 비용 0원", "계약 강요 없음"],
@@ -324,14 +324,14 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
             ["카카오톡 24시간 접수", "하루 이내 답변"],
           ].map(([val, sub]) => (
             <div key={val} className="flex items-center gap-1">
-              <span className="font-black" style={{ color: "var(--h-blue-light)" }}>{val}</span>
+              <span className="font-black" style={{ color: "var(--h-blue)" }}>{val}</span>
               <span aria-hidden="true">·</span>
               {/* 연차는 해가 바뀌면 빌드 때 값과 달라진다. 재배포 전까지 수화 오류 대신 빌드 값을 그대로 둔다 */}
               <span suppressHydrationWarning>{sub}</span>
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-gray-400 mt-3" suppressHydrationWarning>© {kstYear()} 하랑마케팅. All rights reserved.</p>
+        <p className="text-[11px] text-gray-500 mt-3" suppressHydrationWarning>© {kstYear()} 하랑마케팅. All rights reserved.</p>
       </div>
     </footer>
   );

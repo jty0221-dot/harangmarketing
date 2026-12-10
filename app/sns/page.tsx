@@ -148,7 +148,7 @@ function PhoneMockup() {
               style={{ background: "linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7)" }}>
               <span className="flex h-full w-full items-center justify-center rounded-full bg-white">
                 <span className="flex h-[46px] w-[46px] items-center justify-center rounded-full text-[13px] font-black text-white"
-                  style={{ background: "var(--h-navy)" }}>
+                  style={{ background: "var(--h-blue)" }}>
                   하랑
                 </span>
               </span>
@@ -386,13 +386,13 @@ export default function SnsStorePage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 text-center">
             <div className="flex items-center justify-center gap-2 mb-5" aria-hidden>
               {SNS_PLATFORMS.slice(0, 6).map((pl) => (
-                <PlatformLogo key={pl.id} id={pl.id} size={28} className="ring-2 ring-white/10 opacity-90" />
+                <PlatformLogo key={pl.id} id={pl.id} size={28} className="ring-2 ring-gray-200 opacity-90" />
               ))}
             </div>
-            <h2 className="text-2xl md:text-3xl font-black text-white" style={{ letterSpacing: "-0.03em" }}>
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900" style={{ letterSpacing: "-0.03em" }}>
               어떤 상품을 골라야 할지 모르겠다면
             </h2>
-            <p className="mt-3 text-sm text-gray-300 max-w-xl mx-auto">
+            <p className="mt-3 text-sm text-gray-700 max-w-xl mx-auto">
               계정 링크만 보내주세요. 지금 상태에서 어떤 수치부터 채우는 게 자연스러운지
               대표가 직접 봐드립니다. 상담은 무료입니다.
             </p>
@@ -401,14 +401,14 @@ export default function SnsStorePage() {
                 href={KAKAO}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-400 px-6 py-3.5 text-sm font-black text-gray-900 shadow-sm transition hover:bg-blue-300"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-black text-white shadow-sm transition hover:bg-blue-700"
               >
                 <MessageCircle size={16} strokeWidth={2.2} />
                 카카오톡으로 물어보기
               </a>
               <a
                 href="#catalog"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-6 py-3.5 text-sm font-black text-white ring-1 ring-white/20 transition hover:bg-white/20"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-black text-gray-900 ring-1 ring-gray-300 transition hover:bg-gray-100"
               >
                 카탈로그 다시 보기
               </a>

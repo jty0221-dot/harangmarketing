@@ -13,16 +13,16 @@ export default function Loading() {
     <>
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
-        <section className="bg-[var(--h-dark)] py-14 md:py-20">
+        <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 animate-pulse">
-            <div className="h-3 w-12 rounded bg-white/10 mb-4" />
-            <div className="h-9 md:h-10 w-3/4 rounded-lg bg-white/10 mb-3" />
-            <div className="h-9 md:h-10 w-1/2 rounded-lg bg-white/10 mb-5" />
-            <div className="h-4 w-full max-w-xl rounded bg-white/5 mb-2" />
-            <div className="h-4 w-2/3 max-w-md rounded bg-white/5 mb-7" />
+            <div className="h-3 w-12 rounded bg-white border border-gray-200 mb-4" />
+            <div className="h-9 md:h-10 w-3/4 rounded-lg bg-white border border-gray-200 mb-3" />
+            <div className="h-9 md:h-10 w-1/2 rounded-lg bg-white border border-gray-200 mb-5" />
+            <div className="h-4 w-full max-w-xl rounded bg-white border border-gray-200 mb-2" />
+            <div className="h-4 w-2/3 max-w-md rounded bg-white border border-gray-200 mb-7" />
             <div className="flex flex-wrap gap-3">
-              <div className="h-10 w-52 rounded-xl bg-white/10" />
-              <div className="h-10 w-44 rounded-xl bg-white/5" />
+              <div className="h-10 w-52 rounded-xl bg-white border border-gray-200" />
+              <div className="h-10 w-44 rounded-xl bg-white border border-gray-200" />
             </div>
           </div>
         </section>

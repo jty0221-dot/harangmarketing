@@ -717,22 +717,22 @@ export default function ServicesPage() {
         {/* Hero */}
         <section
           className="relative overflow-hidden py-14 md:py-20"
-          style={{ background: "var(--h-dark)" }}
+          style={{ background: "var(--w-blue-99)" }}
         >
-          <div className="pointer-events-none absolute right-1/3 top-0 h-72 w-72 rounded-full bg-blue-600/10 blur-3xl" />
+          <div className="pointer-events-none absolute right-1/3 top-0 h-72 w-72 rounded-full bg-blue-50 blur-3xl" />
           <div className="relative mx-auto max-w-5xl px-4 md:px-6 lg:px-8">
-            <p className="mb-4 text-[13px] font-bold tracking-[2px]" style={{ color: "var(--cd-primary-lt3)" }}>
+            <p className="mb-4 text-[13px] font-bold tracking-[2px]" style={{ color: "var(--h-blue)" }}>
               SERVICES
             </p>
             <h1
-              className="cd-display mb-5 text-[34px] leading-[1.15] text-white md:text-[52px]"
+              className="cd-display mb-5 text-[34px] leading-[1.15] text-gray-900 md:text-[52px]"
               style={{ letterSpacing: "-2px" }}
             >
               업종별로 다른 전략,
               <br />
-              <span style={{ color: "var(--cd-primary-lt3)" }}>결과로 증명합니다</span>
+              <span style={{ color: "var(--h-blue)" }}>결과로 증명합니다</span>
             </h1>
-            <p className="mb-8 max-w-xl text-[16px] leading-relaxed md:text-[18px]" style={{ color: "var(--cd-on-dark)" }}>
+            <p className="mb-8 max-w-xl text-[16px] leading-relaxed md:text-[18px]" style={{ color: "var(--h-muted)" }}>
               핵심 마케팅 채널을 단독 또는 패키지로 운영합니다.
               <br />
               모든 서비스는 대표가 직접 관리합니다.
@@ -742,7 +742,7 @@ export default function ServicesPage() {
                 const Icon = s.icon;
                 return (
                   <a key={s.id} href={`#${s.id}`}
-                    className="flex min-h-[44px] w-full items-center gap-1.5 rounded-xl border border-blue-400/30 bg-white/5 px-3.5 text-xs font-semibold text-blue-100 transition-colors hover:bg-white/10 md:w-auto">
+                    className="flex min-h-[44px] w-full items-center gap-1.5 rounded-xl border border-blue-200 bg-white px-3.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-gray-100 md:w-auto">
                     <Icon size={12} />
                     {s.title}
                   </a>
@@ -1241,7 +1241,7 @@ export default function ServicesPage() {
               ))}
             </div>
             {/* 신뢰 수치 */}
-            <div className="bg-gray-950 rounded-2xl p-6 md:p-8">
+            <div className="bg-[var(--w-blue-99)] rounded-2xl p-6 md:p-8">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                 {[
                   { val: `${companyYear()}년차`, label: "업력", sub: "2020년 개업" },
@@ -1250,9 +1250,9 @@ export default function ServicesPage() {
                   { val: "24시간", label: "카카오톡 접수", sub: "하루 이내 답변" },
                 ].map((s) => (
                   <div key={s.label}>
-                    <div className="text-2xl md:text-3xl font-black text-white mb-0.5">{s.val}</div>
-                    <div className="text-xs font-bold text-gray-300">{s.label}</div>
-                    <div className="text-[11px] text-gray-400 mt-0.5">{s.sub}</div>
+                    <div className="text-2xl md:text-3xl font-black text-gray-900 mb-0.5">{s.val}</div>
+                    <div className="text-xs font-bold text-gray-700">{s.label}</div>
+                    <div className="text-[11px] text-gray-600 mt-0.5">{s.sub}</div>
                   </div>
                 ))}
               </div>
@@ -1352,14 +1352,14 @@ export default function ServicesPage() {
                   key={pkg.tier}
                   className={`rounded-2xl overflow-hidden border ${pkg.highlight ? "border-blue-200 shadow-xl shadow-blue-100/50 scale-[1.02]" : "border-gray-100 shadow-sm"} transition-all`}
                 >
-                  <div className={`px-6 py-6 ${pkg.highlight ? "bg-blue-600" : "bg-gray-900"}`}>
+                  <div className={`px-6 py-6 ${pkg.highlight ? "bg-blue-600" : "bg-[var(--w-blue-95)]"}`}>
                     {pkg.highlight && (
                       <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 text-white text-[11px] font-black mb-3">
                         기본 추천
                       </div>
                     )}
-                    <div className="text-xl font-black text-white mb-2">{pkg.tier}</div>
-                    <p className="text-white text-xs leading-relaxed">{pkg.desc}</p>
+                    <div className={`text-xl font-black mb-2 ${pkg.highlight ? "text-white" : "text-gray-900"}`}>{pkg.tier}</div>
+                    <p className={`text-xs leading-relaxed ${pkg.highlight ? "text-blue-50" : "text-gray-600"}`}>{pkg.desc}</p>
                   </div>
                   <div className="bg-white p-6">
                     <ul className="space-y-2 mb-5">
@@ -1506,17 +1506,17 @@ export default function ServicesPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-14 md:py-20 relative overflow-hidden" style={{ background: "var(--h-dark)" }}>
+        <section className="py-14 md:py-20 relative overflow-hidden" style={{ background: "var(--w-blue-99)" }}>
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-0 left-1/4 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl" />
+            <div className="absolute top-0 left-1/4 w-72 h-72 bg-blue-50 rounded-full blur-3xl" />
             <div className="absolute bottom-0 right-1/4 w-60 h-60 bg-purple-600/8 rounded-full blur-3xl" />
           </div>
           <div className="relative max-w-3xl mx-auto px-4 md:px-6 text-center">
-            <p className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-4">무료 진단</p>
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-4 leading-tight">
+            <p className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-4">무료 진단</p>
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-4 leading-tight">
               어떤 서비스가 맞는지<br />모르겠다면?
             </h2>
-            <p className="text-gray-300 text-sm md:text-base mb-8 max-w-md mx-auto leading-relaxed">
+            <p className="text-gray-700 text-sm md:text-base mb-8 max-w-md mx-auto leading-relaxed">
               업종·예산·목표를 알려주시면 최적의 서비스 조합을<br className="hidden sm:block" />무료로 추천해드립니다. 비용·계약 강요 없습니다.
             </p>
 
@@ -1528,10 +1528,10 @@ export default function ServicesPage() {
                 { label: "카카오톡 문의", value: "24시간 접수" },
                 { label: "대표 경력", value: "10년" },
               ].map((item) => (
-                <div key={item.label} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/8 border border-white/12 text-xs">
-                  <CheckCircle2 size={11} className="text-blue-400" strokeWidth={2.5} />
-                  <span className="text-gray-400">{item.label}</span>
-                  <span className="text-white font-bold">{item.value}</span>
+                <div key={item.label} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs">
+                  <CheckCircle2 size={11} className="text-blue-700" strokeWidth={2.5} />
+                  <span className="text-gray-600">{item.label}</span>
+                  <span className="text-gray-900 font-bold">{item.value}</span>
                 </div>
               ))}
             </div>

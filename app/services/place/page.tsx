@@ -224,22 +224,22 @@ export default function PlaceServicePage() {
 
       <main className="pt-[104px] md:pt-[108px]">
         {/* 히어로 */}
-        <section className="bg-gray-950 py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-1.5 mb-6">
-              <MapPin size={14} className="text-blue-400" strokeWidth={2.5} />
-              <span className="text-xs md:text-[13px] font-semibold text-blue-200">
+            <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-200 px-3 py-1.5 mb-6">
+              <MapPin size={14} className="text-blue-700" strokeWidth={2.5} />
+              <span className="text-xs md:text-[13px] font-semibold text-blue-700">
                 네이버 플레이스 · 지도 검색
               </span>
             </div>
 
-            <h1 className="text-2xl md:text-4xl font-black text-white leading-snug tracking-tight">
+            <h1 className="text-2xl md:text-4xl font-black text-gray-900 leading-snug tracking-tight">
               지도에 뜨는 것과 위에 뜨는 것은
               <br />
               다른 일입니다
             </h1>
 
-            <p className="speakable mt-5 text-sm md:text-base leading-relaxed text-gray-300 max-w-2xl">
+            <p className="speakable mt-5 text-sm md:text-base leading-relaxed text-gray-700 max-w-2xl">
               네이버 지도 등록은 무료라 대표님이 직접 하실 수 있고, 절차는 아래에 적어 두었습니다. 저희는 그다음 키워드를 넣고 오후 2~3시에 순위를 재서 밀린 키워드를 다시 손봅니다. 몇 위까지 올려 드린다는 말 대신 실제로 잰 순위로만 말씀드립니다.
             </p>
 
@@ -255,7 +255,7 @@ export default function PlaceServicePage() {
                 href={KAKAO_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-[15px] font-bold text-white hover:bg-white/15 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-gray-200 px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-[15px] font-bold text-gray-900 hover:bg-gray-100 transition-colors"
               >
                 카카오톡으로 물어보기
               </a>
@@ -361,10 +361,10 @@ export default function PlaceServicePage() {
               ))}
             </ol>
 
-            <div className="mt-6 rounded-2xl bg-gray-900 p-5 md:p-6">
-              <p className="text-sm md:text-[15px] leading-relaxed text-gray-200">
+            <div className="mt-6 rounded-2xl bg-[var(--w-blue-95)] p-5 md:p-6">
+              <p className="text-sm md:text-[15px] leading-relaxed text-gray-700">
                 여기까지 하시면 네이버 지도에 가게가 뜹니다.
-                <span className="font-semibold text-white"> 다만 위에 뜨지는 않습니다.</span>
+                <span className="font-semibold text-gray-900"> 다만 위에 뜨지는 않습니다.</span>
                 {" "}가게 이름을 그대로 치면 나오는데, 대표님이 원하시는 건
                 이름을 모르는 손님이 지역과 업종으로 검색했을 때 나오는 것일 겁니다.
                 그건 다음 층의 일입니다.
@@ -541,31 +541,31 @@ export default function PlaceServicePage() {
         <PlaceRankMonitoring background="bg-gray-50" />
 
         {/* 하지 않는 것 */}
-        <section className="py-14 md:py-20 bg-gray-950">
+        <section className="py-14 md:py-20 bg-[var(--w-blue-99)]">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
             <div className="flex items-start gap-3 mb-3">
-              <div className="w-9 h-9 rounded-xl bg-white/10 shadow-sm flex items-center justify-center shrink-0">
-                <ShieldCheck size={16} className="text-white" strokeWidth={2.5} />
+              <div className="w-9 h-9 rounded-xl bg-white border border-gray-200 shadow-sm flex items-center justify-center shrink-0">
+                <ShieldCheck size={16} className="text-blue-600" strokeWidth={2.5} />
               </div>
-              <h2 className="text-xl md:text-2xl font-black text-white tracking-tight pt-1">
+              <h2 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight pt-1">
                 하지 않는 것
               </h2>
             </div>
-            <p className="text-sm md:text-[15px] leading-relaxed text-gray-400 mb-8">
+            <p className="text-sm md:text-[15px] leading-relaxed text-gray-600 mb-8">
               말로 앞서 나가지 않는 것들입니다. 보고는 정해진 시각에 재서
               저장해 둔 값으로만 드립니다.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {NEVER.map((n) => (
-                <div key={n.title} className="rounded-2xl bg-white/5 border border-white/10 p-5 md:p-6">
+                <div key={n.title} className="rounded-2xl bg-white border border-gray-200 p-5 md:p-6">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-white/10 shadow-sm flex items-center justify-center shrink-0">
-                      <Ban size={16} className="text-white" strokeWidth={2.5} />
+                    <div className="w-9 h-9 rounded-xl bg-white border border-gray-200 shadow-sm flex items-center justify-center shrink-0">
+                      <Ban size={16} className="text-blue-600" strokeWidth={2.5} />
                     </div>
-                    <h3 className="text-base md:text-lg font-bold text-white">{n.title}</h3>
+                    <h3 className="text-base md:text-lg font-bold text-gray-900">{n.title}</h3>
                   </div>
-                  <p className="text-sm leading-relaxed text-gray-400">{n.body}</p>
+                  <p className="text-sm leading-relaxed text-gray-600">{n.body}</p>
                 </div>
               ))}
             </div>
@@ -580,12 +580,12 @@ export default function PlaceServicePage() {
         />
 
         {/* CTA */}
-        <section className="bg-gray-950 py-14 md:py-16">
+        <section className="bg-[var(--w-blue-99)] py-14 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
-            <h2 className="text-xl md:text-3xl font-black text-white tracking-tight">
+            <h2 className="text-xl md:text-3xl font-black text-gray-900 tracking-tight">
               지금 몇 위인지부터 재보고 시작합니다
             </h2>
-            <p className="mt-4 text-sm md:text-base leading-relaxed text-gray-300 max-w-2xl mx-auto">
+            <p className="mt-4 text-sm md:text-base leading-relaxed text-gray-700 max-w-2xl mx-auto">
               매장명과 지역, 노리는 검색어를 알려 주시면 현재 위치와
               위에 있는 가게가 무엇을 채웠는지 정리해 드립니다.
               상담 비용은 0원이고, 전화를 받는 사람이 대표입니다.
@@ -601,7 +601,7 @@ export default function PlaceServicePage() {
               </Link>
               <a
                 href={`tel:${SITE.phone.replace(/-/g, "")}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-6 py-3.5 text-sm md:text-[15px] font-bold text-white hover:bg-white/15 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-gray-200 px-6 py-3.5 text-sm md:text-[15px] font-bold text-gray-900 hover:bg-gray-100 transition-colors"
               >
                 <Phone size={16} strokeWidth={2.5} />
                 {SITE.phone}

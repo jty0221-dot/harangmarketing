@@ -429,36 +429,36 @@ export default function MedicalAdGuidePage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px] overflow-x-hidden">
         {/* Hero */}
-        <section className="bg-gray-950 py-14 md:py-20">
+        <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-400 mb-4">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-700 mb-4">
               <Stethoscope size={13} strokeWidth={2.5} />
               Medical Ad Review
             </p>
-            <h1 className="text-2xl md:text-4xl font-black text-white leading-tight">
+            <h1 className="text-2xl md:text-4xl font-black text-gray-900 leading-tight">
               의료광고,
               <br />
               심의부터 보고 시작합니다
             </h1>
-            <p className="mt-5 text-sm md:text-base text-gray-300 leading-relaxed max-w-2xl">
+            <p className="mt-5 text-sm md:text-base text-gray-700 leading-relaxed max-w-2xl">
               병원 글을 쓰기 전에 하랑마케팅이 실제로 보는 판정표입니다. 어느 채널이 사전심의 대상인지,
               심의 없이 쓸 수 있는 항목이 무엇인지를 의료법 제57조와 시행령 제24조 순서대로 정리했습니다.
             </p>
-            <div className="mt-7 rounded-2xl border border-white/10 bg-white/5 p-4 md:p-5">
+            <div className="mt-7 rounded-2xl border border-gray-200 bg-white p-4 md:p-5">
               <div className="flex items-start gap-3">
-                <Info size={16} className="text-blue-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                <Info size={16} className="text-blue-700 shrink-0 mt-0.5" strokeWidth={2.5} />
                 <div className="min-w-0 space-y-2">
-                  <p className="text-xs md:text-sm text-gray-300 leading-relaxed">
+                  <p className="text-xs md:text-sm text-gray-700 leading-relaxed">
                     이 자료는 판단용입니다. 심의 신청서와 병원 채널에 인용하실 때는 국가법령정보센터에서
                     조문을 직접 복사해 쓰십시오.
                   </p>
-                  <p className="text-xs md:text-sm text-gray-400 leading-relaxed">
+                  <p className="text-xs md:text-sm text-gray-600 leading-relaxed">
                     법령 조회일은 2026년 9월 2일입니다. 법이 개정되면 판정도 바뀝니다. 제57조 제1항
                     제4호의2 비대면진료 중개매체는 2025년 12월 23일 신설돼 2026년 12월 24일에 시행됩니다.
                     2026년 12월 24일 전까지는 심의 의무가 없고, 시행일부터는 판정이
                     하나 늘어납니다.
                   </p>
-                  <p className="text-xs md:text-sm text-gray-400 leading-relaxed">
+                  <p className="text-xs md:text-sm text-gray-600 leading-relaxed">
                     이 자료는 저희가 원고를 넘기기 전에 보는 기준을 정리한 것이지 법률 자문이 아닙니다.
                     최종 판단은 자율심의기구와 관할 보건소에서 확인하시기 바랍니다.
                   </p>

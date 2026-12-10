@@ -68,7 +68,7 @@ export default function CustomerConfidenceSection() {
         <div className="mt-8 rounded-2xl border p-5 md:p-8" style={{ background: "var(--h-bg)", borderColor: "var(--h-border)" }}>
           <div className="grid gap-5 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "var(--h-navy)", color: "white" }}>
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "var(--h-blue)", color: "white" }}>
                 <ShieldCheck size={19} strokeWidth={2.3} />
               </div>
               <h3 className="mt-4 text-xl font-black leading-snug" style={{ color: "var(--h-dark)" }}>
@@ -89,7 +89,7 @@ export default function CustomerConfidenceSection() {
           </div>
           <div className="mt-6 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between" style={{ borderColor: "var(--h-border)" }}>
             <p className="text-xs font-semibold" style={{ color: "var(--h-muted)" }}>상담 비용 0원 · 계약 여부는 상담 후 결정 · 특정 순위와 매출은 미리 약속하지 않습니다</p>
-            <Link href="/free-check" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-sm" style={{ background: "var(--h-navy)" }}>
+            <Link href="/free-check" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-sm" style={{ background: "var(--h-blue)" }}>
               내 매장 현재 상태 확인하기
               <ArrowRight size={15} strokeWidth={2.5} />
             </Link>

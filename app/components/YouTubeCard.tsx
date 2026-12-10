@@ -15,7 +15,7 @@ export default function YouTubeCard({ videoId, title, desc, badge }: YouTubeCard
   const thumb = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
 
   return (
-    <div className="rounded-2xl overflow-hidden bg-gray-900 border border-white/10 group">
+    <div className="rounded-2xl overflow-hidden bg-white border border-gray-200 shadow-sm group">
       {playing ? (
         <div className="aspect-video">
           <iframe
@@ -54,8 +54,8 @@ export default function YouTubeCard({ videoId, title, desc, badge }: YouTubeCard
         </button>
       )}
       <div className="p-4">
-        <p className="text-white font-bold text-sm leading-snug mb-1 line-clamp-2">{title}</p>
-        {desc && <p className="text-gray-400 text-xs leading-relaxed line-clamp-2">{desc}</p>}
+        <p className="text-gray-900 font-bold text-sm leading-snug mb-1 line-clamp-2">{title}</p>
+        {desc && <p className="text-gray-600 text-xs leading-relaxed line-clamp-2">{desc}</p>}
       </div>
     </div>
   );

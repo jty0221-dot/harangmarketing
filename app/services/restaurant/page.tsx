@@ -129,26 +129,26 @@ export default function RestaurantPage() {
     <>
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
-        <section className="bg-gray-950 py-16 md:py-24 relative overflow-hidden">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 mb-6">
-              <UtensilsCrossed size={12} className="text-orange-400" />
-              <span className="text-gray-400 text-xs font-medium">음식점·식당 전문 마케팅</span>
+            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
+              <UtensilsCrossed size={12} className="text-orange-600" />
+              <span className="text-gray-600 text-xs font-medium">음식점·식당 전문 마케팅</span>
             </div>
-            <h1 className="text-[36px] md:text-[52px] font-black text-white leading-tight mb-5">
+            <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
               음식점 마케팅,<br />
-              <span className="text-orange-400">네이버부터</span> 제대로 합니다
+              <span className="text-orange-600">네이버부터</span> 제대로 합니다
             </h1>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
+            <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
               네이버 플레이스 SEO부터 블로그 체험단, 지역 맘카페 바이럴까지, 손님이 가게를 고르는 자리에 집중하는 마케팅만 합니다.
             </p>
             {RESULTS.length > 0 && (
               <div className="grid grid-cols-3 gap-4 max-w-sm mb-8">
                 {RESULTS.map(r => (
-                  <div key={r.label} className="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
-                    <div className="text-xl font-black text-orange-400 mb-0.5">{r.value}</div>
-                    <div className="text-[11px] text-gray-400 leading-tight">{r.sub}</div>
+                  <div key={r.label} className="bg-white border border-gray-200 rounded-2xl p-3 text-center">
+                    <div className="text-xl font-black text-orange-600 mb-0.5">{r.value}</div>
+                    <div className="text-[11px] text-gray-600 leading-tight">{r.sub}</div>
                   </div>
                 ))}
               </div>
@@ -159,12 +159,12 @@ export default function RestaurantPage() {
                 음식점 무료 상담 <ArrowRight size={15} />
               </Link>
               <Link href="/free-check"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-white/15 hover:border-white/30 text-white font-medium text-sm transition-colors">
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors">
                 내 가게 무료 진단
               </Link>
             </div>
             <p className="mt-4 text-sm">
-              <Link href="/services#pricing" className="inline-flex items-center min-h-11 text-gray-300 underline underline-offset-4 hover:text-white transition-colors">
+              <Link href="/services#pricing" className="inline-flex items-center min-h-11 text-gray-700 underline underline-offset-4 hover:text-gray-900 transition-colors">
                 항목별 비용 보기
               </Link>
             </p>
@@ -245,10 +245,10 @@ export default function RestaurantPage() {
           showMoreHref="/faq"
         />
 
-        <section className="py-14 bg-gray-950">
+        <section className="py-14 bg-[var(--w-blue-99)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">음식점 무료 진단 받기</h2>
-            <p className="text-gray-400 text-sm mb-7">현재 검색 순위 확인부터 경쟁 식당 비교까지 0원.</p>
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">음식점 무료 진단 받기</h2>
+            <p className="text-gray-600 text-sm mb-7">현재 검색 순위 확인부터 경쟁 식당 비교까지 0원.</p>
             <Link href="/contact?industry=음식점"
               className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-bold px-7 py-3.5 rounded-xl transition-colors text-sm">
               무료 상담 신청 <ArrowRight size={15} />

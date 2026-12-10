@@ -109,18 +109,18 @@ export default function GyeonggiPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         {/* Hero */}
-        <section className="bg-gray-950 py-16 md:py-24 relative overflow-hidden">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 mb-6">
-              <MapPin size={12} className="text-blue-400" />
-              <span className="text-gray-400 text-xs font-medium">경기도 전 지역 · 현장 방문 가능</span>
+            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
+              <MapPin size={12} className="text-blue-700" />
+              <span className="text-gray-600 text-xs font-medium">경기도 전 지역 · 현장 방문 가능</span>
             </div>
-            <h1 className="text-[36px] md:text-[52px] font-black text-white leading-tight mb-5">
+            <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
               경기도 소상공인<br />
-              <span className="text-blue-400">마케팅 대행사</span>
+              <span className="text-blue-700">마케팅 대행사</span>
             </h1>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
+            <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
               일산·분당·수원·고양·성남·부천·화성 등 경기도 전 지역의 매장을 맡고 있습니다.
               지역 상권과 경쟁 구도를 정확히 파악하고 있습니다.
             </p>
@@ -130,7 +130,7 @@ export default function GyeonggiPage() {
                 경기도 무료 상담 신청 <ArrowRight size={15} />
               </Link>
               <Link href="/free-check"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-white/15 hover:border-white/30 text-white font-medium text-sm transition-colors">
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors">
                 내 매장 무료 진단
               </Link>
             </div>
@@ -227,12 +227,12 @@ export default function GyeonggiPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-14 md:py-20 bg-gray-950">
+        <section className="py-14 md:py-20 bg-[var(--w-blue-99)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
               경기도 매장, 무료로 진단받으세요
             </h2>
-            <p className="text-gray-400 text-sm mb-7">
+            <p className="text-gray-600 text-sm mb-7">
               지역 경쟁사 현황·플레이스 순위·블로그 공백을 분석해<br />무엇부터 해야 할지 정확히 알려드립니다.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -241,7 +241,7 @@ export default function GyeonggiPage() {
                 무료 상담 신청 <ArrowRight size={15} />
               </Link>
               <Link href="/cases"
-                className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white font-medium px-7 py-3.5 rounded-xl transition-colors text-sm">
+                className="inline-flex items-center gap-2 border border-gray-200 hover:border-gray-200 text-gray-900 font-medium px-7 py-3.5 rounded-xl transition-colors text-sm">
                 경기도 성공 사례 보기
               </Link>
             </div>

@@ -117,9 +117,9 @@ export default function InfluencerPopup() {
         <button
           onClick={() => close(false)}
           aria-label="안내 닫기"
-          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-white/10"
+          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-gray-100"
         >
-          <X size={16} className="text-white" />
+          <X size={16} className="text-gray-600" />
         </button>
 
         <div className="min-h-0 overflow-y-auto">

@@ -109,7 +109,7 @@ export default async function DetailPageReferencePage({
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         {/* 히어로 */}
-        <section className="relative overflow-hidden bg-gray-950 py-14 md:py-20">
+        <section className="relative overflow-hidden bg-[var(--w-blue-99)] py-14 md:py-20">
           <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
@@ -121,17 +121,17 @@ export default async function DetailPageReferencePage({
           <div className="relative mx-auto max-w-4xl px-4 md:px-6 lg:px-8">
             <Link
               href="/services/detail-page"
-              className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-1.5 text-xs font-medium text-gray-400 transition-colors hover:border-white/25 hover:text-gray-200"
+              className="mb-6 inline-flex items-center gap-2 rounded-full border border-gray-200 px-4 py-1.5 text-xs font-medium text-gray-600 transition-colors hover:border-gray-200 hover:text-gray-700"
             >
-              <Layers size={12} className="text-blue-400" />
+              <Layers size={12} className="text-blue-700" />
               스마트스토어 상세페이지 제작
             </Link>
-            <h1 className="mb-5 text-[32px] font-black leading-tight text-white md:text-[52px]">
+            <h1 className="mb-5 text-[32px] font-black leading-tight text-gray-900 md:text-[52px]">
               종류별로 모아 놓고
               <br />
-              <span className="text-blue-400">끝까지 펼쳐 봅니다</span>
+              <span className="text-blue-700">끝까지 펼쳐 봅니다</span>
             </h1>
-            <p className="mb-8 max-w-2xl text-base leading-relaxed text-gray-400 md:text-lg">
+            <p className="mb-8 max-w-2xl text-base leading-relaxed text-gray-600 md:text-lg">
               상세페이지는 첫 화면만 봐서는 판단이 안 됩니다. 어디서 불안을 지우고 어디서 결제로
               넘기는지는 끝까지 내려봐야 보입니다. 그래서 {REF_TOTAL}건 전부를 원본 {REF_CUTS}컷
               그대로, 중간을 요약하거나 뒷부분을 잘라내지 않고 열어 뒀습니다.
@@ -142,9 +142,9 @@ export default async function DetailPageReferencePage({
                 { k: "원본 컷", v: `${REF_CUTS}컷` },
                 { k: "잘라낸 구간", v: "0" },
               ].map((s) => (
-                <div key={s.k} className="rounded-xl border border-white/10 px-3 py-3 md:px-4">
-                  <dt className="text-[11px] text-gray-400 md:text-xs">{s.k}</dt>
-                  <dd className="mt-1 text-lg font-black text-white md:text-xl">{s.v}</dd>
+                <div key={s.k} className="rounded-xl border border-gray-200 px-3 py-3 md:px-4">
+                  <dt className="text-[11px] text-gray-600 md:text-xs">{s.k}</dt>
+                  <dd className="mt-1 text-lg font-black text-gray-900 md:text-xl">{s.v}</dd>
                 </div>
               ))}
             </dl>
@@ -223,12 +223,12 @@ export default async function DetailPageReferencePage({
         </section>
 
         {/* 하단 CTA */}
-        <section className="bg-gray-950 py-14 md:py-20">
+        <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
           <div className="mx-auto max-w-2xl px-4 text-center md:px-6 lg:px-8">
-            <h2 className="text-xl font-black leading-snug text-white md:text-2xl">
+            <h2 className="text-xl font-black leading-snug text-gray-900 md:text-2xl">
               사진이 아직 없어도 시작할 수 있습니다
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-gray-400 md:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-gray-600 md:text-base">
               무엇을 어떤 순서로 찍어야 하는지부터 정해 드립니다. 상담과 견적은 0원입니다.
             </p>
             <div className="mx-auto mt-8 flex w-full max-w-md flex-col gap-3 sm:flex-row sm:justify-center">
@@ -242,14 +242,14 @@ export default async function DetailPageReferencePage({
                 href="https://pf.kakao.com/_MuUkG/chat"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:border-white/30"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-7 py-3.5 text-sm font-medium text-gray-900 transition-colors hover:border-gray-200"
               >
                 <MessageCircle size={15} /> 카카오톡으로 문의
               </a>
             </div>
             <Link
               href="/services/detail-page"
-              className="mt-6 inline-flex items-center min-h-11 md:min-h-0 text-[13px] text-gray-400 underline underline-offset-4 transition-colors hover:text-gray-300"
+              className="mt-6 inline-flex items-center min-h-11 md:min-h-0 text-[13px] text-gray-600 underline underline-offset-4 transition-colors hover:text-gray-700"
             >
               제작 공정과 단가 보러 가기
             </Link>

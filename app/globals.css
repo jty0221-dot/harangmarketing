@@ -483,7 +483,7 @@ body { overflow-x: hidden; }
 
 /* Dark split panel */
 .split-dark {
-  background: var(--h-dark);
+  background: var(--w-blue-99);
 }
 
 /* Angled top separator */

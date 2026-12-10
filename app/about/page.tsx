@@ -168,7 +168,7 @@ export default function AboutPage() {
       <main className="pt-[104px] md:pt-[108px]">
 
         {/* Hero */}
-        <section className="bg-gray-950 py-20 md:py-32 relative overflow-hidden">
+        <section className="bg-[var(--w-blue-99)] py-20 md:py-32 relative overflow-hidden">
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-[var(--w-primary)]/7 rounded-full blur-3xl" />
             <div className="absolute bottom-0 right-1/4 w-[400px] h-[200px] bg-[var(--w-primary)]/7 rounded-full blur-3xl" />
@@ -176,10 +176,10 @@ export default function AboutPage() {
           </div>
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <p className="text-xs font-bold text-[var(--w-blue-70)] uppercase tracking-[0.2em] mb-6">About Us</p>
-            <h1 className="text-[40px] md:text-[56px] lg:text-[64px] font-black text-white mb-6 leading-[1.05] tracking-tight">
+            <h1 className="text-[40px] md:text-[56px] lg:text-[64px] font-black text-gray-900 mb-6 leading-[1.05] tracking-tight">
               결과가 없으면<br />솔직히 말씀드립니다
             </h1>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-2xl mb-8">
+            <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-2xl mb-8">
               수많은 대행사에 실망하셨던 그 마음, 누구보다 잘 알고 있습니다.
               누적 500건의 프로젝트를 함께한 대표님들이 하랑마케팅을 선택하신 이유를 솔직하게 이야기합니다.
             </p>
@@ -189,11 +189,11 @@ export default function AboutPage() {
                 { val: `${companyYear()}년차`, label: "2020년 개업" },
                 { val: "10년", label: "경력" },
               ].map(s => (
-                <div key={s.label} className="bg-white/5 border border-white/10 rounded-2xl p-3 md:p-4 text-center">
+                <div key={s.label} className="bg-white border border-gray-200 rounded-2xl p-3 md:p-4 text-center">
                   {/* 375px 3칸에서 칸 안쪽이 71px 뿐이라 '97.4%' 의 % 가 둘째 줄로 떨어졌다.
                       숫자는 줄바꿈하지 않는다 (2026-08-27 (목) 수정) */}
-                  <div className="text-xl sm:text-2xl font-black text-white mb-0.5 whitespace-nowrap tabular-nums">{s.val}</div>
-                  <div className="text-xs text-gray-400">{s.label}</div>
+                  <div className="text-xl sm:text-2xl font-black text-gray-900 mb-0.5 whitespace-nowrap tabular-nums">{s.val}</div>
+                  <div className="text-xs text-gray-600">{s.label}</div>
                 </div>
               ))}
             </div>

@@ -103,17 +103,17 @@ export default function BeautyLandingPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         {/* Hero */}
-        <section className="bg-[var(--h-dark)] py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 bg-pink-500/20 border border-pink-500/30 text-pink-300 text-xs font-bold px-3 py-1.5 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 bg-pink-50 border border-pink-200 text-pink-700 text-xs font-bold px-3 py-1.5 rounded-full mb-6">
               <Scissors size={12} strokeWidth={2.5} />
               미용실 · 네일 · 피부샵 전문
             </div>
-            <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-4">
+            <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-tight mb-4">
               뷰티샵 예약을<br />
-              <span className="text-pink-400">인스타·플레이스로 받으세요</span>
+              <span className="text-pink-600">인스타·플레이스로 받으세요</span>
             </h1>
-            <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto mb-8">
+            <p className="text-gray-700 text-base md:text-lg max-w-2xl mx-auto mb-8">
               헤어·네일·피부 업종 특화 콘텐츠 전략.<br />
               인스타그램 · 네이버 플레이스 한 번에 관리.
             </p>
@@ -126,13 +126,13 @@ export default function BeautyLandingPage() {
               </Link>
               <Link
                 href="/free-check"
-                className="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/40 text-white font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
+                className="inline-flex items-center justify-center gap-2 border border-gray-200 hover:border-gray-200 text-gray-900 font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
               >
                 내 샵 무료 진단
               </Link>
             </div>
             <p className="mt-4 text-sm">
-              <Link href="/services#pricing" className="inline-flex items-center min-h-11 text-gray-300 underline underline-offset-4 hover:text-white transition-colors">
+              <Link href="/services#pricing" className="inline-flex items-center min-h-11 text-gray-700 underline underline-offset-4 hover:text-gray-900 transition-colors">
                 항목별 비용 보기
               </Link>
             </p>

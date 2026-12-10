@@ -141,7 +141,7 @@ export default function PhotoPage() {
       />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
-        <section className="bg-gray-950 py-16 md:py-24 relative overflow-hidden">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
@@ -151,16 +151,16 @@ export default function PhotoPage() {
             }}
           />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 mb-6">
-              <Camera size={12} className="text-blue-400" />
-              <span className="text-gray-400 text-xs font-medium">매장 사진촬영</span>
+            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
+              <Camera size={12} className="text-blue-700" />
+              <span className="text-gray-600 text-xs font-medium">매장 사진촬영</span>
             </div>
-            <h1 className="text-[36px] md:text-[52px] font-black text-white leading-tight mb-5">
+            <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
               손님은 들어오기 전에
               <br />
-              <span className="text-blue-400">사진부터</span> 봅니다
+              <span className="text-blue-700">사진부터</span> 봅니다
             </h1>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
+            <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
               음식점 메뉴 사진과 매장 공간 사진을 찍습니다. 찍고 끝내지 않고 네이버 플레이스와 블로그, 인스타그램,
               상세페이지에 맞는 규격으로 올리는 것까지 같이 합니다.
             </p>
@@ -174,7 +174,7 @@ export default function PhotoPage() {
               </Link>
               <Link
                 href="/services/photo/price"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-white/15 hover:border-white/30 text-white font-medium text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors"
               >
                 가격표 보기 <ReceiptText size={15} />
               </Link>
@@ -299,11 +299,11 @@ export default function PhotoPage() {
           </div>
         </section>
 
-        <section className="py-14 bg-gray-950">
+        <section className="py-14 bg-[var(--w-blue-99)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
             <p className="text-gray-500 text-xs mb-5">촬영 협력사와 함께 진행합니다</p>
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">촬영 상담 받기</h2>
-            <p className="text-gray-400 text-sm mb-7">
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">촬영 상담 받기</h2>
+            <p className="text-gray-600 text-sm mb-7">
               찍을 메뉴와 공간, 쓸 자리를 먼저 듣고 일정을 잡습니다. 상담은 0원입니다.
             </p>
             <Link

@@ -75,14 +75,14 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         {/* 히어로 */}
-        <section className="bg-gray-950 py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-1.5 mb-6">
-              <PackageCheck size={14} className="text-blue-300" strokeWidth={2.5} />
-              <span className="text-xs md:text-[13px] font-bold text-blue-200">{d.badge}</span>
+            <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-200 px-3 py-1.5 mb-6">
+              <PackageCheck size={14} className="text-blue-700" strokeWidth={2.5} />
+              <span className="text-xs md:text-[13px] font-bold text-blue-700">{d.badge}</span>
             </div>
-            <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-5">{d.h1}</h1>
-            <p className="speakable text-base md:text-lg text-gray-300 leading-relaxed mb-8 max-w-3xl">{d.intro}</p>
+            <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-tight mb-5">{d.h1}</h1>
+            <p className="speakable text-base md:text-lg text-gray-700 leading-relaxed mb-8 max-w-3xl">{d.intro}</p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 href={d.ctaHref}
@@ -95,14 +95,14 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
                 href={SITE.kakaoChat}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-base font-bold text-white ring-1 ring-white/20 hover:bg-white/15 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-gray-200 px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-base font-bold text-gray-900 ring-1 ring-gray-200 hover:bg-gray-100 transition-colors"
               >
                 <Phone size={18} strokeWidth={2.5} />
                 카카오톡으로 문의
               </a>
             </div>
             <p className="mt-4 text-sm">
-              <Link href="/services#pricing" className="inline-flex items-center min-h-11 text-gray-300 underline underline-offset-4 hover:text-white transition-colors">
+              <Link href="/services#pricing" className="inline-flex items-center min-h-11 text-gray-700 underline underline-offset-4 hover:text-gray-900 transition-colors">
                 항목별 비용 보기
               </Link>
             </p>
@@ -177,17 +177,17 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
         </section> : null}
 
         {/* 하지 않는 것 */}
-        {d.never?.length ? <section className="py-14 md:py-20 bg-gray-950">
+        {d.never?.length ? <section className="py-14 md:py-20 bg-[var(--w-blue-99)]">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-8 md:mb-10">하지 않는 것</h2>
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-8 md:mb-10">하지 않는 것</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
               {d.never.map((n) => (
-                <div key={n.title} className="rounded-2xl bg-white/5 ring-1 ring-white/10 p-5 md:p-6">
+                <div key={n.title} className="rounded-2xl bg-white border border-gray-200 ring-1 ring-gray-200 p-5 md:p-6">
                   <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center mb-4">
                     <Ban size={16} className="text-white" strokeWidth={2.5} />
                   </div>
-                  <h3 className="text-base md:text-lg font-bold text-white mb-2">{n.title}</h3>
-                  <p className="text-sm text-gray-300 leading-relaxed">{n.body}</p>
+                  <h3 className="text-base md:text-lg font-bold text-gray-900 mb-2">{n.title}</h3>
+                  <p className="text-sm text-gray-700 leading-relaxed">{n.body}</p>
                 </div>
               ))}
             </div>
@@ -222,10 +222,10 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
         </div>
 
         {/* CTA */}
-        <section className="py-14 md:py-16 bg-gray-950">
+        <section className="py-14 md:py-16 bg-[var(--w-blue-99)]">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-4">{d.ctaTitle}</h2>
-            <p className="text-sm md:text-base text-gray-300 leading-relaxed mb-8 max-w-2xl mx-auto">{d.ctaBody}</p>
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-4">{d.ctaTitle}</h2>
+            <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-8 max-w-2xl mx-auto">{d.ctaBody}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href={d.ctaHref}
@@ -236,7 +236,7 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
               </Link>
               <a
                 href={`tel:${SITE.phone}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-6 py-3.5 text-sm md:text-base font-bold text-white ring-1 ring-white/20 hover:bg-white/15 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-gray-200 px-6 py-3.5 text-sm md:text-base font-bold text-gray-900 ring-1 ring-gray-200 hover:bg-gray-100 transition-colors"
               >
                 <Phone size={18} strokeWidth={2.5} />
                 {SITE.phone}

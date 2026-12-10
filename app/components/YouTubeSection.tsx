@@ -76,7 +76,7 @@ export default function YouTubeSection({ variant = "full" }: { variant?: "full" 
   return (
     <>
       {/* 1. 최신 영상 */}
-      <section className="py-10 md:py-16 bg-gray-950">
+      <section className="py-10 md:py-16 bg-[var(--w-blue-99)]">
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
             <div>
@@ -86,10 +86,10 @@ export default function YouTubeSection({ variant = "full" }: { variant?: "full" 
                 </div>
                 <span className="text-[11px] font-black text-red-500 uppercase tracking-[0.18em]">마대남 YouTube</span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-black text-white leading-tight mb-1.5" style={{ letterSpacing: "-0.03em" }}>
+              <h2 className="text-2xl md:text-3xl font-black text-gray-900 leading-tight mb-1.5" style={{ letterSpacing: "-0.03em" }}>
                 마케팅 노하우,<br className="md:hidden" /> 영상으로 무료 공개합니다
               </h2>
-              <p className="text-gray-400 text-sm">최신 영상이 올라올 때마다 자동 업데이트됩니다. 구독하면 놓치지 않아요</p>
+              <p className="text-gray-600 text-sm">최신 영상이 올라올 때마다 자동 업데이트됩니다. 구독하면 놓치지 않아요</p>
             </div>
             <a
               href={SUBSCRIBE_URL}
@@ -119,9 +119,9 @@ export default function YouTubeSection({ variant = "full" }: { variant?: "full" 
             ))}
           </div>
 
-          <p className="text-center text-gray-400 text-xs mt-6">
+          <p className="text-center text-gray-600 text-xs mt-6">
             채널에 새 영상이 업로드되면 이 목록이 자동으로 바뀝니다 ·{" "}
-            <a href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 md:min-h-0 text-gray-400 hover:text-white underline transition-colors">
+            <a href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 md:min-h-0 text-gray-600 hover:text-gray-900 underline transition-colors">
               채널 전체 보기
             </a>
           </p>

@@ -106,19 +106,19 @@ const CasesPage: FC = () => {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         {/* Hero */}
-        <section className="bg-[var(--h-dark)] py-20 md:py-28 relative overflow-hidden">
+        <section className="bg-[var(--w-blue-99)] py-20 md:py-28 relative overflow-hidden">
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-blue-600/8 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-blue-50 rounded-full blur-3xl" />
           </div>
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <p className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-4">Cases</p>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-6 leading-tight">
-              직접 잰 순위를<br /><span className="text-blue-400">그대로 옮긴 기록</span>
+            <p className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-4">Cases</p>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 mb-6 leading-tight">
+              직접 잰 순위를<br /><span className="text-blue-700">그대로 옮긴 기록</span>
             </h1>
-            <p className="text-lg text-gray-300 leading-relaxed max-w-xl">
+            <p className="text-lg text-gray-700 leading-relaxed max-w-xl">
               키워드 하나가 몇 위에서 몇 위가 됐는지, 며칠 걸렸는지만 적었습니다.
             </p>
-            <p className="text-sm text-gray-400 leading-relaxed max-w-xl mt-4">
+            <p className="text-sm text-gray-600 leading-relaxed max-w-xl mt-4">
               상호와 지역명은 적지 않고 업종과 행정단위까지만 적었습니다. 방문객과 매출은 계측 대상이 아니어서
               수치로 적지 않습니다. 몇 위까지 올려 드린다는 말을 하지 않습니다.
             </p>
@@ -266,7 +266,7 @@ const CasesPage: FC = () => {
             {/* 상담 CTA — 그라데이션을 쓰지 않는다 (WDS) */}
             <div
               className="mt-8 rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
-              style={{ backgroundColor: "var(--h-navy)" }}
+              style={{ backgroundColor: "var(--h-blue)" }}
             >
               <div className="min-w-0">
                 <p className="text-blue-200 text-xs font-semibold mb-1">위 기록이 내 업종과 비슷하다면</p>
@@ -293,9 +293,9 @@ const CasesPage: FC = () => {
 
             {/* My industry CTA */}
             <div className="mt-10 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-              <div className="bg-gray-900 px-6 py-5">
-                <h3 className="font-black text-white text-lg mb-1">내 업종은 무엇부터 해야 할까요?</h3>
-                <p className="text-gray-400 text-sm">업종별 상권 난이도와 추천 서비스를 무료로 안내해드립니다</p>
+              <div className="bg-[var(--w-blue-95)] px-6 py-5">
+                <h3 className="font-black text-gray-900 text-lg mb-1">내 업종은 무엇부터 해야 할까요?</h3>
+                <p className="text-gray-600 text-sm">업종별 상권 난이도와 추천 서비스를 무료로 안내해드립니다</p>
               </div>
               <div className="p-6">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-5">
@@ -377,19 +377,19 @@ const CasesPage: FC = () => {
         </section>
 
         {/* CTA */}
-        <section className="py-16 md:py-20 bg-gray-950 relative overflow-hidden">
+        <section className="py-16 md:py-20 bg-[var(--w-blue-99)] relative overflow-hidden">
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-          <div className="absolute -top-24 -right-24 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-80 h-80 bg-blue-50 rounded-full blur-3xl pointer-events-none" />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
               <div className="flex items-center justify-center gap-1.5 mb-4">
-                <Handshake size={15} className="text-yellow-300" strokeWidth={2.5} />
-                <span className="text-gray-400 text-xs">10년 경력 누적 500건 프로젝트</span>
+                <Handshake size={15} className="text-amber-700" strokeWidth={2.5} />
+                <span className="text-gray-600 text-xs">10년 경력 누적 500건 프로젝트</span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-black text-white mb-3 leading-snug">
+              <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3 leading-snug">
                 다음 성공 사례의 주인공이 되세요
               </h2>
-              <p className="text-gray-400 text-sm leading-relaxed max-w-md mx-auto">
+              <p className="text-gray-600 text-sm leading-relaxed max-w-md mx-auto">
                 상담과 진단은 0원입니다.<br />
                 카카오톡 문의는 24시간 접수하고, 하랑 대표가 직접 연락드립니다.
               </p>
@@ -401,10 +401,10 @@ const CasesPage: FC = () => {
                 const c = bestCase(industry);
                 return c ? [{ ind: industry, result: fmtArrow(c.best), time: `${c.best.days}일 계측` }] : [];
               }).map((r) => (
-                <div key={r.ind} className="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
-                  <div className="text-lg font-black text-white tabular-nums mb-0.5">{r.result}</div>
-                  <div className="text-xs text-gray-400 font-medium">{r.ind}</div>
-                  <div className="text-[11px] text-gray-400 mt-1">{r.time}</div>
+                <div key={r.ind} className="bg-white border border-gray-200 rounded-xl p-4 text-center">
+                  <div className="text-lg font-black text-gray-900 tabular-nums mb-0.5">{r.result}</div>
+                  <div className="text-xs text-gray-600 font-medium">{r.ind}</div>
+                  <div className="text-[11px] text-gray-600 mt-1">{r.time}</div>
                 </div>
               ))}
             </div>
@@ -417,11 +417,11 @@ const CasesPage: FC = () => {
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-yellow-400 text-gray-900 font-black hover:bg-yellow-300 transition-colors">
                 <MessageCircle size={15} /> 카카오 바로 상담
               </a>
-              <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 border border-white/20 text-white font-bold hover:bg-white/15 transition-colors">
+              <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 font-bold hover:bg-gray-100 transition-colors">
                 상담 신청 <ArrowRight size={15} />
               </Link>
             </div>
-            <p className="text-center text-[11px] text-gray-400 mt-4">상담 비용 0원 · 계약 강요 없음 · 카카오톡 24시간 접수</p>
+            <p className="text-center text-[11px] text-gray-600 mt-4">상담 비용 0원 · 계약 강요 없음 · 카카오톡 24시간 접수</p>
 
           </div>
         </section>

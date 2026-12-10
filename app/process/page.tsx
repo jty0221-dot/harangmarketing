@@ -167,17 +167,17 @@ export default function ProcessPage() {
             orb·격자는 /process 만의 장식이 아니라 형제 페이지 7곳·14곳이 함께 쓰는
             관용구다. 여기서만 걷어내면 고치는 게 아니라 이 페이지만 튄다.
             불투명도만 최빈값(/8)으로 맞췄다 — 혼자 /6 이라 옅었다. */}
-        <section className="bg-gray-950 py-16 md:py-24 relative overflow-hidden">
+        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
           <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-          <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-600/8 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-50 rounded-full blur-3xl pointer-events-none" />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold text-blue-400 uppercase tracking-[0.2em] mb-5">Process</p>
-              <h1 className="text-[36px] md:text-[52px] font-black text-white leading-tight mb-5">
+              <p className="text-xs font-bold text-blue-700 uppercase tracking-[0.2em] mb-5">Process</p>
+              <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
                 상담부터 성과까지<br />
-                <span className="text-blue-400">6단계, 투명하게</span>
+                <span className="text-blue-700">6단계, 투명하게</span>
               </h1>
-              <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-8 max-w-xl">
+              <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 max-w-xl">
                 어떻게 진행되는지 미리 알고 오시면 더 빠르게 시작할 수 있습니다.
                 숨기는 단계 없이 전부 공개합니다.
               </p>
@@ -186,8 +186,8 @@ export default function ProcessPage() {
               <div className="flex flex-wrap gap-4 mb-8">
                 {TRUST_POINTS.map(t => (
                   <div key={t.label} className="flex items-center gap-2">
-                    <t.icon size={13} className="text-blue-400" strokeWidth={2.5} />
-                    <span className="text-gray-400 text-xs font-medium">{t.label}</span>
+                    <t.icon size={13} className="text-blue-700" strokeWidth={2.5} />
+                    <span className="text-gray-600 text-xs font-medium">{t.label}</span>
                   </div>
                 ))}
               </div>
