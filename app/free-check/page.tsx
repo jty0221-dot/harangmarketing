@@ -353,7 +353,7 @@ export default function FreeCheckPage() {
                   <CheckCircle2 size={28} className="text-white" strokeWidth={2} />
                 </div>
                 <h2 className="text-xl font-black text-gray-900 mb-2">신청 완료!</h2>
-                <p className="text-gray-500 text-sm mb-6">진단 신청이 저장됐습니다.<br />하랑 대표가 직접 확인해 연락드립니다.</p>
+                <p className="text-gray-500 text-sm mb-6">홈페이지에 신청 내용이 저장됐습니다.<br />접수는 24시간 받고, 하랑 대표가 직접 확인해 연락드립니다.</p>
                 <KakaoSendNotice href={kakaoUrl || "https://pf.kakao.com/_MuUkG/chat"} copied={kakaoCopied} />
                 <Link
                   href="/"
