@@ -99,8 +99,8 @@ export default function HeroSection({ proof }: { proof?: Proof }) {
               const frame = e.currentTarget.currentTime * 30;
               setShot(shots.filter(([start]) => frame >= start).length - 1);
             }}>
-            <source media="(max-width: 650px)" src="/harang-hero-dec-m.mp4" type="video/mp4" />
-            <source media="(min-width: 901px)" src="/harang-hero-dec-4k.mp4" type="video/mp4" />
+            <source media="(max-width: 650px)" src="/harang-hero-dec-m.mp4?v=2" type="video/mp4" />
+            <source media="(min-width: 901px)" src="/harang-hero-dec-4k.mp4?v=2" type="video/mp4" />
             <source src="/harang-hero-dec.mp4" type="video/mp4" />
           </video>
           {shot === shots.length - 1 && (
