@@ -44,20 +44,37 @@ export default function HeroSection({ proof }: { proof?: Proof }) {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const stop = () => { if (motion.matches) { el.autoplay = false; el.pause(); } };
     el.muted = true;
-    if (!motion.matches) {
-      pausedByVisitor.current = false;
-      void el.play().then(() => setPlaying(!el.paused)).catch(() => setPlaying(false));
+    // Let the poster cover short startup stalls on the UHD stream.
+    pausedByVisitor.current = false;
+    const uhd = window.matchMedia('(min-width: 901px)').matches;
+    let fallback = 0;
+    const start = () => {
+      el.removeEventListener('progress', checkBuffer);
+      window.clearTimeout(fallback);
+      if (!motion.matches && !pausedByVisitor.current && el.paused && !document.hidden) {
+        void el.play().catch(() => setPlaying(false));
+      }
+    };
+    function checkBuffer() {
+      if (el && el.buffered.length && el.buffered.end(0) >= 1.4) start();
     }
+    if (!motion.matches && uhd) {
+      el.addEventListener('progress', checkBuffer);
+      fallback = window.setTimeout(start, 1600);
+      checkBuffer();
+    } else if (!motion.matches) start();
     motion.addEventListener('change', stop);
     const retry = () => {
       if (!motion.matches && !pausedByVisitor.current && el.paused && !document.hidden) {
         void el.play().catch(() => setPlaying(false));
       }
     };
-    const timer = window.setTimeout(retry, 1200);
+    const timer = window.setTimeout(retry, uhd ? 2800 : 1200);
     document.addEventListener('visibilitychange', retry);
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(fallback);
+      el.removeEventListener('progress', checkBuffer);
       document.removeEventListener('visibilitychange', retry);
       motion.removeEventListener('change', stop);
     };
