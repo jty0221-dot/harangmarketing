@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import styles from './home.module.css';
@@ -17,7 +18,7 @@ import {
 } from "./lib/seo";
 import PlaceRankCasesSection from "./components/PlaceRankCases";
 import {
-  byVolume, PLACE_RANK_AS_OF,
+  byVolume, PLACE_RANK_AS_OF, fmtMoveDays,
 } from "./lib/place-rank-cases";
 
 /* ─── AEO/GEO 구조화 데이터 (홈) ───────────────────
@@ -49,12 +50,28 @@ const industries = [
 ];
 
 export default function HomePage() {
+  const proof = byVolume(4).find(item => item.code === 'P-0077' && !item.kept && item.trend === '상승');
   return (
     <>
       <JsonLd data={HOME_LD} />
       <Header />
       <main className={styles.home}>
-        <HeroSection />
+        <HeroSection proof={proof && {
+          link: '#case-' + proof.code.toLowerCase(),
+          example: proof.industry + ' (지역 비공개)',
+          result: fmtMoveDays(proof.keywords[0]),
+          date: proof.asOf,
+        }} />
+        <section className={styles.workStrip} aria-label="분야별 작업물">
+          {[
+            ['/services/photo/food/63','/photo-partner/restaurant/63/01.jpg','조리 현장 촬영','숯불에 불꽃이 튀는 순간'],
+            ['/services/photo/stay/83','/photo-partner/stay/83/04.jpg','숙소 야경 촬영','저녁 불빛이 깃든 한옥 마당'],
+            ['/services/photo/food/chungmuro-2cheungjip','/photo-partner/restaurant/chungmuro-2cheungjip/menu-03.jpg','상차림 촬영','한 상에 담은 고기와 곁들임'],
+          ].map(([href,src,label,text])=><Link href={href} key={src}>
+            <div><Image src={src} alt={text} fill sizes="(max-width:650px) 80vw, 420px" unoptimized /></div>
+            <small>{label}</small><strong>{text}<ArrowUpRight size={18}/></strong>
+          </Link>)}
+        </section>
         <section className={styles.catalog} aria-labelledby="services-title">
           <div className={styles.wrap}>
             <div className={styles.heading}>
