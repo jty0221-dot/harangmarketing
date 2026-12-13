@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -8,11 +8,14 @@ import {
   Phone, Mail, MapPin, MessageCircle, Send, CheckCircle2,
   Clock, ArrowRight, ChevronRight, AlertCircle,
   Coffee, UtensilsCrossed, Scissors, Stethoscope, GraduationCap, ShoppingBag, HelpCircle, Sparkles,
-  Handshake,
+  Handshake, Search,
 } from "lucide-react";
+import Link from "next/link";
 import { GA_EVENTS, newEventId } from "../components/Analytics";
 import { attributionLabel } from "../lib/attribution";
 import KakaoSendNotice from "../components/KakaoSendNotice";
+import { INQUIRY_LIMITS, submitInquiry, validateInquiryInput } from "../lib/inquiry-submission";
+import { inquiryPrefill } from "../lib/inquiry-prefill";
 
 import { best, fmt, clinicFact, SNAPSHOT_DATE } from "../lib/rank-records";
 import { LANDING_RANK_PROOF } from "../lib/landing-gate";
@@ -66,25 +69,24 @@ const PROCESS_STEPS = [
 ];
 
 /**
- * 자가진단에서 넘어온 개수만 읽는 잎 컴포넌트.
+ * 서비스·지역·자가진단에서 넘어온 문의 맥락을 읽는 잎 컴포넌트.
  *
  * useSearchParams 는 이 훅을 부른 컴포넌트부터 가장 가까운 Suspense 경계까지를
  * 미리 그린 HTML 에서 빼 버린다. 전에는 페이지 전체가 이 훅을 부르고 fallback 이
  * null 이라 /contact 서버 HTML 이 통째로 비어 있었다 (h1 0개 · 제목 문구 0회).
  * 그래서 훅을 이 잎 하나에 가두고 나머지 화면은 그대로 미리 그려지게 둔다.
  */
-function ChecklistParam({ onCount }: { onCount: (n: number) => void }) {
+function ContactParams({ onPrefill }: { onPrefill: (value: ReturnType<typeof inquiryPrefill>) => void }) {
   const searchParams = useSearchParams();
-  const raw = Number(searchParams.get("checklist") ?? 0);
-  const count = Number.isFinite(raw) ? raw : 0;
+  const query = searchParams.toString();
   useEffect(() => {
-    onCount(count);
-  }, [count, onCount]);
+    onPrefill(inquiryPrefill(new URLSearchParams(query)));
+  }, [query, onPrefill]);
   return null;
 }
 
 export default function ContactPage() {
-  // 주소창 쿼리는 아래 ChecklistParam 이 하이드레이션 뒤에 채운다.
+  // 주소창 쿼리는 아래 ContactParams 가 하이드레이션 뒤에 채운다.
   // 값이 안 와도 화면은 그대로 동작한다. 문구 한 줄과 메모 초안이 더 붙을 뿐이다.
   const [checklistCount, setChecklistCount] = useState(0);
 
@@ -97,15 +99,15 @@ export default function ContactPage() {
   const [selectedGoals, setSelectedGoals] = useState<string[]>([]);
   const [form, setForm] = useState({ name: "", phone: "", budget: "", message: "" });
   const [loading, setLoading] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   // 봇 트랩 — 사람 눈에 안 보이는 칸이라 값이 차 있으면 자동 도배로 본다
   const [website, setWebsite] = useState("");
 
-  useEffect(() => {
-    if (checklistCount > 0 && form.message === "") {
-      setForm((prev) => ({ ...prev, message: `홈페이지 자가진단에서 ${checklistCount}가지 문제를 확인했습니다.` }));
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checklistCount]);
+  const applyPrefill = useCallback((value: ReturnType<typeof inquiryPrefill>) => {
+    setChecklistCount(value.count);
+    if (value.industryId) setSelectedIndustry((current) => current || value.industryId);
+    if (value.message) setForm((current) => current.message ? current : { ...current, message: value.message });
+  }, []);
 
   const toggleGoal = (g: string) => {
     setSelectedGoals((prev) => prev.includes(g) ? prev.filter((x) => x !== g) : [...prev, g]);
@@ -115,6 +117,13 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
+    setSubmitError("");
+    const valid = validateInquiryInput(form);
+    if (!valid.ok) {
+      setSubmitError(valid.error);
+      return;
+    }
     setLoading(true);
 
     const indLabel = INDUSTRY_ICONS.find((i) => i.id === selectedIndustry)?.label ?? selectedIndustry;
@@ -131,49 +140,38 @@ export default function ContactPage() {
     );
 
     GA_EVENTS.contactFormSubmit(indLabel);
-    /* 카카오톡 채널에 문의 내용 전달.
-       팝업 차단이나 인앱 브라우저에서는 창이 안 열리고 null 이 돌아온다.
-       반환값을 안 보고 완료를 띄우면 사장님은 신청했다고 믿는데 우리에게는 아무것도 안 온다. */
+    // 카카오 창은 보조 상담 경로다. 창이 막혀도 서버 접수는 계속한다.
     const kakaoLink = `https://pf.kakao.com/_MuUkG/chat?text=${kakaoMsg}`;
     setKakaoUrl(kakaoLink);
-    const kakaoWindow = window.open(kakaoLink, "_blank");
+    try { window.open(kakaoLink, "_blank", "noopener,noreferrer"); } catch { /* 인앱 브라우저 제한 */ }
 
     // 서버 접수 (저장 + 알림). 카톡 창이 막혀도 이 길이 살아 있으면 접수된 것이다
-    let saved = false;
     // 픽셀과 서버 전환이 같은 신청을 하나로 세도록 같은 id 를 쓴다
     const eventId = newEventId();
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          phone: form.phone,
-          industry: indLabel,
-          budget: form.budget,
-          goals: selectedGoals,
-          message: form.message,
-          // 광고 유입 경로. 없으면 서버가 'web' 으로 둔다
-          source: attributionLabel() ? `web · ${attributionLabel()}` : "web",
-          website,
-          eventId,
-        }),
-      });
-      saved = res.ok;
-      if (saved) GA_EVENTS.leadSaved("contact", attributionLabel() || "direct", eventId);
-    } catch {
-      saved = false;
-    }
+    const result = await submitInquiry({
+      name: form.name,
+      phone: form.phone,
+      industry: indLabel,
+      budget: form.budget,
+      goals: selectedGoals,
+      message: form.message,
+      // 광고 유입 경로. 없으면 서버가 'web' 으로 둔다
+      source: attributionLabel() ? `web · ${attributionLabel()}` : "web",
+      website,
+      eventId,
+    });
+    if (result.ok) GA_EVENTS.leadSaved("contact", attributionLabel() || "direct", eventId);
+    else setSubmitError(result.error);
 
     setLoading(false);
-    // 두 길이 다 막혔을 때는 완료라고 말하지 않는다
-    setStep(!kakaoWindow && !saved ? "blocked" : "done");
+    // 카카오 창이 열려도 손님이 보내기를 눌렀는지는 알 수 없다. 저장 응답만 기준으로 삼는다.
+    setStep(result.ok ? "done" : "blocked");
   };
 
   return (
     <>
       <Suspense fallback={null}>
-        <ChecklistParam onCount={setChecklistCount} />
+        <ContactParams onPrefill={applyPrefill} />
       </Suspense>
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
@@ -207,6 +205,24 @@ export default function ContactPage() {
                 </span>
               ))}
             </div>
+
+            {/* 상담 전에 바로 진단부터 해 보도록 권한다 (2026-12-10 대표 지시) */}
+            <Link
+              href="/free-check"
+              className="group mt-7 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl bg-white border border-blue-200 p-4 md:p-5 shadow-sm hover:border-blue-400 transition-colors max-w-2xl"
+            >
+              <div className="w-10 h-10 rounded-xl bg-[var(--h-blue)] flex items-center justify-center shrink-0 shadow-sm">
+                <Search size={18} className="text-white" strokeWidth={2.5} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-bold text-blue-700 mb-0.5">상담 전에 먼저 해 보세요</p>
+                <p className="text-base font-black text-gray-900 leading-snug">업체명과 동네만 넣으면 바로 진단</p>
+                <p className="text-sm text-gray-600 mt-1 leading-relaxed">우리 가게를 손님이 어떤 말로 찾는지, 한 달에 몇 번 검색되는지 그 자리에서 보여 드립니다.</p>
+              </div>
+              <span className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2.5 rounded-xl bg-[var(--h-blue)] text-white text-sm font-bold shrink-0 group-hover:opacity-90 transition-opacity">
+                바로 진단하기 <ArrowRight size={14} />
+              </span>
+            </Link>
           </div>
         </section>
 
@@ -353,14 +369,14 @@ export default function ContactPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label htmlFor="contact-name" className="block text-xs font-bold text-gray-700 mb-1.5">이름 / 업체명 <span className="text-blue-500">*</span></label>
-                          <input id="contact-name" type="text" required autoComplete="name" value={form.name}
+                          <input id="contact-name" type="text" required maxLength={INQUIRY_LIMITS.name} autoComplete="name" value={form.name}
                             onChange={(e) => setForm({ ...form, name: e.target.value })}
                             placeholder="홍길동 / 하랑카페"
                             className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition placeholder:text-gray-300" />
                         </div>
                         <div>
                           <label htmlFor="contact-phone" className="block text-xs font-bold text-gray-700 mb-1.5">연락처 <span className="text-blue-500">*</span></label>
-                          <input id="contact-phone" type="tel" required autoComplete="tel" inputMode="tel" value={form.phone}
+                          <input id="contact-phone" type="tel" required maxLength={INQUIRY_LIMITS.phone} autoComplete="tel" inputMode="tel" value={form.phone}
                             onChange={(e) => setForm({ ...form, phone: e.target.value })}
                             placeholder="010-0000-0000"
                             className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition placeholder:text-gray-300" />
@@ -381,7 +397,7 @@ export default function ContactPage() {
 
                       <div>
                         <label htmlFor="contact-message" className="block text-xs font-bold text-gray-700 mb-1.5">추가 문의 사항</label>
-                        <textarea id="contact-message" rows={3} value={form.message}
+                        <textarea id="contact-message" rows={3} maxLength={INQUIRY_LIMITS.message} value={form.message}
                           onChange={(e) => setForm({ ...form, message: e.target.value })}
                           placeholder="현재 상황, 가장 큰 고민, 기대하는 결과 등을 자유롭게 적어주세요"
                           className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition resize-none placeholder:text-gray-300" />
@@ -403,6 +419,7 @@ export default function ContactPage() {
                         </div>
                       </div>
 
+                      {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
                       <button type="submit" disabled={loading}
                         className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold text-base transition-colors shadow-sm">
                         {loading ? (
@@ -461,16 +478,16 @@ export default function ContactPage() {
                   </div>
                 )}
 
-                {/* 카톡 창도 막히고 서버 접수도 안 닿았을 때. 완료라고 하지 않고 직접 연락 수단을 준다 */}
+                {/* 서버 접수가 확인되지 않았을 때 입력을 보존하고 직접 연락 수단을 준다. */}
                 {step === "blocked" && (
                   <div className="bg-white rounded-2xl p-8 shadow-sm border border-orange-200 text-center">
                     <div className="w-16 h-16 rounded-2xl bg-orange-500 flex items-center justify-center mx-auto mb-5 shadow-md">
                       <AlertCircle size={28} className="text-white" strokeWidth={2} />
                     </div>
-                    <h2 className="text-xl font-black text-gray-900 mb-2">접수가 끝나지 않았습니다</h2>
+                    <h2 className="text-xl font-black text-gray-900 mb-2">접수 완료를 확인하지 못했습니다</h2>
                     <p className="text-gray-500 text-sm leading-relaxed mb-5">
-                      브라우저가 카카오톡 창을 막았고 서버 접수도 닿지 않았습니다.<br />
-                      <span className="font-semibold text-gray-800">아래로 한 번만 더 눌러 주세요.</span> 적으신 내용은 그대로 담겨 있습니다.
+                      {submitError}<br />
+                      <span className="font-semibold text-gray-800">입력한 내용은 유지됩니다.</span> 카카오톡에서는 내용을 확인하고 보내기를 눌러 주세요.
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-3 justify-center mb-5">
@@ -591,6 +608,12 @@ export default function ContactPage() {
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href="/free-check"
+                    className="mt-4 flex items-center justify-center gap-1.5 min-h-11 rounded-xl bg-white text-blue-700 text-sm font-bold hover:bg-blue-50 transition-colors"
+                  >
+                    <Search size={14} strokeWidth={2.5} /> 업체명으로 바로 진단해 보기
+                  </Link>
                 </div>
 
               </div>

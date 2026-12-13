@@ -13,6 +13,10 @@ import { LANDING_RANK_PROOF } from "../lib/landing-gate";
 import { GA_EVENTS, newEventId } from "../components/Analytics";
 import { attributionLabel } from "../lib/attribution";
 import KakaoSendNotice from "../components/KakaoSendNotice";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import { INQUIRY_LIMITS, submitInquiry, validateInquiryInput } from "../lib/inquiry-submission";
+
 const CHECKS = [
   { icon: MapPin, label: "플레이스 10칸 점검", desc: "영업시간부터 결제수단까지 칸마다 채워졌는지" },
   { icon: Search, label: "손님이 찾는 말", desc: "키워드마다 실제 월 검색량과 휴대폰 비중" },
@@ -103,6 +107,7 @@ export default function FreeCheckPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: shop, region, website: trap }),
+        signal: AbortSignal.timeout(25_000),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -118,8 +123,9 @@ export default function FreeCheckPage() {
   const [phone, setPhone] = useState("");
   const [rank, setRank] = useState("");
   const [sent, setSent] = useState(false);
-  // 카톡 창도 막히고 서버 접수도 안 닿은 상태. 이때는 완료라고 하지 않는다
+  // 서버 접수를 확인하지 못한 상태. 카카오 창 열림만으로 완료라고 하지 않는다.
   const [blocked, setBlocked] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [kakaoUrl, setKakaoUrl] = useState("");
   // 신청 내용을 손님 클립보드에 복사했는지 · 완료 화면이 붙여넣기 안내를 붙일지 정한다
   const [kakaoCopied, setKakaoCopied] = useState(false);
@@ -128,9 +134,15 @@ export default function FreeCheckPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (sending) return;
+    setSubmitError("");
     if (!shop.trim()) {
       setDiagError("위 칸에 업체명을 먼저 넣어 주세요.");
       document.getElementById("check-shop")?.focus();
+      return;
+    }
+    const valid = validateInquiryInput({ name, phone });
+    if (!valid.ok) {
+      setSubmitError(valid.error);
       return;
     }
     setSending(true);
@@ -143,38 +155,29 @@ export default function FreeCheckPage() {
       () => setKakaoCopied(false)
     );
 
-    /* 팝업 차단이나 인앱 브라우저에서는 창이 안 열리고 null 이 돌아온다.
-       반환값을 안 보고 완료를 띄우면 사장님은 신청했다고 믿는데 우리에게는 아무것도 안 온다. */
+    // 카카오 창은 보조 상담 경로다. 창이 막혀도 서버 접수는 계속한다.
     const kakaoLink = `https://pf.kakao.com/_MuUkG/chat?text=${msg}`;
     setKakaoUrl(kakaoLink);
-    const kakaoWindow = window.open(kakaoLink, "_blank");
+    try { window.open(kakaoLink, "_blank", "noopener,noreferrer"); } catch { /* 인앱 브라우저 제한 */ }
 
     /* 서버 접수 (저장 + 알림).
        예전에는 이 길이 아예 없어서 카톡 창이 막히면 접수 경로가 0 개였다. */
-    let saved = false;
     // 픽셀과 서버 전환이 같은 신청을 하나로 세도록 같은 id 를 쓴다
     const eventId = newEventId();
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          phone,
-          industry: business,
-          message: rank ? `현재 플레이스 순위: ${rank}위권` : "",
-          source: attributionLabel() ? `free-check · ${attributionLabel()}` : "free-check",
-          eventId,
-        }),
-      });
-      saved = res.ok;
-      if (saved) GA_EVENTS.leadSaved("free-check", attributionLabel() || "direct", eventId);
-    } catch {
-      saved = false;
-    }
+    const result = await submitInquiry({
+      name,
+      phone,
+      industry: business,
+      message: rank ? `현재 플레이스 순위: ${rank}위권` : "",
+      source: attributionLabel() ? `free-check · ${attributionLabel()}` : "free-check",
+      eventId,
+      website: trap,
+    });
+    if (result.ok) GA_EVENTS.leadSaved("free-check", attributionLabel() || "direct", eventId);
+    else setSubmitError(result.error);
 
     setSending(false);
-    if (!kakaoWindow && !saved) {
+    if (!result.ok) {
       setBlocked(true);
       return;
     }
@@ -182,38 +185,26 @@ export default function FreeCheckPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gray-950">
-      {/* Top bar */}
-      <div className="bg-gray-950 border-b border-white/5 py-3 px-4 flex items-center justify-between max-w-5xl mx-auto">
-        <Link href="/" className="flex items-center gap-2 min-h-11">
-          <img src="/harang-icon-on-dark.svg" alt="하랑마케팅 로고" width={28} height={28} className="w-7 h-7" />
-          <span className="text-white font-black text-[15px]">하랑<span className="text-[var(--w-blue-70)]">마케팅</span></span>
-        </Link>
-        <a
-          href="tel:010-7905-3788"
-          className="flex items-center gap-1.5 min-h-11 text-sm text-gray-400 hover:text-white transition-colors"
-        >
-          <Phone size={12} strokeWidth={2.5} />
-          010-7905-3788
-        </a>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-4 py-12 md:py-16">
+    <>
+    <Header />
+    {/* 다른 페이지와 같은 머리 · 바탕 (2026-12-10 대표 지시 「기존 홈페이지랑 맞춰서」) */}
+    <main className="pt-[104px] md:pt-[108px] bg-[var(--w-blue-99)]">
+      <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 lg:gap-12 items-start">
 
           {/* Left: Info */}
           <div>
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-blue-500/15 border border-blue-500/30 rounded-full px-3 py-1.5 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-              <span className="text-blue-400 text-sm font-bold">무료 · 부담 없음 · 1영업일 내 결과</span>
+            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-3 py-1.5 mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+              <span className="text-blue-700 text-sm font-bold">무료 · 부담 없음 · 1영업일 내 결과</span>
             </div>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight mb-5">
-              내 매장,<br /><span className="text-blue-400">지금 어디가 문제인지</span><br />무료로 알려드립니다
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 leading-tight mb-5">
+              내 매장,<br /><span className="text-[var(--h-blue)]">지금 어디가 문제인지</span><br />무료로 알려드립니다
             </h1>
 
-            <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
+            <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
               누구나 볼 수 있는 화면에서 직접 잰 숫자로 정리해 드립니다.
               추측으로 채우지 않고, 재지 못한 칸은 그대로 알려 드립니다.
               진단 비용 0원, 계약 강요 없습니다.
@@ -227,18 +218,18 @@ export default function FreeCheckPage() {
 
             {/* What we check */}
             <div className="mb-8">
-              <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">진단 항목</p>
+              <p className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-4">진단 항목</p>
               <div className="space-y-3">
                 {CHECKS.map((c) => {
                   const Icon = c.icon;
                   return (
                     <div key={c.label} className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-xl bg-blue-600/20 border border-blue-500/20 flex items-center justify-center shrink-0">
-                        <Icon size={14} className="text-blue-400" strokeWidth={2} />
+                      <div className="w-8 h-8 rounded-xl bg-[var(--h-blue)] shadow-sm flex items-center justify-center shrink-0">
+                        <Icon size={14} className="text-white" strokeWidth={2.5} />
                       </div>
                       <div>
-                        <p className="text-sm font-bold text-white">{c.label}</p>
-                        <p className="text-sm text-gray-400">{c.desc}</p>
+                        <p className="text-sm font-bold text-gray-900">{c.label}</p>
+                        <p className="text-sm text-gray-500">{c.desc}</p>
                       </div>
                     </div>
                   );
@@ -248,12 +239,12 @@ export default function FreeCheckPage() {
 
             {/* How it works */}
             <div className="mb-8">
-              <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">진행 방법</p>
+              <p className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-4">진행 방법</p>
               <div className="space-y-2.5">
                 {STEPS.map((s) => (
                   <div key={s.n} className="flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-white font-black text-xs shrink-0">{s.n}</span>
-                    <p className="text-sm text-gray-300">{s.text}</p>
+                    <p className="text-sm text-gray-700">{s.text}</p>
                   </div>
                 ))}
               </div>
@@ -261,7 +252,7 @@ export default function FreeCheckPage() {
 
             {/* What you get */}
             <div className="mb-8">
-              <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">진단 후 받게 되는 것</p>
+              <p className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-4">진단 후 받게 되는 것</p>
               <div className="space-y-2">
                 {[
                   "휴대폰에서 바로 열리는 링크 한 장",
@@ -271,8 +262,8 @@ export default function FreeCheckPage() {
                   "한 달 뒤 직접 다시 세어 볼 숫자 3개",
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2 size={14} className="text-blue-400 shrink-0 mt-0.5" strokeWidth={2.5} />
-                    <p className="text-sm text-gray-300">{item}</p>
+                    <CheckCircle2 size={14} className="text-[var(--h-blue)] shrink-0 mt-0.5" strokeWidth={2.5} />
+                    <p className="text-sm text-gray-700">{item}</p>
                   </div>
                 ))}
               </div>
@@ -280,8 +271,8 @@ export default function FreeCheckPage() {
 
             {/* Sample report */}
             <div className="mb-8">
-              <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">리포트는 이렇게 나갑니다</p>
-              <div className="bg-white rounded-2xl p-4 md:p-6 shadow-sm max-w-xl">
+              <p className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-4">리포트는 이렇게 나갑니다</p>
+              <div className="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-gray-200 max-w-xl">
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <p className="text-sm font-bold text-gray-500 truncate">{SAMPLE.name} · 마케팅 진단 리포트</p>
                   <span className="shrink-0 text-xs font-bold text-gray-500 bg-gray-100 rounded-lg px-2 py-1">시안 · 가상</span>
@@ -313,16 +304,16 @@ export default function FreeCheckPage() {
             {/* Cases · 광고 착지 화면이라 순위 사례 스위치를 따른다 (lib/landing-gate.ts) */}
             {LANDING_RANK_PROOF && CASES.length > 0 && (
               <div>
-                <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">진단 후 진행 기록</p>
+                <p className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-4">진단 후 진행 기록</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {CASES.map((c) => (
-                    <div key={c.category} className="bg-white/5 border border-white/10 rounded-xl p-3">
+                    <div key={c.category} className="bg-white border border-gray-200 rounded-xl p-3 shadow-sm">
                       <div className="flex items-center gap-1.5 mb-1.5">
-                        <span className="text-sm font-bold text-blue-400 bg-blue-500/15 px-1.5 py-0.5 rounded">{c.category}</span>
-                        <span className="text-sm text-gray-400">{c.loc}</span>
+                        <span className="text-sm font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">{c.category}</span>
+                        <span className="text-sm text-gray-500">{c.loc}</span>
                       </div>
-                      <p className="font-black text-white text-sm">{c.result}</p>
-                      <p className="text-sm text-blue-400 font-bold mt-0.5">{c.metric} · {c.period}</p>
+                      <p className="font-black text-gray-900 text-sm">{c.result}</p>
+                      <p className="text-sm text-blue-700 font-bold mt-0.5">{c.metric} · {c.period}</p>
                     </div>
                   ))}
                 </div>
@@ -333,14 +324,14 @@ export default function FreeCheckPage() {
           {/* Right: Form */}
           <div className="lg:sticky lg:top-6">
             {blocked ? (
-              <div className="bg-white rounded-2xl p-8 text-center shadow-2xl">
+              <div className="bg-white rounded-2xl p-8 text-center shadow-sm border border-gray-200">
                 <div className="w-16 h-16 rounded-2xl bg-orange-500 flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <AlertCircle size={28} className="text-white" strokeWidth={2} />
                 </div>
-                <h2 className="text-xl font-black text-gray-900 mb-2">접수가 끝나지 않았습니다</h2>
+                <h2 className="text-xl font-black text-gray-900 mb-2">접수 완료를 확인하지 못했습니다</h2>
                 <p className="text-gray-500 text-sm mb-5 leading-relaxed">
-                  브라우저가 카카오톡 창을 막았고 서버 접수도 닿지 않았습니다.<br />
-                  <span className="font-semibold text-gray-800">아래로 한 번만 더 눌러 주세요.</span>
+                  {submitError}<br />
+                  <span className="font-semibold text-gray-800">입력한 내용은 유지됩니다.</span> 카카오톡에서는 내용을 확인하고 보내기를 눌러 주세요.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <a href={kakaoUrl || "https://pf.kakao.com/_MuUkG/chat"} target="_blank" rel="noopener noreferrer"
@@ -352,14 +343,17 @@ export default function FreeCheckPage() {
                     <Phone size={15} />010-7905-3788
                   </a>
                 </div>
+                <button type="button" onClick={() => setBlocked(false)} className="min-h-11 mt-4 text-sm text-gray-600 underline underline-offset-2">
+                  입력한 내용으로 다시 시도
+                </button>
               </div>
             ) : sent ? (
-              <div className="bg-white rounded-2xl p-8 text-center shadow-2xl">
+              <div className="bg-white rounded-2xl p-8 text-center shadow-sm border border-gray-200">
                 <div className="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <CheckCircle2 size={28} className="text-white" strokeWidth={2} />
                 </div>
                 <h2 className="text-xl font-black text-gray-900 mb-2">신청 완료!</h2>
-                <p className="text-gray-500 text-sm mb-6">카카오톡 채널에서 신청이 접수됩니다.<br />접수는 24시간 받고, 하랑 대표가 직접 확인해 연락드립니다.</p>
+                <p className="text-gray-500 text-sm mb-6">진단 신청이 저장됐습니다.<br />하랑 대표가 직접 확인해 연락드립니다.</p>
                 <KakaoSendNotice href={kakaoUrl || "https://pf.kakao.com/_MuUkG/chat"} copied={kakaoCopied} />
                 <Link
                   href="/"
@@ -369,15 +363,15 @@ export default function FreeCheckPage() {
                 </Link>
               </div>
             ) : (
-              <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                 {/* Form header */}
                 <div className="bg-[var(--w-primary)] px-6 py-5">
                   <div className="flex items-center gap-1.5 mb-2">
                     <Handshake size={12} className="text-yellow-300" strokeWidth={2.5} />
-                    <span className="text-blue-200 text-sm">10년 경력 누적 500건 프로젝트</span>
+                    <span className="text-blue-100 text-sm">10년 경력 누적 500건 프로젝트</span>
                   </div>
                   <h2 className="text-white font-black text-lg leading-tight">무료 플레이스 진단 신청</h2>
-                  <p className="text-blue-200 text-sm mt-1">비용 0원 · 계약 강요 없음 · 1영업일 내 결과</p>
+                  <p className="text-blue-100 text-sm mt-1">비용 0원 · 계약 강요 없음 · 1영업일 내 결과</p>
                 </div>
 
                 {/* 1단계 · 업체명과 지역만으로 바로 보여 준다 */}
@@ -389,10 +383,11 @@ export default function FreeCheckPage() {
                       id="check-shop"
                       type="text"
                       value={shop}
-                      onChange={(e) => setShop(e.target.value)}
+                      onChange={(e) => { setShop(e.target.value); setDiag(null); }}
                       placeholder="예: ○○필라테스 A"
                       autoComplete="organization"
                       maxLength={40}
+                      disabled={diagLoading}
                       required
                       className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition-colors"
                     />
@@ -403,9 +398,10 @@ export default function FreeCheckPage() {
                       id="check-region"
                       type="text"
                       value={region}
-                      onChange={(e) => setRegion(e.target.value)}
+                      onChange={(e) => { setRegion(e.target.value); setDiag(null); }}
                       placeholder="예: 상동"
                       maxLength={20}
+                      disabled={diagLoading}
                       required
                       className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition-colors"
                     />
@@ -452,6 +448,7 @@ export default function FreeCheckPage() {
                       onChange={(e) => setName(e.target.value)}
                       placeholder="홍길동"
                       autoComplete="name"
+                      maxLength={INQUIRY_LIMITS.name}
                       required
                       className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition-colors"
                     />
@@ -466,6 +463,7 @@ export default function FreeCheckPage() {
                       placeholder="010-0000-0000"
                       autoComplete="tel"
                       inputMode="tel"
+                      maxLength={INQUIRY_LIMITS.phone}
                       required
                       className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition-colors"
                     />
@@ -504,6 +502,7 @@ export default function FreeCheckPage() {
                     ))}
                   </div>
 
+                  {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
                   <button
                     type="submit"
                     disabled={sending}
@@ -547,6 +546,8 @@ export default function FreeCheckPage() {
         </div>
       </div>
     </main>
+    <Footer />
+    </>
   );
 }
 

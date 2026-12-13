@@ -15,7 +15,7 @@ export default function KakaoSendNotice({ href, copied }: { href: string; copied
     <div className="rounded-xl border border-yellow-200 bg-yellow-50 p-4 mb-6 text-left">
       <p className="text-sm font-black text-gray-900 mb-1.5">카카오톡 채널 창에서 보내기를 꼭 눌러 주세요</p>
       <p className="text-xs text-gray-600 leading-relaxed mb-3">
-        방금 열린 하랑마케팅 카카오톡 채널 창에서 <span className="font-semibold text-gray-800">보내기</span>를 누르시면 하랑
+        아래 버튼으로 하랑마케팅 카카오톡 채널을 열고 <span className="font-semibold text-gray-800">보내기</span>를 누르시면 하랑
         대표에게 바로 알림이 가고, 그 채팅방에서 이어서 상담해 드립니다.
         {copied && " 입력칸이 비어 있으면 길게 눌러 붙여넣기 해 주세요. 신청 내용을 복사해 두었습니다."}
       </p>
@@ -26,7 +26,7 @@ export default function KakaoSendNotice({ href, copied }: { href: string; copied
         className="inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-11 px-5 py-3 rounded-xl bg-yellow-400 text-gray-900 font-bold text-sm hover:bg-yellow-300 transition-colors"
       >
         <MessageCircle size={15} />
-        카카오톡 채널 창 다시 열기
+        카카오톡 채널 열기
       </a>
     </div>
   );

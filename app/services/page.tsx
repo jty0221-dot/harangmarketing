@@ -148,7 +148,7 @@ const PHOTO_CARD_COVERS: ServiceCover[] = [
 /** 홈페이지 제작 카드 커버 — 업종이 겹치지 않게 시안 다섯 장. 전부 가상 업체 시안이라 alt 에 그렇게 적는다. */
 const HP_CARD_COVERS: ServiceCover[] = HP_DRAFTS.filter((d, i, a) => a.findIndex((x) => x.industry === d.industry) === i)
   .slice(0, 5)
-  .map((d) => ({ src: hpThumb(d.slug), alt: `${d.industry} 업종 홈페이지 시안 (가상 업체)`, w: 560, h: 350 }));
+  .map((d) => ({ src: hpThumb(d.slug), alt: `${d.industry} 업종 홈페이지 시안 (가상 업체)`, w: 1280, h: 800 }));
 
 const SERVICES = [
   {

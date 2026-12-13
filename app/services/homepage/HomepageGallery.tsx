@@ -31,6 +31,7 @@ export default function HomepageGallery() {
     queueMicrotask(() => {
       if (g && HP_GROUPS.some((x) => x.key === g)) setGroup(g);
       if (query) setQ(query.slice(0, 30));
+      setArchiveOpen(true);
       // 광고 링크는 #gallery 를 붙일 수 없다 (플랫폼이 뒤에 추적 값을 붙인다) → 업종으로 열리면 갤러리로 내려 준다
       document.getElementById("gallery")?.scrollIntoView({ block: "start" });
     });
@@ -52,7 +53,7 @@ export default function HomepageGallery() {
   return (
     <>
       <PremiumGallery onBrowseArchive={browsePets} />
-      <details id="legacy-gallery" className="mt-10" open={archiveOpen||Boolean(q || group !== "all")} onToggle={e=>setArchiveOpen(e.currentTarget.open)}><summary className="w-heading-3 mb-6 cursor-pointer">기존 업종별 시안 {HP_DRAFTS.length}개 더 살펴보기</summary>
+      <details id="legacy-gallery" className="mt-10 scroll-mt-28" open={archiveOpen} onToggle={e=>setArchiveOpen(e.currentTarget.open)}><summary className="w-heading-3 mb-6 cursor-pointer">기존 업종별 시안 {HP_DRAFTS.length}개 더 살펴보기</summary>
       <div className="relative mb-4">
         <Search size={16} strokeWidth={2.5} className="absolute left-4 top-1/2 -translate-y-1/2" style={{ color: "var(--w-label-assistive)" }} />
         <input
@@ -107,10 +108,10 @@ export default function HomepageGallery() {
               <div className="relative aspect-[16/10] w-full overflow-hidden" style={{ background: "var(--w-cn-98)" }}>
                 {/* 공장에서 1280 화면을 560px webp 로 줄여 저장한 시안 첫 화면 */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={hpThumb(d.slug)} alt={`${d.industry} 홈페이지 시안 PC 화면`} width={560} height={350} loading="lazy"
+                <img src={hpThumb(d.slug)} alt={`${d.industry} 홈페이지 시안 PC 화면`} width={1280} height={800} loading="lazy"
                   className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={hpThumb(d.slug, true)} alt={`${d.industry} 홈페이지 시안 모바일 화면`} width={180} height={351} loading="lazy"
+                <img src={hpThumb(d.slug, true)} alt={`${d.industry} 홈페이지 시안 모바일 화면`} width={390} height={760} loading="lazy"
                   className="absolute bottom-2 right-2 w-[22%] rounded-lg border-2 shadow-sm" style={{ borderColor: "var(--w-label-strong)" }} />
               </div>
               <div className="flex flex-1 flex-col p-4 md:p-5">

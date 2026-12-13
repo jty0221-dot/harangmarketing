@@ -24,20 +24,32 @@ export default function AdminPage() {
   const [form, setForm] = useState(EMPTY);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [loadError, setLoadError] = useState("");
 
   const load = async () => {
-    setLoading(true);
-    const res = await fetch("/api/admin/posts");
-    if (res.status === 401) {
-      router.push("/admin/login");
-      return;
+    try {
+      const res = await fetch("/api/admin/posts");
+      if (res.status === 401) {
+        router.push("/admin/login");
+        return;
+      }
+      const data = await res.json();
+      if (!res.ok || !data.ok || !Array.isArray(data.posts)) {
+        setLoadError(data.error || "글 목록을 불러오지 못했습니다.");
+        return;
+      }
+      setLoadError("");
+      setPosts(data.posts);
+    } catch {
+      setLoadError("글 목록을 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.");
+    } finally {
+      setLoading(false);
     }
-    const data = await res.json();
-    if (data.ok) setPosts(data.posts);
-    setLoading(false);
   };
 
   useEffect(() => {
+    // load updates state only after its asynchronous fetch settles; initial loading is already true.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -52,20 +64,26 @@ export default function AdminPage() {
     }
     setSaving(true);
     setMessage("");
-    const res = await fetch("/api/admin/posts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    const data = await res.json();
-    if (data.ok) {
-      setMessage("저장되었습니다. GitHub에 커밋되어 1~2분 후 사이트에 반영됩니다.");
-      setForm(EMPTY);
-      load();
-    } else {
-      setMessage(`오류: ${data.error}`);
+    try {
+      const res = await fetch("/api/admin/posts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        setMessage("저장되었습니다. 배포가 완료되면 사이트에 반영됩니다.");
+        setForm(EMPTY);
+        setLoading(true);
+        await load();
+      } else {
+        setMessage(data.error || "저장하지 못했습니다. 다시 시도해 주세요.");
+      }
+    } catch {
+      setMessage("저장 결과를 확인하지 못했습니다. 작성 내용은 유지됩니다. 글 목록을 확인한 뒤 다시 시도해 주세요.");
+    } finally {
+      setSaving(false);
     }
-    setSaving(false);
   };
 
   const handleLogout = async () => {
@@ -166,6 +184,11 @@ export default function AdminPage() {
         <h2 className="text-sm font-black text-gray-900 mb-3">작성된 글 ({posts.length})</h2>
         {loading ? (
           <p className="text-sm text-gray-500">불러오는 중...</p>
+        ) : loadError ? (
+          <div role="alert" className="rounded-xl border border-red-100 bg-red-50 p-4 text-sm text-red-700">
+            <p>{loadError}</p>
+            <button type="button" onClick={() => { setLoading(true); void load(); }} className="mt-2 min-h-11 font-semibold underline">다시 불러오기</button>
+          </div>
         ) : posts.length === 0 ? (
           <p className="text-sm text-gray-500">아직 작성된 글이 없습니다.</p>
         ) : (

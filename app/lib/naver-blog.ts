@@ -15,6 +15,9 @@ const NAVER_BASE = "https://blog.naver.com";
 const RSS_URL    = "https://rss.blog.naver.com/harangmarketing.xml";
 const RSS2JSON   = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}&count=100`;
 const PER_PAGE   = 30;
+// 외부 피드가 응답하지 않아도 블로그 화면 자체는 계속 열려야 한다.
+const FETCH_TIMEOUT_MS = 5_000;
+const LIST_BUDGET_MS = 8_000;
 
 // 사장님 실제 카테고리 번호 → 탭 그룹
 const CAT_NO_MAP: Record<number, BlogGroup> = {
@@ -89,7 +92,9 @@ interface RssItem {
 async function fetchRss(): Promise<{ posts: NaverBlogPost[]; thumbMap: Map<string, string> }> {
   const thumbMap = new Map<string, string>();
   try {
-    const res = await fetch(RSS2JSON, { next: { revalidate: 3600 } });
+    const res = await fetch(RSS2JSON, {
+      next: { revalidate: 3600 }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
     if (!res.ok) return { posts: [], thumbMap };
     const data = await res.json();
     if (data.status !== "ok" || !Array.isArray(data.items)) return { posts: [], thumbMap };
@@ -139,8 +144,11 @@ async function fetchAllPostsApi(thumbMap: Map<string, string>): Promise<NaverBlo
   const posts: NaverBlogPost[] = [];
   let page = 1;
   let total = Infinity;
+  const deadline = Date.now() + LIST_BUDGET_MS;
 
   while (posts.length < Math.min(total, 2000)) {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) break;
     const url =
       `${NAVER_BASE}/PostTitleListAsync.naver` +
       `?blogId=${BLOG_ID}&viewdate=&currentPage=${page}` +
@@ -150,6 +158,7 @@ async function fetchAllPostsApi(thumbMap: Map<string, string>): Promise<NaverBlo
       const res = await fetch(url, {
         headers: BROWSER_HEADERS,
         next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(Math.min(FETCH_TIMEOUT_MS, remaining)),
       });
       if (!res.ok) break;
 
@@ -195,9 +204,10 @@ async function fetchAllPostsApi(thumbMap: Map<string, string>): Promise<NaverBlo
 
 export async function getNaverBlogPosts(): Promise<NaverBlogPost[]> {
   // 1. rss2json: 최신 100개 + 썸네일 맵 확보
-  const { posts: convertedPosts, thumbMap } = await fetchRss();
-  // Keep current posts available when the converter rejects its paid count option.
-  const directPosts = await directXmlFallback();
+  // 한 피드의 장애가 다른 피드 조회까지 막지 않도록 함께 요청한다.
+  const [{ posts: convertedPosts, thumbMap }, directPosts] = await Promise.all([
+    fetchRss(), directXmlFallback(),
+  ]);
   const convertedIds = new Set(convertedPosts.map(p => logNoFromUrl(p.link)));
   const rssPosts = [...convertedPosts, ...directPosts.filter(p => !convertedIds.has(logNoFromUrl(p.link)))];
   for (const post of directPosts) {
@@ -219,7 +229,6 @@ export async function getNaverBlogPosts(): Promise<NaverBlogPost[]> {
   const merged = [...rssPosts, ...apiPosts];
   merged.sort((a, b) => b.pubDate.localeCompare(a.pubDate));
 
-  if (merged.length === 0) return directXmlFallback();
   return merged;
 }
 
@@ -230,6 +239,7 @@ async function directXmlFallback(): Promise<NaverBlogPost[]> {
     const res = await fetch(RSS_URL, {
       headers: { "User-Agent": BROWSER_HEADERS["User-Agent"], Referer: NAVER_BASE },
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
     if (!res.ok) return [];
     const xml = await res.text();

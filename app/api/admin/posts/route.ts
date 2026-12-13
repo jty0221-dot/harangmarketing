@@ -46,9 +46,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "인증이 필요합니다" }, { status: 401 });
   }
 
-  const input = (await req.json()) as PostInput;
-  const bodyText = input.body?.replace(/<[^>]*>/g, "").trim();
-  if (!input.title?.trim() || !bodyText) {
+  const raw = await req.json().catch(() => null);
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)
+      || typeof raw.title !== "string" || typeof raw.body !== "string"
+      || typeof raw.published !== "boolean"
+      || (raw.slug !== undefined && typeof raw.slug !== "string")
+      || (raw.excerpt !== undefined && typeof raw.excerpt !== "string")) {
+    return NextResponse.json({ ok: false, error: "요청 형식이 올바르지 않습니다" }, { status: 400 });
+  }
+  const input: PostInput = { ...raw, excerpt: raw.excerpt ?? "" };
+  const bodyText = input.body.replace(/<[^>]*>/g, "").trim();
+  if (!input.title.trim() || !bodyText) {
     return NextResponse.json({ ok: false, error: "제목과 본문은 필수입니다" }, { status: 400 });
   }
 

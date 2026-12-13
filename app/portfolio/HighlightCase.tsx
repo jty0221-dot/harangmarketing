@@ -87,7 +87,7 @@ export default function HighlightCase() {
           className="mt-4 overflow-hidden rounded-xl"
           style={{ border: "1px solid var(--w-line)", maxWidth: band.w }}
         >
-          <Image
+          <Image unoptimized
             src={`/highlight-ref/band/${band.file}`}
             alt={`${work.title} 프로필에 걸린 하이라이트 ${GROUPS.length}칸`}
             width={band.w}
@@ -128,7 +128,7 @@ export default function HighlightCase() {
                     style={{ background: "var(--w-bg-alt)" }}
                     aria-label={`${g.name} 스토리 ${k + 1}번째 장 크게 보기`}
                   >
-                    <Image
+                    <Image unoptimized
                       src={`/highlight-ref/${sh.file}`}
                       alt={`${work.title} 하이라이트 ${g.name} 칸 스토리 ${k + 1}`}
                       fill

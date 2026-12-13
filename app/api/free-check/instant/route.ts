@@ -15,6 +15,9 @@ import crypto from "node:crypto";
 const recent = new Map<string, number[]>();
 function tooMany(ip: string): boolean {
   const now = Date.now();
+  for (const [key, times] of recent) {
+    if (times[times.length - 1] < now - 60_000) recent.delete(key);
+  }
   const list = (recent.get(ip) ?? []).filter((t) => now - t < 60_000);
   list.push(now);
   recent.set(ip, list);
@@ -116,19 +119,26 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "요청이 너무 잦습니다. 1분 뒤 다시 시도해 주세요." }, { status: 429 });
   }
 
-  let body: { name?: unknown; region?: unknown; website?: unknown };
+  let body: unknown;
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ ok: false, error: "입력을 읽지 못했습니다." }, { status: 400 });
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ ok: false, error: "업체명과 지역을 입력해 주세요." }, { status: 400 });
+  }
+  const fields = body as Record<string, unknown>;
   // 봇 트랩 — 사람 눈에 안 보이는 칸이 채워져 있으면 빈 결과만 돌려준다
-  if (typeof body.website === "string" && body.website.trim() !== "") {
+  if (typeof fields.website === "string" && fields.website.trim() !== "") {
     return NextResponse.json({ ok: true, measuredAt: todayKst(), place: { status: "unavailable" }, keywords: { status: "unavailable" }, blog: { status: "unavailable" } });
   }
 
-  const name = strip(body.name).slice(0, 40);
-  const region = strip(body.region).slice(0, 20);
+  if (typeof fields.name !== "string" || typeof fields.region !== "string" || fields.name.length > 40 || fields.region.length > 20) {
+    return NextResponse.json({ ok: false, error: "업체명과 지역의 형식과 길이를 확인해 주세요." }, { status: 400 });
+  }
+  const name = strip(fields.name);
+  const region = strip(fields.region);
   if (name.length < 2 || region.length < 1) {
     return NextResponse.json({ ok: false, error: "업체명과 지역을 입력해 주세요." }, { status: 400 });
   }

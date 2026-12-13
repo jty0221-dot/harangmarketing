@@ -15,7 +15,7 @@ export default function PhotoServicePreview() {
         <Link href="/services/photo/price" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-5 py-3 w-label1 font-semibold text-white hover:bg-[var(--w-primary-strong)]">촬영 구성과 가격<ArrowRight size={16} /></Link>
       </div>
       <div className="grid gap-5 md:grid-cols-2">{links.map(link => <Link key={link.href} href={link.href} className="group overflow-hidden rounded-2xl border border-[var(--w-line)] bg-[var(--w-bg)] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--w-primary)]">
-        <div className="relative aspect-[16/9] overflow-hidden"><Image src={link.src} alt={link.alt} fill sizes="(max-width: 767px) 100vw, 560px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" /></div>
+        <div className="relative aspect-[16/9] overflow-hidden"><Image unoptimized src={link.src} alt={link.alt} fill sizes="(max-width: 767px) 100vw, 560px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" /></div>
         <div className="flex items-center justify-between gap-4 p-5 md:p-6"><div><h3 className="w-headline1 text-[var(--w-label-strong)]">{link.title}</h3><p className="mt-1 w-body2 text-[var(--w-label-alt)]">{link.text}</p></div><ArrowRight size={20} className="shrink-0 text-[var(--w-primary)]" /></div>
       </Link>)}</div>
     </div>

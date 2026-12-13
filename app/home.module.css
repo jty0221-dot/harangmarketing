@@ -1,0 +1,89 @@
+
+.home {background:var(--w-bg);color:var(--w-label-strong);word-break:keep-all}
+.hero,.story,.wrap {width:min(1200px,90%);margin:auto}
+.hero {display:grid;grid-template-columns:45fr 55fr;align-items:center;gap:3%;padding:clamp(160px,13vw,200px) 0 48px}
+.intro {padding-bottom:48px}
+.label {display:flex;align-items:center;gap:10px;color:var(--w-primary-heavy);font-size:15px;font-weight:700;letter-spacing:-.03em}
+.label::before {content:'';width:26px;height:2px;background:currentColor}
+.hero h1 {font-size:clamp(34px,4vw,54px);font-weight:700;letter-spacing:-.068em;line-height:1.24;margin:22px 0}
+.hero h1 span {color:var(--w-primary)}
+.lead,.story p:not(.label),.consult p {font-size:clamp(16px,1.4vw,19px);line-height:1.75;color:var(--w-label-alt);letter-spacing:-.025em}
+.actions,.links,.heading,.tabs,.gallery figcaption {display:flex;align-items:center}
+.actions {gap:26px;margin-top:36px}
+.actions a,.heading a,.gallery a,.story a,.industries a,.links a {display:inline-flex;align-items:center;gap:7px;font-weight:600;min-height:44px;letter-spacing:-.025em}
+.actions .primary {color:white;background:var(--w-primary);padding:0 22px;min-height:54px;border-radius:9px;gap:18px}
+.actions .primary:hover {background:var(--w-primary-heavy)}
+.gallery {min-width:0}
+.frame {position:relative;aspect-ratio:1.42;overflow:hidden;border-radius:14px;background:var(--w-bg-alt)}
+.frame img {object-fit:cover}
+.frame video {width:100%;height:100%;background:black}
+.gallery figcaption {padding-top:9px;font-size:14px}
+.gallery small {margin-left:auto;margin-right:16px;font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.05em;color:var(--w-label-alt)}
+.gallery button {display:grid;place-items:center;width:44px;height:44px;cursor:pointer;border:1px solid var(--w-line);border-radius:50%;margin-left:6px}
+.gallery button:hover {background:var(--w-blue-95)}
+.catalog,.consult {background:var(--w-bg-alt);padding:76px 0}
+.heading {justify-content:space-between;flex-wrap:wrap;gap:10px}
+.heading h2,.story h2,.consult h2 {font-size:clamp(26px,2.75vw,38px);letter-spacing:-.055em;font-weight:700;line-height:1.36}
+.heading a,.story a,.links a:hover,.gallery a:hover,.actions a:not(.primary):hover {color:var(--w-primary-heavy)}
+.tabs {gap:clamp(16px,2.5vw,38px);margin-top:28px;border-bottom:1px solid var(--w-line);flex-wrap:wrap;row-gap:0}
+.tabs button {font-size:16px;letter-spacing:-.03em;font-weight:600;cursor:pointer;padding:14px 0;color:var(--w-label-alt);border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true],.tabs button:hover {color:var(--w-primary-heavy);border-color:currentColor}
+.tabs span {margin-left:auto;font-size:14px;color:var(--w-label-alt)}
+.list,.industries {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%}
+.list a,.industries a {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:23px 0;border-bottom:1px solid var(--w-line);word-break:keep-all}
+.list h3 {font-weight:700;font-size:19px;letter-spacing:-.035em}
+.list p {margin-top:5px;color:var(--w-label-alt);font-size:15px;line-height:1.55}
+.list svg,.industries svg {flex:none;transition:transform .2s}
+.list a:hover,.industries a:hover,.list a:focus-visible {color:var(--w-primary-heavy)}
+.list a:hover svg,.industries a:hover svg {transform:translate(2px,-2px)}
+.links {margin-top:24px;gap:0 28px;flex-wrap:wrap}
+.links a {text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--w-line)}
+.story {display:grid;grid-template-columns:45fr 55fr;gap:5%;padding:96px 0}
+.story h2,.story p+p,.story a {margin-top:20px}
+.industries {margin:24px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.consult p {margin-top:12px}
+@media(max-width:850px){
+  .hero,.story {display:block;padding:146px 0 30px;max-width:620px}
+  .intro {padding-bottom:28px}
+  .hero h1 {font-size:clamp(29px,8.3vw,46px);margin:14px 0}
+  .label,.gallery figcaption {font-size:13px}
+  .actions {margin-top:22px;gap:20px;font-size:15px}
+  .actions .primary {padding:0 16px;min-height:48px;gap:9px}
+  .gallery small {margin-right:2px;font-size:12px}
+  .frame {aspect-ratio:1.52}
+  .catalog,.story,.consult {padding:48px 0}
+  .story h2 {margin:12px 0 24px}
+  .list {grid-template-columns:1fr}
+  .industries {grid-template-columns:1fr;font-size:16px}
+  .industries a {gap:4px;padding:16px 0}
+  .tabs {margin-top:12px;column-gap:14px}
+  .tabs button {font-size:14px}
+  .tabs span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .links {font-size:14px;gap:0 18px}
+  .list a {padding:18px 0}
+}
+@media(max-width:480px){
+  .lead {font-size:clamp(13px,3.9vw,16px)}
+  .tabs {column-gap:0;justify-content:space-between}
+  .tabs button {font-size:clamp(12px,3.5vw,15px)}
+  .heading {gap:0}
+  .heading a {font-size:14px}
+}
+
+.industries small {display:block;margin-top:6px;font-size:15px;line-height:1.55;font-weight:400;color:var(--w-label-alt)}
+.story .byline:not(.label) {font-size:15px;font-weight:600;margin-top:20px}
+
+.gallery .film {display:flex;width:auto;padding:0 10px;gap:5px;border:none;border-radius:8px;font-size:14px;color:var(--w-primary-heavy);font-weight:600}
+@media(max-width:550px){
+  .gallery .film {padding:0 4px;font-size:13px;gap:3px}
+  .gallery figcaption span {flex:1}
+  .gallery figcaption small {display:none}
+}
+@media(max-width:365px){
+  .gallery figcaption {font-size:12px}
+  .gallery a {gap:2px}
+  .gallery button {margin-left:1px}
+}
+
+.frame .fullPhoto {position:absolute;inset:0;display:block;cursor:zoom-in}
+.frame .fullPhoto:focus-visible {outline:3px solid var(--w-primary);outline-offset:-4px}

@@ -30,7 +30,7 @@ export default function ClinicDrafts({ title, prefixes, limit = 9 }: { title: st
             >
               <div className="aspect-[16/10] w-full overflow-hidden bg-gray-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={hpThumb(d.slug)} alt={`${d.industry} 홈페이지 시안 PC 화면`} width={560} height={350} loading="lazy" className="h-full w-full object-cover object-top" />
+                <img src={hpThumb(d.slug)} alt={`${d.industry} 홈페이지 시안 PC 화면`} width={1280} height={800} loading="lazy" className="h-full w-full object-cover object-top" />
               </div>
               <div className="p-4 min-w-0">
                 <p className="text-sm font-bold text-gray-900 truncate">{d.name}</p>

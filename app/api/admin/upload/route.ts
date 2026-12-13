@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { verifySessionToken, ADMIN_COOKIE_NAME } from "../../../lib/admin-auth";
+import { CONTENT_REPOSITORY, CONTENT_BRANCH } from "../../../lib/github-content";
 
-const REPO = "jty0221-del/harangmarketing";
-const BRANCH = "main";
 const MAX_SIZE = 5 * 1024 * 1024; // 5MB
 
 async function isAuthed() {
@@ -40,7 +39,7 @@ export async function POST(req: NextRequest) {
   const buf = Buffer.from(await file.arrayBuffer());
   const content = buf.toString("base64");
 
-  const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${repoPath}`, {
+  const res = await fetch(`https://api.github.com/repos/${CONTENT_REPOSITORY}/contents/${repoPath}`, {
     method: "PUT",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -50,7 +49,7 @@ export async function POST(req: NextRequest) {
     body: JSON.stringify({
       message: `블로그 이미지 업로드: ${filename}`,
       content,
-      branch: BRANCH,
+      branch: CONTENT_BRANCH,
     }),
   });
 

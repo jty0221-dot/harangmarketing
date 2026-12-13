@@ -40,7 +40,7 @@ export default async function PhotoPortfolioPage({ params }: { params: Promise<{
     <section aria-label="업체별 촬영 포트폴리오" className="mx-auto max-w-6xl px-4 pb-16 md:px-6 lg:px-8">
       <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((group) => <Link key={group.id} href={path + '/' + group.id} className="group min-w-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--w-primary)]">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--w-bg-alt)]"><Image src={group.cover} alt={group.name + ' 촬영 대표 사진'} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" /></div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--w-bg-alt)]"><Image unoptimized src={group.cover} alt={group.name + ' 촬영 대표 사진'} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" /></div>
           <div className="mt-4 flex items-start justify-between gap-3"><div><h2 className="w-headline1 font-semibold text-[var(--w-label-strong)]">{group.name}</h2>{group.description && <p className="mt-1 w-label1 text-[var(--w-label-alt)]">{group.description}</p>}</div><ArrowRight size={18} className="mt-1 shrink-0 text-[var(--w-primary)]" /></div><p className="mt-2 w-caption1 text-[var(--w-label-alt)]">사진 {group.images.length}장 보기</p>
         </Link>)}
       </div>

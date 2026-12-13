@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef, type ReactNode } from "react";
 import { PUBLIC_SERVICES } from "../lib/service-catalog";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, ChevronDown, MessageCircle, ArrowRight, Clock } from "lucide-react";
@@ -42,8 +43,8 @@ const ANN_MESSAGES: AnnItem[] = [
     badge: "무료 제공",
     badgeColor: "text-blue-700",
     dot: "bg-blue-600",
-    text: <>상담 신청하시면 <span className="text-gray-900 font-black">경쟁사 분석 리포트</span>를 드립니다 · <span className="text-blue-700 font-bold">계약 전 확인 가능</span></>,
-    mobileText: <><span className="text-gray-900 font-black">경쟁사 분석 리포트</span> 무료 제공</>,
+    text: <>상담 신청하시면 <span className="text-gray-900 font-bold">경쟁사 분석 리포트</span>를 드립니다 · <span className="text-blue-700 font-bold">계약 전 확인 가능</span></>,
+    mobileText: <><span className="text-gray-900 font-bold">경쟁사 분석 리포트</span> 무료 제공</>,
     ctaLabel: "무료 신청",
     ctaHref: "/contact",
   },
@@ -51,8 +52,8 @@ const ANN_MESSAGES: AnnItem[] = [
     badge: "경력",
     badgeColor: "text-green-700",
     dot: "bg-green-600",
-    text: <>10년 경력 누적 <span className="text-gray-900 font-black">{SITE.stats.projects}</span> 프로젝트</>,
-    mobileText: <>10년 경력 누적 <span className="text-gray-900 font-black">{SITE.stats.projects}</span></>,
+    text: <>10년 경력 누적 <span className="text-gray-900 font-bold">{SITE.stats.projects}</span> 프로젝트</>,
+    mobileText: <>10년 경력 누적 <span className="text-gray-900 font-bold">{SITE.stats.projects}</span></>,
     ctaLabel: "진단 신청",
     ctaHref: "/contact",
   },
@@ -60,8 +61,8 @@ const ANN_MESSAGES: AnnItem[] = [
     badge: "신뢰",
     badgeColor: "text-blue-700",
     dot: "bg-blue-600",
-    text: <>작업한 <span className="text-gray-900 font-black">게시 URL 전량 공개</span> · 대표가 직접 관리 · <span className="text-blue-700 font-bold">상담 0원</span></>,
-    mobileText: <><span className="text-gray-900 font-black">게시 URL 전량 공개</span> · 대표가 직접 관리</>,
+    text: <>작업한 <span className="text-gray-900 font-bold">게시 URL 전량 공개</span> · 대표가 직접 관리 · <span className="text-blue-700 font-bold">상담 0원</span></>,
+    mobileText: <><span className="text-gray-900 font-bold">게시 URL 전량 공개</span> · 대표가 직접 관리</>,
     ctaLabel: "자세히 보기",
     ctaHref: "/about",
   },
@@ -75,7 +76,7 @@ type NavItem = {
 };
 
 const ALL_NAV_ITEMS: NavItem[] = [
-  { label: "회사소개", href: "/about" },
+  { label: "회사 소개", href: "/about" },
   {
     label: "서비스",
     href: "/services",
@@ -90,11 +91,11 @@ const ALL_NAV_ITEMS: NavItem[] = [
   // SNS스토어는 매출 직결 상품이라 예외로 최상위에 둔다 — 공백 없는 짧은 라벨이라
   // 자기 자신은 안 접히고, 대신 전화번호를 xl → 2xl 노출로 미뤄 폭을 확보했다.
   { label: "SNS스토어", href: "/sns", accent: true },
-  { label: "마케팅 인사이트", href: "/blog" },
-  { label: "진행사례", href: "/cases" },
+  { label: "마케팅 글", href: "/blog" },
+  { label: "진행 사례", href: "/cases" },
   { label: "가격", href: "/services#pricing" },
   { label: "FAQ", href: "/faq" },
-  { label: "상담신청", href: "/contact" },
+  { label: "상담 신청", href: "/contact" },
 ];
 
 // SNS 부스트 스토어를 감춘 동안에는 최상위 항목과 서비스 드롭다운 줄을 함께 뺀다.
@@ -141,7 +142,12 @@ export default function Header() {
     const pinned = notices.filter((n) => n.pinned);
     const items = pinned.length > 0 ? pinned.map(noticeItem) : [...notices.map(noticeItem), ...ANN_MESSAGES];
     const key = notices.length > 0 ? `harang_ann_${notices.map((n) => n.id).join("_")}` : ANN_KEY;
-    const saved = localStorage.getItem(key);
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(key);
+    } catch {
+      // 저장소를 차단한 브라우저에서도 메뉴와 공지는 정상적으로 표시한다.
+    }
     const frame = requestAnimationFrame(() => {
       setAnnItems(items);
       setAnnKey(key);
@@ -159,7 +165,11 @@ export default function Header() {
 
   const closeAnn = useCallback(() => {
     setAnnClosed(true);
-    localStorage.setItem(annKey, "closed");
+    try {
+      localStorage.setItem(annKey, "closed");
+    } catch {
+      // 닫기 기록을 저장하지 못해도 현재 화면의 공지는 닫는다.
+    }
   }, [annKey]);
 
   useEffect(() => {
@@ -195,10 +205,10 @@ export default function Header() {
       {/* Announcement Bar */}
       {!annClosed && !isSian && (
         <div className="relative border-b border-blue-100" style={{ background: "var(--w-blue-95)" }}>
-          <div className="max-w-6xl mx-auto pl-4 pr-11 md:pr-12 py-2 md:py-2.5 flex items-center justify-center gap-2 md:gap-4">
+          <div className="max-w-6xl mx-auto pl-4 pr-11 md:pr-12 py-1 flex items-center justify-center gap-2 md:gap-4">
             <div className="hidden sm:flex items-center gap-1.5 shrink-0">
               <span className={`w-1.5 h-1.5 rounded-full ${msg.dot}`} />
-              <span className={`${msg.badgeColor} font-black text-[11px] uppercase tracking-wider`}>{msg.badge}</span>
+              <span className={`${msg.badgeColor} font-bold text-[11px] uppercase tracking-wider`}>{msg.badge}</span>
             </div>
             <div className="hidden sm:block w-px h-3 bg-blue-200" />
             <div className="flex items-center gap-2 text-xs min-w-0">
@@ -214,7 +224,7 @@ export default function Header() {
               target={/^https?:\/\//.test(msg.ctaHref) ? "_blank" : undefined}
               rel={/^https?:\/\//.test(msg.ctaHref) ? "noopener noreferrer" : undefined}
               /* 공지 바가 거의 검정이라 짙은 남색 버튼은 묻힌다 — 시그니처 블루로 띄운다 */
-              className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-lg text-white font-black text-[11px] transition-colors"
+              className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-white font-bold text-xs transition-colors"
               style={{ background: "var(--w-blue-50)" }}
             >
               <Clock size={10} strokeWidth={2.5} />
@@ -240,18 +250,18 @@ export default function Header() {
       {/* Nav Bar */}
       <div className={`transition-all duration-300 ${
         solid
-          ? "bg-white/96 backdrop-blur-md shadow-sm border-b border-gray-100"
+          ? "bg-white/95 backdrop-blur-md border-b border-gray-200"
           : "bg-transparent"
       }`}>
         {/* 시안 틀 페이지는 본문(1248px)과 왼쪽 끝을 맞춘다 · sian.module.css 의 .wrap 과 같은 값 */}
-        <div className={isSian ? "mx-auto w-full max-w-[1248px] px-5 md:px-6" : "max-w-6xl mx-auto px-4 md:px-6 lg:px-8"}>
+        <div className={isSian ? "mx-auto w-full max-w-[1248px] px-5 md:px-6" : "w-[90%] max-w-[1200px] mx-auto"}>
           <div className="flex items-center justify-between h-16 md:h-[68px]">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 shrink-0 group min-h-11">
-              <img src={solid ? "/harang-icon.svg" : "/harang-icon-on-dark.svg"} alt="하랑마케팅 로고" width={32} height={32} className="w-8 h-8" />
+              <Image unoptimized src={solid ? "/harang-icon.svg" : "/harang-icon-on-dark.svg"} alt="" width={32} height={32} className="w-8 h-8" />
               <div>
                 <span
-                  className={`font-black text-[17px] tracking-tight transition-colors ${
+                  className={`font-bold text-[19px] tracking-tight transition-colors ${
                     solid ? "text-gray-900" : "text-white"
                   }`}
                 >
@@ -266,11 +276,6 @@ export default function Header() {
                     마케팅
                   </span>
                 </span>
-                {(solid) && (
-                  <div className="text-[11px] font-bold leading-none mt-0.5 tracking-tight" style={{ color: "var(--h-navy)" }}>
-                    10년 경력 · 대표가 직접 관리
-                  </div>
-                )}
               </div>
             </Link>
 
@@ -361,14 +366,14 @@ export default function Header() {
                 href="https://pf.kakao.com/_MuUkG/chat"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`ml-2 flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-bold transition-colors ${solid ? "bg-yellow-400 text-gray-900 hover:bg-yellow-300" : "bg-yellow-400/90 text-gray-900 hover:bg-yellow-300"}`}
+                className={`ml-2 flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-bold transition-colors ${solid ? "bg-yellow-400 text-gray-900 hover:bg-yellow-300" : "bg-yellow-400/90 text-gray-900 hover:bg-yellow-300"}`}
               >
                 <MessageCircle size={13} strokeWidth={2.5} />
                 <span className="hidden lg:inline">카카오 상담</span>
               </a>
               <Link
-                href="/contact"
-                className="ml-1 flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-xl text-white text-sm font-bold transition-opacity hover:opacity-90 shadow-sm"
+                href="/free-check"
+                className="ml-1 flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-lg text-white text-sm font-bold transition-opacity hover:opacity-90"
                 style={{ background: "var(--h-blue)" }}
               >
                 무료 진단
@@ -397,7 +402,7 @@ export default function Header() {
         {open && (
           <div id="mobile-navigation" className="lg:hidden max-h-[calc(100dvh-128px)] overflow-y-auto overscroll-contain bg-[var(--w-bg)] border-t border-[var(--w-line)] shadow-lg" onClick={event => { if ((event.target as HTMLElement).closest("a")) setOpen(false); }}>
             <div className="px-4 pt-4 pb-3 border-b border-gray-100">
-              <div className="text-xs font-black text-gray-900">하랑마케팅</div>
+              <div className="text-xs font-bold text-gray-900">하랑마케팅</div>
               <div className="text-[11px] text-gray-600">10년 경력 · 소상공인 전문 · 대표가 직접 관리</div>
             </div>
             <div className="px-4 py-3 space-y-0.5">
@@ -429,8 +434,8 @@ export default function Header() {
             </div>
             <div className="px-4 pb-4 pt-2 border-t border-gray-100 space-y-2">
               <Link
-                href="/contact"
-                className="flex items-center justify-center gap-1.5 w-full py-3.5 rounded-xl text-white font-black text-sm transition-opacity hover:opacity-90"
+                href="/free-check"
+                className="flex items-center justify-center gap-1.5 w-full py-3.5 rounded-xl text-white font-bold text-sm transition-opacity hover:opacity-90"
                 style={{ background: "var(--h-blue)" }}
               >
                 무료 진단 신청 (0원)

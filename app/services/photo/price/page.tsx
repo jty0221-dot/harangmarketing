@@ -22,7 +22,7 @@ function PlanCard({ plan, type }: { plan: PhotoPlan; type: 'food' | 'stay' }) {
   ];
   return <article id={type + '-' + plan.code.toLowerCase()} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--w-line)] bg-[var(--w-bg)] shadow-sm">
     <div className={type === 'food' ? 'flex aspect-[4/5] items-center justify-center bg-[var(--w-bg-alt)]' : 'aspect-[3/2] bg-[var(--w-bg-alt)]'}>
-      <Image src={plan.image} alt={plan.alt} width={plan.width} height={plan.height} sizes="(max-width: 1023px) 100vw, 360px" className="h-full w-full object-contain" />
+      <Image unoptimized src={plan.image} alt={plan.alt} width={plan.width} height={plan.height} sizes="(max-width: 1023px) 100vw, 360px" className="h-full w-full object-contain" />
     </div>
     <div className="flex flex-1 flex-col p-5 md:p-6">
       <p className="w-caption1 font-semibold tracking-widest text-[var(--w-primary)]">{plan.code}</p>

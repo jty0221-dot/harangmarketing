@@ -93,8 +93,8 @@ function Gallery({
     <ul className={`grid ${cols} gap-3`} aria-label={label}>
       {shots.map((s) => (
         <li key={s.src} className={`overflow-hidden rounded-2xl border border-gray-200 ${card} shadow-sm`}>
-          <span className={`block relative ${ratio}`}>
-            <Image
+          <a className={`block relative cursor-zoom-in ${ratio}`} href={s.src} target="_blank" rel="noopener noreferrer" aria-label={s.alt + " 원본 보기 (새 창)"}>
+            <Image unoptimized
               src={s.src}
               alt={s.alt}
               width={s.w}
@@ -102,7 +102,7 @@ function Gallery({
               sizes={sizes}
               className="h-full w-full object-cover"
             />
-          </span>
+          </a>
         </li>
       ))}
     </ul>

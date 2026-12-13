@@ -29,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet"/>
 <link href="templatemo-628-lumen-style.css" rel="stylesheet"/>
 <style id="hl-geo-css">
+.hero{overflow-x:clip}
 .hl-geo{padding:72px 0;font-family:inherit} .hl-wrap{width:min(1080px,100% - 40px);margin:0 auto}
 .hl-geo h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px;color:#1a1a1a}
 .hl-ans{border-left:4px solid #0066FF;background:#f7f7f8;padding:24px 28px;border-radius:0 14px 14px 0;margin-bottom:40px}
@@ -61,7 +62,7 @@ mark.slot{background:#FFF3B0;color:#5A4500;border-radius:4px;padding:0 4px}
 
 
 
-<li class="nav-item"><a class="nav-link" data-route="home" href="#hl-geo">서비스</a></li><li class="nav-item"><a class="nav-link" data-route="home" href="#hl-geo">소개</a></li><li class="nav-item"><a class="nav-link" data-route="home" href="#hl-faq">자주 묻는 질문</a></li><li class="nav-item"><a class="nav-link" data-route="home" href="#hl-contact">문의</a></li></ul>
+<li class="nav-item"><a class="nav-link" data-route="home" data-anchor="hl-geo" href="#hl-geo">서비스</a></li><li class="nav-item"><a class="nav-link" data-route="home" data-anchor="hl-geo" href="#hl-geo">소개</a></li><li class="nav-item"><a class="nav-link" data-route="home" data-anchor="hl-faq" href="#hl-faq">자주 묻는 질문</a></li><li class="nav-item"><a class="nav-link" data-route="home" data-anchor="hl-contact" href="#hl-contact">문의</a></li></ul>
 <a class="nav-cta" data-route="inquire" href="#inquire">무료 실측 상담</a>
 </nav>
 <button aria-expanded="false" aria-label="○○인테리어 B" class="menu-toggle" id="menuToggle">
@@ -110,8 +111,8 @@ mark.slot{background:#FFF3B0;color:#5A4500;border-radius:4px;padding:0 4px}
 <h1 class="editorial-title hero-title" style="margin-top:22px;">부천 인테리어, 한 번에 제대로 끝냅니다</h1>
 <p class="lede hero-copy">부천 아파트 · 상가 인테리어. 실측부터 마감까지 한 팀이 끝까지 봅니다.</p>
 <div class="hero-actions">
-<a class="btn btn-solid" data-route="catalogue" href="tel:01000000000">무료 실측 상담</a>
-<a class="btn" data-route="atelier" href="#hl-geo">서비스 보기</a>
+<a class="btn btn-solid" href="tel:01000000000">무료 실측 상담</a>
+<a class="btn" data-route="home" data-anchor="hl-geo" href="#hl-geo">서비스 보기</a>
 </div>
 </div>
 <div class="hero-visual reveal">
