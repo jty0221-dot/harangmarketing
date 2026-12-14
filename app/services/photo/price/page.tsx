@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -43,6 +44,7 @@ function PlanCard({ plan, type }: { plan: PhotoPlan; type: 'food' | 'stay' }) {
 
 export default function PhotoPricePage() {
   return <><Header /><main className="bg-[var(--w-bg)] pt-[104px] text-[var(--w-label)] md:pt-[108px]">
+        <Film14 path="/services/photo/price" />
     <JsonLd data={photoOffersLd()} />
     <JsonLd data={faqLd(PHOTO_FAQ, 'https://www.harangmarketing.com/services/photo/price')} />
     <JsonLd data={webPageLd({ path: '/services/photo/price', name: '매장 사진촬영 가격표', description: metadata.description as string, dateModified: PAGE_UPDATED['/services/photo/price'] })} />

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import {
-  PLACE_RANK_AS_OF,
   PLACE_RANK_MEASURE_TIME,
   byVolume,
   type PlaceRankCase,
@@ -70,8 +69,7 @@ export default function PlaceRankTable({
           </p>
           <h2 className="text-xl md:text-2xl font-black text-gray-900">{title}</h2>
           <p className={`mt-2 text-sm text-gray-500 leading-relaxed max-w-2xl ${center ? "mx-auto" : ""}`}>
-            마지막 계측에서 1~5위 안에 있는 키워드입니다(가장 최근 계측 {PLACE_RANK_AS_OF}). 시작 순위와 최근 순위,
-            계측 기간만 적었습니다.
+            같은 키워드를 정해진 시각에 측정하고 순위 변화를 확인합니다. 1~5위를 기록한 사례별로 처음 순위와 확인한 순위, 걸린 기간을 비교해 보세요.
           </p>
         </div>
 
@@ -81,7 +79,7 @@ export default function PlaceRankTable({
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <caption className="sr-only">
-                {PLACE_RANK_AS_OF} 계측 기준 플레이스 키워드별 시작 순위, 최근 순위, 계측 기간
+                플레이스 키워드별 시작 순위, 확인 순위, 계측 기간
               </caption>
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-200 text-left">
@@ -95,7 +93,7 @@ export default function PlaceRankTable({
                     시작<span className="hidden md:inline"> 순위</span>
                   </th>
                   <th scope="col" className="px-2 md:px-4 py-3 font-bold text-gray-700 whitespace-nowrap">
-                    최근<span className="hidden md:inline"> 순위</span>
+                    확인<span className="hidden md:inline"> 순위</span>
                   </th>
                   <th scope="col" className="pl-2 pr-4 md:px-4 py-3 font-bold text-gray-700 whitespace-nowrap">
                     <span className="hidden md:inline">계측 </span>기간

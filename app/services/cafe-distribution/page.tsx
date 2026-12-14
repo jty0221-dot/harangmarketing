@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import Link from "next/link";
 import { Plain, SearchSketch } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
@@ -279,6 +280,7 @@ export default function CafeDistributionPage() {
       <Header />
 
       <main className="cafe-dist pt-[104px] md:pt-[108px]" style={{ background: "#fff" }}>
+        <Film14 path="/services/cafe-distribution" />
 
         {/* ══ 1. 히어로 ══ */}
         <section

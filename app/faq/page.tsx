@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -265,6 +266,7 @@ export default function FAQPage() {
       <JsonLd data={FAQ_LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/faq" />
         {/* Hero */}
         <section className="bg-[var(--w-blue-99)] py-14 md:py-20 relative overflow-hidden">
           <div className="absolute top-0 right-1/3 w-72 h-72 bg-blue-50 rounded-full blur-3xl pointer-events-none" />

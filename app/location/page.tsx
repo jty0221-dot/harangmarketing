@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "../components/Header";
@@ -93,6 +94,7 @@ export default function LocationHubPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCATION_LD) }} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/location" />
         <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-[0.03]"

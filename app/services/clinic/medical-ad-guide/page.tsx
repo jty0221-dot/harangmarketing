@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "../../../components/Header";
@@ -428,6 +429,7 @@ export default function MedicalAdGuidePage() {
       <JsonLd data={faqLd(GUIDE_FAQ, `${SITE.base}${PATH}`)} />
       <Header />
       <main className="pt-[104px] md:pt-[108px] overflow-x-hidden">
+        <Film14 path="/services/clinic/medical-ad-guide" />
         {/* Hero */}
         <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">

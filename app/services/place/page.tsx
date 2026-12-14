@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import Link from "next/link";
 import { Plain, SearchSketch } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
@@ -21,7 +22,7 @@ import {
   gap, fmt, MEASURE_NOTE,
 } from "../../lib/rank-records";
 import {
-  byVolume, PLACE_RANK_AS_OF, PLACE_RANK_PAGE1_NOTE,
+  byVolume,
 } from "../../lib/place-rank-cases";
 import { TRACK_TOTALS } from "../../lib/track-record";
 
@@ -223,6 +224,7 @@ export default function PlaceServicePage() {
       <Header />
 
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/services/place" />
         {/* 히어로 */}
         <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
@@ -316,7 +318,7 @@ export default function PlaceServicePage() {
             </div>
 
             <p className="mt-6 rounded-lg bg-gray-50 border border-gray-200 px-4 py-3 text-xs md:text-[13px] leading-relaxed text-gray-600">
-              {PLACE_RANK_PAGE1_NOTE}
+              네이버 플레이스에서 1~5위를 기록한 사례를 키워드별로 정리했습니다. 처음 순위와 확인한 순위, 측정 기간을 함께 살펴보세요.
             </p>
           </div>
         </section>
@@ -434,7 +436,7 @@ export default function PlaceServicePage() {
               </h2>
             </div>
             <p className="text-sm md:text-[15px] leading-relaxed text-gray-600 mb-8">
-              {SNAPSHOT_DATE} 스냅샷 기준입니다. 업체명과 지역은 밝히지 않고
+              애드랭크로 측정한 과거 순위입니다. 업체명과 지역은 밝히지 않고
               업종과 키워드 유형까지만 적습니다. 퍼센트로 말하지 않고 순위와 일수로만 말합니다.
             </p>
 
@@ -532,7 +534,7 @@ export default function PlaceServicePage() {
           cases={byVolume()}
           eyebrow="Place Rank"
           title="키워드 하나하나를 따로 잰 기록"
-          description={`정해진 시각에 잰 순위를 그대로 옮겼습니다. 카드 하나가 키워드 하나여서, 한 매장이 키워드 셋을 올렸으면 기록도 셋으로 남습니다. ${PLACE_RANK_AS_OF} 계측분입니다.`}
+          description={`정해진 시각에 잰 순위를 그대로 옮겼습니다. 카드 하나가 키워드 하나여서, 한 매장이 키워드 셋을 올렸으면 기록도 셋으로 남습니다.`}
           cta={{ href: "/cases/place-rank", label: "계측 사례 전체 보기" }}
           background="bg-white"
         />

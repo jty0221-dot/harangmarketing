@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SITE, type FaqItem } from "../../lib/seo";
-import { byVolume, fmtMove, PLACE_RANK_AS_OF, PLACE_RANK_VOLUME_AS_OF } from "../../lib/place-rank-cases";
+import { byVolume, fmtMove } from "../../lib/place-rank-cases";
 import s from "./sian.module.css";
 
 /*
@@ -184,14 +184,14 @@ export function RankSection({ industries, label, soft, title, desc, more }: {
               <div className={s.kw} role="cell">{k.detail}<small>{c.industry}</small></div>
               <div className={s.vol} role="cell">{c.volumeLabel}</div>
               <div className={s.move} role="cell"><Move from={k.from} to={k.to} fromLabel={k.fromLabel} /></div>
-              {/* 줄마다 잰 날짜를 붙인다. 내려가기 전 순위를 둔 건이 지금 순위로 읽히지 않게 (규칙 5) */}
-              <div className={s.days} role="cell">{k.days}일<small>{c.asOf} 계측</small></div>
+              {/* 측정 기간과 과거 기록임을 표시한다. */}
+              <div className={s.days} role="cell">{k.days}일</div>
             </div>
           );
         })}
       </div>
       <p className={s.note}>
-        가장 최근 계측 {PLACE_RANK_AS_OF}. 검색수는 {PLACE_RANK_VOLUME_AS_OF}에 조회한 네이버 월간 검색수입니다. 특정 순위와 매출은 미리 약속하지 않습니다.
+        순위는 애드랭크로 측정한 과거 기록이며 검색수는 네이버 월간 검색수입니다. 특정 순위와 매출은 미리 약속하지 않습니다.
       </p>
     </Section>
   );

@@ -1,11 +1,11 @@
 import { ArrowRight, Clock, ShieldCheck, Database } from "lucide-react";
 import {
-  byIndustry, SNAPSHOT_DATE, MEASURE_NOTE,
+  byIndustry, MEASURE_NOTE,
   type RankRecord,
 } from "../lib/rank-records";
 import { TRACK_TOTALS } from "../lib/track-record";
-import { byIndustry as casesByIndustry, PLACE_RANK_NOTE } from "../lib/place-rank-cases";
-import { PlaceRankCaseCards } from "./PlaceRankCases";
+import { byIndustry as casesByIndustry } from "../lib/place-rank-cases";
+import { PlaceRankCaseCards, RANK_CASE_NOTE } from "./PlaceRankCases";
 import Link from "next/link";
 
 /**
@@ -49,10 +49,10 @@ export default function RankRecords({
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="text-center mb-8 md:mb-10">
             <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">{industryLabel} 순위 계측 기록</h2>
-            <p className="text-gray-500 text-sm">네이버 플레이스 순위 · 카드마다 잰 날짜를 적었습니다</p>
+            <p className="text-gray-500 text-sm">네이버 플레이스 순위 · 키워드별 측정 기록</p>
           </div>
           <PlaceRankCaseCards cases={cases} columns={cases.length >= 4 ? 4 : cases.length === 3 ? 3 : 2} />
-          <p className="text-xs text-gray-500 leading-relaxed text-center mt-5 max-w-2xl mx-auto">{PLACE_RANK_NOTE}</p>
+          <p className="text-xs text-gray-500 leading-relaxed text-center mt-5 max-w-2xl mx-auto">{RANK_CASE_NOTE}</p>
           <p className="text-center mt-4">
             <Link href="/cases/place-rank" className="inline-flex items-center gap-1.5 text-sm font-bold min-h-11 hover:underline" style={{ color: "var(--w-primary)" }}>
               계측 사례 전체 보기 <ArrowRight size={13} />
@@ -71,7 +71,7 @@ export default function RankRecords({
             {records.length ? `${industryLabel} 순위 계측 기록` : "하랑마케팅 순위 계측 현황"}
           </h2>
           <p className="text-gray-500 text-sm">
-            네이버 플레이스 순위 · {SNAPSHOT_DATE} 스냅샷 기준
+            네이버 플레이스 순위 · 애드랭크 측정 기록
           </p>
         </div>
 

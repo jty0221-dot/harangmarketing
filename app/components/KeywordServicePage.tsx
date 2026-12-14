@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import Link from "next/link";
 import { ArrowRight, Phone, ListChecks, Ban, Coins, ClipboardList, PackageCheck } from "lucide-react";
 import Header from "./Header";
@@ -74,6 +75,7 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
       <JsonLd data={LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path={d.path} />
         {/* 히어로 */}
         <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">

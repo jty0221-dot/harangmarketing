@@ -1,4 +1,3 @@
-import { PLACE_RANK_AS_OF, PLACE_RANK_NOTE } from "../lib/place-rank-cases";
 
 /**
  * 노출 현황 · 관리 방식 — 순위를 어떻게 재고 어떻게 손보는지를 한 자리에서 보여준다.
@@ -50,11 +49,10 @@ export default function PlaceRankMonitoring({
           Monitoring
         </p>
         <h2 className="text-xl md:text-2xl font-black text-gray-900">
-          올린 뒤에도 계속 재고 있습니다
+          플레이스 순위는 이렇게 관리합니다
         </h2>
         <p className="mt-2 text-sm text-gray-500 leading-relaxed max-w-2xl">
-          플레이스 순위는 올린 날이 끝이 아니라 시작입니다. 정해진 시각에 재서 남기고, 내려간
-          키워드는 원인을 찾아 손본 뒤 다시 잽니다.
+          같은 키워드를 정해진 시각에 확인합니다. 순위가 내려가면 바뀐 점을 찾아 수정하고 다시 측정합니다.
         </p>
 
         <div className="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
@@ -76,7 +74,7 @@ export default function PlaceRankMonitoring({
         </div>
 
         <p className="mt-5 text-xs text-gray-500 leading-relaxed max-w-3xl">
-          마지막으로 저장한 계측값은 {PLACE_RANK_AS_OF} 기준입니다. {PLACE_RANK_NOTE}
+          애드랭크로 측정한 네이버 플레이스 순위 기록을 바탕으로 관리합니다. 순위는 업종과 지역의 경쟁 상황에 따라 달라집니다.
         </p>
       </div>
     </section>

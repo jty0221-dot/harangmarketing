@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -115,6 +116,7 @@ export default function TaxHomepagePage() {
     <>
       <Header />
       <main className="min-h-screen pt-[104px] md:pt-[108px]" style={{ background: "var(--w-bg-alt)" }}>
+        <Film14 path="/services/homepage/tax" />
         <JsonLd data={LD} />
         <div className="mx-auto max-w-[1100px] px-5 py-12 md:py-16">
           <nav className="w-caption-1 mb-4" style={{ color: "var(--w-label-alt)" }} aria-label="현재 위치">

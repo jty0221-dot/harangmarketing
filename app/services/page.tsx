@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import ServiceFinder from "../components/ServiceFinder";
 import { Plain, SearchSketch } from "../components/PlainBlock";
 import { PLAIN_TERMS } from "../lib/plain-terms";
@@ -714,6 +715,7 @@ export default function ServicesPage() {
       <Header />
       {/* cafe-dist 스코프 — 카페 배포 상세페이지와 같은 토큰·서체를 쓴다 */}
       <main className="cafe-dist pt-[104px] md:pt-[108px]">
+        <Film14 path="/services" />
         {/* Hero */}
         <section
           className="relative overflow-hidden py-14 md:py-20"
@@ -809,6 +811,7 @@ export default function ServicesPage() {
                       : { border: "1px solid var(--cd-border)" }
                   }
                 >
+                  {["naver-ads","kakaomap","startup"].includes(s.id) ? <Film14 path={"/services#"+s.id} /> : null}
                   {/* 커버 — 상품마다 자기 화면을 쓴다. 캡처를 공용으로 돌려 쓰면
                       다른 서비스의 화면이 붙어 고객을 오인시킨다. 없으면 브랜드 밴드.
                       세로로 긴 화면(상세페이지)은 한 장을 눕히면 여백만 남아서 여러 칸으로 세워 넣는다. */}

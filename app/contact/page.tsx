@@ -1,5 +1,6 @@
 "use client";
 
+import Film14 from "@/app/components/Film14";
 import { useState, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Header from "../components/Header";
@@ -17,10 +18,10 @@ import KakaoSendNotice from "../components/KakaoSendNotice";
 import { INQUIRY_LIMITS, submitInquiry, validateInquiryInput } from "../lib/inquiry-submission";
 import { inquiryPrefill } from "../lib/inquiry-prefill";
 
-import { best, fmt, clinicFact, SNAPSHOT_DATE } from "../lib/rank-records";
+import { best, fmt } from "../lib/rank-records";
 import { LANDING_RANK_PROOF } from "../lib/landing-gate";
 
-const [, SNAP_M, SNAP_D] = SNAPSHOT_DATE.split("-").map(Number);
+
 
 /*
  * 업종별 순위 문구 — 손으로 적지 않는다.
@@ -175,6 +176,7 @@ export default function ContactPage() {
       </Suspense>
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/contact" />
         {/* Hero */}
         <section className="bg-[var(--w-blue-99)] border-b border-blue-100 py-14 md:py-20 relative overflow-hidden">
           <div className="absolute top-0 right-1/4 w-72 h-72 bg-blue-600/8 rounded-full blur-3xl pointer-events-none" />
@@ -248,7 +250,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section className="py-10 md:py-14 bg-gray-50">
+        <section id="consult-start" style={{scrollMarginTop:108}} className="py-10 md:py-14 bg-gray-50">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6 md:gap-8">
 
@@ -587,7 +589,7 @@ export default function ContactPage() {
                             </div>
                             <div className="shrink-0 px-2.5 py-1 rounded-lg border text-[11px] font-black text-blue-700 bg-blue-50 border-blue-100 tabular-nums">
                               {row.clinic
-                                ? (r.heldPage1 ? `${r.days}일 계측 동안 1페이지 · ${SNAP_M}월 ${SNAP_D}일 ${r.to}위` : clinicFact(r))
+                                ? (r.heldPage1 ? `${r.days}일 계측 동안 1페이지 · 확인 순위 ${r.to}위` : `${r.days}일 계측 · 시작 ${r.from}위 · 확인 ${r.to}위`)
                                 : `${r.days}일 계측 ${fmt(r)}`}
                             </div>
                           </div>,

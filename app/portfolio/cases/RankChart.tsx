@@ -75,7 +75,7 @@ export default function RankChart({ series }: { series: RankSeries[] }) {
       </ul>
       <div className="mx-auto mt-3 w-full max-w-[640px]">
         <svg viewBox={`0 0 ${W} ${H}`} /* 폰에서는 그림이 줄어드는 만큼 축 글자를 키운다 (SVG 글자 크기는 viewBox 단위) */
-          className="block h-auto w-full text-[19px] md:text-[13px]" role="img" aria-label={`날짜별 ${lines.map((s) => s.label).join(" · ")} 그래프. 같은 값은 아래 표에 있습니다`}>
+          className="block h-auto w-full text-[19px] md:text-[13px]" role="img" aria-label={`측정 순서별 ${lines.map((s) => s.label).join(" · ")} 그래프. 같은 값은 아래 표에 있습니다`}>
           {yTicks.map((t) => (
             <g key={t}>
               <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="var(--w-line-strong)" strokeWidth="1" />
@@ -86,7 +86,7 @@ export default function RankChart({ series }: { series: RankSeries[] }) {
           ))}
           {xLabels.map((d, i) => (
             <text key={d} x={x(d)} y={H - 10} textAnchor={i === xLabels.length - 1 && i > 0 ? "end" : "middle"} fill="var(--w-label-alt)">
-              {d}
+              {invert ? (days.indexOf(d)+1)+"회" : d}
             </text>
           ))}
           {lines.map((s, k) => {
@@ -112,7 +112,7 @@ export default function RankChart({ series }: { series: RankSeries[] }) {
           <table className="mt-2 w-full text-left w-body-2 w-num">
             <thead>
               <tr className="w-caption-1" style={{ color: "var(--w-label-assistive)" }}>
-                <th className="py-2 pr-4 font-medium">날짜</th>
+                <th className="py-2 pr-4 font-medium">{invert?'측정 순서':'날짜'}</th>
                 {lines.map((s) => (
                   <th key={s.label} className="py-2 pr-4 font-medium">{s.label}</th>
                 ))}
@@ -121,7 +121,7 @@ export default function RankChart({ series }: { series: RankSeries[] }) {
             <tbody>
               {days.map((d) => (
                 <tr key={d} className="border-t" style={{ borderColor: "var(--w-line)" }}>
-                  <td className="py-2 pr-4" style={{ color: "var(--w-label-alt)" }}>{d}</td>
+                  <td className="py-2 pr-4" style={{ color: "var(--w-label-alt)" }}>{invert ? (days.indexOf(d)+1)+"회" : d}</td>
                   {lines.map((s) => {
                     const v = s.points.find((p) => p.d === d)?.v;
                     return (

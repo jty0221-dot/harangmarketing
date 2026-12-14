@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import Image from "next/image";
 import { Plain, SearchSketch } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
@@ -141,6 +142,7 @@ export default function PhotoPage() {
       />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/services/photo" />
         <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-[0.03]"

@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "../../../components/Header";
@@ -108,6 +109,7 @@ export default async function DetailPageReferencePage({
       <JsonLd data={LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/services/detail-page/reference" />
         {/* 히어로 */}
         <section className="relative overflow-hidden bg-[var(--w-blue-99)] py-14 md:py-20">
           <div

@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import Link from "next/link";
 import PersuasionSians from "../../components/PersuasionSians";
 import { PersuasionSection } from "../../components/PlainBlock";
@@ -108,6 +109,7 @@ export default function HomepageServicePage() {
     <>
       <Header />
       <main className="min-h-screen pt-[104px] md:pt-[108px]" style={{ background: "var(--w-bg-alt)" }}>
+        <Film14 path="/services/homepage" />
         <JsonLd data={LD} />
         <div className="mx-auto max-w-[1100px] px-5 py-12 md:py-16">
           {/* 소개 */}

@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -130,6 +131,7 @@ export default async function KakaoSenderPage() {
 
       {/* 헤더가 고정이라 본문을 그만큼 내린다. 사이트 공통 값 */}
       <main className="pt-[104px] md:pt-[108px] overflow-x-hidden">
+<Film14 path="/kakao-sender" />
         {/* 첫 화면 */}
         <section className="bg-gray-50 pt-10 pb-12 md:pt-16 md:pb-16">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">

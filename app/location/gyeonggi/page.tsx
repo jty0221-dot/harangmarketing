@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
@@ -108,6 +109,7 @@ export default function GyeonggiPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(GYEONGGI_LD) }} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/location/gyeonggi" />
         {/* Hero */}
         <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />

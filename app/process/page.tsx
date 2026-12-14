@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "../components/Header";
@@ -163,6 +164,7 @@ export default function ProcessPage() {
       <JsonLd data={PROCESS_LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/process" />
         {/* Hero — 다크. 사이트 문법이 '히어로만 다크, 본문은 라이트' 라 여기까지만 어둡다.
             orb·격자는 /process 만의 장식이 아니라 형제 페이지 7곳·14곳이 함께 쓰는
             관용구다. 여기서만 걷어내면 고치는 게 아니라 이 페이지만 튄다.

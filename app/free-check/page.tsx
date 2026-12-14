@@ -1,5 +1,6 @@
 "use client";
 
+import Film14 from "@/app/components/Film14";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -189,6 +190,7 @@ export default function FreeCheckPage() {
     <Header />
     {/* 다른 페이지와 같은 머리 · 바탕 (2026-12-10 대표 지시 「기존 홈페이지랑 맞춰서」) */}
     <main className="pt-[104px] md:pt-[108px] bg-[var(--w-blue-99)]">
+        <Film14 path="/free-check" />
       <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 lg:gap-12 items-start">
 
@@ -375,7 +377,7 @@ export default function FreeCheckPage() {
                 </div>
 
                 {/* 1단계 · 업체명과 지역만으로 바로 보여 준다 */}
-                <form id="instant" onSubmit={runDiag} className="p-6 space-y-4 border-b border-gray-100 scroll-mt-6">
+                <form id="instant" style={{scrollMarginTop:112}} onSubmit={runDiag} className="p-6 space-y-4 border-b border-gray-100 scroll-mt-6">
                   <p className="text-sm font-black text-gray-900">1. 업체명으로 바로 진단</p>
                   <div>
                     <label htmlFor="check-shop" className="block text-sm font-bold text-gray-700 mb-1.5">업체명</label>

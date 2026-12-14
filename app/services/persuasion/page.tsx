@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { SianMain, PageHead, Section, Steps, QuestionList, CloseBand } from "../../components/sian/Sian";
@@ -29,6 +30,7 @@ export default function PersuasionPage() {
     <>
       <Header />
       <SianMain>
+        <Film14 path="/services/persuasion" />
         <PageHead
           where="상세페이지 · 홈페이지 구성 진단"
           title="손님이 사기 전에 하는 걱정 세 개부터 정합니다"

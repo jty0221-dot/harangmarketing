@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -166,6 +167,7 @@ export default function AboutPage() {
       <JsonLd data={ABOUT_LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/about" />
 
         {/* Hero */}
         <section className="bg-[var(--w-blue-99)] py-20 md:py-32 relative overflow-hidden">

@@ -129,7 +129,7 @@ export default async function ResultCasePage({ params }: { params: Params }) {
           )}
 
           {c.series && c.series.length > 0 && (
-            <Card title={rankChart ? "날짜별 순위" : "날짜별 기록"}>
+            <Card title={rankChart ? "측정 순서별 순위" : "날짜별 기록"}>
               {rankChart && (
                 <p className="w-caption-1 mt-1" style={{ color: "var(--w-label-alt)" }}>위로 갈수록 높은 순위입니다.</p>
               )}
@@ -153,7 +153,7 @@ export default async function ResultCasePage({ params }: { params: Params }) {
                       ].map(([k, when, src]) => (
                         <figure key={k} className="min-w-0 md:max-w-[360px]">
                           <p className="w-caption-1 font-semibold" style={{ color: k === "후" ? "var(--w-primary)" : "var(--w-label-alt)" }}>
-                            {k} · {when}
+                            {k}{!rankChart && <> · {when}</>}
                           </p>
                           {/* 누르면 원본 크기로 연다 (끌어서 비교하는 장치는 폰에서 헷갈려 넣지 않는다) */}
                           <a href={src} target="_blank" rel="noopener" className="mt-1.5 block" aria-label={`${b.caption} ${k} 사진 크게 보기`}>

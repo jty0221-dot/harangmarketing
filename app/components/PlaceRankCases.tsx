@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, Check, Clock, Search, ShieldCheck, Store } from "lucide-react";
 import {
-  PLACE_RANK_AS_OF,
   PLACE_RANK_LABEL_NOTE,
-  PLACE_RANK_NOTE,
   fromText,
   type PlaceRankCase,
 } from "../lib/place-rank-cases";
+
+export const RANK_CASE_NOTE = "애드랭크로 측정한 네이버 플레이스 순위 사례입니다. 일수는 첫 측정부터 표시된 순위를 확인하기까지 걸린 기간입니다. 현재 순위는 다를 수 있으며 업종과 지역에 따라 결과가 달라집니다.";
 
 /**
  * 순위 계측 카드 — 카드 하나가 작품 하나다.
@@ -92,7 +92,7 @@ export function PlaceRankCaseCards({
               </span>
             </p>
             <p className="mt-1 text-xs text-gray-500">
-              {c.industry} · {c.asOf} 계측
+              {c.industry} · 애드랭크 측정 기록
             </p>
           </article>
         );
@@ -151,7 +151,7 @@ export default function PlaceRankCasesSection({
         <PlaceRankCaseCards cases={cases} columns={columns} />
 
         <p className="mt-5 text-xs text-gray-500 leading-relaxed">
-          {PLACE_RANK_NOTE}
+          {RANK_CASE_NOTE}
           {!compact && ` ${PLACE_RANK_LABEL_NOTE}`}
         </p>
       </div>

@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Briefcase, LineChart, Store, TrendingUp } from "lucide-react";
@@ -10,11 +11,11 @@ import { TRACK_RECORD, TRACK_TOTALS } from "../lib/track-record";
 import PortfolioGrid from "./PortfolioGrid";
 import HighlightCase from "./HighlightCase";
 import SiteAuditCase from "./SiteAuditCase";
-import { PlaceRankCaseCards } from "../components/PlaceRankCases";
+import { PlaceRankCaseCards, RANK_CASE_NOTE } from "../components/PlaceRankCases";
 import JsonLd from "../components/JsonLd";
 import { breadcrumbLd, webPageLd, updatedAt, ogImage } from "../lib/seo";
 import {
-  byVolume, PLACE_RANK_AS_OF, PLACE_RANK_GENERATED, PLACE_RANK_LABEL_NOTE, PLACE_RANK_NOTE,
+  byVolume, PLACE_RANK_GENERATED, PLACE_RANK_LABEL_NOTE,
 } from "../lib/place-rank-cases";
 
 const PORTFOLIO_TITLE = "업종별 마케팅 사례";
@@ -56,6 +57,7 @@ export default function PortfolioPage() {
     <>
       <Header />
       <main className="min-h-screen pt-[104px] md:pt-[108px]" style={{ background: "var(--w-bg-alt)" }}>
+        <Film14 path="/portfolio" />
         <JsonLd data={PORTFOLIO_LD} />
         <div className="mx-auto max-w-[1100px] px-5 py-12 md:py-16">
           <div className="mb-8">
@@ -128,7 +130,7 @@ export default function PortfolioPage() {
               </h2>
               <p className="w-body-2 mt-3 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
                 위가 블로그에 글로 공개한 사례라면, 여기는 순위를 재서 스냅샷으로 남긴 기록입니다.
-                {" "}정해진 시각에 잰 순위를 그대로 옮겼고, 카드 하나가 키워드 하나이고, 카드마다 마지막으로 잰 날짜를 적었습니다(가장 최근 계측 {PLACE_RANK_AS_OF}).
+                {" "}키워드별로 처음 순위와 측정 후 확인한 순위를 비교합니다.
                 {" "}{PLACE_RANK_LABEL_NOTE}
               </p>
             </div>
@@ -136,7 +138,7 @@ export default function PortfolioPage() {
             <PlaceRankCaseCards cases={byVolume()} columns={3} />
 
             <p className="w-caption-1 mt-4" style={{ color: "var(--w-label-alt)" }}>
-              {PLACE_RANK_NOTE}
+              {RANK_CASE_NOTE}
             </p>
 
             <Link

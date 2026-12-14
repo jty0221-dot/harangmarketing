@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Filter, LineChart } from "lucide-react";
@@ -8,17 +9,16 @@ import AnswerBlock from "../../components/AnswerBlock";
 import { SketchCard, SearchSketch } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
 import PlaceRankExplorer from "./PlaceRankExplorer";
+import { RANK_CASE_NOTE } from "../../components/PlaceRankCases";
 import PlaceRankMonitoring from "../../components/PlaceRankMonitoring";
 import { SITE, breadcrumbLd, faqLd, itemListLd, webPageLd, updatedAt, type FaqItem, ogImage, META_DESC_MAX } from "../../lib/seo";
 import FaqAccordion from "../../components/FaqAccordion";
 import {
   PLACE_RANK_CASES,
-  PLACE_RANK_AS_OF,
   PLACE_RANK_GENERATED,
   PLACE_RANK_EXCLUSIONS,
   PLACE_RANK_EXCLUSIONS_NOTE,
   PLACE_RANK_LABEL_NOTE,
-  PLACE_RANK_NOTE,
   PLACE_RANK_MEASURE_TIME,
   PLACE_RANK_BIGGEST_GAIN,
   PLACE_RANK_INDUSTRIES,
@@ -109,6 +109,11 @@ const LINKS = [
   { href: "/free-check", label: "무료 진단 신청", desc: "지금 우리 매장 순위부터 재 봅니다" },
 ];
 
+const recordGuide = {
+  title: "측정 당시의 순위를 표시합니다",
+  body: "키워드마다 처음 측정한 순위와 이후 확인한 순위를 기록합니다. 이후에 순위가 달라진 경우에도 사례에는 당시 측정값을 남깁니다.",
+};
+
 export default function PlaceRankCasesPage() {
   return (
     <>
@@ -117,6 +122,7 @@ export default function PlaceRankCasesPage() {
       <JsonLd data={CRUMB_LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/cases/place-rank" />
         <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
             <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-700 mb-4">
@@ -142,11 +148,11 @@ export default function PlaceRankCasesPage() {
           question="하랑마케팅의 네이버 플레이스 순위 계측 결과는 어떤가요?"
           answer={`직접 저장한 네이버 플레이스 순위를 키워드마다 한 장씩 공개합니다. 검색량이 큰 키워드부터 보면 ${PLACE_RANK_CASES.slice(0, 4)
             .map((c) => `${c.industry} ${c.keywords[0].detail} 키워드 ${fmtMoveDays(c.keywords[0])}`)
-            .join(", ")}. ${PLACE_RANK_NOTE}`}
+            .join(", ")}. ${RANK_CASE_NOTE}`}
           facts={[
             { label: "순위 계측", value: "정해진 시각" },
             { label: "최대 상승", value: PLACE_RANK_BIGGEST_GAIN ? fmtArrow(PLACE_RANK_BIGGEST_GAIN.best) : "계측 중" },
-            { label: "기준일", value: PLACE_RANK_AS_OF },
+            { label: "측정 도구", value: "애드랭크" },
           ]}
         />
 
@@ -167,7 +173,7 @@ export default function PlaceRankCasesPage() {
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
             <PlaceRankExplorer />
             <p className="mt-6 text-xs text-gray-500 leading-relaxed max-w-3xl">
-              {PLACE_RANK_NOTE}
+              {RANK_CASE_NOTE}
             </p>
           </div>
         </section>
@@ -190,7 +196,7 @@ export default function PlaceRankCasesPage() {
               {PLACE_RANK_EXCLUSIONS_NOTE}
             </p>
             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-              {PLACE_RANK_EXCLUSIONS.map((x, i) => (
+              {PLACE_RANK_EXCLUSIONS.map(x => x === PLACE_RANK_EXCLUSIONS[2] ? recordGuide : x).map((x, i) => (
                 <div
                   key={x.title}
                   className="bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-5"
@@ -215,7 +221,7 @@ export default function PlaceRankCasesPage() {
 
         <JsonLd data={faqLd(RANK_FAQ, `${SITE.base}${PATH}`)} />
         <FaqAccordion
-          items={RANK_FAQ}
+          items={RANK_FAQ.map(item => item.a === PLACE_RANK_EXCLUSIONS[2].body ? { ...item, a: recordGuide.body } : item)}
           title="순위 기록을 보실 때 자주 묻는 것"
           subtitle="여기 적힌 답은 위 카드와 제외 기준의 문장을 그대로 옮긴 것입니다."
           showMoreHref="/faq"

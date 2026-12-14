@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "../../../components/Header";
@@ -86,6 +87,7 @@ export default async function ReferencePage({
       <JsonLd data={LD} />
       <Header />
       <main className="cafe-dist pt-[104px] md:pt-[108px]" style={{ background: "var(--cd-dark)" }}>
+        <Film14 path="/services/cafe-distribution/reference" />
 
         {/* ══ 배너 ══ */}
         <div className="px-3 pt-5 md:px-8 md:pt-8">

@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import { Plain, SearchSketch, CaseShots } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
@@ -11,7 +12,7 @@ import PlaceRankCasesSection from "../../components/PlaceRankCases";
 import FaqAccordion from "../../components/FaqAccordion";
 import JsonLd from "../../components/JsonLd";
 import { SITE, faqLd, webPageLd, updatedAt, type FaqItem, ogImage } from "../../lib/seo";
-import { byIndustry, PLACE_RANK_AS_OF } from "../../lib/place-rank-cases";
+import { byIndustry } from "../../lib/place-rank-cases";
 import { byKeyword, fmt, fmtSentence } from "../../lib/rank-records";
 import Link from "next/link";
 import {
@@ -138,6 +139,7 @@ export default function CafeLandingPage() {
     <>
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/services/cafe" />
         {/* Hero */}
         <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
@@ -221,7 +223,7 @@ export default function CafeLandingPage() {
           cases={byIndustry("카페")}
           eyebrow="Place Rank"
           title="카페 매장에서 잰 순위"
-          description={`${PLACE_RANK_AS_OF} 기준으로 카페 업종에서 잰 기록입니다. 카드 하나가 키워드 하나입니다.`}
+          description={`카페 업종에서 키워드별로 측정한 순위와 걸린 기간을 확인해 보세요.`}
           cta={{ href: "/cases/place-rank", label: "다른 업종 기록도 보기" }}
           columns={2}
           background="bg-gray-50"

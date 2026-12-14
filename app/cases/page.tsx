@@ -1,5 +1,6 @@
 "use client";
 
+import Film14 from "@/app/components/Film14";
 import { useState } from "react";
 import type { FC } from "react";
 import Link from "next/link";
@@ -10,16 +11,14 @@ import AnimatedCounter from "../components/AnimatedCounter";
 import JsonLd from "../components/JsonLd";
 import AnswerBlock from "../components/AnswerBlock";
 import { companyYear, itemListLd, webPageLd, updatedAt, breadcrumbLd } from "../lib/seo";
-import { PlaceRankCaseCards } from "../components/PlaceRankCases";
+import { PlaceRankCaseCards, RANK_CASE_NOTE } from "../components/PlaceRankCases";
 import PlaceRankTable from "../components/PlaceRankTable";
 import { TRACK_RECORD, TRACK_TOTALS } from "../lib/track-record";
 import {
-  PLACE_RANK_AS_OF,
   PLACE_RANK_BIGGEST_GAIN,
   PLACE_RANK_CASES,
   PLACE_RANK_INDUSTRIES,
   PLACE_RANK_LABEL_NOTE,
-  PLACE_RANK_NOTE,
   PLACE_RANK_GENERATED,
   PLACE_RANK_TOP_LINES,
   bestCase,
@@ -105,6 +104,7 @@ const CasesPage: FC = () => {
       <JsonLd data={CASES_LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/cases" />
         {/* Hero */}
         <section className="bg-[var(--w-blue-99)] py-20 md:py-28 relative overflow-hidden">
           <div className="absolute inset-0 pointer-events-none">
@@ -150,7 +150,7 @@ const CasesPage: FC = () => {
         {/* AEO — 성과 질의 한 줄 정답 */}
         <AnswerBlock
           question="하랑마케팅의 실제 마케팅 성과는 어느 정도인가요?"
-          answer={`하랑마케팅이 계측하는 네이버 플레이스 순위 기록입니다. ${PLACE_RANK_TOP_LINES}. 순위는 정해진 시각에 저장한 스냅샷 실측값이며 업종·지역 경쟁 강도에 따라 달라집니다. 여기 실린 카드는 ${PLACE_RANK_AS_OF} 계측분에서 고른 발췌이고 하랑마케팅이 맡아 온 전체 물량이 아닙니다. 맡아 온 매장은 ${TRACK_TOTALS.stores}곳, 업종은 ${TRACK_TOTALS.trades}종입니다. 방문객과 매출은 계측 대상이 아니어서 수치로 제시하지 않습니다.`}
+          answer={`하랑마케팅이 계측하는 네이버 플레이스 순위 기록입니다. ${PLACE_RANK_TOP_LINES}. 순위는 정해진 시각에 저장한 스냅샷 실측값이며 업종·지역 경쟁 강도에 따라 달라집니다. 카드는 하랑마케팅이 관리해 온 키워드 중 일부를 골라 정리했습니다. 맡아 온 매장은 ${TRACK_TOTALS.stores}곳, 업종은 ${TRACK_TOTALS.trades}종입니다. 방문객과 매출은 계측 대상이 아니어서 수치로 제시하지 않습니다.`}
           facts={[
             { label: "완료 프로젝트", value: "500건+" },
             { label: "개업", value: "2020년 4월" },
@@ -172,7 +172,7 @@ const CasesPage: FC = () => {
               </p>
               <h2 className="text-xl md:text-2xl font-black text-gray-900">키워드마다 한 장씩 실은 계측 기록</h2>
               <p className="mt-2 text-sm text-gray-500 leading-relaxed max-w-2xl">
-                마지막 계측에서 1~5위 안에 있던 키워드를(가장 최근 계측 {PLACE_RANK_AS_OF}) 한 장에 하나씩 옮겼습니다.
+                1~5위를 기록한 키워드를 한 장에 하나씩 정리했습니다.
                 카드 하나가 키워드 하나여서, 한 매장이 키워드 셋을 올렸으면 카드도 셋으로 남습니다.
               </p>
               <Link
@@ -259,7 +259,7 @@ const CasesPage: FC = () => {
 
             {filtered.length > 0 && (
               <p className="mt-5 text-xs text-gray-500 leading-relaxed">
-                가장 최근 계측은 {PLACE_RANK_AS_OF} 이고, 카드마다 마지막으로 잰 날짜를 적었습니다. {PLACE_RANK_NOTE} {PLACE_RANK_LABEL_NOTE}
+                {RANK_CASE_NOTE} {PLACE_RANK_LABEL_NOTE}
               </p>
             )}
 

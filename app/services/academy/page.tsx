@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import { Plain, SearchSketch, CaseShots } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
@@ -74,6 +75,7 @@ export default function AcademyPage() {
     <>
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/services/academy" />
         <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">

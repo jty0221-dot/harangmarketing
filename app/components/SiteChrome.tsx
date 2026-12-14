@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import FloatingCTA from "./FloatingCTA";
 import CafeNoticePopup from "./CafeNoticePopup";
@@ -25,6 +26,15 @@ const HIDE_ON = ["/r/", "/admin", "/dontstop-lecture", "/tools/procurement"];
 
 export default function SiteChrome() {
   const pathname = usePathname() || "";
+  const [allowOffers,setAllowOffers] = useState(false);
+  useEffect(()=>{
+    const film = document.querySelector('[data-film]');
+    if (!film) {setAllowOffers(true);return}
+    setAllowOffers(false);
+    const observer=new IntersectionObserver(([e])=>setAllowOffers(!e.isIntersecting));
+    observer.observe(film);
+    return ()=>observer.disconnect();
+  },[pathname]);
   if (HIDE_ON.some((prefix) => pathname.startsWith(prefix))) return null;
 
   return (
@@ -32,9 +42,9 @@ export default function SiteChrome() {
       <FloatingCTA />
       <CafeNoticePopup />
       {/* 블로그 마케팅 · 카페 배포에서만 뜨는 통합검색 월 관리 안내. 경로는 app/lib/search-care-offer.ts */}
-      <SearchCarePopup />
+      {allowOffers && <SearchCarePopup />}
       {/* 인플루언서 배포 안내. 위 두 장이 떠 있으면 기다렸다가 닫힌 자리에 뜬다 (app/lib/influencer-distribution.ts) */}
-      <InfluencerPopup />
+      {allowOffers && <InfluencerPopup />}
       {/* 광고 유입 경로 저장 + 카카오·전화 클릭 측정. 고객 전용 화면에서는 잴 이유가 없어 위 조건 뒤에 둔다 */}
       <AttributionTracker />
     </>

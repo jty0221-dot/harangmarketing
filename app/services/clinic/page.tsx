@@ -1,3 +1,4 @@
+import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
@@ -7,9 +8,9 @@ import FaqAccordion from "../../components/FaqAccordion";
 import JsonLd from "../../components/JsonLd";
 import { SITE, ORG_ID, LOCAL_ID, faqLd, webPageLd, breadcrumbLd, type FaqItem, PAGE_UPDATED, ogImage } from "../../lib/seo";
 import {
-  byKeyword, clinicFact,
+  byKeyword,
   CLINIC_INDUSTRIES, CLINIC_LINES, CLINIC_NOTE,
-  CLINIC_KEYWORDS, CLINIC_SUMMARY, CLINIC_STATUS_LINES, CLINIC_STATUS_CAPTION,
+  CLINIC_KEYWORDS, CLINIC_SUMMARY, CLINIC_STATUS_LINES,
 } from "../../lib/rank-records";
 
 /*
@@ -29,11 +30,9 @@ const DERMA = byKeyword("지역 피부과 키워드");
 /** 병·의원 서술문 — 공통 한 줄 뒤에 업종 줄이 붙는다 */
 const CLINIC_STORY = [CLINIC_NOTE, ...CLINIC_LINES].filter(Boolean).join(" ");
 
-/** `2026-09-23` → `9월 23일 측정` · 현황표 순위마다 잰 날짜를 붙인다 (H-1143) */
-const clinicDay = (iso: string) => {
-  const [, m, d] = iso.split("-").map(Number);
-  return `${m}월 ${d}일 측정`;
-};
+const clinicRecord = (r: { days: number; from: number; to: number }) =>
+  `${r.days}일 계측 · 시작 ${r.from}위 · 확인 ${r.to}위`;
+const clinicSummary = "병·의원별로 검색 키워드를 정하고 네이버 플레이스 순위를 측정했습니다. 표에는 그중 일부 사례를 실었습니다.";
 
 /*
  * WebPage 구조화 데이터 - 이 페이지가 무엇인지 · 언제 바뀌었는지 · 어느 문장을 소리 내 읽어도 되는지(speakable) 를
@@ -99,8 +98,8 @@ const CLINIC_RANK_ANSWER = [
  * 그러면 한 진료과의 기간이 다른 진료과의 기간처럼 읽힌다.
  */
 const CLINIC_FACTS = [
-  ...(DENTAL ? [{ label: DENTAL.keyword, value: clinicFact(DENTAL) }] : []),
-  ...(DERMA ? [{ label: DERMA.keyword, value: clinicFact(DERMA) }] : []),
+  ...(DENTAL ? [{ label: DENTAL.keyword, value: clinicRecord(DENTAL) }] : []),
+  ...(DERMA ? [{ label: DERMA.keyword, value: clinicRecord(DERMA) }] : []),
   { label: "순위 계측", value: "스냅샷 기록" },
   { label: "상담·진단", value: "0원" },
 ];
@@ -209,6 +208,7 @@ export default function ClinicLandingPage() {
     <>
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
+        <Film14 path="/services/clinic" />
         {/* Hero */}
         <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
@@ -258,7 +258,7 @@ export default function ClinicLandingPage() {
         {/* AEO — 업종별 한 줄 정답 (AI 답변 엔진 인용 대상) */}
         <AnswerBlock
           question="병원·의원 마케팅은 무엇이 중요한가요?"
-          answer={`의원·한의원·피부과 마케팅은 신뢰도가 전부이므로 원장님의 이력과 진료 과목을 사실대로 정리한 블로그 콘텐츠가 가장 중요합니다. 치료경험담은 의료법 제56조 제2항이 금지하는 항목이라 후기를 만들어 내는 방식은 쓰지 않습니다. ${CLINIC_STORY} 네이버 플레이스 순위는 저장한 스냅샷 그대로 월 리포트로 공유합니다. 방문객·매출·예약 건수는 계측 대상이 아니어서 수치로 제시하지 않습니다. 의료법 제56조와 제57조를 기준으로 원고를 검수한 뒤 병원 명의 채널에 올립니다. 비용은 진료 과목과 진행 범위에 따라 달라져 현황 진단 후 안내드립니다. 상담과 진단은 0원입니다.`}
+          answer={`의원·한의원·피부과 마케팅은 신뢰도가 전부이므로 원장님의 이력과 진료 과목을 사실대로 정리한 블로그 콘텐츠가 가장 중요합니다. 치료경험담은 의료법 제56조 제2항이 금지하는 항목이라 후기를 만들어 내는 방식은 쓰지 않습니다. ${clinicSummary} 네이버 플레이스 순위는 저장한 스냅샷 그대로 월 리포트로 공유합니다. 방문객·매출·예약 건수는 계측 대상이 아니어서 수치로 제시하지 않습니다. 의료법 제56조와 제57조를 기준으로 원고를 검수한 뒤 병원 명의 채널에 올립니다. 비용은 진료 과목과 진행 범위에 따라 달라져 현황 진단 후 안내드립니다. 상담과 진단은 0원입니다.`}
           facts={CLINIC_FACTS}
         />
 
@@ -307,7 +307,7 @@ export default function ClinicLandingPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-4 md:gap-6 items-start">
                 <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 md:p-7 shadow-sm space-y-2">
-                  {CLINIC_STATUS_LINES.map((line, i) => (
+                  {[...CLINIC_STATUS_LINES.slice(0, 3), "표의 순위는 측정 당시의 기록으로 현재 순위와 다를 수 있습니다."].map((line, i) => (
                     <p
                       key={i}
                       className={
@@ -341,14 +341,13 @@ export default function ClinicLandingPage() {
                               style={{ color: k.page1 ? "var(--w-primary)" : "#70737C" }}
                             >
                               {k.rank === null ? "계측 중" : `${k.rank}위`}
-                              <span className="block text-[11px] font-medium text-gray-500">{clinicDay(k.measuredOn)}</span>
                             </td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
-                  <p className="text-xs text-gray-500 mt-3">{CLINIC_STATUS_CAPTION}</p>
+                  <p className="text-xs text-gray-500 mt-3">네이버 플레이스 측정 기록 · 골라 실은 키워드 {CLINIC_SUMMARY.keywords}개</p>
                 </div>
               </div>
             </div>
@@ -503,7 +502,7 @@ export default function ClinicLandingPage() {
         <JsonLd data={CLINIC_PAGE_LD} />
         <JsonLd data={faqLd(SERVICE_FAQ, `${SITE.base}/services/clinic`)} />
         <FaqAccordion
-          items={SERVICE_FAQ}
+          items={SERVICE_FAQ.map(item => item.a === CLINIC_RANK_ANSWER ? { ...item, a: clinicSummary + " 방문 환자와 예약 건수, 매출은 측정하지 않았습니다. 특정 순위를 보장하지 않습니다." } : item)}
           title="병원 · 의원에서 가장 많이 받는 질문"
           subtitle="의료법과 심의 기준이 걸리는 질문을 조문과 함께 정리했습니다. 상담 전에 미리 확인해보세요."
           showMoreHref="/faq"
