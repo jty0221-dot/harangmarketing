@@ -57,6 +57,7 @@ export default function Film14({path}:{path:string}){
  const film=films[path];
  if(!film||!entry)return null;
  const [name,a,b,text]=entry;
+ const agency=['restaurant','stay','beauty','academy','clinic','cafe','shopping','tax'].includes(film);
  const anchor=path.includes('#');
  const diagnostic=path==='/free-check';
  const contact=path==='/contact';
@@ -72,8 +73,8 @@ export default function Film14({path}:{path:string}){
    <p className={s.title}>{a}<br/>{b}</p>
   </div>
   <div className={s.stage}>
-    <ServicePlayer key={film} film={film} name={name} steps={entry.slice(4)}/>
-    <small className={s.note}>{["services", "academy", "beauty", "blog-marketing", "cafe", "cafe-distribution", "cafe-examples", "clinic", "medical-ad-guide", "detail-page", "detail-examples", "homepage", "clinic-site", "dental", "derma", "geo", "oriental", "plastic", "tax", "instagram", "persuasion", "photo", "price", "powercontents", "restaurant", "review", "shopping", "free-check", "cases", "place-rank", "contact", "portfolio", "process", "about", "blog", "faq", "location", "seoul", "gyeonggi", "incheon", "kakao-sender", "services-naver-ads", "services-kakaomap", "services-startup"].includes(film)?'업종 이해를 위한 연출 이미지입니다.':'하랑마케팅 보유 자료로 구성했습니다.'}</small>
+    <ServicePlayer agency={agency} key={film} film={film} name={name} steps={entry.slice(4)}/>
+    <small className={s.note}>{agency?<>인물과 상담 장면은 AI로 연출했습니다.　<a href={'/agency59/'+film+'.mp4'} target="_blank" rel="noopener" className="underline">4K 편집본 보기</a></>:["services", "academy", "beauty", "blog-marketing", "cafe", "cafe-distribution", "cafe-examples", "clinic", "medical-ad-guide", "detail-page", "detail-examples", "homepage", "clinic-site", "dental", "derma", "geo", "oriental", "plastic", "tax", "instagram", "persuasion", "photo", "price", "powercontents", "restaurant", "review", "shopping", "free-check", "cases", "place-rank", "contact", "portfolio", "process", "about", "blog", "faq", "location", "seoul", "gyeonggi", "incheon", "kakao-sender", "services-naver-ads", "services-kakaomap", "services-startup"].includes(film)?'업종 이해를 위한 연출 이미지입니다.':'하랑마케팅 보유 자료로 구성했습니다.'}</small>
   </div>
   <div className={s.copy}>
    <p className={s.lead}>{text}</p>
