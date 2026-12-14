@@ -38,13 +38,8 @@ export async function GET() {
   }
 
   try {
-    for (const c of getRecentCases(8)) {
-      items.push({
-        kind: "case",
-        text: c.title.length > 46 ? `${c.title.slice(0, 46)}…` : c.title,
-        sub: `${c.industry} · 진행 사례`,
-        href: "/portfolio",
-      });
+    if (getRecentCases(1).length) {
+      items.push({kind:"case",text:"마케팅 진행 사례 보기",sub:"업체 정보 비공개",href:"/portfolio"});
     }
   } catch {}
 

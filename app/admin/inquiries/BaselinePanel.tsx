@@ -8,7 +8,7 @@ type Lookup={pages?:{url:string;checkedAt:string;title?:string;description?:stri
 type Data={snapshot:(Baseline & {lookup?:Lookup})|null;captured_at:string|null; history:Observation[]};
 const stamp=(d:string)=>new Date(d).toLocaleString("ko-KR",{timeZone:"Asia/Seoul"});
 
-export default function BaselinePanel({id}:{id:number}){
+export default function BaselinePanel({id,masked=false}:{id:number;masked?:boolean}){
  const [data,setData]=useState<Data|null>(null);
  const [error,setError]=useState("");
  const [busy,setBusy]=useState(false);
@@ -33,46 +33,69 @@ export default function BaselinePanel({id}:{id:number}){
   finally{setBusy(false);}
  }
  const snap=data?.snapshot,diag=snap?.diagnosis,lookup=snap?.lookup;
- async function printReport(){
-  const original=document.getElementById('private-baseline-'+id);
-  if(!original)return;
-  const page=window.open("","_blank");
-  if(!page){window.alert("팝업을 허용한 다음 다시 인쇄해 주세요.");return;}
-  page.opener=null;
-  page.document.title="하랑마케팅 내부 비교 기록 "+id;
-  const clone=original.cloneNode(true) as HTMLElement;
-  clone.querySelectorAll("button,details,[role=alert],[data-tools]").forEach(x=>x.remove());
-  const style=page.document.createElement('style');
-  style.textContent="body{font:14px/1.65 sans-serif;color:#172a42;max-width:760px;margin:30px auto;overflow-wrap:anywhere}h3{font-size:24px;border-bottom:3px solid #065eca;padding-bottom:12px}div{break-inside:avoid;margin:14px 0}p{margin:4px 0}small{color:#51607a}";
-  style.textContent+="[data-captures] div{break-inside:auto;margin:0}[data-pair]{border-top:1px solid #bfcbd9;margin-top:20px;padding-top:10px}[data-shots]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}figure{margin:0 0 10px;break-inside:avoid}figcaption small{display:block}img{display:block;width:100%;max-height:165mm;object-fit:contain}h4,h5{break-after:avoid;margin:4px 0}@page{size:A4;margin:14mm}";
-  const originals=original.querySelectorAll("img");
-  const images=Array.from(clone.querySelectorAll("img"),(old,i)=>{
-    const img=page.document.createElement("img");
-    img.alt=old.alt;
-    old.replaceWith(img);
-    return {img,source:originals[i]};
-  });
-  page.document.head.append(style);page.document.body.append(clone);
-  await Promise.all(images.map(async ({img,source})=>{
-    try{
-      await Promise.race([source.decode(),new Promise((_,reject)=>setTimeout(reject,15000))]);
-      const canvas=document.createElement("canvas");
-      canvas.width=Math.min(1400,source.naturalWidth);
-      canvas.height=Math.max(1,Math.round(canvas.width*source.naturalHeight/source.naturalWidth));
-      const ctx=canvas.getContext("2d");
-      if(!ctx)throw Error();
-      ctx.drawImage(source,0,0,canvas.width,canvas.height);
-      img.src=canvas.toDataURL("image/jpeg",.94);
-      await img.decode();
-    }catch{img.replaceWith(page.document.createTextNode("캡처 이미지 불러오기 실패 · 원본 확인 필요"));}
-  }));
-  if(!page.closed)page.print();
+ function printReport(){
+  if(!data)return;
+  const w=window.open("","_blank");
+  if(!w){setError("인쇄 창을 열 수 없습니다");return}
+  w.opener=null;
+  const doc=w.document;
+  doc.title="하랑마케팅 비교 기록";
+  doc.body.style.cssText="font:16px/1.8 sans-serif;color:#152c43;padding:5%";
+  function line(tag:string,value:string){
+    const e=doc.createElement(tag);e.textContent=value;doc.body.appendChild(e);
+  }
+  line("h1","하랑마케팅 · 전후 비교");
+  const groups=new Map<string,number>();
+  for(const x of data.history){
+    if(!metrics.includes(x.metric)||!Number.isSafeInteger(x.amount)||!/^\d{4}-\d{2}-\d{2}$/.test(x.observedOn)||!["before","after"].includes(x.stage))continue;
+    const key=JSON.stringify([x.metric,x.subject]);
+    if(!groups.has(key))groups.set(key,groups.size+1);
+    line("p",["항목 "+groups.get(key),x.metric,x.stage==="before"?"기준":"이후",x.observedOn,String(x.amount)].join(" · "));
+  }
+  if(!groups.size)line("p","확인된 수치가 없습니다.");
+  w.print();
  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  return <section id={'private-baseline-'+id} className="rounded-xl bg-white p-4 text-sm space-y-2 ring-1 ring-gray-100 break-words">
   <h3 className="font-bold">접수 당시와 이후 비교</h3>
   {error&&<p role="alert" className="text-red-700">{error} <button type="button" onClick={()=>{setError("");setVersion(v=>v+1);}}>다시 조회</button></p>}
   {!data&&!error&&<p>기록 확인 중</p>}
   {data&&<>
+   {!masked&&<>
    {snap&&data.captured_at?<>
     <p>{stamp(data.captured_at)} · {snap.source} · {snap.service||"서비스 확인 필요"}</p>
     <p>{[snap.business,snap.region,snap.industry].filter(Boolean).join(" · ")} {(!snap.business||!snap.channels.length)?" · 업체 또는 채널 보완 대기":" · 입력 정보 확인 필요"}</p>
@@ -93,17 +116,18 @@ export default function BaselinePanel({id}:{id:number}){
    {snap&&!lookup&&<p>공개 조회 대기 또는 미확인</p>}
    {lookup?.pages?.map(x=><div key={x.url}><b>{x.status} · {stamp(x.checkedAt)}</b><p>{x.url}</p><p>{x.title} {x.description}</p></div>)}
    <p>작업 전후 같은 화면에서 상세설명, 메뉴 설명란, 찾아오는 길을 확인하고 증빙 파일명을 남겨 주세요. 공개 문구는 화면 캡처와 구분합니다.</p>
-   <Captures id={id}/>
-   <button type="button" className="text-blue-700 font-bold" onClick={printReport}>이 업체 비교 기록만 인쇄 / PDF 저장</button>
+   <Captures id={id}/></>}
+   <button type="button" className="text-blue-700 font-bold" onClick={printReport}>익명 수치만 인쇄 / PDF 저장</button>
    <hr/>
    {data.history.length===0&&<p>검증한 수치 보완 대기</p>}
    {data.history.map((x,i)=>{
     const before=data.history.find(o=>o.stage==="before"&&o.metric===x.metric&&o.subject===x.subject);
     const diff=before?x.amount-before.amount:0;
-    return <div key={i}><b>{x.stage==="before"?"기준":"이후"} · {x.metric} · {x.subject}</b>
+    return <div key={i}><b>{x.stage==="before"?"기준":"이후"} · {x.metric} · {masked?"조건 "+(1+data.history.findIndex(o=>o.metric===x.metric&&o.subject===x.subject)):x.subject}</b>
      <p>{x.observedOn} · {x.amount} {x.stage==="after"&&before&&(" (기준 "+before.amount+" 대비 "+(x.metric==="검색 순위"?(diff===0?"유지":Math.abs(diff)+"계단 "+(diff<0?"상승":"하락")):(diff>0?"+":"")+diff)+")")}</p>
-     <small>{x.evidence}</small></div>;
+     {!masked&&<small>{x.evidence}</small>}</div>;
    })}
+   {!masked&&<>
    <details><summary className="cursor-pointer font-bold text-blue-700">검증한 수치 추가</summary>
     <p className="my-2 text-xs">기준은 한 번만 저장합니다. 동일한 키워드·기간 기준으로 다음 날 이후의 관측치를 추가하세요. 연락처·비공개 주소는 제외하세요.</p>
     <form onSubmit={save} className="grid gap-2 sm:grid-cols-2 [&>*]:min-w-0 [&>*]:border [&>*]:rounded-lg [&>*]:p-2">
@@ -115,7 +139,7 @@ export default function BaselinePanel({id}:{id:number}){
      <input required name="evidence" aria-label="근거" placeholder="근거 문서명·출처" maxLength={150}/>
      <button type="submit" disabled={busy} className="bg-blue-700 text-white">{busy?"저장 중":"기록 추가"}</button>
     </form>
-   </details>
+   </details></>}
   </>}
  </section>;
 }

@@ -72,6 +72,14 @@ export default function AdminInquiriesPage() {
   const [filter, setFilter] = useState<Filter>("open");
   const [message, setMessage] = useState("");
   const [openId, setOpenId] = useState<number | null>(null);
+  const [privateId,setPrivateId] = useState<number|null>(null);
+  useEffect(()=>{setPrivateId(null)},[openId,filter]);
+  useEffect(()=>{
+    if(privateId===null)return;
+    const hide=()=>{if(document.hidden)setPrivateId(null)};
+    document.addEventListener("visibilitychange",hide);
+    return ()=>document.removeEventListener("visibilitychange",hide);
+  },[privateId]);
   const [replyChannel, setReplyChannel] = useState<ReplyChannel>("kakao");
   const [copied, setCopied] = useState<string | null>(null);
   const [researchedReplies, setResearchedReplies] = useState<Record<number, { reply: InquiryReply; research: InquiryResearch }>>({});
@@ -243,6 +251,7 @@ export default function AdminInquiriesPage() {
 
   return (
     <main className="min-h-screen bg-gray-50">
+      <style>{'@media print { main { display:none!important } }'}</style>
       <AdminHeader />
       <div className="max-w-5xl mx-auto px-4 md:px-6 py-8 md:py-12">
         <div className="flex items-start justify-between gap-3 mb-6">
@@ -327,29 +336,29 @@ export default function AdminInquiriesPage() {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm font-black text-gray-900 truncate">{q.name || "-"}</span>
+                        <span className="text-sm font-black text-gray-900 truncate">상담 #{q.id}</span>
                         <span className={`text-[11px] font-black px-2 py-0.5 rounded-md ring-1 ${STATUS_CHIP[q.status]}`}>
                           {INQUIRY_STATUS_LABEL[q.status]}
                         </span>
-                        {q.industry && <span className="text-xs text-gray-500 truncate">{q.industry}</span>}
+
                       </div>
-                      <div className="mt-1 flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-gray-500">
-                        <span className="flex items-center gap-1">
-                          <Phone size={12} className="text-gray-400" />
-                          {q.phone || "-"}
-                        </span>
-                        {q.budget && <span>예산 {q.budget}</span>}
-                        <span>{q.source==="phone"?"전화":q.source==="kakao"?"카카오톡":inquirySourceLabel(q.source)}</span>
-                      </div>
+
+
+
+
+
+
+
+
                       <div className="mt-1 text-[11px] text-gray-400">
                         {fmt(q.createdAt)} · 접수 번호 {q.id}
                       </div>
-                      {q.memo && !open && (
-                        <div className="mt-1.5 flex items-center gap-1 text-xs text-gray-600 min-w-0" title={q.memo}>
-                          <StickyNote size={12} className="shrink-0 text-gray-400" />
-                          <span className="truncate min-w-0">{q.memo}</span>
-                        </div>
-                      )}
+
+
+
+
+
+
                     </div>
                     <ChevronDown
                       size={16}
@@ -357,8 +366,16 @@ export default function AdminInquiriesPage() {
                     />
                   </button>
 
-                  {open && (
+                  {open && <div className="p-4 border-t text-sm">
+                    <button type="button" className="font-bold text-blue-700 py-2" aria-expanded={privateId===q.id}
+                      onClick={()=>setPrivateId(privateId===q.id?null:q.id)}>
+                      {privateId===q.id?"원본 닫기":"내부 원본 열기 · 업체명과 연락처가 표시됩니다"}
+                    </button>
+                    {privateId!==q.id&&<BaselinePanel key={q.id} id={q.id} masked/>}
+                  </div>}
+                  {open && privateId===q.id && (
                     <div className="border-t border-gray-100 p-4 space-y-3 bg-gray-50/50">
+                      <strong>{q.name} · {q.industry} {q.budget} · {inquirySourceLabel(q.source)}</strong>
                       <div className="flex items-center gap-2 text-xs text-gray-600">
                         <Phone size={13} className="text-gray-400" />
                         {q.phone ? (
