@@ -124,11 +124,12 @@ function toIso(v: unknown): string {
  * 관리자 화면용 전체 목록 (최신순). 여기서만 이름·연락처가 나간다.
  * 호출하는 쪽(/api/admin/inquiries)이 관리자 세션을 확인한다.
  */
-export async function listInquiries(limit = 300): Promise<InquiryRow[]> {
+export async function listInquiries(limit = 300, exactId:number|null=null): Promise<InquiryRow[]> {
   await ensureTable();
   const rows = (await getSql()`
     select id, name, phone, industry, budget, goals, message, source, status, memo, created_at
     from inquiries
+    where (${exactId}::bigint is null or id=${exactId})
     order by created_at desc, id desc
     limit ${limit}
   `) as Record<string, unknown>[];

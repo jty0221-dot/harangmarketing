@@ -34,8 +34,11 @@ export async function GET(req: NextRequest) {
       const data=await getBaseline(id);
       return NextResponse.json({ok:!!data,data},{status:data?200:404,headers:{"Cache-Control":"private, no-store"}});
     }
-    const inquiries = await listInquiries();
-    return NextResponse.json({ ok: true, inquiries });
+    const raw=req.nextUrl.searchParams.get("exact");
+    const exact=raw===null?null:Number(raw);
+    if(exact!==null&&(!Number.isSafeInteger(exact)||exact<=0))return NextResponse.json({ok:false},{status:400});
+    const inquiries = await listInquiries(exact===null?300:1,exact);
+    return NextResponse.json({ ok: true, inquiries },{headers:{"Cache-Control":"private, no-store"}});
   } catch {
     return NextResponse.json({ ok: false, error: "문의 처리에 실패했습니다" }, { status: 500 });
   }

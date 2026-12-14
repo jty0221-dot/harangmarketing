@@ -7,6 +7,7 @@ import {
   Copy, ClipboardCheck, Send, Smartphone, StickyNote, Save,
 } from "lucide-react";
 import { CaptureInbox } from "./Captures";
+import Ops from "./Ops";
 import BaselinePanel from "./BaselinePanel";
 import { AdminHeader, AdminFooter } from "../AdminNav";
 import {
@@ -67,6 +68,7 @@ function fmt(iso: string) {
 export default function AdminInquiriesPage() {
   const router = useRouter();
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+  const [blocked,guard]=useState<number[]|null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<number | null>(null);
   const [filter, setFilter] = useState<Filter>("open");
@@ -141,6 +143,7 @@ export default function AdminInquiriesPage() {
       }
       void load().then((list) => {
         // 링크로 연 문의가 이미 응대 완료면 처음 화면 (진행 중) 에는 없으므로 응대 완료 탭을 연다
+        if(linked!=null&&list&&!list.some(q=>q.id===linked))void openCapture(linked,list);
         if (linked != null && list?.some((q) => q.id === linked && q.status === "done")) setFilter("done");
       });
     }, 0);
@@ -156,10 +159,16 @@ export default function AdminInquiriesPage() {
     el.scrollIntoView({ block: "center" });
   }, [loading, inquiries, filter]);
 
-  function openCapture(id:number, list=inquiries) {
+  async function openCapture(id:number, list=inquiries) {
+    setPrivateId(null);
     if(!list.some(q=>q.id===id)){
-      setMessage("문의 #"+id+"은 현재 목록에 없습니다. 새로고침 후 확인해 주세요.");
-      return;
+      try{
+        const r=await fetch("/api/admin/inquiries?exact="+id,{cache:"no-store"});
+        const q=(await r.json()).inquiries?.[0] as Inquiry|undefined;
+        if(!r.ok||q?.id!==id)throw Error();
+        setInquiries(old=>old.some(x=>x.id===id)?old:[...old,q]);
+        scrollTo.current=id;
+      }catch{setMessage("해당 문의를 불러오지 못했습니다. 로그인과 문의 번호를 확인하세요.");return}
     }
     setFilter("all");
     setOpenId(id);
@@ -272,6 +281,7 @@ export default function AdminInquiriesPage() {
           </button>
         </div>
 
+        <Ops open={id=>void openCapture(id)} guard={guard} revision={inquiries}/>
         <CaptureInbox revision={inquiries}
           onOpen={id=>openCapture(id)}
           onRegistered={id=>{
@@ -315,6 +325,7 @@ export default function AdminInquiriesPage() {
           <div className="space-y-3">
             {shown.map((q) => {
               const open = openId === q.id;
+              const restricted=blocked===null||blocked.includes(q.id);
               const working = busy === q.id;
               const reply = open ? researchedReplies[q.id]?.reply || buildInquiryReply(q) : null;
               const researching = open && !!reply?.needsResearch && !reply.reviewed && !researchedReplies[q.id] && !researchErrors[q.id];
@@ -378,7 +389,7 @@ export default function AdminInquiriesPage() {
                       <strong>{q.name} · {q.industry} {q.budget} · {inquirySourceLabel(q.source)}</strong>
                       <div className="flex items-center gap-2 text-xs text-gray-600">
                         <Phone size={13} className="text-gray-400" />
-                        {q.phone ? (
+                        {restricted?<strong className="text-red-700">{blocked===null?"연락 허용 상태 확인 필요":"연락 금지 · 발신 제한"}</strong>:q.phone ? (
                           <a href={"tel:" + q.phone} className="font-bold text-blue-600 underline underline-offset-2">
                             {q.phone}
                           </a>
@@ -453,14 +464,14 @@ export default function AdminInquiriesPage() {
                           <div className="flex flex-wrap gap-2">
                             <button
                               type="button"
-                              disabled={researching}
+                              disabled={researching||restricted}
                               onClick={() => copyReply(q.id, replyChannel, replyText)}
                               className="flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-black text-white hover:bg-blue-700 disabled:opacity-50"
                             >
                               {copiedThis ? <ClipboardCheck size={13} /> : <Copy size={13} />}
                               {copiedThis ? "복사했습니다" : "문안 복사"}
                             </button>
-                            {q.phone && !researching && (
+                            {q.phone && !researching && !restricted && (
                               <a
                                 href={smsHref(q.phone, reply.sms)}
                                 className="flex items-center gap-1.5 rounded-xl bg-white ring-1 ring-gray-200 px-4 py-2.5 text-xs font-black text-gray-600 hover:bg-gray-100"
