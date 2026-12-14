@@ -1,4 +1,4 @@
-import {start} from '../../lib/archive55';
+
 export const maxDuration=300;
 import { capturePublicBaseline } from "../../lib/baseline-public";
 import { after, NextRequest, NextResponse } from "next/server";
@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
   after(async () => {
     const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
     const results = await Promise.allSettled([
-      start(inquiryId),
+      import('../../lib/archive55').then(({start})=>start(inquiryId)),
       capturePublicBaseline(inquiryId, input).catch(() => console.error('상담 공개 기준선 미확인')),
       webhookUrl
         ? fetch(webhookUrl, {

@@ -1,5 +1,5 @@
 import {readFile} from "node:fs/promises";
-import { chromium } from "playwright-core";
+
 
 import ip from "ipaddr.js";
 import { resolve4 } from "node:dns/promises";
@@ -41,6 +41,7 @@ async function remote(url:URL,ua:string,referer:string,signal:AbortSignal){
  });
 }
 export async function shoot(url:string,mobile:boolean,isPlace:boolean){
+ const {chromium}=await import("playwright-core");
  const local=process.platform==="win32";
  const server=local?null:(await import("@sparticuz/chromium")).default;
  const browser=await chromium.launch({...(!server?{channel:"chrome"}:{executablePath:await server.executablePath(),args:server.args.filter(x=>!x.includes("single-process")&&!x.includes("disable-web-security"))}),
