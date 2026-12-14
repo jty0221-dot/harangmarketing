@@ -6,6 +6,7 @@ import {
   RefreshCw, Loader2, Check, CheckCircle2, RotateCcw, Phone, MessageSquare, ChevronDown,
   Copy, ClipboardCheck, Send, Smartphone, StickyNote, Save,
 } from "lucide-react";
+import { CaptureInbox } from "./Captures";
 import BaselinePanel from "./BaselinePanel";
 import { AdminHeader, AdminFooter } from "../AdminNav";
 import {
@@ -147,6 +148,16 @@ export default function AdminInquiriesPage() {
     el.scrollIntoView({ block: "center" });
   }, [loading, inquiries, filter]);
 
+  function openCapture(id:number, list=inquiries) {
+    if(!list.some(q=>q.id===id)){
+      setMessage("문의 #"+id+"은 현재 목록에 없습니다. 새로고침 후 확인해 주세요.");
+      return;
+    }
+    setFilter("all");
+    setOpenId(id);
+    requestAnimationFrame(()=>document.getElementById("inq-"+id)?.scrollIntoView({block:"start"}));
+  }
+
   async function setStatus(id: number, status: InquiryStatus) {
     setBusy(id);
     setMessage("");
@@ -236,9 +247,9 @@ export default function AdminInquiriesPage() {
       <div className="max-w-5xl mx-auto px-4 md:px-6 py-8 md:py-12">
         <div className="flex items-start justify-between gap-3 mb-6">
           <div className="min-w-0">
-            <h1 className="text-xl font-black text-gray-900">홈페이지 문의</h1>
+            <h1 className="text-xl font-black text-gray-900">문의 관리</h1>
             <p className="text-xs text-gray-400 mt-0.5">
-              상담 신청 폼과 무료 진단으로 들어온 문의입니다. 처음 화면은 진행 중 (새 문의 · 확인함) 만 보여 주고, 응대 완료로 바꾼 건은 응대 완료 탭으로 옮겨집니다.
+              홈페이지·무료진단·전화·카카오톡 문의를 모았습니다. 처음 화면은 진행 중 (새 문의 · 확인함) 만 보여 주고, 응대 완료로 바꾼 건은 응대 완료 탭으로 옮겨집니다.
             </p>
           </div>
           <button
@@ -252,6 +263,13 @@ export default function AdminInquiriesPage() {
           </button>
         </div>
 
+        <CaptureInbox revision={inquiries}
+          onOpen={id=>openCapture(id)}
+          onRegistered={id=>{
+            setMessage("문의 #"+id+"을 등록했습니다. 화면 확보 여부는 비교 기록에서 확인하세요.");
+            void load().then(list=>{if(list)openCapture(id,list);});
+          }}
+        />
         {message && (
           <div className="mb-4 text-xs font-bold text-blue-700 bg-blue-50 border border-blue-100 rounded-xl px-4 py-2.5">
             {message}
@@ -321,7 +339,7 @@ export default function AdminInquiriesPage() {
                           {q.phone || "-"}
                         </span>
                         {q.budget && <span>예산 {q.budget}</span>}
-                        <span>{inquirySourceLabel(q.source)}</span>
+                        <span>{q.source==="phone"?"전화":q.source==="kakao"?"카카오톡":inquirySourceLabel(q.source)}</span>
                       </div>
                       <div className="mt-1 text-[11px] text-gray-400">
                         {fmt(q.createdAt)} · 접수 번호 {q.id}

@@ -87,6 +87,7 @@ const STEPS = [
 
 export default function FreeCheckPage() {
   const [name, setName] = useState("");
+  const [links,setLinks]=useState({channel:"",homepage:"",keyword:""});
   const [shop, setShop] = useState("");
   const [region, setRegion] = useState("");
   const [trap, setTrap] = useState("");
@@ -169,7 +170,7 @@ export default function FreeCheckPage() {
       name,
       phone,
       industry: business,
-      business: shop.trim(),
+      business: shop.trim(), ...links,
       diagnosis: diag ? JSON.stringify({
         date: diag.measuredAt,
         candidate: diag.place.status==="ok"?diag.place.name.slice(0,80):"",
@@ -512,7 +513,9 @@ export default function FreeCheckPage() {
                     ))}
                   </div>
 
-                  <p className="text-xs text-gray-600">상담을 신청하면 매장명과 지역으로 공개 검색 결과를 조회하고, 진단 시점의 자료를 저장해 이후 변화와 비교합니다.</p>{submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
+                  <details className="my-3 text-sm"><summary className="cursor-pointer font-bold">매장 주소와 검색어 추가 (선택)</summary>
+{(['channel','homepage','keyword'] as const).map((k,i)=><label key={k} className="block my-2">{['네이버 플레이스 주소','홈페이지 주소','대표 검색어'][i]}<input className="block w-full border rounded-lg p-3 text-base" maxLength={i===2?60:500} value={links[k]} onChange={e=>setLinks({...links,[k]:e.target.value})}/></label>)}</details>
+<p className="text-xs text-gray-600">상담 전후 비교를 위해 공개 플레이스와 홈페이지 화면을 캡처해 내부 보관합니다. 비공개 주소는 입력하지 마세요.</p><p className="text-xs text-gray-600">상담을 신청하면 매장명과 지역으로 공개 검색 결과를 조회하고, 진단 시점의 자료를 저장해 이후 변화와 비교합니다.</p>{submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
                   <button
                     type="submit"
                     disabled={sending}

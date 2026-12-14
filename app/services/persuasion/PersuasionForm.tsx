@@ -10,6 +10,7 @@ import { submitInquiry } from "../../lib/inquiry-submission";
  * 저장 · 알림 · 과다 요청 방지 · 봇 트랩(website)은 API 쪽 규칙을 따른다.
  */
 export default function PersuasionForm() {
+  const [links,setLinks]=useState({channel:"",homepage:"",keyword:""});
   const [subject, setSubject] = useState("");
   const [points, setPoints] = useState("");
   const [name, setName] = useState("");
@@ -28,7 +29,7 @@ export default function PersuasionForm() {
       phone,
       industry: "구성 진단 (상세페이지 · 홈페이지)",
       message: `상품명 또는 업체명: ${subject}\n특징: ${points}`,
-      business: subject.trim(), source: "web · persuasion",
+      business: subject.trim(), ...links, source: "web · persuasion",
       website,
     });
     if (!result.ok) setError(result.error);
@@ -49,7 +50,9 @@ export default function PersuasionForm() {
         <span className={p.hint}>어떤 점을 내세우고 싶은지, 손님이 자주 묻는 것이 무엇인지 적어 주세요.</span>
         <textarea value={points} onChange={(e) => setPoints(e.target.value)} maxLength={1500} />
       </label>
-      <div className={p.pair}>
+      <details className="my-3 text-sm"><summary className="cursor-pointer font-bold">매장 주소와 검색어 추가 (선택)</summary>
+{(['channel','homepage','keyword'] as const).map((k,i)=><label key={k} className="block my-2">{['네이버 플레이스 주소','홈페이지 주소','대표 검색어'][i]}<input className="block w-full border rounded-lg p-3 text-base" maxLength={i===2?60:500} value={links[k]} onChange={e=>setLinks({...links,[k]:e.target.value})}/></label>)}</details>
+<p className="text-xs text-gray-600">상담 전후 비교를 위해 공개 플레이스와 홈페이지 화면을 캡처해 내부 보관합니다. 비공개 주소는 입력하지 마세요.</p><div className={p.pair}>
         <label>
           이름 또는 담당자
           <input value={name} onChange={(e) => setName(e.target.value)} required maxLength={60} autoComplete="name" />

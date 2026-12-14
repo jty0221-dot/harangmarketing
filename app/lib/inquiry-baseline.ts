@@ -26,8 +26,8 @@ export function baseline(input:InquiryInput){
  const free=input.source?.startsWith("free-check");
  const business=clean(input.business)||clean(free?input.industry?.split(" · ")[0]:msg.match(/^(?:업체명|매장명|상호|상품명 또는 업체명):[ \t]*(.+)$/m)?.[1]);
  const service=free?"플레이스 무료진단":clean(msg.match(/^관심 서비스:[ \t]*(.+)$/m)?.[1])||clean(input.goals)|| (input.source==="web · persuasion"?"구성 진단":"");
- const channels=[...new Set([input.channel||"",...(msg.match(/(?:https?:\/\/|www\.|(?:[\w.-]+\.)?naver\.com\/|naver\.me\/)[^\s<>"']+/gi)||[])].filter(Boolean).map(channel).filter(Boolean))].slice(0,5);
- return {version:1,business,service,channels,source:clean(input.source?.split(' · ')[0])||'web',region:clean(free?input.industry?.split(" · ").find(x=>x.startsWith("지역 "))?.slice(3):msg.match(/^지역:[ \t]*(.+)$/m)?.[1]),industry:free?"":clean(input.industry),
+ const channels=[...new Set([input.channel||"",input.homepage||"",...(msg.match(/(?:https?:\/\/|www\.|(?:[\w.-]+\.)?naver\.com\/|naver\.me\/)[^\s<>"']+/gi)||[])].filter(Boolean).map(channel).filter(Boolean))].slice(0,5);
+ return {version:2,targets:[input.channel||"",input.homepage||""].filter(Boolean).map(channel).filter(Boolean),keyword:clean(input.keyword,60),business,service,channels,source:clean(input.source?.split(' · ')[0])||'web',region:clean(input.area)||clean(free?input.industry?.split(" · ").find(x=>x.startsWith("지역 "))?.slice(3):msg.match(/^지역:[ \t]*(.+)$/m)?.[1]),industry:free?"":clean(input.industry),
  reportedRank:free?clean(msg.match(/^현재 플레이스 순위: (.+)$/m)?.[1]):"",diagnosis:free?diagnosis(input.diagnosis):null};
 }
 export const metrics=["검색 순위","리뷰 수","문의 수","예약 수","블로그 글 수","메뉴 수","상세설명 글자 수","찾아오는 길 글자 수"];

@@ -20,7 +20,7 @@ export interface InquiryInput {
   goals?: string;
   message?: string;
   source?: string;
-  business?:string; channel?:string; diagnosis?:string;
+  homepage?: string; keyword?: string; area?: string; business?:string; channel?:string; diagnosis?:string;
 }
 
 let tableReady = false;

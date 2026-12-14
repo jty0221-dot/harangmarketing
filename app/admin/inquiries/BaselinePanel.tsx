@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Captures from "./Captures";
 import { metrics, type Baseline, type Observation } from "../../lib/inquiry-baseline";
 
 type Lookup={pages?:{url:string;checkedAt:string;title?:string;description?:string;status:string}[];status:string; checkedAt:string; query:string; candidates:{title:string;category:string;roadAddress:string}[];blogTotal?:number};
@@ -32,18 +33,40 @@ export default function BaselinePanel({id}:{id:number}){
   finally{setBusy(false);}
  }
  const snap=data?.snapshot,diag=snap?.diagnosis,lookup=snap?.lookup;
- function printReport(){
+ async function printReport(){
   const original=document.getElementById('private-baseline-'+id);
   if(!original)return;
   const page=window.open("","_blank");
-  if(!page)return;
+  if(!page){window.alert("팝업을 허용한 다음 다시 인쇄해 주세요.");return;}
   page.opener=null;
   page.document.title="하랑마케팅 내부 비교 기록 "+id;
   const clone=original.cloneNode(true) as HTMLElement;
-  clone.querySelectorAll("button,details,[role=alert]").forEach(x=>x.remove());
+  clone.querySelectorAll("button,details,[role=alert],[data-tools]").forEach(x=>x.remove());
   const style=page.document.createElement('style');
   style.textContent="body{font:14px/1.65 sans-serif;color:#172a42;max-width:760px;margin:30px auto;overflow-wrap:anywhere}h3{font-size:24px;border-bottom:3px solid #065eca;padding-bottom:12px}div{break-inside:avoid;margin:14px 0}p{margin:4px 0}small{color:#51607a}";
-  page.document.head.append(style);page.document.body.append(clone);page.print();
+  style.textContent+="[data-captures] div{break-inside:auto;margin:0}[data-pair]{border-top:1px solid #bfcbd9;margin-top:20px;padding-top:10px}[data-shots]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}figure{margin:0 0 10px;break-inside:avoid}figcaption small{display:block}img{display:block;width:100%;max-height:165mm;object-fit:contain}h4,h5{break-after:avoid;margin:4px 0}@page{size:A4;margin:14mm}";
+  const originals=original.querySelectorAll("img");
+  const images=Array.from(clone.querySelectorAll("img"),(old,i)=>{
+    const img=page.document.createElement("img");
+    img.alt=old.alt;
+    old.replaceWith(img);
+    return {img,source:originals[i]};
+  });
+  page.document.head.append(style);page.document.body.append(clone);
+  await Promise.all(images.map(async ({img,source})=>{
+    try{
+      await Promise.race([source.decode(),new Promise((_,reject)=>setTimeout(reject,15000))]);
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.min(1400,source.naturalWidth);
+      canvas.height=Math.max(1,Math.round(canvas.width*source.naturalHeight/source.naturalWidth));
+      const ctx=canvas.getContext("2d");
+      if(!ctx)throw Error();
+      ctx.drawImage(source,0,0,canvas.width,canvas.height);
+      img.src=canvas.toDataURL("image/jpeg",.94);
+      await img.decode();
+    }catch{img.replaceWith(page.document.createTextNode("캡처 이미지 불러오기 실패 · 원본 확인 필요"));}
+  }));
+  if(!page.closed)page.print();
  }
  return <section id={'private-baseline-'+id} className="rounded-xl bg-white p-4 text-sm space-y-2 ring-1 ring-gray-100 break-words">
   <h3 className="font-bold">접수 당시와 이후 비교</h3>
@@ -70,6 +93,7 @@ export default function BaselinePanel({id}:{id:number}){
    {snap&&!lookup&&<p>공개 조회 대기 또는 미확인</p>}
    {lookup?.pages?.map(x=><div key={x.url}><b>{x.status} · {stamp(x.checkedAt)}</b><p>{x.url}</p><p>{x.title} {x.description}</p></div>)}
    <p>작업 전후 같은 화면에서 상세설명, 메뉴 설명란, 찾아오는 길을 확인하고 증빙 파일명을 남겨 주세요. 공개 문구는 화면 캡처와 구분합니다.</p>
+   <Captures id={id}/>
    <button type="button" className="text-blue-700 font-bold" onClick={printReport}>이 업체 비교 기록만 인쇄 / PDF 저장</button>
    <hr/>
    {data.history.length===0&&<p>검증한 수치 보완 대기</p>}

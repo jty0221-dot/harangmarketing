@@ -1,6 +1,6 @@
 /** 문의 폼과 API가 같은 입력 기준과 접수 완료 기준을 사용한다. */
 export const INQUIRY_LIMITS = {
-  name: 60, phone: 40, industry: 200, budget: 60, goals: 300, message: 2000, source: 120, business: 80, channel: 500, diagnosis: 3000,
+  name: 60, phone: 40, industry: 200, budget: 60, goals: 300, message: 2000, source: 120, homepage: 500, keyword: 60, area: 35, business: 80, channel: 500, diagnosis: 3000,
 } as const;
 
 export type InquirySubmission = {
@@ -11,7 +11,7 @@ export type InquirySubmission = {
   goals?: string | string[];
   message?: string;
   source?: string;
-  business?: string; channel?: string; diagnosis?: string;
+  homepage?: string; keyword?: string; area?: string; business?: string; channel?: string; diagnosis?: string;
   website?: string;
   eventId?: string;
 };

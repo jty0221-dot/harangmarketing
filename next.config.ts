@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["@sparticuz/chromium","playwright-core"],
   images: {
     formats: ["image/avif", "image/webp"],
   },
@@ -14,6 +15,9 @@ const nextConfig: NextConfig = {
    * 배포 번들에 항상 포함시킨다.
    */
   outputFileTracingIncludes: {
+    "/api/contact":["./node_modules/@sparticuz/chromium/bin/**/*","./public/fonts/pretendard-static-v1.3.9/Pretendard-Regular.woff2"],
+    "/api/admin/captures":["./node_modules/@sparticuz/chromium/bin/**/*","./public/fonts/pretendard-static-v1.3.9/Pretendard-Regular.woff2"],
+    "/api/capture-sweep":["./node_modules/@sparticuz/chromium/bin/**/*","./public/fonts/pretendard-static-v1.3.9/Pretendard-Regular.woff2"],
     "/**": ["./content/**/*"],
   },
   /* 견적 계산기 폐지 — 업체마다 금액이 달라 계산기 방식이 맞지 않는다.
