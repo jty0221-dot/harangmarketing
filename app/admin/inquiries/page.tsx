@@ -6,6 +6,7 @@ import {
   RefreshCw, Loader2, Check, CheckCircle2, RotateCcw, Phone, MessageSquare, ChevronDown,
   Copy, ClipboardCheck, Send, Smartphone, StickyNote, Save,
 } from "lucide-react";
+import BaselinePanel from "./BaselinePanel";
 import { AdminHeader, AdminFooter } from "../AdminNav";
 import {
   INQUIRY_MEMO_MAX, INQUIRY_STATUS_LABEL, inquirySourceLabel, type InquiryStatus,
@@ -439,6 +440,7 @@ export default function AdminInquiriesPage() {
                           </p>
                         </div>
                       )}
+                      <BaselinePanel key={q.id} id={q.id}/>
                       <div className="rounded-xl bg-white ring-1 ring-gray-100 p-3 space-y-2">
                         <div className="flex items-center justify-between gap-2">
                           <label

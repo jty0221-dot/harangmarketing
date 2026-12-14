@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { verifySessionToken, ADMIN_COOKIE_NAME } from "../../../lib/admin-auth";
-import { listInquiries, updateInquiryMemo, updateInquiryStatus } from "../../../lib/inquiries";
+import { observation } from "../../../lib/inquiry-baseline";
+import { getBaseline, addObservation, listInquiries, updateInquiryMemo, updateInquiryStatus } from "../../../lib/inquiries";
 import { INQUIRY_MEMO_MAX, isInquiryStatus, normalizeInquiryMemo } from "../../../lib/inquiry-status";
 
 /**
@@ -24,13 +25,19 @@ function unauthorized() {
   return NextResponse.json({ ok: false, error: "인증이 필요합니다" }, { status: 401 });
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   if (!(await isAuthed())) return unauthorized();
   try {
+    if(req.nextUrl.searchParams.has("baseline")){
+      const id=Number(req.nextUrl.searchParams.get("baseline"));
+      if(!Number.isSafeInteger(id)||id<1)return NextResponse.json({ok:false},{status:400});
+      const data=await getBaseline(id);
+      return NextResponse.json({ok:!!data,data},{status:data?200:404,headers:{"Cache-Control":"private, no-store"}});
+    }
     const inquiries = await listInquiries();
     return NextResponse.json({ ok: true, inquiries });
-  } catch (e) {
-    return NextResponse.json({ ok: false, error: String(e) }, { status: 500 });
+  } catch {
+    return NextResponse.json({ ok: false, error: "문의 처리에 실패했습니다" }, { status: 500 });
   }
 }
 
@@ -38,6 +45,14 @@ export async function POST(req: NextRequest) {
   if (!(await isAuthed())) return unauthorized();
   try {
     const body = (await req.json()) as Record<string, unknown>;
+    if(body.op==="observation"){
+      if(!req.headers.get("content-type")?.toLowerCase().startsWith("application/json") || req.headers.get("sec-fetch-site")==="cross-site")return NextResponse.json({ok:false},{status:403});
+      const id=Number(body.id);
+      const o=observation(body);
+      if(!Number.isSafeInteger(id)||id<=0||!o)return NextResponse.json({ok:false,error:"항목과 측정일, 수치, 근거를 확인해 주세요. 연락처와 링크는 저장할 수 없습니다."},{status:400});
+      const ok=await addObservation(id,o);
+      return NextResponse.json(ok?{ok}:{ok,error:"동일한 기준의 이전 기록이 필요합니다. 중복·같은 날·역순 기록은 저장되지 않습니다."},{status:ok?200:409});
+    }
     if (body.op !== "status" && body.op !== "memo") {
       return NextResponse.json({ ok: false, error: "지원하지 않는 작업입니다" }, { status: 400 });
     }
@@ -70,7 +85,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "해당 문의를 찾을 수 없습니다" }, { status: 404 });
     }
     return NextResponse.json({ ok: true });
-  } catch (e) {
-    return NextResponse.json({ ok: false, error: String(e) }, { status: 500 });
+  } catch {
+    return NextResponse.json({ ok: false, error: "문의 처리에 실패했습니다" }, { status: 500 });
   }
 }

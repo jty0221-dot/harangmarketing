@@ -169,6 +169,14 @@ export default function FreeCheckPage() {
       name,
       phone,
       industry: business,
+      business: shop.trim(),
+      diagnosis: diag ? JSON.stringify({
+        date: diag.measuredAt,
+        candidate: diag.place.status==="ok"?diag.place.name.slice(0,80):"",
+        category: diag.place.status==="ok"?diag.place.category.slice(0,100):"",
+        blog: diag.blog.status==="ok"?diag.blog.total:null,
+        keywords: diag.keywords.status==="ok"?diag.keywords.items.slice(0,8).map(k=>({ keyword:k.keyword.slice(0,70),pc:k.pc,mobile:k.mobile })):[]
+      }):undefined,
       message: rank ? `현재 플레이스 순위: ${rank}위권` : "",
       source: attributionLabel() ? `free-check · ${attributionLabel()}` : "free-check",
       eventId,
@@ -504,7 +512,7 @@ export default function FreeCheckPage() {
                     ))}
                   </div>
 
-                  {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
+                  <p className="text-xs text-gray-600">상담을 신청하면 매장명과 지역으로 공개 검색 결과를 조회하고, 진단 시점의 자료를 저장해 이후 변화와 비교합니다.</p>{submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
                   <button
                     type="submit"
                     disabled={sending}

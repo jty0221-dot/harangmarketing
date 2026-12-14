@@ -1,3 +1,4 @@
+import { baseline, type Observation } from "./inquiry-baseline";
 import { getSql } from "./db";
 import { INQUIRY_MEMO_MAX, isInquiryStatus, type InquiryStatus } from "./inquiry-status";
 
@@ -19,6 +20,7 @@ export interface InquiryInput {
   goals?: string;
   message?: string;
   source?: string;
+  business?:string; channel?:string; diagnosis?:string;
 }
 
 let tableReady = false;
@@ -50,17 +52,28 @@ async function ensureTable() {
     console.error("inquiries memo 열 추가 실패:", e);
   }
   await getSql()`create index if not exists inquiries_created_idx on inquiries(created_at desc)`;
+  await getSql()`create table if not exists inquiry_baselines(
+    inquiry_id bigint primary key references inquiries(id) on delete cascade,
+    captured_at timestamptz not null default now(), snapshot jsonb not null)`;
+  await getSql()`create table if not exists inquiry_observations(
+    inquiry_id bigint not null references inquiries(id) on delete cascade,
+    stage text not null check(stage in ('before','after')),metric text not null,subject text not null,
+    amount integer not null check(amount>=0),evidence text not null,observed_on date not null,
+    added_at timestamptz not null default now(),primary key(inquiry_id,metric,subject,observed_on))`;
+  await getSql()`create unique index if not exists inquiry_one_before on inquiry_observations(inquiry_id,metric,subject) where stage='before'`;
   tableReady = true;
 }
 
 export async function saveInquiry(input: InquiryInput): Promise<number> {
   await ensureTable();
   const rows = (await getSql()`
-    insert into inquiries (name, phone, industry, budget, goals, message, source)
+    with saved as (insert into inquiries (name, phone, industry, budget, goals, message, source)
     values (${input.name}, ${input.phone}, ${input.industry ?? null},
             ${input.budget ?? null}, ${input.goals ?? null},
             ${input.message ?? null}, ${input.source ?? null})
-    returning id
+    returning id,created_at)
+    insert into inquiry_baselines(inquiry_id,captured_at,snapshot)
+    select id,created_at,${JSON.stringify(baseline(input))}::jsonb from saved returning inquiry_id as id
   `) as Record<string, unknown>[];
   return Number(rows[0].id);
 }
@@ -75,8 +88,8 @@ export async function getRecentPublicInquiries(limit = 8): Promise<PublicInquiry
   try {
     await ensureTable();
     const rows = (await getSql()`
-      select industry, created_at from inquiries
-      where created_at > now() - interval '30 days'
+      select '매장' as industry, created_at from inquiries
+      where source like 'free-check%' and created_at > now() - interval '30 days'
       order by created_at desc limit ${limit}
     `) as Record<string, unknown>[];
     return rows
@@ -157,4 +170,23 @@ export async function updateInquiryMemo(id: number, memo: string | null): Promis
     update inquiries set memo = ${value} where id = ${id} returning id
   `) as Record<string, unknown>[];
   return rows.length > 0;
+}
+
+export async function getBaseline(id:number) {
+ await ensureTable();
+ const rows=await getSql()`select i.created_at,b.snapshot,b.captured_at,
+ (select coalesce(json_agg(json_build_object('stage',stage,'metric',metric,'subject',subject,
+ 'amount',amount,'evidence',evidence,'observedOn',observed_on,'addedAt',added_at)
+ order by observed_on desc,added_at desc),'[]'::json) from inquiry_observations where inquiry_id=i.id) as history
+ from inquiries i left join inquiry_baselines b on b.inquiry_id=i.id where i.id=${id}`;
+ return (rows as Record<string, unknown>[])[0]??null;
+}
+export async function addObservation(id:number,o:Observation){
+ await ensureTable();
+ const rows=await getSql()`insert into inquiry_observations(inquiry_id,stage,metric,subject,amount,evidence,observed_on)
+ select id,${o.stage},${o.metric},${o.subject},${o.amount},${o.evidence},${o.observedOn}::date from inquiries
+ where id=${id} and (${o.stage}='before' or exists(
+ select 1 from inquiry_observations where inquiry_id=${id} and metric=${o.metric} and subject=${o.subject} and stage='before' and observed_on<${o.observedOn}::date))
+ on conflict do nothing returning inquiry_id`;
+ return !!(rows as Record<string,unknown>[]).length;
 }

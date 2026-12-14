@@ -98,7 +98,7 @@ export default function ContactPage() {
   const [kakaoCopied, setKakaoCopied] = useState(false);
   const [selectedIndustry, setSelectedIndustry] = useState("");
   const [selectedGoals, setSelectedGoals] = useState<string[]>([]);
-  const [form, setForm] = useState({ name: "", phone: "", budget: "", message: "" });
+  const [form, setForm] = useState({ name: "", phone: "", budget: "", message: "", business: "", channel: "" });
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
   // 봇 트랩 — 사람 눈에 안 보이는 칸이라 값이 차 있으면 자동 도배로 본다
@@ -155,7 +155,7 @@ export default function ContactPage() {
       industry: indLabel,
       budget: form.budget,
       goals: selectedGoals,
-      message: form.message,
+      message: form.message, business: form.business, channel: form.channel,
       // 광고 유입 경로. 없으면 서버가 'web' 으로 둔다
       source: attributionLabel() ? `web · ${attributionLabel()}` : "web",
       website,
@@ -385,6 +385,15 @@ export default function ContactPage() {
                         </div>
                       </div>
 
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <label className="text-xs font-bold text-gray-700">매장·업체명 (선택)
+                          <input className="mt-1.5 w-full rounded-xl border border-gray-200 px-4 py-3 text-base font-normal" autoComplete="organization" value={form.business} maxLength={80} onChange={e=>setForm({...form,business:e.target.value})} placeholder="지점명까지 입력해 주세요" />
+                        </label>
+                        <label className="text-xs font-bold text-gray-700">공개 채널 주소 (선택)
+                          <input className="mt-1.5 w-full rounded-xl border border-gray-200 px-4 py-3 text-base font-normal" inputMode="url" value={form.channel} maxLength={500} onChange={e=>setForm({...form,channel:e.target.value})} placeholder="플레이스·홈페이지 주소" />
+                        </label>
+                        <p className="text-xs text-gray-500 sm:col-span-2">상담 전 공개 검색 현황 확인과 추후 비교에 사용합니다. 비공개 링크와 개인정보는 제외해 주세요.</p>
+                      </div>
                       <div>
                         <span id="contact-budget-label" className="block text-xs font-bold text-gray-700 mb-2">예상 월 예산 (미정 선택 가능)</span>
                         <div role="group" aria-labelledby="contact-budget-label" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
