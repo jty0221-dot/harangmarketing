@@ -93,8 +93,8 @@ export default function HeroSection({ proof }: { proof?: Proof }) {
       <div className={styles.field}>
         <div className={styles.pitch}>
           <p className={styles.label}>하랑마케팅 · 소상공인 마케팅</p>
-          <h1 id="home-title">가게 문 닫고 <br />홍보까지 <br />혼자 하세요?</h1>
-          <p className={styles.explain}>사장님이 손님을 맞는 동안, 하랑 마케터가 검색과 예약 경로를 점검하고 촬영팀과 콘텐츠팀이 매장의 매력을 알립니다.</p>
+          <h1 id="home-title">우리 매장에 <br />어떤 홍보가 <br />필요할까요?</h1>
+          <p className={styles.explain}>손님이 매장을 찾고 예약하기까지 어디서 망설이는지 살펴봅니다. 하랑이 먼저 손볼 일과 지금은 비용을 들이지 않아도 될 일을 짚어드립니다.</p>
           {proof && <a className={styles.proof} href={proof.link}>
             <span>네이버 플레이스 순위 사례 · {proof.example}</span>
             <strong>{proof.result} <ArrowUpRight size={21}/></strong>

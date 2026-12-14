@@ -65,7 +65,7 @@ const PROCESS_STEPS = [
   { step: "01", title: "상담 신청", desc: "신청 24시간 접수" },
   { step: "02", title: "현황 무료 분석", desc: "업종·경쟁사 분석" },
   { step: "03", title: "전략 제안", desc: "맞춤 견적 제안" },
-  { step: "04", title: "즉시 시작", desc: "계약 당일 착수" },
+  { step: "04", title: "실행과 점검", desc: "문의와 방문 변화 확인" },
 ];
 
 /**
@@ -182,7 +182,7 @@ export default function ContactPage() {
             {checklistCount >= 3 && (
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-50 border border-blue-200 mb-5">
                 <span className="w-2 h-2 rounded-full bg-blue-600" />
-                <span className="text-blue-800 text-sm font-bold">자가진단에서 {checklistCount}가지 문제를 확인하셨군요. 지금 바로 해결해드립니다.</span>
+                <span className="text-blue-800 text-sm font-bold">자가진단에서 {checklistCount}가지 문제를 확인하셨군요. 어디부터 손볼지 함께 정해보세요.</span>
               </div>
             )}
             <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-4">Contact</p>
@@ -190,12 +190,12 @@ export default function ContactPage() {
               무료 전략 진단 신청
             </h1>
             <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-xl mb-6">
-              업종과 목표를 알려주시면 맞춤 마케팅 전략을 무료로 분석해드립니다.<br />
-              <span className="text-blue-700 font-semibold">실패를 경험한 하랑 대표가 직접 대표님 매장을 분석합니다.</span>
+              지금 가장 늘리고 싶은 건 전화 문의인가요, 매장 방문인가요?<br />
+              <span className="text-blue-700 font-semibold">하랑 대표가 현재 상황을 듣고 예산 안에서 먼저 할 일과 미뤄도 될 일을 나눠 제안합니다.</span>
             </p>
             <div className="flex flex-wrap gap-3 text-sm">
               {[
-                { icon: CheckCircle2, text: "상담 비용 0원" },
+                { icon: CheckCircle2, text: "무료 상담" },
                 { icon: CheckCircle2, text: "계약 강요 없음" },
                 { icon: Clock, text: "신청 24시간 접수 · 하랑 대표 직접 연락" },
                 { icon: CheckCircle2, text: "게시 URL 전체 전달" },
@@ -353,7 +353,7 @@ export default function ContactPage() {
                     </div>
 
                     <h2 className="text-lg font-black text-gray-900 mb-1">어디로 연락드릴까요?</h2>
-                    <p className="text-xs text-gray-500 mb-6">신청은 24시간 접수하고 하랑 대표가 직접 연락드립니다 · 상담 비용 0원</p>
+                    <p className="text-xs text-gray-500 mb-6">신청은 24시간 접수하고 하랑 대표가 직접 연락드립니다 · 무료 상담</p>
 
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <input
@@ -384,7 +384,7 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <span id="contact-budget-label" className="block text-xs font-bold text-gray-700 mb-2">예상 월 예산</span>
+                        <span id="contact-budget-label" className="block text-xs font-bold text-gray-700 mb-2">예상 월 예산 (미정 선택 가능)</span>
                         <div role="group" aria-labelledby="contact-budget-label" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                           {BUDGETS.map((b) => (
                             <button key={b} type="button" aria-pressed={form.budget === b} onClick={() => setForm({ ...form, budget: b })}
@@ -452,7 +452,7 @@ export default function ContactPage() {
                     <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-6 text-left">
                       <p className="text-xs font-bold text-blue-600 mb-2 uppercase tracking-wider">앞으로의 과정</p>
                       <ol className="space-y-1.5">
-                        {["대표가 신청 내용 확인 후 연락드립니다", "20~30분 무료 전략 상담 진행", "업종·경쟁사 분석 리포트 전달", "맞춤 서비스 제안 (비용 0원)"].map((s, i) => (
+                        {["대표가 신청 내용 확인 후 연락드립니다", "20~30분 무료 전략 상담 진행", "업종·경쟁사 분석 리포트 전달", "필요한 작업과 항목별 견적 안내"].map((s, i) => (
                           <li key={i} className="flex items-center gap-2.5 text-xs text-gray-600">
                             <span className="w-4 h-4 rounded-full bg-blue-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">{i + 1}</span>
                             {s}
@@ -601,7 +601,7 @@ export default function ContactPage() {
                 <div className="bg-blue-600 rounded-2xl p-5">
                   <h4 className="font-bold text-white text-sm mb-3">무료 진단에서 받는 것</h4>
                   <ul className="space-y-2">
-                    {["업종·경쟁사 현황 분석", "최적 마케팅 채널 추천", "현실적인 목표 기간 안내", "맞춤 서비스 패키지 제안", "예산별 우선순위 가이드"].map((item) => (
+                    {["업종·경쟁사 현황 분석", "최적 마케팅 채널 추천", "현실적인 목표 기간 안내", "우선할 작업과 제외할 항목", "예산별 우선순위 가이드"].map((item) => (
                       <li key={item} className="flex items-center gap-2 text-xs text-blue-50">
                         <CheckCircle2 size={12} className="text-blue-300 shrink-0" strokeWidth={2.5} />
                         {item}

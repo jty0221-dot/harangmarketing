@@ -81,7 +81,7 @@ const CASES = [
 const STEPS = [
   { n: "1", text: "업체명과 지역을 넣으면 주요 키워드를 바로 보여 드립니다" },
   { n: "2", text: "1영업일 내 진단 리포트를 링크 한 장으로 전송" },
-  { n: "3", text: "전략 제안 및 맞춤 견적 안내 (강요 없음)" },
+  { n: "3", text: "상담을 원하시면 우선순위와 예산에 맞춰 개별 견적 안내" },
 ];
 
 export default function FreeCheckPage() {
@@ -201,13 +201,13 @@ export default function FreeCheckPage() {
             </div>
 
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 leading-tight mb-5">
-              내 매장,<br /><span className="text-[var(--h-blue)]">지금 어디가 문제인지</span><br />무료로 알려드립니다
+              내 매장,<br /><span className="text-[var(--h-blue)]">무엇부터 바꿀지</span><br />무료로 알려드립니다
             </h1>
 
             <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
-              누구나 볼 수 있는 화면에서 직접 잰 숫자로 정리해 드립니다.
-              추측으로 채우지 않고, 재지 못한 칸은 그대로 알려 드립니다.
-              진단 비용 0원, 계약 강요 없습니다.
+              손님이 보는 매장 정보를 살펴보고 예약이나 문의 전에 궁금할 내용을 짚습니다.
+              바로 고칠 수 있는 일부터 안내하고, 확인하지 못한 수치는 따로 표시합니다.
+              진단만 받아보셔도 됩니다.
             </p>
             <a
               href="#instant"
