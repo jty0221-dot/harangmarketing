@@ -16,7 +16,7 @@
 .track{position:absolute;bottom:0;left:0;right:0;height:4px;background:#ffffff54}
 .track:after{content:'';display:block;height:100%;width:var(--pct,0%);background:#ffdb4d;transition:width .24s linear}
 .control{position:absolute;right:14px;bottom:14px;background:#07162bd9;color:white;border-radius:50%;width:44px;height:44px;justify-content:center;border:1px solid #ffffff70;cursor:pointer}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:0 0 18px 18px;background:#101f33;padding:0 6px}
+.steps{display:grid;grid-template-columns:46px repeat(3,minmax(0,1fr));border-radius:0 0 18px 18px;background:#101f33;padding:0 6px}
 .steps button{justify-content:center;position:relative;color:#c1cee1;gap:9px;font-size:clamp(14px,1.2vw,18px);font-weight:650;min-height:74px;cursor:pointer}
 .steps button[aria-pressed=true]{color:white}
 .anchor{scroll-margin-top:108px}
@@ -26,8 +26,8 @@
 .screen video{opacity:1}
 @media(max-width:510px){.control{height:40px;width:40px}.title{overflow-wrap:anywhere}}
 
-.screen .control{left:3%;right:auto;bottom:5%}
+.steps .control{position:static;align-self:center;min-height:44px;width:44px;height:44px;background:transparent;color:white;border:0}
 .hotspot{position:absolute;right:2%;bottom:7%;width:60%;height:50%;cursor:pointer}
 .steps button[aria-pressed=true]{box-shadow:inset 0 3px #69a5ff}
 .steps button{min-height:56px;padding:6px}
-@media(max-width:370px){.actions{flex-wrap:wrap;gap:10px}.screen .control{bottom:3%;width:34px;height:34px}}
+@media(max-width:370px){.actions{flex-wrap:wrap;gap:10px}}

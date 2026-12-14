@@ -70,12 +70,12 @@ export default function ServicePlayer({film,name,steps,href,action}:Props){
         onPlaying={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
         onEnded={()=>{setEnded(true);setPlaying(false);}} onError={()=>{setFailed(true);setPlaying(false);}}/>
       {phase===2&&<a href={href} aria-label={action} className={s.hotspot}/>}
-      <button type="button" className={s.control} aria-label={failed?'다시 불러오기':ended?'다시 보기':playing?'일시정지':'재생'} onClick={()=>choose()}>
-        {ended||failed?<RotateCcw size={19}/>:playing?<Pause size={19}/>:<Play size={19}/>}
-      </button>
       <div className={s.track}/>
     </div>
     <div className={s.steps}>
+      <button type="button" className={s.control} aria-label={failed?'다시 불러오기':ended?'다시 보기':playing?'일시정지':'재생'} onClick={()=>choose()}>
+        {ended||failed?<RotateCcw size={19}/>:playing?<Pause size={19}/>:<Play size={19}/>}
+      </button>
       {steps.map((step,n)=><button key={n} type="button" aria-pressed={phase===n} onClick={()=>choose(n)}>{step}</button>)}
     </div>
   </>;
