@@ -28,7 +28,7 @@ export default function PersuasionForm() {
       phone,
       industry: "구성 진단 (상세페이지 · 홈페이지)",
       message: `상품명 또는 업체명: ${subject}\n특징: ${points}`,
-      source: "web · persuasion",
+      business: subject.trim(), source: "web · persuasion",
       website,
     });
     if (!result.ok) setError(result.error);
@@ -41,6 +41,7 @@ export default function PersuasionForm() {
     <form className={p.form} onSubmit={submit}>
       <label>
         상품명 또는 업체명
+        <span className={p.hint}>입력한 이름으로 공개 검색 결과를 조회하고 상담 전후 비교용으로 저장합니다.</span>
         <input value={subject} onChange={(e) => setSubject(e.target.value)} required maxLength={40} />
       </label>
       <label>

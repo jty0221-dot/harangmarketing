@@ -132,7 +132,7 @@ export default function ContactPage() {
     const budgetText = form.budget ? `\n예산: ${form.budget}` : "";
     const msgText = form.message ? `\n메모: ${form.message}` : "";
 
-    const kakaoPlain = `[하랑마케팅 상담 신청]\n이름/업체명: ${form.name}\n연락처: ${form.phone}\n업종: ${indLabel}${budgetText}${goalsText}${msgText}`;
+    const kakaoPlain = `[하랑마케팅 상담 신청]\n담당자: ${form.name}\n업체명: ${form.business}\n연락처: ${form.phone}\n업종: ${indLabel}${budgetText}${goalsText}${msgText}`;
     const kakaoMsg = encodeURIComponent(kakaoPlain);
     // 채널 주소의 text 미리 채우기는 카카오가 보장하지 않는다. 붙여넣기로도 보낼 수 있게 같은 내용을 복사해 둔다
     navigator.clipboard?.writeText(kakaoPlain).then(
@@ -370,10 +370,10 @@ export default function ContactPage() {
                       />
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label htmlFor="contact-name" className="block text-xs font-bold text-gray-700 mb-1.5">이름 / 업체명 <span className="text-blue-500">*</span></label>
+                          <label htmlFor="contact-name" className="block text-xs font-bold text-gray-700 mb-1.5">담당자 이름 <span className="text-blue-500">*</span></label>
                           <input id="contact-name" type="text" required maxLength={INQUIRY_LIMITS.name} autoComplete="name" value={form.name}
                             onChange={(e) => setForm({ ...form, name: e.target.value })}
-                            placeholder="홍길동 / 하랑카페"
+                            placeholder="홍길동"
                             className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:outline-none focus:border-[var(--w-primary)] focus:ring-[3px] focus:ring-[rgba(0,102,255,0.12)] transition placeholder:text-gray-300" />
                         </div>
                         <div>
@@ -386,13 +386,13 @@ export default function ContactPage() {
                       </div>
 
                       <div className="grid gap-3 sm:grid-cols-2">
-                        <label className="text-xs font-bold text-gray-700">매장·업체명 (선택)
-                          <input className="mt-1.5 w-full rounded-xl border border-gray-200 px-4 py-3 text-base font-normal" autoComplete="organization" value={form.business} maxLength={80} onChange={e=>setForm({...form,business:e.target.value})} placeholder="지점명까지 입력해 주세요" />
+                        <label className="text-xs font-bold text-gray-700">매장·업체명 <span className="text-blue-500">*</span>
+                          <input className="mt-1.5 w-full rounded-xl border border-gray-200 px-4 py-3 text-base font-normal" required pattern=".*\S.*" autoComplete="organization" value={form.business} maxLength={80} onChange={e=>setForm({...form,business:e.target.value})} placeholder="지점명까지 입력해 주세요" />
                         </label>
                         <label className="text-xs font-bold text-gray-700">공개 채널 주소 (선택)
                           <input className="mt-1.5 w-full rounded-xl border border-gray-200 px-4 py-3 text-base font-normal" inputMode="url" value={form.channel} maxLength={500} onChange={e=>setForm({...form,channel:e.target.value})} placeholder="플레이스·홈페이지 주소" />
                         </label>
-                        <p className="text-xs text-gray-500 sm:col-span-2">상담 전 공개 검색 현황 확인과 추후 비교에 사용합니다. 비공개 링크와 개인정보는 제외해 주세요.</p>
+                        <p className="text-xs text-gray-500 sm:col-span-2">개업 전이라면 ‘상호 미정’으로 입력해 주세요. 상담 전 공개 검색 현황 확인과 추후 비교에 사용합니다. 비공개 링크와 개인정보는 제외해 주세요.</p>
                       </div>
                       <div>
                         <span id="contact-budget-label" className="block text-xs font-bold text-gray-700 mb-2">예상 월 예산 (미정 선택 가능)</span>

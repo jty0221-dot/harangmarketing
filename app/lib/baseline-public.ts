@@ -12,7 +12,7 @@ const allowed=(v:string)=>/^[가-힣a-zA-Z0-9 &()·.'-]{1,70}$/.test(v)&&!/(?:\d
 export async function publicLookup(input:InquiryInput,request=fetch):Promise<PublicLookup>{
  const b=baseline(input);
  const row:PublicLookup={status:"상호 확인 필요",checkedAt:new Date().toISOString(),query:"",candidates:[]};
- if(!input.business || !allowed(b.business)||!/[가-힣A-Za-z]/.test(b.business))return row;
+ if(!input.business || /^(?:상호|업체명|개업|오픈)?\s*(?:미정|준비\s*중|없음)$/.test(b.business) || !allowed(b.business)||!/[가-힣A-Za-z]/.test(b.business))return row;
  row.query=[input.source?.startsWith("free-check") && allowed(b.region)?b.region:"",b.business].filter(Boolean).join(" ");
  const id=process.env.NAVER_API_HUB_CLIENT_ID, secret=process.env.NAVER_API_HUB_CLIENT_SECRET;
  if(!id||!secret)return {...row,status:"검색 연결 확인 필요"};
