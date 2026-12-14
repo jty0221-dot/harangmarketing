@@ -67,15 +67,17 @@ export default function Film14({path}:{path:string}){
  const action=calls[path]|| (diagnostic?'무료진단 시작하기':contact?'상담 내용 입력하기':learn?'자세히 보기':place?'우리 매장 무료진단':path.includes('/photo')?'촬영 상담하기':'상담 신청하기');
  return <div className={s.shell} data-film={film} data-route={path}>
  <div className={s.wrap}>
-  <div className={s.copy}>
+  <div className={s.heading}>
    <div className={s.tag}><span/>{name}</div>
    <p className={s.title}>{a}<br/>{b}</p>
-   <p className={s.lead}>{text}</p>
-   <div className={s.actions}><a href={href}>{action}<ArrowUpRight size={18}/></a>{!learn&&!anchor&&<a href="#service-body">상세 보기<ArrowDown size={16}/></a>}</div>
   </div>
   <div className={s.stage}>
-    <ServicePlayer key={film} film={film} name={name} steps={entry.slice(4)} href={href} action={action}/>
-    <small style={{display:'block',marginTop:10,color:'#58697c'}}>{["services", "academy", "beauty", "blog-marketing", "cafe", "cafe-distribution", "cafe-examples", "clinic", "medical-ad-guide", "detail-page", "detail-examples", "homepage", "clinic-site", "dental", "derma", "geo", "oriental", "plastic", "tax", "instagram", "persuasion", "photo", "price", "powercontents", "restaurant", "review", "shopping", "free-check", "cases", "place-rank", "contact", "portfolio", "process", "about", "blog", "faq", "location", "seoul", "gyeonggi", "incheon", "kakao-sender", "services-naver-ads", "services-kakaomap", "services-startup"].includes(film)?'업종 이해를 위한 연출 이미지입니다.':'하랑마케팅 보유 자료로 구성했습니다.'}</small>
+    <ServicePlayer key={film} film={film} name={name} steps={entry.slice(4)}/>
+    <small className={s.note}>{["services", "academy", "beauty", "blog-marketing", "cafe", "cafe-distribution", "cafe-examples", "clinic", "medical-ad-guide", "detail-page", "detail-examples", "homepage", "clinic-site", "dental", "derma", "geo", "oriental", "plastic", "tax", "instagram", "persuasion", "photo", "price", "powercontents", "restaurant", "review", "shopping", "free-check", "cases", "place-rank", "contact", "portfolio", "process", "about", "blog", "faq", "location", "seoul", "gyeonggi", "incheon", "kakao-sender", "services-naver-ads", "services-kakaomap", "services-startup"].includes(film)?'업종 이해를 위한 연출 이미지입니다.':'하랑마케팅 보유 자료로 구성했습니다.'}</small>
+  </div>
+  <div className={s.copy}>
+   <p className={s.lead}>{text}</p>
+   <div className={s.actions}><a href={href}>{action}<ArrowUpRight size={18}/></a>{!learn&&!anchor&&<a href="#service-body">상세 보기<ArrowDown size={16}/></a>}</div>
   </div>
  </div>
  <div id={anchor?undefined:"service-body"} className={s.anchor}/>
