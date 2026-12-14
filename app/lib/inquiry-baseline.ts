@@ -9,7 +9,7 @@ function channel(raw:string){
   const place=/^(?:m\.place|place|map)\.naver\.com$/.test(host)&&u.pathname.match(/\/(?:restaurant|place|hospital|hairshop|accommodation|cafe|beauty|entry\/place)\/(\d{3,20})(?:\/|$)/);
   if(place)return "https://m.place.naver.com/place/"+place[1];
   const slug=/^(?:(?:m\.)?blog\.naver\.com|smartstore\.naver\.com|instagram\.com|naver\.me|place\.map\.kakao\.com|pf\.kakao\.com)$/.test(host)&&u.pathname.match(/^\/[\w.-]{1,64}(?=\/|$)/);
-  return "https://"+host+(slug?slug[0]:"");
+  return "https://"+(slug?host+slug[0]:u.hostname);
  }catch{return "";}
 }
 function diagnosis(raw?:string){

@@ -52,7 +52,7 @@ export async function shoot(url:string,mobile:boolean,isPlace:boolean){
    viewport:mobile?{width:390,height:844}:{width:1440,height:960},...(mobile?{userAgent:"Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36"}:{})});
   const page=await ctx.newPage();
   const ua=await page.evaluate(()=>navigator.userAgent);
-  let count=0,bytes=0;
+  let count=0,bytes=0,redirect="";
   await ctx.routeWebSocket("**/*",s=>s.close());
   await ctx.route("**/*",async route=>{
    try{
@@ -61,11 +61,22 @@ export async function shoot(url:string,mobile:boolean,isPlace:boolean){
     if(isPlace&&req.isNavigationRequest()&&!/(^|\.)naver\.(com|me)$/.test(u.hostname))throw Error();
     const result=await remote(u,ua,req.headers().referer||"",signal);
     bytes+=result.body.length;
+    if(result.status>=300&&result.status<400&&result.headers.location&&req.isNavigationRequest()&&req.frame()===page.mainFrame()){
+     redirect=new URL(result.headers.location,u).href;
+     await route.fulfill({status:200,contentType:"text/html",body:"<html></html>"});
+     return;
+    }
     await route.fulfill(result);
    }catch{await route.abort().catch(()=>{});}
   });
-  const r=await page.goto(url,{waitUntil:"domcontentloaded",timeout:20000});
-  if(!r?.ok())throw Error();
+  for(let hop=0;hop<6;hop++){
+   redirect="";
+   const r=await page.goto(url,{waitUntil:"domcontentloaded",timeout:20000});
+   if(!r?.ok())throw Error();
+   if(!redirect)break;
+   if(hop===5||!redirect.startsWith("https://"))throw Error();
+   url=redirect;
+  }
   if(!local){
    const font=await readFile(process.cwd()+"/public/fonts/pretendard-static-v1.3.9/Pretendard-Regular.woff2");
    await page.evaluate(async data=>{
