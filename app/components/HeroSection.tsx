@@ -94,7 +94,7 @@ export default function HeroSection({ proof }: { proof?: Proof }) {
         <div className={styles.pitch}>
           <p className={styles.label}>하랑마케팅 · 소상공인 마케팅</p>
           <h1 id="home-title">우리 매장에 <br />어떤 홍보가 <br />필요할까요?</h1>
-          <p className={styles.explain}>손님이 매장을 찾고 예약하기까지 어디서 망설이는지 살펴봅니다. 하랑이 먼저 손볼 일과 지금은 비용을 들이지 않아도 될 일을 짚어드립니다.</p>
+          <p className={styles.explain}>검색은 늘었는데 예약이 뜸한가요? 손님이 매장을 찾고 예약하기까지 어디서 망설이는지 살펴보고, 지금 손볼 일과 비용을 아껴도 될 일을 짚어드립니다.</p>
           {proof && <a className={styles.proof} href={proof.link}>
             <span>네이버 플레이스 순위 사례 · {proof.example}</span>
             <strong>{proof.result} <ArrowUpRight size={21}/></strong>

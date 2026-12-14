@@ -206,7 +206,7 @@ export default function FreeCheckPage() {
 
             <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
               손님이 보는 매장 정보를 살펴보고 예약이나 문의 전에 궁금할 내용을 짚습니다.
-              바로 고칠 수 있는 일부터 안내하고, 확인하지 못한 수치는 따로 표시합니다.
+              지금 고칠 일과 미뤄도 될 일을 나눠 안내하고, 확인하지 못한 수치는 따로 표시합니다.
               진단만 받아보셔도 됩니다.
             </p>
             <a

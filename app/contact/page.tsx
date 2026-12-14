@@ -62,10 +62,10 @@ const GOALS = [
 ];
 
 const PROCESS_STEPS = [
-  { step: "01", title: "상담 신청", desc: "신청 24시간 접수" },
-  { step: "02", title: "현황 무료 분석", desc: "업종·경쟁사 분석" },
-  { step: "03", title: "전략 제안", desc: "맞춤 견적 제안" },
-  { step: "04", title: "실행과 점검", desc: "문의와 방문 변화 확인" },
+  { step: "01", title: "목표 정하기", desc: "늘리고 싶은 문의와 예약" },
+  { step: "02", title: "진단과 견적", desc: "예산에 맞춰 할 일 선택" },
+  { step: "03", title: "첫 달 실행", desc: "현재 수치 기록 후 개선" },
+  { step: "04", title: "비교와 조정", desc: "문의와 예약 변화 확인" },
 ];
 
 /**
@@ -191,7 +191,7 @@ export default function ContactPage() {
             </h1>
             <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-xl mb-6">
               지금 가장 늘리고 싶은 건 전화 문의인가요, 매장 방문인가요?<br />
-              <span className="text-blue-700 font-semibold">하랑 대표가 현재 상황을 듣고 예산 안에서 먼저 할 일과 미뤄도 될 일을 나눠 제안합니다.</span>
+              <span className="text-blue-700 font-semibold">하랑 대표와 목표를 정하고, 예산 안에서 먼저 할 일과 미뤄도 될 일을 나눕니다. 첫 달에는 현재 상황을 기록하고 필요한 작업부터 시작합니다.</span>
             </p>
             <div className="flex flex-wrap gap-3 text-sm">
               {[
