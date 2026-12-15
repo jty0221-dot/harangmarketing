@@ -283,6 +283,7 @@ export default function AdminInquiriesPage() {
           </button>
         </div>
 
+        <a href="/admin/connection" className="block mb-3 rounded-xl bg-slate-900 text-white px-4 py-4 font-bold">전화 수신 상태 · 갤럭시 연결 시험 →</a>
         <Dispatch/>
         <Ops open={id=>void openCapture(id)} guard={guard} revision={inquiries}/>
         <CaptureInbox revision={inquiries}
