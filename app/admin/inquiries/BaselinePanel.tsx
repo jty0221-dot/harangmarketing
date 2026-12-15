@@ -123,8 +123,13 @@ export default function BaselinePanel({id,masked=false}:{id:number;masked?:boole
    {data.history.map((x,i)=>{
     const before=data.history.find(o=>o.stage==="before"&&o.metric===x.metric&&o.subject===x.subject);
     const diff=before?x.amount-before.amount:0;
-    return <div key={i}><b>{x.stage==="before"?"기준":"이후"} · {x.metric} · {masked?"조건 "+(1+data.history.findIndex(o=>o.metric===x.metric&&o.subject===x.subject)):x.subject}</b>
+    const peak=Math.max(x.amount,before?.amount||0,1);
+    return <div className="p-3 rounded-lg bg-slate-50 space-y-2" key={i}><b>{x.stage==="before"?"기준":"이후"} · {x.metric} · {masked?"조건 "+(1+data.history.findIndex(o=>o.metric===x.metric&&o.subject===x.subject)):x.subject}</b>
      <p>{x.observedOn} · {x.amount} {x.stage==="after"&&before&&(" (기준 "+before.amount+" 대비 "+(x.metric==="검색 순위"?(diff===0?"유지":Math.abs(diff)+"계단 "+(diff<0?"상승":"하락")):(diff>0?"+":"")+diff)+")")}</p>
+     {before&&x.stage==="after"&&<div className="space-y-2">
+       {x.metric==="검색 순위"&&<span className="text-xs">순위는 숫자가 작을수록 높습니다.</span>}
+       {[before,x].map((v,j)=><div key={j} className="flex gap-3 items-center text-xs"><span>{j?"이후":"기준"}</span><span aria-hidden className="flex-1 bg-slate-200 rounded-full h-2"><span className={"block h-full rounded-full "+(j?"bg-blue-600":"bg-slate-500")} style={{width:v.amount/peak*100+"%"}}/></span><b>{v.amount.toLocaleString()}{x.metric==="검색 순위"?"위":""}</b></div>)}
+     </div>}
      {!masked&&<small>{x.evidence}</small>}</div>;
    })}
    {!masked&&<>

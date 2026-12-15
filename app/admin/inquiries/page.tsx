@@ -76,14 +76,12 @@ export default function AdminInquiriesPage() {
   const [filter, setFilter] = useState<Filter>("open");
   const [message, setMessage] = useState("");
   const [openId, setOpenId] = useState<number | null>(null);
-  const [privateId,setPrivateId] = useState<number|null>(null);
-  useEffect(()=>{setPrivateId(null)},[openId,filter]);
-  useEffect(()=>{
-    if(privateId===null)return;
-    const hide=()=>{if(document.hidden)setPrivateId(null)};
-    document.addEventListener("visibilitychange",hide);
-    return ()=>document.removeEventListener("visibilitychange",hide);
-  },[privateId]);
+  const [mask,hide]=useState(false);
+  const [query,search]=useState("");
+  const [panel,select]=useState(0);
+  const [channel,pick]=useState("");
+  const reset=()=>{search("");pick("");setFilter("all")};
+  const reveal=(id:number)=>{reset();select(0);setOpenId(id)};
   const [replyChannel, setReplyChannel] = useState<ReplyChannel>("kakao");
   const [copied, setCopied] = useState<string | null>(null);
   const [researchedReplies, setResearchedReplies] = useState<Record<number, { reply: InquiryReply; research: InquiryResearch }>>({});
@@ -96,7 +94,7 @@ export default function AdminInquiriesPage() {
   const scrollTo = useRef<number | null>(null);
 
   useEffect(() => {
-    if (openId === null || researchedReplies[openId] || researchErrors[openId]) return;
+    if (mask || openId === null || researchedReplies[openId] || researchErrors[openId]) return;
     const q = inquiries.find(row => row.id === openId);
     if (!q || !buildInquiryReply(q).needsResearch || buildInquiryReply(q).reviewed) return;
     const controller = new AbortController();
@@ -110,13 +108,14 @@ export default function AdminInquiriesPage() {
         if (!controller.signal.aborted) setResearchErrors(prev => ({ ...prev, [q.id]: error instanceof Error ? error.message : "링크 내용을 확인하지 못했습니다" }));
       });
     return () => controller.abort();
-  }, [openId, inquiries, researchedReplies, researchErrors]);
+  }, [mask, openId, inquiries, researchedReplies, researchErrors]);
 
   const load = useCallback(async (): Promise<Inquiry[] | null> => {
     setLoading(true);
     try {
       const res = await fetch("/api/admin/inquiries", { cache: "no-store" });
       if (res.status === 401) {
+        hide(true);setInquiries([]);search("");select(0);pick("");
         router.push("/admin/login");
         return null;
       }
@@ -162,7 +161,7 @@ export default function AdminInquiriesPage() {
   }, [loading, inquiries, filter]);
 
   async function openCapture(id:number, list=inquiries) {
-    setPrivateId(null);
+    reset();select(0);
     if(!list.some(q=>q.id===id)){
       try{
         const r=await fetch("/api/admin/inquiries?exact="+id,{cache:"no-store"});
@@ -172,8 +171,7 @@ export default function AdminInquiriesPage() {
         scrollTo.current=id;
       }catch{setMessage("해당 문의를 불러오지 못했습니다. 로그인과 문의 번호를 확인하세요.");return}
     }
-    setFilter("all");
-    setOpenId(id);
+    reveal(id);
     requestAnimationFrame(()=>document.getElementById("inq-"+id)?.scrollIntoView({block:"start"}));
   }
 
@@ -187,6 +185,7 @@ export default function AdminInquiriesPage() {
         body: JSON.stringify({ op: "status", id, status }),
       });
       if (res.status === 401) {
+        hide(true);setInquiries([]);search("");select(0);pick("");
         router.push("/admin/login");
         return;
       }
@@ -226,6 +225,7 @@ export default function AdminInquiriesPage() {
         body: JSON.stringify({ op: "memo", id, memo: text }),
       });
       if (res.status === 401) {
+        hide(true);setInquiries([]);search("");select(0);pick("");
         router.push("/admin/login");
         return;
       }
@@ -247,60 +247,63 @@ export default function AdminInquiriesPage() {
     }
   }
 
-  const counts: Record<Filter, number> = { all: inquiries.length, open: 0, new: 0, checked: 0, done: 0 };
-  for (const q of inquiries) counts[q.status] += 1;
-  counts.open = counts.new + counts.checked;
-  const openList = inquiries.filter((q) => q.status !== "done");
-  const doneList = inquiries.filter((q) => q.status === "done");
-  // 전체에서는 응대 완료를 아래로 모은다 (각 묶음 안은 최신순 그대로)
-  const shown =
-    filter === "open"
-      ? openList
-      : filter === "all"
-        ? [...openList, ...doneList]
-        : inquiries.filter((q) => q.status === filter);
-
+  const source=(q:Inquiry)=>inquirySourceLabel(q.source).split(" · ")[0];
+  const channels=Array.from(new Set(inquiries.map(source)));
+  const key=query.trim().toLowerCase().replace(/[\s-]/g,"");
+  const list=inquiries.filter(q=>(!channel||source(q)===channel)&&(!key||[q.id,q.name,q.phone,q.message,q.industry,q.budget,q.goals,q.memo,q.source].some(v=>String(v??"").toLowerCase().replace(/[\s-]/g,"").includes(key))));
+  const counts:Record<Filter,number>={all:list.length,open:0,new:0,checked:0,done:0};
+  for(const q of list)counts[q.status]++;
+  counts.open=counts.new+counts.checked;
+  const shown=list.filter(q=>filter==="all"||(filter==="open"?q.status!=="done":q.status===filter));
+  const states=["new","checked","done"] as const;
+  const names=new Map(inquiries.map(q=>[q.id,q]));
   return (
     <main className="min-h-screen bg-gray-50">
       <style>{'@media print { main { display:none!important } }'}</style>
       <AdminHeader />
-      <div className="max-w-5xl mx-auto px-4 md:px-6 py-8 md:py-12">
-        <div className="flex items-start justify-between gap-3 mb-6">
-          <div className="min-w-0">
-            <h1 className="text-xl font-black text-gray-900">문의 관리</h1>
-            <p className="text-xs text-gray-400 mt-0.5">
-              홈페이지·무료진단·전화·카카오톡 문의를 모았습니다. 처음 화면은 진행 중 (새 문의 · 확인함) 만 보여 주고, 응대 완료로 바꾼 건은 응대 완료 탭으로 옮겨집니다.
-            </p>
+      <div className="max-w-6xl mx-auto px-4 md:px-8 py-6 text-slate-900 [overflow-wrap:anywhere]">
+        <header className="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <h1 className="text-2xl font-bold tracking-tight">문의 관리</h1>
+          <div className="flex gap-2">
+            <button aria-pressed={mask} onClick={()=>{hide(!mask);search("");pick("");select(0);setMessage("")}} className="rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm font-semibold">{mask?"내부 보기":"개인정보 가리기"}</button>
+            <button onClick={load} disabled={loading} className="flex gap-2 items-center text-sm font-bold rounded-lg bg-slate-900 text-white px-3 py-3">{loading?<Loader2 size={15} className="animate-spin"/>:<RefreshCw size={15}/>}새로고침</button>
           </div>
-          <button
-            type="button"
-            onClick={load}
-            disabled={loading}
-            className="shrink-0 flex items-center gap-1.5 rounded-xl bg-white ring-1 ring-gray-200 px-3 py-2.5 text-xs font-black text-gray-600 hover:bg-gray-100 disabled:opacity-50"
-          >
-            {loading ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />}
-            새로고침
-          </button>
+        </header>
+        <nav aria-label="상담 관리 메뉴" className="flex gap-5 mb-5 border-b border-slate-200">
+          {["문의함","일정·계약","전화·문자"].map((x,i)=><button key={x} hidden={mask&&i!==0} aria-pressed={i===panel} onClick={()=>select(i)} className={"pb-3 text-sm font-bold border-b-2 "+(i===panel?"border-blue-700 text-blue-700":"border-transparent text-slate-600")}>{x}</button>)}
+        </nav>
+        <div hidden={panel!==2||mask}>
+          <a href="/admin/connection" className="block mb-4 rounded-xl bg-slate-900 text-white p-5 font-bold">전화 수신 상태 · 갤럭시 연결 시험 →</a>
+          {!mask&&<Dispatch/>}
         </div>
-
-        <a href="/admin/connection" className="block mb-3 rounded-xl bg-slate-900 text-white px-4 py-4 font-bold">전화 수신 상태 · 갤럭시 연결 시험 →</a>
-        <Dispatch/>
-        <Ops open={id=>void openCapture(id)} guard={guard} revision={inquiries}/>
-        <CaptureInbox revision={inquiries}
-          onOpen={id=>openCapture(id)}
-          onRegistered={id=>{
-            setMessage("문의 #"+id+"을 등록했습니다. 화면 확보 여부는 비교 기록에서 확인하세요.");
-            void load().then(list=>{if(list)openCapture(id,list);});
-          }}
-        />
-        {message && (
+        <div hidden={panel!==1||mask}>
+          <Ops open={id=>void openCapture(id)} guard={guard} revision={inquiries} describe={id=>{const q=names.get(id);return q&&!mask?[q.name,q.industry,q.goals||q.message].filter(Boolean).join(" · "):""}}/>
+        </div>
+        <div hidden={panel!==0} id="inbox">
+        <section className="mb-5 bg-slate-950 text-white rounded-2xl p-5 md:p-7">
+          <div className="flex items-center justify-between text-sm text-slate-300"><h2>{query||channel?"검색 결과":"불러온 문의"} · {list.length.toLocaleString()}건</h2><span>응대 완료율 {list.length?Math.round(counts.done/list.length*100)+"%":"—"}</span></div>
+          <div aria-hidden className="flex mt-5 mb-3 bg-slate-700 h-2 rounded-full overflow-hidden">{states.map((s,i)=><span key={s} className={["bg-sky-400","bg-amber-300","bg-emerald-400"][i]} style={{width:100*counts[s]/(list.length||1)+"%"}}/>)}</div>
+          <div className="grid grid-cols-3 gap-1">{states.map((s,i)=><button key={s} onClick={()=>setFilter(s)} aria-pressed={filter===s} className="text-left rounded-lg p-1.5 hover:bg-slate-800 aria-pressed:bg-slate-800">
+            <span className={"text-xs sm:text-sm "+["text-sky-300","text-amber-200","text-emerald-300"][i]}>{INQUIRY_STATUS_LABEL[s]}</span>
+            <strong className="block text-2xl md:text-3xl tabular-nums mt-1">{counts[s]}</strong>
+          </button>)}</div>
+        </section>
+        {!mask&&<div className="mb-4 grid gap-2 md:grid-cols-[minmax(0,1fr)_minmax(220px,32%)] items-start">
+          <div className="flex gap-2 flex-wrap">
+            <input type="search" value={query} aria-label="문의 검색" placeholder="업체명, 연락처, 문의 내용, 메모 검색" className="min-w-0 w-full sm:w-auto flex-auto rounded-xl border border-slate-300 bg-white px-4 py-3" onChange={e=>{search(e.target.value);setFilter("all")}}/>
+            <select aria-label="접수 경로" className="max-w-full bg-white border border-slate-300 rounded-xl px-3 py-3 text-sm" value={channel} onChange={e=>{pick(e.target.value);setFilter("all")}}><option value="">전체 경로</option>{channels.map(x=><option key={x}>{x}</option>)}</select>
+            {(query||channel)&&<button className="text-sm px-2 text-blue-700" onClick={reset}>초기화</button>}
+          </div>
+          <div className="min-w-0 max-w-full md:max-w-lg"><CaptureInbox revision={inquiries} onOpen={id=>openCapture(id)} onRegistered={id=>{setMessage("문의 #"+id+" 등록 완료");void load().then(rows=>{if(rows)openCapture(id,rows)})}}/></div>
+        </div>}
+        {message && !mask && (
           <div className="mb-4 text-xs font-bold text-blue-700 bg-blue-50 border border-blue-100 rounded-xl px-4 py-2.5">
             {message}
           </div>
         )}
 
-        <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1 mb-4">
-          {FILTERS.map((f) => (
+        <div className="flex flex-wrap gap-2 pb-1 mb-4">
+          {FILTERS.filter(f=>f.key==="open"||f.key==="all"||f.key===filter).map((f) => (
             <button
               key={f.key}
               type="button"
@@ -323,15 +326,15 @@ export default function AdminInquiriesPage() {
           </div>
         ) : shown.length === 0 ? (
           <div className="text-sm text-gray-400 bg-white rounded-2xl ring-1 ring-gray-100 p-8 text-center">
-            {inquiries.length === 0 ? "들어온 문의가 없습니다." : "해당 상태의 문의가 없습니다."}
+            {inquiries.length === 0 ? "들어온 문의가 없습니다." : "조건에 맞는 문의가 없습니다."}
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-4">
             {shown.map((q) => {
               const open = openId === q.id;
               const restricted=blocked===null||blocked.includes(q.id);
               const working = busy === q.id;
-              const reply = open ? researchedReplies[q.id]?.reply || buildInquiryReply(q) : null;
+              const reply = open && !mask ? researchedReplies[q.id]?.reply || buildInquiryReply(q) : null;
               const researching = open && !!reply?.needsResearch && !reply.reviewed && !researchedReplies[q.id] && !researchErrors[q.id];
               const replyText = reply ? (replyChannel === "kakao" ? reply.kakao : replyChannel === "receipt" ? receiptText(q.source) : reply.sms) : "";
               const copiedThis = copied === `${q.id}:${replyChannel}`;
@@ -342,55 +345,41 @@ export default function AdminInquiriesPage() {
                 <div
                   key={q.id}
                   id={`inq-${q.id}`}
-                  className={`rounded-2xl ring-1 ring-gray-100 overflow-hidden ${q.status === "done" && !open ? "bg-gray-50 opacity-70" : "bg-white"}`}
+                  className={`scroll-mt-24 rounded-2xl ring-1 ring-slate-200 overflow-hidden ${q.status === "done" && !open ? "bg-white" : "bg-white"}`}
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenId(open ? null : q.id)}
+                    aria-expanded={open} onClick={() => setOpenId(open ? null : q.id)}
                     className="w-full flex items-center justify-between gap-3 p-4 text-left hover:bg-gray-50/60"
                   >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm font-black text-gray-900 truncate">상담 #{q.id}</span>
-                        <span className={`text-[11px] font-black px-2 py-0.5 rounded-md ring-1 ${STATUS_CHIP[q.status]}`}>
-                          {INQUIRY_STATUS_LABEL[q.status]}
-                        </span>
-
-                      </div>
-
-
-
-
-
-
-
-
-                      <div className="mt-1 text-[11px] text-gray-400">
-                        {fmt(q.createdAt)} · 접수 번호 {q.id}
-                      </div>
-
-
-
-
-
-
-                    </div>
+                    <span className="min-w-0 flex-1 block">
+                      <span className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                        <span className={"font-bold px-2 py-1 rounded-md ring-1 "+STATUS_CHIP[q.status]}>{INQUIRY_STATUS_LABEL[q.status]}</span>
+                        <span>#{q.id}</span>{!mask&&<span>{inquirySourceLabel(q.source)}</span>}
+                        <time className="sm:ml-auto">{fmt(q.createdAt)}</time>
+                      </span>
+                      {!mask&&<>
+                        <span className="block mt-3 text-lg tracking-tight font-bold">{q.name} <span className="text-sm font-medium text-slate-600">{q.industry}</span></span>
+                        <span className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-sm font-semibold text-blue-800">{q.goals&&<span>{q.goals}</span>}{q.budget&&<span>예산 {q.budget}</span>}</span>
+                        {!open&&<span className="block mt-2 text-[15px] leading-6 whitespace-pre-line text-slate-800">{q.message||"별도 요청 사항 없음"}</span>}
+                        {!open&&q.memo&&<span className="block mt-3 text-sm text-amber-950 bg-amber-50 px-3 py-2 rounded-lg whitespace-pre-wrap">메모 · {q.memo}</span>}
+                      </>}
+                      <span className="flex mt-3 gap-2 flex-wrap items-center text-sm">
+                        {restricted?<span className="text-red-700">{blocked===null?"연락 가능 여부 확인 중":"연락 금지"}</span>:!mask&&<span className="text-slate-600">{(q.phone||"").replace(/\d(?=(?:\D*\d){4,7}\D*$)/g,"•")}</span>}
+                        <span className="ml-auto font-semibold text-blue-700">{open?"접기":mask?"익명 비교":"답변 · 메모 · 전후 비교"}</span>
+                      </span>
+                    </span>
                     <ChevronDown
                       size={16}
                       className={`shrink-0 text-gray-400 transition-transform ${open ? "rotate-180" : ""}`}
                     />
                   </button>
 
-                  {open && <div className="p-4 border-t text-sm">
-                    <button type="button" className="font-bold text-blue-700 py-2" aria-expanded={privateId===q.id}
-                      onClick={()=>setPrivateId(privateId===q.id?null:q.id)}>
-                      {privateId===q.id?"원본 닫기":"내부 원본 열기 · 업체명과 연락처가 표시됩니다"}
-                    </button>
-                    {privateId!==q.id&&<BaselinePanel key={q.id} id={q.id} masked/>}
-                  </div>}
-                  {open && privateId===q.id && (
-                    <div className="border-t border-gray-100 p-4 space-y-3 bg-gray-50/50">
-                      <strong>{q.name} · {q.industry} {q.budget} · {inquirySourceLabel(q.source)}</strong>
+                  {open&&mask&&<BaselinePanel id={q.id} masked/>}
+                  {open && !mask && (
+                    <div className="border-t border-gray-100 p-4 space-y-4 bg-slate-50">
+                      <nav className="flex flex-wrap gap-2 text-sm font-semibold text-blue-800">{["문의 내용","답변","메모","전후 비교","상태 변경"].map((x,i)=><a key={x} className="rounded-lg border border-blue-100 bg-white px-3 py-2" href={"#part-"+q.id+"-"+i}>{x}</a>)}</nav>
+                      <div className="scroll-mt-24" id={"part-"+q.id+"-0"}/>
                       <div className="flex items-center gap-2 text-xs text-gray-600">
                         <Phone size={13} className="text-gray-400" />
                         {restricted?<strong className="text-red-700">{blocked===null?"연락 허용 상태 확인 필요":"연락 금지 · 발신 제한"}</strong>:q.phone ? (
@@ -401,18 +390,13 @@ export default function AdminInquiriesPage() {
                           <span>-</span>
                         )}
                       </div>
-                      {q.goals && (
-                        <div className="text-xs text-gray-600">
-                          <span className="font-bold text-gray-500 mr-1">원하는 것</span>
-                          {q.goals}
-                        </div>
-                      )}
                       <div className="flex items-start gap-2">
                         <MessageSquare size={13} className="mt-0.5 shrink-0 text-gray-400" />
                         <div className="flex-1 min-w-0 text-sm text-gray-800 whitespace-pre-wrap bg-white rounded-xl ring-1 ring-gray-100 p-3">
                           {q.message ? q.message : <span className="text-gray-400">문의 내용 없이 연락처만 남겼습니다.</span>}
                         </div>
                       </div>
+                      <div id={"part-"+q.id+"-1"} className="scroll-mt-24"/>
                       {reply && (
                         <div className="rounded-xl bg-white ring-1 ring-gray-100 p-3 space-y-2">
                           {reply.assessment && (
@@ -490,7 +474,7 @@ export default function AdminInquiriesPage() {
                           </p>
                         </div>
                       )}
-                      <BaselinePanel key={q.id} id={q.id}/>
+                      <div id={"part-"+q.id+"-2"} className="scroll-mt-24"/>
                       <div className="rounded-xl bg-white ring-1 ring-gray-100 p-3 space-y-2">
                         <div className="flex items-center justify-between gap-2">
                           <label
@@ -541,6 +525,8 @@ export default function AdminInquiriesPage() {
                           )}
                         </div>
                       </div>
+                      <div id={"part-"+q.id+"-3"} className="scroll-mt-24"><BaselinePanel key={q.id} id={q.id}/></div>
+                      <div id={"part-"+q.id+"-4"} className="scroll-mt-24"/>
                       <div className="flex flex-wrap gap-2 pt-1">
                         {q.status === "new" && (
                           <button
@@ -583,6 +569,7 @@ export default function AdminInquiriesPage() {
             })}
           </div>
         )}
+      </div>
       </div>
       <AdminFooter />
     </main>

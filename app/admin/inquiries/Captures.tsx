@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect, useState, type FormEvent} from "react";
+import {useEffect, useRef, useState, type FormEvent} from "react";
 
 type Item = {
   id:number; kind:string; url:string; device:string; status:"pending"|"ok"|"failed"|"review";
@@ -103,6 +103,7 @@ export function CaptureInbox({onRegistered,onOpen,revision}:{onRegistered:(id:nu
 
 function Shot({x}:{x:Item}){
   const [broken,setBroken]=useState(false);
+  const dialog=useRef<HTMLDialogElement>(null);
   const image=api+"?image="+x.id;
   const stage=x.stage==="before"?"작업 전":"작업 후";
   return <figure className="min-w-0">
@@ -110,11 +111,17 @@ function Shot({x}:{x:Item}){
       {x.captured_at&&<small className="block text-slate-600">{stamp(x.captured_at)}</small>}
       {x.rank!=null&&x.status==="ok"&&x.rank>0&&<p>검색 API 후보 {x.rank}번째 · 실제 노출 순위 미확인</p>}
     </figcaption>
-    {x.status==="ok"&&!broken&&<a href={image} target="_blank" rel="noopener noreferrer">
+    {x.status==="ok"&&!broken&&<><button type="button" className="w-full text-blue-700 font-semibold" onClick={()=>dialog.current?.showModal()}>
       {/* Authenticated same-origin image must not pass through a public optimizer. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={image} alt={stage+" "+(types[x.kind]||x.kind)+" 캡처"} onError={()=>setBroken(true)} className="w-full object-contain max-h-96 bg-slate-100 rounded"/>
-    </a>}
+     화면 확대
+    </button>
+    <dialog ref={dialog} className="m-auto w-[96vw] max-w-5xl max-h-[90dvh] rounded-xl backdrop:bg-slate-950/75">
+      <div className="sticky top-0 bg-white p-3 flex justify-between items-center"><strong>{stage} · {types[x.kind]||x.kind}</strong><button type="button" className="bg-slate-900 text-white rounded-lg px-4 py-2" onClick={()=>dialog.current?.close()}>닫기</button></div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img loading="lazy" src={image} className="w-full" alt={stage+" 캡처 확대"}/>
+    </dialog></>}
     {broken&&<p className="text-red-700">이미지를 읽지 못했습니다. <button type="button" className="underline" onClick={()=>setBroken(false)}>다시 보기</button></p>}
     {x.status!=="ok"&&x.error&&<p className="text-amber-900">{x.error}</p>}
   </figure>;

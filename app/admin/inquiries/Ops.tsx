@@ -3,7 +3,7 @@ import {useState,useEffect,useCallback,useRef} from "react";
 import {choices,closed,policies,proofs,reasons,stages,valid,type Record62,type Row62} from "../../lib/ops62";
 type Snapshot={rows:Row62[],decisions:Record62[],history:(Record62&{stamp:string})[],trend:{recent:number;prior:number},now:number};
 const control="rounded-lg border border-slate-300 px-3 py-2 min-h-11 bg-white text-sm font-bold text-slate-800";
-export default function Ops({open,guard,revision}:{open:(id:number)=>void;guard:(ids:number[]|null)=>void;revision:unknown}){
+export default function Ops({open,guard,revision,describe}:{describe?:(id:number)=>string;open:(id:number)=>void;guard:(ids:number[]|null)=>void;revision:unknown}){
  const [data,set]=useState<Snapshot>(),[err,error]=useState(""),[tab,T]=useState(0),[count,C]=useState(5),[busy,B]=useState(false),[edit,E]=useState<Record62|null>(null),[msg,M]=useState("");
  const seq=useRef(0);
  const refresh=useCallback(async()=>{
@@ -70,7 +70,7 @@ export default function Ops({open,guard,revision}:{open:(id:number)=>void;guard:
  <div className="flex gap-2"><button className="bg-blue-700 text-white rounded-lg px-4 disabled:opacity-40" disabled={busy||!!err||!valid(edit)} onClick={()=>void save(edit)}>기록 저장</button><button className={control} disabled={busy} onClick={()=>E(null)}>취소</button></div></div>}
  {groups[tab]&&list.length===0&&!err&&<p>해당하는 문의가 없습니다.</p>}
  {list.slice(0,count).map(r=><article className="border-t pt-3 flex flex-wrap items-center justify-between gap-2" key={r.id}>
- <div><b>#{r.id} · {r.source} · {r.stage}</b><p className="text-xs">{r.created} 접수 · {r.proof} {r.reason!=="없음"&&r.reason}</p>
+ <div className="min-w-0 flex-1 basis-64"><b>#{r.id} · {r.source} · {r.stage}</b><p className="line-clamp-2 mt-1">{describe?.(r.id)}</p><p className="text-xs">{r.created} 접수 · {r.proof} {r.reason!=="없음"&&r.reason}</p>
  {r.restricted&&<p className="text-red-700 font-bold">같은 번호 연락 제한</p>}
  {r.amount!=null&&<p>계약 {won(r.amount)} · 직접비 {r.cost==null?"미입력":won(r.cost)}</p>}
  {!r.restricted&&r.due&&<p className={late(r)?"text-red-700 font-bold":"text-blue-700"}>{late(r)?"기한 경과":"다음 확인"} {r.due.replace("T"," ")}</p>}</div>
