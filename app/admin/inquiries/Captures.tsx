@@ -238,6 +238,7 @@ export default function Captures({id}:{id:number}){
   const ready=Array.from(groups.values()).filter(rows=>pairs(rows).after.length).length;
   return <section className="border-t border-slate-200 pt-4 space-y-3" data-captures="" aria-label="화면 캡처">
     <h4 className="font-bold">작업 전후 화면 비교</h4>
+    {data&&items.some(x=>!x.url&&x.status==="review")&&<p className="rounded-lg bg-amber-50 text-amber-950 p-3">주소가 없어 수집하지 못했습니다. 아래에 업체의 공개 주소를 입력해 주세요. 최초 수집 시점부터 비교할 수 있습니다.</p>}
     {warning&&<p className="text-red-700">최신 상태 미확인 · {warning}</p>}
     {!data&&!warning&&<p>캡처 기록 확인 중</p>}
     <div data-tools="" className="space-y-3">
@@ -252,7 +253,7 @@ export default function Captures({id}:{id:number}){
           <button type="button" role="switch" aria-checked={data.active} className={data.active?primary:button} disabled={busy||!!warning} onClick={()=>action("toggle",{active:!data.active})}>계약 후 정기 수집 {data.active?"켜짐":"꺼짐"}</button>
         </>}
       </div>
-      <details><summary className="cursor-pointer text-blue-700">캡처 대상 추가</summary>
+      <details key={String(items.some(x=>x.status==="review"&&!x.url))} open={items.some(x=>x.status==="review"&&!x.url)}><summary className="cursor-pointer text-blue-700">캡처 대상 추가</summary>
         <form className="mt-2 grid gap-3 sm:grid-cols-2" onSubmit={e=>{e.preventDefault();const f=values(e.currentTarget);if(!f.place&&!f.homepage){setError("플레이스 또는 홈페이지 주소를 입력하세요.");return;}void action("targets",f);}}>
           <Targets/><button disabled={busy} className={primary}>대상 추가</button>
         </form>

@@ -1,7 +1,7 @@
 import Film14 from "@/app/components/Film14";
 import Link from "next/link";
-import PersuasionSians from "../../components/PersuasionSians";
-import { PersuasionSection } from "../../components/PlainBlock";
+import { RESULT_CASES } from "../../lib/result-cases";
+import { SITE_AUDIT_CASES } from "../../lib/site-audit-cases";
 import { Plain, SearchSketch } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
 import { ArrowRight, Bot, Camera, FileText, Globe2, ImageOff, LayoutGrid, MapPin, MessageCircle, Phone, Search, ShieldCheck, Smartphone, } from "lucide-react";
@@ -15,7 +15,7 @@ import { HOMEPAGE_TIERS } from "../../lib/homepage-pricing";
 
 const PATH = "/services/homepage";
 const TITLE = "홈페이지 제작, 검색에서 발견되고 문의하기까지";
-const DESC = "업종별 디자인에 SEO·GEO·AEO를 고려한 정보 구성과 문의 동선을 함께 설계합니다. 실제 시안을 비교하고 대표님 업체에 필요한 제작 범위를 확인하세요";
+const DESC = "업종별 디자인에 SEO·GEO·AEO를 고려한 정보 구성과 문의 동선을 함께 설계합니다. 공개된 작업 기록을 살펴보고 대표님 업체에 필요한 제작 범위를 확인하세요";
 
 /* 가격은 app/lib/homepage-pricing.ts 한 곳에서 온다 (pricing.json 과 같은 숫자 · 바꾸면 C 결재) */
 const TIERS = HOMEPAGE_TIERS;
@@ -99,10 +99,12 @@ function CardGrid({ items }: { items: Card[] }) {
 }
 
 export default function HomepageServicePage() {
+  const reports=RESULT_CASES.filter(c=>!c.sample);
+  const pair=reports.find(c=>c.id==="case-02")?.beforeAfter?.[0];
   const stats = [
-    { label: "시안", value: HP_STATS.drafts, unit: "개" },
-    { label: "업종", value: HP_STATS.industries, unit: "종" },
-    { label: "디자인", value: HP_STATS.designs, unit: "가지" },
+    { label: "공개 마케팅 보고서", value: reports.length, unit: "건" },
+    { label: "디자인 참고 업종", value: HP_STATS.industries, unit: "종" },
+    { label: "참고 디자인", value: HP_STATS.designs, unit: "가지" },
     { label: "제작 기간", value: 15, unit: "영업일" },
   ];
   return (
@@ -132,9 +134,9 @@ export default function HomepageServicePage() {
             <div className="mt-6 flex flex-wrap gap-2">
               <a href="#brief" className="w-btn w-btn-secondary min-h-[44px]">제작 견적 받기</a>
               <a href="/contact?service=homepage&plan=문의동선진단" className="w-btn w-btn-secondary min-h-[44px]">기존 사이트 진단 상담</a>
-              <a href="#gallery" className="w-btn w-btn-primary min-h-[44px]">
+              <a href="#evidence" className="w-btn w-btn-primary min-h-[44px]">
                 <LayoutGrid size={16} strokeWidth={2.5} />
-                업종별 시안 비교하기
+                실제 작업 전후 보기
               </a>
               <a href={SITE.kakaoChat} target="_blank" rel="noopener noreferrer" className="w-btn w-btn-secondary min-h-[44px]">
                 <MessageCircle size={16} strokeWidth={2.5} />
@@ -154,6 +156,25 @@ export default function HomepageServicePage() {
             </div>
           </section>
 
+        <section id="evidence" className="my-12 scroll-mt-28">
+          <h2 className="w-heading-2">고객이 선택하기 전에 무엇을 확인할까요?</h2>
+          {SITE_AUDIT_CASES.map(c=><article key={c.slug} className="my-6 bg-slate-950 text-white rounded-2xl p-6 md:p-9">
+            <p className="text-sm text-sky-200">{c.industry} · 기존 홈페이지 모바일 진단 · {c.measuredAt}</p>
+            <h3 className="text-2xl md:text-3xl font-bold my-4">첫 화면의 주요 콘텐츠가 보이기까지 {c.before.lcp}</h3>
+            <p className="text-slate-200 leading-7">첫 방문에 내려받는 데이터는 {c.before.weight}였습니다. 영상이 늦게 떠도 상담 버튼과 서비스 설명을 먼저 볼 수 있게 하고, 큰 영상은 필요한 시점에 불러오는 방식을 권합니다.</p>
+            <p className="text-sm mt-4 text-slate-300">공개 동의를 받은 기존 사이트의 진단 기록입니다. 개선 후 실측값은 포함하지 않았습니다.</p>
+            <a className="inline-block font-bold mt-5 underline underline-offset-4" href="/contact?service=homepage&plan=모바일첫화면진단">우리 홈페이지 진단 상담 →</a>
+          </article>)}
+          {pair&&<article className="my-10">
+            <p className="w-caption-1">외식업 · 네이버 플레이스 운영 기록</p>
+            <h3 className="w-heading-3 mt-2">사진과 설명이 없던 메뉴를 어떻게 바꿨을까요?</h3>
+            <p className="my-3 w-body-2">{pair.caption}</p>
+            <div className="grid grid-cols-2 gap-3 md:gap-6">{[[pair.before,pair.beforeDate,"작업 전"],[pair.after,pair.afterDate,"작업 후"]].map(([src,date,label])=><figure key={label} className="min-w-0"><figcaption className="text-sm mb-2"><b>{label}</b> · {date}</figcaption><a href={src} target="_blank" rel="noopener noreferrer"><img loading="lazy" className="w-full rounded-lg border" src={src} alt={"플레이스 메뉴 "+label+" 확대"}/></a></figure>)}</div>
+            <a className="w-btn w-btn-secondary mt-5" href="/portfolio/cases/case-02">작업 내역과 측정 결과 확인하기 →</a>
+          </article>}
+          <details className="border-y py-4"><summary className="font-bold cursor-pointer">업종별 실제 마케팅 보고서 {reports.length}건</summary>
+          {reports.map(c=><a key={c.id} href={"/portfolio/cases/"+c.id} className="block py-4 border-t mt-2"><b>{c.industry} ↗</b><p className="mt-1 text-sm">{c.summary}</p></a>)}</details>
+        </section>
         {/* 처음 보는 대표님용 쉬운 풀이 · 뜻풀이는 app/lib/plain-terms.ts */}
         <Plain
           bare
@@ -188,9 +209,9 @@ export default function HomepageServicePage() {
 
           {/* 시안 갤러리 */}
           <section id="gallery" className="scroll-mt-28">
-            <h2 className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>업종별 시안</h2>
+            <h2 className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>제작 조건과 견적</h2>
             <p className="w-body-2 mt-2 mb-6 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
-              색상만 비교하지 마세요. 첫 화면에서 묻는 질문, 정보를 보여주는 순서와 고객의 다음 행동이 어떻게 다른지 확인해 보세요. 프리미엄 15개 안과 기존 251개 시안을 둘러보고 업체에 맞는 구조를 함께 정합니다
+              업종별로 필요한 기능을 확인하고, 제작 목적과 페이지 수를 선택해 주세요.
             </p>
             <Link
               href="/services/homepage/tax"
@@ -235,8 +256,8 @@ export default function HomepageServicePage() {
             <CardGrid items={INCLUDED} />
           </section>
 
-        {/* 설득 공정 시안 두 벌 (2026-11-12 루미) */}
-        <PersuasionSection bare><PersuasionSians /></PersuasionSection>
+        {/* 제작 조건 */}
+
 
           {/* 가격 */}
           <section className="mt-16">

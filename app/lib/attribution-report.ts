@@ -13,7 +13,7 @@ export function splitTag(raw:string|null){
  }
  if(s==="chatgpt ads")return ["chatgpt","클릭","",""];
  if(/^clid (gclid|fbclid|n_media)$/.test(s))return [s.slice(5),"매체만 확인","",""];
- if(s==="ref chatgpt.com"||s==="ref chat.openai.com")return ["ChatGPT 추천","광고 미확인","",""];
+ if(s==="chatgpt.com"||s==="chat.openai.com"||s==="ref chatgpt.com"||s==="ref chat.openai.com")return ["ChatGPT 추천","광고 미확인","",""];
  if(s.includes(" / "))return [...s.split(" / ").slice(0,3).map(cleanTag),"","","",""].slice(0,4).map((v,i)=>!i&&!v?"미귀속":v);
  return ["미귀속","","",""];
 }

@@ -21,7 +21,9 @@ export async function GET(req:NextRequest){
   const qs=tables.q?await sql`select inquiry_id::float8 id,quality from harang_attr_quality` as unknown as {id:number;quality:string}[]:[];
   const costs=tables.s?await sql`select bucket,spend::float8 spend from harang_attr_spend where month=${month}` as unknown as Cost71[]:[];
   const byId=new Map(qs.map(x=>[x.id,x.quality]));
-  return reply({month,costs,rows:rows.map(r=>({...r,quality:byId.get(r.id)||"미판정"}))});
+  const actuals=await sql`select name,through::text as through,views,clicks,spend::float8 as spend from harang_ad_actuals where month=${month} order by spend desc,name`;
+  const captures=await sql`select inquiry_id::int as id,kind,status,stage,coalesce(length(url),0)=0 as missing from capture_jobs where status in ('review','failed','pending') order by inquiry_id desc limit 100`;
+  return reply({month,costs,actuals,captures,rows:rows.map(r=>({...r,quality:byId.get(r.id)||"미판정"}))});
  }catch{return reply({},503)}
 }
 export async function POST(req:NextRequest){

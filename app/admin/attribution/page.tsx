@@ -2,7 +2,8 @@
 import {useState,useEffect} from "react";
 import {AdminHeader,AdminFooter} from "../AdminNav";
 import {cleanTag,group71,currentMonth,qualities,type Lead71,type Cost71} from "../../lib/attribution-report";
-type Report={month:string;rows:Lead71[];costs:Cost71[]};
+type Actual={name:string;through:string;views:number;clicks:number;spend:number};
+type Report={actuals:Actual[];captures:{id:number;kind:string;stage:string;status:string;missing:boolean}[];month:string;rows:Lead71[];costs:Cost71[]};
 const money=(n:number|null)=>n===null?"—":n.toLocaleString("ko-KR")+"원";
 const field="bg-white border border-slate-300 rounded-lg px-3 py-2 min-w-0";
 export default function AttributionPage(){
@@ -27,12 +28,32 @@ export default function AttributionPage(){
    set(await check.json());say("저장 후 다시 조회했습니다.");
   }catch{say("저장을 확인하지 못했습니다. 다시 조회해 주세요.")}finally{wait(false)}
  }
+ const [onlySite,limitSite]=useState(false);
+ const actuals=(data?.actuals||[]).filter(x=>!onlySite||x.name.startsWith("서비스_홈페이지 제작_"));
+ const total=actuals.reduce((a,x)=>({views:a.views+x.views,clicks:a.clicks+x.clicks,spend:a.spend+x.spend}),{views:0,clicks:0,spend:0});
  const groups=data&&month===data.month?group71(data.rows,data.costs):null;
  return <><AdminHeader/><main className="max-w-5xl mx-auto p-4 py-8 text-slate-900 space-y-5 [overflow-wrap:anywhere]">
  <a href="/admin/inquiries" className="text-blue-800">← 문의 관리</a>
  <h1 className="text-2xl font-bold">광고별 문의와 계약</h1>
  <div className="flex flex-wrap gap-2 items-center"><label>접수월 <input type="month" disabled={busy} className={field} max={currentMonth()} value={month} onChange={e=>{if(e.target.value){change(e.target.value);say("");set(undefined)}}}/></label>
  <button disabled={busy} className={field} onClick={()=>{say("");set(undefined);refresh(version+1)}}>다시 조회</button></div>
+ {data&&data.month===month&&<>
+ <section aria-label="광고 관리자 실적" className="rounded-2xl bg-slate-950 p-5 md:p-7 text-white space-y-5">
+ <div className="flex justify-between items-center gap-3 flex-wrap"><h2 className="font-bold text-xl">GPT 광고 실적</h2>
+ <div className="flex gap-2 text-sm">{["전체 소재","홈페이지 제작"].map((label,i)=><button key={label} className="border border-slate-500 px-3 py-2 rounded-lg aria-pressed:bg-white aria-pressed:text-slate-950" aria-pressed={onlySite===!!i} onClick={()=>limitSite(!!i)}>{label}</button>)}</div></div>
+ {actuals.length?<><p className="text-sm text-slate-300">광고 관리자 기준 · {month}-01 ~ {actuals[0].through} · {actuals.length}개 소재</p>
+ <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4">{[["노출",total.views.toLocaleString("ko-KR")+"회"],["클릭",total.clicks.toLocaleString("ko-KR")+"회"],["광고비",money(total.spend)]].map(([k,v])=><div key={k}><dt className="text-sm text-slate-300">{k}</dt><dd className="text-lg md:text-2xl font-bold tabular-nums">{v}</dd></div>)}</dl>
+ <details><summary className="cursor-pointer font-bold">소재별 실적 펼치기</summary>
+ {actuals.map(x=><div key={x.name} className="py-3 border-b border-slate-700"><div className="flex justify-between gap-2 flex-wrap"><b>{x.name.replaceAll("_"," ")}</b><span>{money(x.spend)}</span></div>
+ <div className="text-sm my-1">{x.views.toLocaleString("ko-KR")}회 노출 · {x.clicks.toLocaleString("ko-KR")}회 클릭</div>
+ <div className="h-1 bg-slate-700"><div className="h-full bg-sky-300" style={{width:100*x.clicks/Math.max(1,...actuals.map(a=>a.clicks))+"%"}}/></div></div>)}</details>
+ <p className="text-xs text-slate-300">막대는 소재별 클릭 수입니다. 비용은 정산 과정에서 달라질 수 있습니다. 아래 접수월 기준 계약 집계와 기간이 다를 수 있으며 광고비를 임의로 배분하지 않습니다.</p></>:<p>선택한 기간과 범위에 불러온 광고 실적이 없습니다.</p>}
+ </section>
+ {data.captures.length>0&&<details className="border border-amber-300 rounded-xl p-4"><summary className="font-bold cursor-pointer">작업 전후 화면 수집 확인 · 전체 기간 {data.captures.length}건</summary>
+ {data.captures.map((x,i)=><a key={i} className="block py-3 underline" href={"/admin/inquiries?id="+x.id}>문의 #{x.id} · {x.kind} · {x.stage==="before"?"작업 전":"작업 후"} · {x.missing?"주소 입력 필요":x.status==="pending"?"대기 중":x.status==="failed"?"수집 실패":"확인 필요"} →</a>)}</details>}
+ <h2 className="text-xl font-bold">홈페이지 접수 {data.rows.length}건 · 소재 코드 확인 {groups?.filter(g=>g.tags[3]).reduce((n,g)=>n+g.rows.length,0)}건</h2>
+ <p className="text-sm">ChatGPT 추천 유입과 광고 클릭은 구분합니다. 소재 코드가 없는 문의는 특정 광고의 계약으로 계산하지 않습니다.</p>
+ </>}
  <p className="text-sm text-slate-600">한국 시간 접수월 기준으로 문의 한 건씩 계산합니다. 유효는 직접 판정한 건과 계약 건, 상담은 예약 또는 제안 전달 이력이 있는 건입니다. 계약은 일정·계약에서 현재 계약 단계인 건만 포함합니다. 전환율은 전체 문의 대비 계약 비율입니다.</p>
  <details className="border rounded-xl p-4"><summary className="font-bold cursor-pointer">홈페이지 제작 광고용 추적 링크 만들기</summary>
  <p className="my-3 text-sm">소재마다 다른 고유 코드를 사용하세요. 고객 정보는 입력하지 마세요. 유입 후 30일 내 마지막 태그 기준이며 광고 설정은 변경되지 않습니다.</p>
