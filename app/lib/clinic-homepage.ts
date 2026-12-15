@@ -129,9 +129,9 @@ export const CLINIC_GEO_KEYWORDS = ["병원 GEO", "병원 AEO", "병원 SEO", "�
 
 /* C-07 · C-08 · C-09 · seo.ts DEFINITIONS 와 같은 글자 */
 export const CLINIC_DEFINITIONS = [
-  { term: "GEO(생성형 엔진 최적화)", definition: "ChatGPT · Claude · Gemini 같은 생성형 AI 가 업체를 설명할 때 근거로 삼을 수 있도록 공식 홈페이지에 업체 · 서비스 · 위치 정보를 확인된 사실로 정리하는 작업. 답변에 나오는지는 AI 가 정한다." },
-  { term: "AEO(답변 엔진 최적화)", definition: "네이버 AI 브리핑 · 구글 AI 개요처럼 검색 결과 위에 답을 보여 주는 영역이 인용할 수 있도록 질문과 짧은 답을 쪽 안에 정리하는 작업." },
-  { term: "llms.txt", definition: "생성형 AI 가 사이트를 읽을 때 참고하도록 사이트 루트에 두는 업체 정보 요약 파일. 검색 순위를 바꾸는 장치가 아니라 읽기 쉬운 안내문이다." },
+  { term: "GEO(생성형 엔진 최적화)", definition: "생성형 검색 서비스가 업체를 소개할 때 참고할 수 있도록 공식 홈페이지에 사업장 위치와 제공 서비스 등 확인된 정보를 정리하는 작업입니다. 인용 여부는 각 서비스가 결정합니다." },
+  { term: "AEO(답변 엔진 최적화)", definition: "네이버와 구글의 검색 결과 상단에서 인용할 수 있도록 고객이 자주 묻는 질문과 간결한 답을 페이지에 정리하는 작업입니다." },
+  { term: "llms.txt", definition: "생성형 검색 서비스가 참고할 수 있도록 홈페이지 최상위 경로에 두는 업체 정보 요약 파일입니다. 파일을 올려도 검색 순위 상승이 보장되지는 않습니다." },
 ];
 
 export const CLINIC_GEO: KeywordServiceData = {

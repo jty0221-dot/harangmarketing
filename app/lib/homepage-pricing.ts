@@ -15,5 +15,5 @@ export interface HomepageTier {
 export const HOMEPAGE_TIERS: HomepageTier[] = [
   { name: "라이트", build: "1,000,000원", monthly: "월 50,000원", pages: "메인 + 서브 3장", points: ["문의 전환 동선 포함", "검색 노출 기본 세팅", "수정 월 1회 (관리 선택 시)"] },
   { name: "스탠다드", build: "1,500,000원", monthly: "월 100,000원", pages: "메인 + 서브 5장", points: ["관리자 화면 · 블로그 연동", "키워드 노출 리포트 (관리)", "수정 월 3회 (관리 선택 시)"], rec: true },
-  { name: "프리미엄", build: "2,000,000원", monthly: "월 200,000원", pages: "메인 + 서브 10장", points: ["새 콘텐츠 페이지 월 1장 (관리)", "AI 답변 노출 점검 (관리)", "수정 월 10회 (관리 선택 시)"] },
+  { name: "프리미엄", build: "2,000,000원", monthly: "월 200,000원", pages: "메인 + 서브 10장", points: ["새 콘텐츠 페이지 월 1장 (관리)", "생성형 검색 답변 노출 점검 (관리)", "수정 월 10회 (관리 선택 시)"] },
 ];
