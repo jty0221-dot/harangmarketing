@@ -161,3 +161,40 @@ body[data-studio] main.wrap .course{padding:clamp(24px,3vw,42px)}
  body[data-studio] main.wrap :is(.before-after,.car-strip){grid-template-columns:minmax(0,1fr);row-gap:34px}
  body[data-studio] main.wrap :is(.before-after,.car-strip) img{height:auto}
 }
+
+/* Keep the entire photograph in the layout as its column changes width. */
+body[data-studio] .hr-shell .hr-lead img,
+body[data-studio] main.wrap img:not([data-mode="shape"]){
+  display:block;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:auto;
+  object-fit:contain;
+  align-self:center;
+}
+body[data-studio] .hr-shell.arch .hr-lead img{border-radius:0}
+body[data-studio] main.wrap :is(.menu-grid,.project-gallery,.split,.detail-grid){align-items:center}
+body[data-studio] main.wrap .project-gallery{align-items:start}
+@media(min-width:801px){
+  body[data-studio] .hr-shell .hr-lead{min-height:0}
+  body[data-studio] .hr-shell:not(.cover) .hr-lead{display:flex;padding-block:clamp(36px,4.75vw,78px);gap:3%}
+  body[data-studio] .hr-shell:not(.cover) .hr-lead img{position:static;width:51%;margin:0}
+  body[data-studio] .hr-shell:not(.cover) .hr-copy{width:46%;display:block;padding:2% 0 2% 5.55%}
+  body[data-studio] .hr-shell.left .hr-lead img{order:-1}
+  body[data-studio] .hr-shell.left .hr-copy{padding:2% 5.55% 2% 1%}
+  body[data-studio] .hr-shell.panorama .hr-copy h1{margin:22px 0 30px}
+  body[data-studio] .hr-shell.panorama .hr-copy a{margin-top:32px}
+  body[data-studio] .hr-shell .hr-copy h1{font-size:clamp(30px,3.85vw,62px)}
+  body[data-studio] .hr-shell.cover .hr-lead{display:grid;grid-template-columns:100%;background:#10211d}
+  body[data-studio] .hr-shell.cover .hr-lead img{position:static;grid-area:1/1}
+  body[data-studio] .hr-shell.cover .hr-copy{grid-area:1/1;width:100%;padding:5% 52% 6% 5.55%}
+  body[data-studio=car] .hr-shell.panorama .hr-lead{display:grid;grid-template-columns:100%;padding:0;background:#101316}
+  body[data-studio=car] .hr-shell.panorama .hr-lead img{grid-area:1/1;width:100%}
+  body[data-studio=car] .hr-shell.panorama .hr-lead .hr-copy{grid-area:1/1;width:100%;padding:5% 53% 5% 5.55%;background:linear-gradient(90deg,#101316e8,transparent 68%);color:white}
+}
+@media(max-width:800px){
+  body[data-studio] main.wrap :is(.project-gallery,.menu-grid){display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+  body[data-studio] main.wrap .project-gallery article{margin:0;transform:none}
+  .hr-shell .hr-head small{letter-spacing:-.04em}
+}

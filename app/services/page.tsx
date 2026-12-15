@@ -146,10 +146,10 @@ const PHOTO_CARD_COVERS: ServiceCover[] = [
   SPACE_SHOTS[7],
 ].map((s) => ({ src: s.src, alt: s.alt, w: s.w, h: s.h }));
 
-/** 홈페이지 제작 카드 커버 — 업종이 겹치지 않게 시안 다섯 장. 전부 가상 업체 시안이라 alt 에 그렇게 적는다. */
+/** 홈페이지 제작 카드 커버 — 업종이 겹치지 않게 시안 다섯 장. 업종별 디자인 시안으로 표기한다. */
 const HP_CARD_COVERS: ServiceCover[] = HP_DRAFTS.filter((d, i, a) => a.findIndex((x) => x.industry === d.industry) === i)
   .slice(0, 5)
-  .map((d) => ({ src: hpThumb(d.slug), alt: `${d.industry} 업종 홈페이지 시안 (가상 업체)`, w: 1280, h: 800 }));
+  .map((d) => ({ src: hpThumb(d.slug), alt: `${d.industry} 업종 홈페이지 시안`, w: 1280, h: 800 }));
 
 const SERVICES = [
   {
@@ -437,7 +437,7 @@ const SERVICES = [
     tag: "홈페이지",
     title: "홈페이지 제작",
     subtitle: "업종별 시안을 먼저 보고 고르는 제작",
-    desc: `업종 ${HP_STATS.industries}개 · 시안 ${HP_STATS.drafts}개를 미리 만들어 두었습니다. 마음에 드는 시안을 고르시면 대표님 업체의 상호 · 사진 · 문구로 바꿔 넘겨 드리고, 네이버 통합검색과 AI 답변 노출 기본 세팅까지 넣습니다.`,
+    desc: `업종 ${HP_STATS.industries}개 · 시안 ${HP_STATS.drafts}개를 미리 만들어 두었습니다. 마음에 드는 시안을 고르시면 대표님 업체의 상호 · 사진 · 문구로 바꿔 넘겨 드리고, 네이버 통합검색에 필요한 기본 설정과 자주 묻는 질문까지 정리합니다.`,
     timeline: "계약금 입금일부터 15영업일",
     href: "/services/homepage",
     covers: HP_CARD_COVERS,
@@ -1607,7 +1607,7 @@ export default function ServicesPage() {
               </div>
               <div className="min-w-0">
                 <div className="font-black text-gray-900 text-sm flex items-center gap-1.5">
-                  병원 홈페이지 · AI 읽기 정비
+                  병원 홈페이지 · 진료 정보 구조 개선
                   <ArrowRight size={14} className="text-gray-500 group-hover:text-gray-700 transition-colors" />
                 </div>
                 <div className="text-xs text-gray-500 mt-1 leading-relaxed">

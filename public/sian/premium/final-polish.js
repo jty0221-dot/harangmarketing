@@ -40,7 +40,7 @@ button[aria-pressed=true]{background:var(--ink,#192625);color:var(--paper,#fffcf
 footer{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
 a{text-underline-offset:5px;color:inherit;display:inline-flex;align-items:center;min-height:44px;font-weight:700} footer{gap:16px;margin-top:30px}
 @media(max-width:740px){.grid{grid-template-columns:1fr;gap:0}section{border:0;border-left:1px solid;padding:0 0 30px 22px}section:last-child{border:0;padding-bottom:0}i{left:-5px;top:0}b{margin-top:3px}button{padding:6px 10px}}
-</style><article><small>하랑 디자인 노트　 /　${industry} 가상 시안</small>
+</style><article><small>하랑 디자인 노트　 /　${industry} 디자인 시안</small>
 <h2>${question}</h2><div class="grid"><section><i></i><small>01　고객 상황을 골라 보세요</small><div><button>${a}</button><button>${b}</button></div></section>
 <section aria-live="polite"><i></i><small>02　먼저 보여줄 정보</small><b></b></section><section><i></i><small>03　다음 행동</small><b>${action}</b></section></div>
 <footer><span>고객이 선택한 조건에 맞춰 필요한 정보를 먼저 보여줍니다.</span><a>이 구성으로 하랑에 상담하기 ↗</a></footer></article>`;
