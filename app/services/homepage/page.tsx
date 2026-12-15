@@ -156,20 +156,20 @@ export default function HomepageServicePage() {
             </div>
           </section>
 
-        <section id="evidence" className="my-12 scroll-mt-28">
-          <h2 className="w-heading-2">고객이 선택하기 전에 무엇을 확인할까요?</h2>
+        <section id="evidence" className="my-16 scroll-mt-36 leading-relaxed [word-break:keep-all]">
+          <h2 className="w-heading-2">실제 진단과 작업 전후</h2>
           {SITE_AUDIT_CASES.map(c=><article key={c.slug} className="my-6 bg-slate-950 text-white rounded-2xl p-6 md:p-9">
             <p className="text-sm text-sky-200">{c.industry} · 기존 홈페이지 모바일 진단 · {c.measuredAt}</p>
-            <h3 className="text-2xl md:text-3xl font-bold my-4">첫 화면의 주요 콘텐츠가 보이기까지 {c.before.lcp}</h3>
+            <h3 className="text-xl md:text-3xl font-bold my-6 leading-relaxed">첫 화면의 주요 콘텐츠가 보이기까지 {c.before.lcp}</h3>
             <p className="text-slate-200 leading-7">첫 방문에 내려받는 데이터는 {c.before.weight}였습니다. 영상이 늦게 떠도 상담 버튼과 서비스 설명을 먼저 볼 수 있게 하고, 큰 영상은 필요한 시점에 불러오는 방식을 권합니다.</p>
-            <p className="text-sm mt-4 text-slate-300">공개 동의를 받은 기존 사이트의 진단 기록입니다. 개선 후 실측값은 포함하지 않았습니다.</p>
+            <p className="text-sm leading-7 mt-6 text-slate-300">공개 동의를 받은 기존 사이트의 진단 기록입니다. 개선 후 실측값은 포함하지 않았습니다.</p>
             <a className="inline-block font-bold mt-5 underline underline-offset-4" href="/contact?service=homepage&plan=모바일첫화면진단">우리 홈페이지 진단 상담 →</a>
           </article>)}
           {pair&&<article className="my-10">
             <p className="w-caption-1">외식업 · 네이버 플레이스 운영 기록</p>
             <h3 className="w-heading-3 mt-2">사진과 설명이 없던 메뉴를 어떻게 바꿨을까요?</h3>
             <p className="my-3 w-body-2">{pair.caption}</p>
-            <div className="grid grid-cols-2 gap-3 md:gap-6">{[[pair.before,pair.beforeDate,"작업 전"],[pair.after,pair.afterDate,"작업 후"]].map(([src,date,label])=><figure key={label} className="min-w-0"><figcaption className="text-sm mb-2"><b>{label}</b> · {date}</figcaption><a href={src} target="_blank" rel="noopener noreferrer"><img loading="lazy" className="w-full rounded-lg border" src={src} alt={"플레이스 메뉴 "+label+" 확대"}/></a></figure>)}</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-9 md:gap-8">{[[pair.before,pair.beforeDate,"작업 전"],[pair.after,pair.afterDate,"작업 후"]].map(([src,date,label])=><figure key={label} className="min-w-0"><figcaption className="text-base mb-4"><b>{label}</b> · {date}</figcaption><a href={src} target="_blank" rel="noopener noreferrer"><img loading="lazy" className="w-full rounded-lg border" src={src} alt={"플레이스 메뉴 "+label+" 확대"}/></a></figure>)}</div>
             <a className="w-btn w-btn-secondary mt-5" href="/portfolio/cases/case-02">작업 내역과 측정 결과 확인하기 →</a>
           </article>}
           <details className="border-y py-4"><summary className="font-bold cursor-pointer">업종별 실제 마케팅 보고서 {reports.length}건</summary>

@@ -6,7 +6,7 @@ import {followup,cleanTag,group71,currentMonth,qualities,type Lead71,type Cost71
 type Actual={name:string;through:string;views:number;clicks:number;spend:number};
 type Report={actuals:Actual[];captures:{id:number;kind:string;stage:string;status:string;missing:boolean}[];month:string;rows:Lead71[];costs:Cost71[]};
 const money=(n:number|null)=>n===null?"—":n.toLocaleString("ko-KR")+"원";
-const field="bg-white border border-slate-300 rounded-lg px-3 py-2 min-w-0";
+const field="bg-white border border-slate-300 rounded-lg px-3 py-3 min-w-0 min-h-12 max-w-full text-base";
 export default function AttributionPage(){
  const [month,change]=useState(currentMonth),[data,set]=useState<Report>(),[notice,say]=useState(""),[busy,wait]=useState(false),[version,refresh]=useState(0);
  const [tags,edit]=useState(["chatgpt","cpc","homepage",""]);
@@ -53,7 +53,7 @@ export default function AttributionPage(){
  const backlog=(data?.rows||[]).filter(follow);
  const counted=(data?.rows||[]).filter(r=>r.quality!=="제외"||r.stage==="계약").length;
  const wins=(data?.rows||[]).filter(r=>r.stage==="계약");
- return <><AdminHeader/><main className="max-w-5xl mx-auto p-4 py-8 text-slate-900 space-y-5 [overflow-wrap:anywhere]">
+ return <><AdminHeader/><main className="max-w-5xl mx-auto p-4 py-8 text-slate-900 space-y-8 leading-relaxed [overflow-wrap:anywhere] [word-break:keep-all] [&_summary]:py-3 [&_dd]:mt-2 [&_dt]:text-sm [&_button]:min-h-11 [&_form]:scroll-mt-32">
  <a href="/admin/inquiries" className="text-blue-800">← 문의 관리</a>
  <h1 className="text-2xl font-bold">광고별 문의와 계약</h1>
  <div className="flex flex-wrap gap-2 items-center"><label>접수월 <input type="month" disabled={busy} className={field} max={currentMonth()} value={month} onChange={e=>{if(e.target.value){modify(null);setPending(false);change(e.target.value);say("");set(undefined)}}}/></label>
@@ -63,7 +63,7 @@ export default function AttributionPage(){
  <div className="flex justify-between items-center gap-3 flex-wrap"><h2 className="font-bold text-xl">GPT 광고 실적</h2>
  <div className="flex gap-2 text-sm">{["전체 소재","홈페이지 제작"].map((label,i)=><button key={label} className="border border-slate-500 px-3 py-2 rounded-lg aria-pressed:bg-white aria-pressed:text-slate-950" aria-pressed={onlySite===!!i} onClick={()=>limitSite(!!i)}>{label}</button>)}</div></div>
  {actuals.length?<><p className="text-sm text-slate-300">광고 관리자 기준 · {month}-01 ~ {actuals[0].through} · {actuals.length}개 소재</p>
- <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4">{[["노출",total.views.toLocaleString("ko-KR")+"회"],["클릭",total.clicks.toLocaleString("ko-KR")+"회"],["광고비",money(total.spend)]].map(([k,v])=><div key={k}><dt className="text-sm text-slate-300">{k}</dt><dd className="text-lg md:text-2xl font-bold tabular-nums">{v}</dd></div>)}</dl>
+ <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6">{[["노출",total.views.toLocaleString("ko-KR")+"회"],["클릭",total.clicks.toLocaleString("ko-KR")+"회"],["광고비",money(total.spend)]].map(([k,v])=><div key={k}><dt className="text-sm text-slate-300">{k}</dt><dd className="text-lg md:text-2xl font-bold tabular-nums">{v}</dd></div>)}</dl>
  <details><summary className="cursor-pointer font-bold">소재별 실적 펼치기</summary>
  {actuals.map(x=><div key={x.name} className="py-3 border-b border-slate-700"><div className="flex justify-between gap-2 flex-wrap"><b>{x.name.replaceAll("_"," ")}</b><span>{money(x.spend)}</span></div>
  <div className="text-sm my-1">{x.views.toLocaleString("ko-KR")}회 노출 · {x.clicks.toLocaleString("ko-KR")}회 클릭</div>
@@ -73,7 +73,7 @@ export default function AttributionPage(){
  {data.captures.length>0&&<details className="border border-amber-300 rounded-xl p-4"><summary className="font-bold cursor-pointer">작업 전후 화면 수집 확인 · 전체 기간 {data.captures.length}건</summary>
  {data.captures.map((x,i)=><a key={i} className="block py-3 underline" href={"/admin/inquiries?id="+x.id}>문의 #{x.id} · {x.kind} · {x.stage==="before"?"작업 전":"작업 후"} · {x.missing?"주소 입력 필요":x.status==="pending"?"대기 중":x.status==="failed"?"수집 실패":"확인 필요"} →</a>)}</details>}
  <h2 className="text-xl font-bold">홈페이지 접수 {data.rows.length}건 · 소재 코드 확인 {groups?.filter(g=>g.tags[3]).reduce((n,g)=>n+g.rows.length,0)}건</h2>
- <div className="grid gap-3 grid-cols-2 md:grid-cols-4 bg-blue-50 p-4 rounded-xl">
+ <div className="grid gap-6 grid-cols-1 min-[380px]:grid-cols-2 md:grid-cols-4 bg-blue-50 p-4 rounded-xl">
  <div>계약 건수<b className="block text-xl">{wins.length}건</b></div>
  <div>계약 전환율<b className="block text-xl">{counted?(100*wins.length/counted).toFixed(1)+"%":"—"}</b></div>
  <div>계약액 합계<b className="block text-xl">{wins.length&&wins.every(r=>r.amount==null)?"미입력":money(wins.reduce((v,r)=>v+(r.amount??0),0))}</b><small>미입력 {wins.filter(r=>r.amount==null).length}건 제외</small></div>
@@ -104,13 +104,13 @@ export default function AttributionPage(){
  <button type="button" className="ml-2 p-2" disabled={busy} onClick={()=>modify(null)}>취소</button></form>}
  {groups?.filter(g=>!pending||g.rows.some(follow)).map(g=><section key={month+g.bucket} className="border rounded-2xl p-4 space-y-4">
  <h2 className="font-bold text-lg">{g.tags.slice(0,3).filter(Boolean).join(" / ")} · {g.tags[3]||"소재 미확인"}</h2>
- <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-lg">
+ <dl className="grid grid-cols-1 min-[380px]:grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 bg-slate-50 p-4 rounded-lg">
  {[["문의",g.rows.length],["유효",g.valid],["상담·제안",g.consults],["계약",g.signed],["전환율",g.rows.some(r=>r.quality!=="제외"||r.stage==="계약")?(g.signed/g.rows.filter(r=>r.quality!=="제외"||r.stage==="계약").length*100).toFixed(1)+"%":"—"],["계약액 · VAT 별도",g.signed===g.missing&&g.missing?"미입력":money(g.revenue)],["광고비",money(g.spend)],["계약당 광고비",money(g.cpa)]].map(([k,v])=><div key={k}><dt className="text-xs text-slate-600">{k}</dt><dd className="font-bold">{v}</dd></div>)}</dl>
  {g.missing>0&&<p>계약액 미입력 {g.missing}건</p>}
  {g.tags[3]&&<form key={String(g.spend)} className="flex flex-wrap gap-2 items-center" onSubmit={e=>{e.preventDefault();const value=new FormData(e.currentTarget).get("cost");void save({op:"cost",bucket:g.bucket,spend:value===""?null:Number(value)})}}>
  <label>월 광고비 <input className={field+" w-36"} name="cost" type="number" step="1" min="0" max="99999999999" defaultValue={g.spend??""} placeholder="원 단위"/></label><button disabled={busy} className={field}>비용 저장</button><small>빈칸 저장 시 입력값 삭제</small></form>}
  <details key={String(pending)} open={pending||undefined}><summary className="cursor-pointer">문의별 판정과 계약 확인</summary>
- {g.rows.filter(r=>!pending||follow(r)).map(r=><div key={r.id} className="py-2 flex flex-wrap gap-3 items-center border-b"><a className="underline" href={"/admin/inquiries?id="+r.id}>{r.day} · #{r.id}</a><span>{r.stage}</span>
+ {g.rows.filter(r=>!pending||follow(r)).map(r=><div key={r.id} className="py-6 grid gap-4 sm:flex sm:flex-wrap sm:items-center border-b"><a className="underline" href={"/admin/inquiries?id="+r.id}>{r.day} · #{r.id}</a><span>{r.stage}</span>
  <select className={field} aria-label={"문의 "+r.id+" 판정"} value={r.stage==="계약"?"유효":r.quality} disabled={busy||r.stage==="계약"} onChange={e=>void save({op:"quality",id:r.id,quality:e.target.value})}>{qualities.map(q=><option key={q}>{q}</option>)}</select>
  {r.stage==="계약"&&money(r.amount)}
  {r.restricted||r.stage==="연락 금지"?<strong>연락 금지</strong>:<>

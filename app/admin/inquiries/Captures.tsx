@@ -9,7 +9,7 @@ type Item = {
 type Report = {items:Item[];active:boolean;candidate:boolean};
 const api="/api/admin/captures";
 const refreshEvent="harang:capture-refresh";
-const field="block min-w-0 w-full p-2 border border-gray-300 rounded-lg mt-1 bg-white text-sm text-gray-900";
+const field="block min-w-0 w-full p-3 border border-gray-300 rounded-lg mt-2 bg-white text-base text-gray-900";
 const button="min-h-10 px-3 py-2 font-bold rounded-lg border border-slate-300 text-slate-800 bg-white hover:bg-slate-50 disabled:opacity-50";
 const primary="min-h-10 px-3 py-2 rounded-lg bg-blue-700 text-white font-bold disabled:opacity-50";
 const status={ok:"확보",pending:"수집 대기",failed:"실패",review:"확인 필요"};
@@ -96,7 +96,7 @@ export function CaptureInbox({onRegistered,onOpen,revision}:{onRegistered:(id:nu
     </div>}
     <details className="rounded-xl border border-gray-200 bg-white p-4">
       <summary className="cursor-pointer font-bold">전화·카카오톡 문의 등록</summary>
-      <form onSubmit={register} className="mt-4 grid gap-3 sm:grid-cols-2">
+      <form onSubmit={register} className="mt-4 grid gap-6 md:grid-cols-2">
         <label>접수 경로<select name="source" className={field}><option value="phone">전화</option><option value="kakao">카카오톡</option></select></label>
         <label>업체명<input name="business" className={field} maxLength={80} required/></label>
         <label className="sm:col-span-2">연락처<input name="phone" type="tel" autoComplete="off" className={field} maxLength={40} required/></label>
@@ -174,7 +174,7 @@ function Compare({id,rows}:{id:number;rows:Item[]}){
   if(!b||!after.length)return <p className="bg-slate-50 p-3 rounded-lg">{!b?"작업 전 화면 미확보":"작업 전 "+stamp(b.captured_at!)+" · 이후 같은 조건의 작업 후 화면 대기"}</p>;
   const a=after.find(x=>x.id===selected)||after[0];
   return <div className="min-w-0 space-y-3">
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
       <p className="p-2 bg-slate-50 rounded-lg"><b className="block">작업 전</b>{stamp(b.captured_at!)}</p>
       <label className="min-w-0 p-2 bg-blue-50 rounded-lg font-bold">작업 후
         <select className={field} value={a.id} onChange={e=>select(Number(e.target.value))}>
@@ -185,7 +185,7 @@ function Compare({id,rows}:{id:number;rows:Item[]}){
     {/^(플레이스|place)$/.test(b.kind)&&b.keyword&&(day(b)!==day(a)?
       <RankPair key={b.id+"-"+a.id} id={id} b={b} a={a}/>:<p>같은 날의 캡처는 일별 순위를 비교하지 않습니다.</p>)}
     <div className="flex flex-wrap gap-2">{["밀어서 비교","나란히 보기"].map((label,i)=><button key={label} type="button" className={side===!!i?primary:button} aria-pressed={side===!!i} onClick={()=>toggle(!!i)}>{label}</button>)}</div>
-    {side?<div className="grid grid-cols-2 gap-2"><Shot key={b.id} x={b}/><Shot key={a.id} x={a}/></div>:
+    {side?<div className="grid grid-cols-1 md:grid-cols-2 gap-6"><Shot key={b.id} x={b}/><Shot key={a.id} x={a}/></div>:
       failed.includes(a.id)||failed.includes(b.id)?<p role="alert">캡처를 읽지 못했습니다. <button type="button" className={button} onClick={()=>fail([])}>다시 보기</button></p>:<>
        <div className="flex justify-between font-semibold"><span>작업 전</span><span>작업 후</span></div>
        <input type="range" min="0" max="100" aria-label="작업 전 화면 비율" aria-valuetext={"작업 전 "+split+"%"} className="w-full h-8 accent-blue-700" value={split} onChange={e=>setSplit(Number(e.target.value))}/>
@@ -262,7 +262,7 @@ export default function Captures({id}:{id:number}){
         </>}
       </div>
       <details key={String(items.some(x=>x.status==="review"&&!x.url))} open={items.some(x=>x.status==="review"&&!x.url)}><summary className="cursor-pointer text-blue-700">캡처 대상 추가</summary>
-        <form className="mt-2 grid gap-3 sm:grid-cols-2" onSubmit={e=>{e.preventDefault();const f=values(e.currentTarget);if(!f.place&&!f.homepage){setError("플레이스 또는 홈페이지 주소를 입력하세요.");return;}void action("targets",f);}}>
+        <form className="mt-2 grid gap-6 md:grid-cols-2" onSubmit={e=>{e.preventDefault();const f=values(e.currentTarget);if(!f.place&&!f.homepage){setError("플레이스 또는 홈페이지 주소를 입력하세요.");return;}void action("targets",f);}}>
           <Targets/><button disabled={busy} className={primary}>대상 추가</button>
         </form>
       </details>
@@ -273,10 +273,10 @@ export default function Captures({id}:{id:number}){
       const x=rows[0];
       return <section key={key} data-pair="" className="border-t border-slate-100 pt-3">
         <h5 className="font-bold">{types[x.kind]||x.kind} · {devices[x.device]||x.device} {x.keyword&&" · "+x.keyword}</h5>
-        <p className="text-xs text-slate-500 mb-3 break-all">{x.url}</p>
+        <p className="text-sm leading-6 text-slate-600 mb-5 break-all">{x.url}</p>
         <Compare rows={rows} id={id}/>
         <details className="mt-3"><summary className="cursor-pointer py-2 font-bold text-blue-800">전체 캡처 이력 및 실패 사유 ({rows.length}건)</summary>
-        <div data-shots="" className="grid gap-3 sm:grid-cols-2">
+        <div data-shots="" className="grid gap-6 md:grid-cols-2">
           {(["before","after"] as const).map(stage=>{
             const list=rows.filter(row=>row.stage===stage).sort((a,b)=>(b.captured_at||"").localeCompare(a.captured_at||"")||b.id-a.id);
             return <div key={stage} className="space-y-3">

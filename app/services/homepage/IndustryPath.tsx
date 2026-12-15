@@ -87,7 +87,7 @@ const paths=[
   {
     "id": "stay",
     "label": "숙박",
-    "title": "같은 날짜에 머물 수 있는 방부터",
+    "title": "날짜와 인원에 맞는 객실 찾기",
     "steps": [
       "날짜·인원",
       "객실 비교",
@@ -252,14 +252,23 @@ export default function IndustryPath(){
    const read=()=>{const v=new URL(location.href).searchParams.get("industry"); if(paths.some(r=>r.id===v))change(v!);else change("food")};
    read();window.addEventListener("popstate",read);return ()=>window.removeEventListener("popstate",read)
  },[]);
+ function pick(next:string){
+   change(next);
+   const url=new URL(location.href);url.searchParams.set("industry",next);url.hash="industry";
+   history.replaceState(history.state,"",url);
+   trackEvent("industry_selected",{industry:next});
+ }
+ const at=paths.indexOf(active);
  return <section className={styles.wrap} id="industry" aria-label="업종별 홈페이지 설계">
- <h3>우리 업종의 고객은 무엇을 먼저 찾을까요?</h3>
- <div className={styles.tabs}>{paths.map(r=><button type="button" key={r.id} aria-pressed={id===r.id} aria-controls="industry-path" onClick={()=>{
- change(r.id);const url=new URL(location.href);url.searchParams.set("industry",r.id);url.hash="industry";history.replaceState(history.state,"",url);
- trackEvent("industry_selected",{industry:r.id});
- }}>{r.label}</button>)}</div>
+ <div className={styles.heading}>
+ <h3>고객이 먼저 찾는 정보</h3>
+ <div className={styles.tabs}>
+ <label>업종 선택<select value={id} onChange={e=>pick(e.target.value)} aria-controls="industry-path">{paths.map(r=><option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
+ <button type="button" aria-label="이전 업종" onClick={()=>pick(paths[(at+paths.length-1)%paths.length].id)}>←</button>
+ <button type="button" aria-label="다음 업종" onClick={()=>pick(paths[(at+1)%paths.length].id)}>→</button>
+ </div></div>
  <div id="industry-path" className={styles.panel} data-format={active.layout} style={{background:active.bg,color:active.ink}} aria-live="polite">
- <div className={styles.photo}><Image key={id} src={active.image} alt="" unoptimized fill loading="lazy" style={{objectFit:"cover"}}/></div>
+ <div className={styles.photo}><Image key={id} src={active.image} alt="" unoptimized fill loading="lazy" style={{objectFit:"contain"}}/></div>
  <div className={styles.copy}>
  <strong style={{color:active.accent}}>{active.label}　/　홈페이지 설계</strong>
  <h4>{active.title}</h4><p>{active.body}</p>
