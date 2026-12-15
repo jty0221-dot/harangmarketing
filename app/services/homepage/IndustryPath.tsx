@@ -264,6 +264,6 @@ export default function IndustryPath(){
  <strong style={{color:active.accent}}>{active.label}　/　홈페이지 설계</strong>
  <h4>{active.title}</h4><p>{active.body}</p>
  <ol>{active.steps.map((s,i)=><li key={s} style={{borderColor:active.accent}}><small style={{color:active.accent}}>0{i+1}</small>{s}</li>)}</ol>
- <a style={{background:active.accent,color:active.bg}} href={"/contact?service=homepage&plan="+encodeURIComponent(active.label+" 홈페이지 · "+active.steps.join(" → "))} onClick={()=>trackEvent("industry_consult",{industry:id})}>이 방향으로 상담하기</a>
+ <a style={{background:active.accent,color:active.bg}} href={"/contact?service=homepage&industry="+encodeURIComponent(active.label)+"&plan="+encodeURIComponent("홈페이지 · "+active.steps.join(" → "))} onClick={()=>trackEvent("industry_consult",{industry:id})}>이 방향으로 상담하기</a>
  </div></div></section>
 }

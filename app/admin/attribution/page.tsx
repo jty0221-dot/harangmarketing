@@ -51,6 +51,7 @@ export default function AttributionPage(){
  const now=new Date(Date.now()+32400000).toISOString().slice(0,16);
  const follow=(r:Lead71)=>followup(r,now);
  const backlog=(data?.rows||[]).filter(follow);
+ const counted=(data?.rows||[]).filter(r=>r.quality!=="제외"||r.stage==="계약").length;
  const wins=(data?.rows||[]).filter(r=>r.stage==="계약");
  return <><AdminHeader/><main className="max-w-5xl mx-auto p-4 py-8 text-slate-900 space-y-5 [overflow-wrap:anywhere]">
  <a href="/admin/inquiries" className="text-blue-800">← 문의 관리</a>
@@ -74,7 +75,7 @@ export default function AttributionPage(){
  <h2 className="text-xl font-bold">홈페이지 접수 {data.rows.length}건 · 소재 코드 확인 {groups?.filter(g=>g.tags[3]).reduce((n,g)=>n+g.rows.length,0)}건</h2>
  <div className="grid gap-3 grid-cols-2 md:grid-cols-4 bg-blue-50 p-4 rounded-xl">
  <div>계약 건수<b className="block text-xl">{wins.length}건</b></div>
- <div>계약 전환율<b className="block text-xl">{data.rows.length?(100*wins.length/data.rows.length).toFixed(1)+"%":"—"}</b></div>
+ <div>계약 전환율<b className="block text-xl">{counted?(100*wins.length/counted).toFixed(1)+"%":"—"}</b></div>
  <div>계약액 합계<b className="block text-xl">{wins.length&&wins.every(r=>r.amount==null)?"미입력":money(wins.reduce((v,r)=>v+(r.amount??0),0))}</b><small>미입력 {wins.filter(r=>r.amount==null).length}건 제외</small></div>
  <button className="rounded-xl text-blue-900 bg-white px-2 py-3 aria-pressed:bg-blue-800 aria-pressed:text-white" aria-pressed={pending} onClick={()=>setPending(!pending)}>{pending?"전체 문의 보기":"후속 확인 "+backlog.length+"건"}</button>
  </div>
@@ -82,7 +83,7 @@ export default function AttributionPage(){
  {pending&&<p>후속 확인 대상만 아래에 펼칩니다. 집계는 접수월 전체 기준입니다.</p>}
  <p className="text-sm">ChatGPT 추천 유입과 광고 클릭은 구분합니다. 소재 코드가 없는 문의는 특정 광고의 계약으로 계산하지 않습니다.</p>
  </>}
- <p className="text-sm text-slate-600">한국 시간 접수월 기준으로 문의 한 건씩 계산합니다. 유효는 직접 판정한 건과 계약 건, 상담은 예약 또는 제안 전달 이력이 있는 건입니다. 계약은 일정·계약에서 현재 계약 단계인 건만 포함합니다. 전환율은 전체 문의 대비 계약 비율입니다.</p>
+ <p className="text-sm text-slate-600">한국 시간 접수월 기준으로 문의 한 건씩 계산합니다. 유효는 직접 판정한 건과 계약 건, 상담은 예약 또는 제안 전달 이력이 있는 건입니다. 계약은 일정·계약에서 현재 계약 단계인 건만 포함합니다. 전환율은 제외 판정을 뺀 문의 중 계약한 비율입니다. 이번 달 집계 대상 {counted}건, 제외 {(data?.rows.length??0)-counted}건입니다.</p>
  <details className="border rounded-xl p-4"><summary className="font-bold cursor-pointer">홈페이지 제작 광고용 추적 링크 만들기</summary>
  <p className="my-3 text-sm">소재마다 다른 고유 코드를 사용하세요. 고객 정보는 입력하지 마세요. 유입 후 30일 내 마지막 태그 기준이며 광고 설정은 변경되지 않습니다.</p>
  <div className="grid gap-2 md:grid-cols-4">{["매체","유형","캠페인","소재 코드"].map((name,i)=><label key={name}>{name}<input className={field+" w-full"} maxLength={[15,10,30,40][i]} value={tags[i]} onChange={e=>edit(tags.map((t,j)=>i===j?e.target.value:t))}/></label>)}</div>
@@ -104,7 +105,7 @@ export default function AttributionPage(){
  {groups?.filter(g=>!pending||g.rows.some(follow)).map(g=><section key={month+g.bucket} className="border rounded-2xl p-4 space-y-4">
  <h2 className="font-bold text-lg">{g.tags.slice(0,3).filter(Boolean).join(" / ")} · {g.tags[3]||"소재 미확인"}</h2>
  <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-lg">
- {[["문의",g.rows.length],["유효",g.valid],["상담·제안",g.consults],["계약",g.signed],["전환율",g.rows.length?(g.signed/g.rows.length*100).toFixed(1)+"%":"—"],["계약액 · VAT 별도",g.signed===g.missing&&g.missing?"미입력":money(g.revenue)],["광고비",money(g.spend)],["계약당 광고비",money(g.cpa)]].map(([k,v])=><div key={k}><dt className="text-xs text-slate-600">{k}</dt><dd className="font-bold">{v}</dd></div>)}</dl>
+ {[["문의",g.rows.length],["유효",g.valid],["상담·제안",g.consults],["계약",g.signed],["전환율",g.rows.some(r=>r.quality!=="제외"||r.stage==="계약")?(g.signed/g.rows.filter(r=>r.quality!=="제외"||r.stage==="계약").length*100).toFixed(1)+"%":"—"],["계약액 · VAT 별도",g.signed===g.missing&&g.missing?"미입력":money(g.revenue)],["광고비",money(g.spend)],["계약당 광고비",money(g.cpa)]].map(([k,v])=><div key={k}><dt className="text-xs text-slate-600">{k}</dt><dd className="font-bold">{v}</dd></div>)}</dl>
  {g.missing>0&&<p>계약액 미입력 {g.missing}건</p>}
  {g.tags[3]&&<form key={String(g.spend)} className="flex flex-wrap gap-2 items-center" onSubmit={e=>{e.preventDefault();const value=new FormData(e.currentTarget).get("cost");void save({op:"cost",bucket:g.bucket,spend:value===""?null:Number(value)})}}>
  <label>월 광고비 <input className={field+" w-36"} name="cost" type="number" step="1" min="0" max="99999999999" defaultValue={g.spend??""} placeholder="원 단위"/></label><button disabled={busy} className={field}>비용 저장</button><small>빈칸 저장 시 입력값 삭제</small></form>}
