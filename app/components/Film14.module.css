@@ -55,3 +55,58 @@
  .actions a:first-child{padding-inline:15px}
 }
 @media(prefers-reduced-motion:reduce){.track:after{transition:none}}
+
+/* The film and its controls share the same industry palette. */
+.shell {
+  --accent:#174ca1; --paper:#f6f9fe; --ink:#112a4b;
+  --curve:14px; --weight:760; --tracking:-.043em;
+  --face: 'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:var(--paper);color:var(--ink);
+}
+.shell:is([data-film=academy],[data-film=blog-marketing],[data-film=powercontents]) {
+  --paper:#f5f6fc;--accent:#414999;--ink:#212548;--weight:735;--curve:16px;
+}
+.shell:is([data-film=beauty],[data-film=instagram],[data-film=derma],[data-film=plastic]){
+  --paper:#fcf6f6;--accent:#873750;--ink:#492631;--curve:24px;--weight:650;--tracking:-.032em;
+}
+.shell:is([data-film=clinic],[data-film=medical-ad-guide],[data-film=clinic-site],[data-film=geo],[data-film=dental]){
+  --paper:#f1f9fa;--accent:#096369;--ink:#123a44;--curve:12px;--weight:700;--tracking:-.036em;
+}
+.shell:is([data-film=restaurant],[data-film=food]) {
+  --paper:#fff7ee;--accent:#963912;--ink:#422817;--curve:12px;--weight:800;
+}
+.shell:is([data-film=cafe],[data-film=stay],[data-film=oriental]){
+  --paper:#faf7ef;--accent:#734523;--ink:#3c3023;--curve:8px;--weight:700;--tracking:-.035em;
+  --face:'AppleMyungjo','Batang','Noto Serif KR',serif;
+}
+.shell:is([data-film=stay],[data-film=oriental]){--paper:#f3f7f1;--accent:#245b4a;--ink:#1e382e;--curve:16px}
+.shell:is([data-film=shopping],[data-film=detail-page],[data-film=detail-examples],[data-film=persuasion]){
+  --paper:#f7f6fc;--accent:#56359a;--ink:#2b1f44;--curve:9px;--weight:810;
+}
+.shell:is([data-film=tax],[data-film=price],[data-film=cases],[data-film=place-rank]){
+  --paper:#f3f6f9;--accent:#264d6c;--ink:#142939;--curve:5px;--weight:715;--tracking:-.03em;
+}
+.shell:is([data-film=photo],[data-film=studio],[data-film=portfolio]){
+  --paper:#f7f7f6;--accent:#292c30;--ink:#17191c;--curve:4px;--weight:680;
+}
+.shell:is([data-film=place],[data-film=cafe-distribution],[data-film=cafe-examples],[data-film=review],[data-film=services-kakaomap]){
+  --paper:#f3f9f6;--accent:#11644e;--ink:#153b32;--curve:14px;
+}
+.shell .title{color:var(--ink);font-family:var(--face);font-weight:var(--weight);letter-spacing:var(--tracking);text-wrap:balance}
+.tag,.steps button[aria-pressed=true],.steps button:hover{color:var(--accent)}
+.actions a:first-child,.steps button[aria-pressed=true]:after,.track:after{background:var(--accent)}
+.actions a:first-child{border-radius:min(var(--curve),16px)}
+.actions a:first-child:hover{background:var(--ink)}
+.screen{border-radius:var(--curve)}
+.stage .note{color:#545e6c;font-size:13px;line-height:1.6}
+.shell .lead{text-wrap:pretty}
+.shell .steps button{font-size:clamp(14px,1vw,16px)}
+.player:fullscreen .steps button:hover{color:white}
+@media(max-width:540px){
+ .shell .steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-top:6px;row-gap:4px}
+ .steps button[aria-pressed]{grid-row:1;grid-column:span 2;min-height:44px;line-height:1.5;padding:6px 4px}
+ .steps .control{grid-row:2;grid-column:span 2;min-height:44px}
+ .steps .control:last-child{grid-column:5/7}
+ .shell .title{font-size:clamp(23px,6.65vw,34px);line-height:1.34}
+ .stage .note{text-align:left}
+}

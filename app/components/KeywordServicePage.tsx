@@ -42,6 +42,7 @@ export interface KeywordServiceData {
 }
 
 export default function KeywordServicePage({ d, children, top }: { d: KeywordServiceData; children?: React.ReactNode; /** 머리 바로 아래 (쉬운 풀이) */ top?: React.ReactNode }) {
+  const questions = d.faqs.filter(item=>item.q!==d.answer.question || item.a!==d.answer.answer);
   const URL = `${SITE.base}${d.path}`;
   const LD = [
     webPageLd({ path: d.path, name: d.h1, description: d.intro, dateModified: updatedAt(d.path) }),
@@ -75,24 +76,17 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
       <JsonLd data={LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
-        <Film14 path={d.path} />
+        <Film14 path={d.path} consultHref={d.ctaHref} />
         {/* 히어로 */}
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-200 px-3 py-1.5 mb-6">
               <PackageCheck size={14} className="text-blue-700" strokeWidth={2.5} />
               <span className="text-xs md:text-[13px] font-bold text-blue-700">{d.badge}</span>
             </div>
-            <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-tight mb-5">{d.h1}</h1>
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-5">{d.h1}</h1>
             <p className="speakable text-base md:text-lg text-gray-700 leading-relaxed mb-8 max-w-3xl">{d.intro}</p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link
-                href={d.ctaHref}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-base font-bold text-white shadow-sm hover:bg-blue-700 transition-colors"
-              >
-                무료 상담 신청
-                <ArrowRight size={18} strokeWidth={2.5} />
-              </Link>
               <a
                 href={SITE.kakaoChat}
                 target="_blank"
@@ -113,7 +107,7 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
 
         {top}
 
-        <AnswerBlock question={d.answer.question} answer={d.answer.answer} facts={d.facts} />
+        <div id={questions.length ? undefined : "faq"} className="scroll-mt-28"><AnswerBlock question={d.answer.question} answer={d.answer.answer} facts={d.facts} /></div>
 
         {/* 포함 항목 */}
         {d.includes?.length ? <section className="py-14 md:py-20 bg-white">
@@ -219,9 +213,9 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
         </section>
 
         {/* 과목별 쪽이 `…/clinic#faq` 로 건너온다 (subject.tsx). 닻이 없으면 맨 위에 떨어진다 */}
-        <div id="faq" className="scroll-mt-28">
-          <FaqAccordion items={d.faqs} title={d.faqTitle} subtitle="상담 전에 미리 확인해 보세요." showMoreHref="/faq" />
-        </div>
+        {questions.length > 0 && <div id="faq" className="scroll-mt-28">
+          <FaqAccordion items={questions} title={d.faqTitle} subtitle="상담 전에 미리 확인해 보세요." showMoreHref="/faq" />
+        </div>}
 
         {/* CTA */}
         <section className="py-14 md:py-16 bg-[var(--w-blue-99)]">

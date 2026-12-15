@@ -733,11 +733,7 @@ export default function InstagramServicePage() {
                           </div>
                         )}
                       </>
-                    ) : (
-                      <p className="mt-3 text-[13px] text-gray-500 leading-relaxed">
-                        세팅한 커버와 칸 안 장면입니다.
-                      </p>
-                    )}
+                    ) : null}
 
                     <div className="mt-4 flex flex-wrap gap-2">
                       {shown.map((sh) => (

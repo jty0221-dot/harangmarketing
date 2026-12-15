@@ -588,7 +588,7 @@ export default function AboutPage() {
                 {/* 컬러 */}
                 <div className="rounded-2xl border border-gray-100 overflow-hidden">
                   <div className="bg-gray-50 flex items-center justify-center h-44 px-10 py-6">
-                    <img src="/ci/ci-logo-h-color.jpg" alt="하랑마케팅 가로형 로고 컬러" className="max-h-full max-w-full object-contain" />
+                    <img loading="lazy" src="/ci/ci-logo-h-color.jpg" alt="하랑마케팅 가로형 로고 컬러" className="max-h-full max-w-full object-contain" />
                   </div>
                   <div className="px-4 py-3 border-t border-gray-100">
                     <p className="text-xs font-bold text-gray-700">컬러</p>
@@ -598,7 +598,7 @@ export default function AboutPage() {
                 {/* 블루 배경 */}
                 <div className="rounded-2xl border border-gray-100 overflow-hidden">
                   <div className="flex items-center justify-center h-44 px-10 py-6" style={{ background: "var(--w-primary)" }}>
-                    <img src="/ci/ci-logo-h-blue.jpg" alt="하랑마케팅 가로형 로고 블루배경" className="max-h-full max-w-full object-contain" />
+                    <img loading="lazy" src="/ci/ci-logo-h-blue.jpg" alt="하랑마케팅 가로형 로고 블루배경" className="max-h-full max-w-full object-contain" />
                   </div>
                   <div className="px-4 py-3 border-t border-gray-100">
                     <p className="text-xs font-bold text-gray-700">블루 배경</p>
@@ -608,7 +608,7 @@ export default function AboutPage() {
                 {/* 흑백 */}
                 <div className="rounded-2xl border border-gray-100 overflow-hidden">
                   <div className="bg-gray-50 flex items-center justify-center h-44 px-10 py-6">
-                    <img src="/ci/ci-logo-h-bw.jpg" alt="하랑마케팅 가로형 로고 흑백" className="max-h-full max-w-full object-contain" />
+                    <img loading="lazy" src="/ci/ci-logo-h-bw.jpg" alt="하랑마케팅 가로형 로고 흑백" className="max-h-full max-w-full object-contain" />
                   </div>
                   <div className="px-4 py-3 border-t border-gray-100">
                     <p className="text-xs font-bold text-gray-700">흑백</p>
@@ -626,7 +626,7 @@ export default function AboutPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
                 <div className="rounded-2xl border border-gray-100 overflow-hidden">
                   <div className="bg-gray-50 flex items-center justify-center h-64 p-8">
-                    <img src="/ci/ci-logo-v-en.jpg" alt="하랑마케팅 세로형 영문 로고" className="max-h-full max-w-full object-contain" />
+                    <img loading="lazy" src="/ci/ci-logo-v-en.jpg" alt="하랑마케팅 세로형 영문 로고" className="max-h-full max-w-full object-contain" />
                   </div>
                   <div className="px-4 py-3 border-t border-gray-100">
                     <p className="text-xs font-bold text-gray-700">영문형</p>
@@ -635,7 +635,7 @@ export default function AboutPage() {
                 </div>
                 <div className="rounded-2xl border border-gray-100 overflow-hidden">
                   <div className="bg-gray-50 flex items-center justify-center h-64 p-8">
-                    <img src="/ci/ci-logo-v-ko.jpg" alt="하랑마케팅 세로형 국문 로고" className="max-h-full max-w-full object-contain" />
+                    <img loading="lazy" src="/ci/ci-logo-v-ko.jpg" alt="하랑마케팅 세로형 국문 로고" className="max-h-full max-w-full object-contain" />
                   </div>
                   <div className="px-4 py-3 border-t border-gray-100">
                     <p className="text-xs font-bold text-gray-700">국문형</p>

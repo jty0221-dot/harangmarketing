@@ -52,7 +52,7 @@ const films:Record<string,string>={
   "/services#kakaomap": "services-kakaomap",
   "/services#startup": "services-startup"
 };
-export default function Film14({path}:{path:string}){
+export default function Film14({path,consultHref}:{path:string;consultHref?:string}){
  const entry=(copy as Record<string,string[]>)[path];
  const film=films[path];
  if(!film||!entry)return null;
@@ -78,7 +78,7 @@ export default function Film14({path}:{path:string}){
   </div>
   <div className={s.copy}>
    <p className={s.lead}>{text}</p>
-   <div className={s.actions}><a href={href}>{action}<ArrowUpRight size={18}/></a>{!learn&&!anchor&&<a href="#service-body">상세 보기<ArrowDown size={16}/></a>}</div>
+   <div className={s.actions}><a href={consultHref || href}>{action}<ArrowUpRight size={18}/></a>{!learn&&!anchor&&<a href="#service-body">상세 보기<ArrowDown size={16}/></a>}</div>
   </div>
  </div>
  <div id={anchor?undefined:"service-body"} className={s.anchor}/>

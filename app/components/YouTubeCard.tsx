@@ -32,7 +32,7 @@ export default function YouTubeCard({ videoId, title, desc, badge }: YouTubeCard
           className="relative w-full aspect-video overflow-hidden block"
           aria-label={`영상 재생: ${title}`}
         >
-          <img
+          <img loading="lazy"
             src={thumb}
             alt={title}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"

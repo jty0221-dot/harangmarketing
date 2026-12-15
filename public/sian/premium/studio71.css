@@ -198,3 +198,13 @@ body[data-studio] main.wrap .project-gallery{align-items:start}
   body[data-studio] main.wrap .project-gallery article{margin:0;transform:none}
   .hr-shell .hr-head small{letter-spacing:-.04em}
 }
+
+body[data-studio] main.wrap{--corner:8px;--heading:700}
+body[data-type="industrial"] main.wrap{--corner:3px;--heading:800}
+body[data-type="round"] main.wrap{--corner:20px;--heading:720}
+body[data-type="heavy"] main.wrap{--corner:4px;--heading:850}
+body:is([data-type="serif"],[data-type="batang"]) main.wrap{--corner:12px;--heading:600}
+body[data-studio] main.wrap h2{font-weight:var(--heading);text-wrap:balance;line-height:1.32;overflow-wrap:anywhere}
+body[data-studio] main.wrap :is(.btn,.choice,button:not([aria-label])){border-radius:var(--corner);min-height:44px}
+body[data-studio] main.wrap :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+body[data-studio] main.wrap p{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}

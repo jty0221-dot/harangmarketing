@@ -42,41 +42,28 @@ export default function HeroSection({ proof }: { proof?: Proof }) {
     const el = video.current;
     if (!el) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const stop = () => { if (motion.matches) { el.autoplay = false; el.pause(); } };
+    const connection = (navigator as Navigator & {connection?: {saveData?:boolean}}).connection;
+    let visible = false;
     el.muted = true;
-    // Let the poster cover short startup stalls on the UHD stream.
     pausedByVisitor.current = false;
-    const uhd = window.matchMedia('(min-width: 901px)').matches;
-    let fallback = 0;
-    const start = () => {
-      el.removeEventListener('progress', checkBuffer);
-      window.clearTimeout(fallback);
-      if (!motion.matches && !pausedByVisitor.current && el.paused && !document.hidden) {
-        void el.play().catch(() => setPlaying(false));
+    const update = () => {
+      if (!visible || document.hidden || motion.matches || connection?.saveData) {
+        el.pause();
+        return;
       }
+      if (!pausedByVisitor.current && el.paused) void el.play().catch(() => setPlaying(false));
     };
-    function checkBuffer() {
-      if (el && el.buffered.length && el.buffered.end(0) >= 1.4) start();
-    }
-    if (!motion.matches && uhd) {
-      el.addEventListener('progress', checkBuffer);
-      fallback = window.setTimeout(start, 1600);
-      checkBuffer();
-    } else if (!motion.matches) start();
-    motion.addEventListener('change', stop);
-    const retry = () => {
-      if (!motion.matches && !pausedByVisitor.current && el.paused && !document.hidden) {
-        void el.play().catch(() => setPlaying(false));
-      }
-    };
-    const timer = window.setTimeout(retry, uhd ? 2800 : 1200);
-    document.addEventListener('visibilitychange', retry);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    observer.observe(el);
+    document.addEventListener('visibilitychange', update);
+    motion.addEventListener('change', update);
     return () => {
-      window.clearTimeout(timer);
-      window.clearTimeout(fallback);
-      el.removeEventListener('progress', checkBuffer);
-      document.removeEventListener('visibilitychange', retry);
-      motion.removeEventListener('change', stop);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', update);
+      motion.removeEventListener('change', update);
     };
   }, [showFilm]);
 
@@ -109,7 +96,7 @@ export default function HeroSection({ proof }: { proof?: Proof }) {
         </div>
         {showFilm ? <figure className={styles.cinema}>
           <div className={styles.movie}>
-          <video ref={video} muted loop playsInline preload="auto" poster="/harang-hero-dec.jpg"
+          <video ref={video} muted loop playsInline preload="none" poster="/harang-hero-dec.jpg"
             aria-label="주문과 홍보를 함께 챙기는 사장님, 하랑 마케팅팀의 업무와 음식·숙소 촬영, 고객 질문 예시와 플레이스 측정 사례 및 카카오 상담 안내"
             onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
             onTimeUpdate={e => {

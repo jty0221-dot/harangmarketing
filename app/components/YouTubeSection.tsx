@@ -229,7 +229,7 @@ function CurriculumCard({
       </div>
 
       <div className="shrink-0 self-start w-full sm:w-36 md:w-44 rounded-xl overflow-hidden aspect-video bg-gray-100 relative">
-        <img
+        <img loading="lazy"
           src={thumb}
           alt={title}
           className="w-full h-full object-contain transition-transform duration-300"

@@ -23,7 +23,7 @@ function Logo({ p, dup }: Item) {
   // 가로로 흘러가는 줄이라 lazy 를 걸면 첫 바퀴에 빈칸이 보인다.
   // 32장 210KB 뿐이라 한 번에 받되 우선순위만 낮춰 본문 로딩을 막지 않는다
   const img = (
-    <img
+    <img loading="lazy"
       src={`/partners/${p.file}`}
       alt={dup ? "" : `${p.name} 로고`}
       width={PARTNER_LOGO.w}

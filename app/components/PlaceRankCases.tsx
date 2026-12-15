@@ -42,6 +42,7 @@ export function PlaceRankCaseCards({
 
   return (
     <div className={`grid ${grid} gap-3 md:gap-4`}>
+      <p className="col-span-full text-sm font-semibold text-gray-600">애드랭크 측정 기록</p>
       {cases.map((c) => {
         const k = c.keywords[0];
         return (
@@ -52,10 +53,10 @@ export function PlaceRankCaseCards({
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-sm md:text-base font-semibold text-gray-900 truncate">{k.detail}</p>
+                <p className="text-sm md:text-base font-semibold text-gray-900 break-words">{k.detail}</p>
                 <p className="mt-0.5 flex items-center gap-1 text-xs text-gray-500">
                   <Store size={11} strokeWidth={2.5} className="shrink-0" />
-                  <span className="truncate">{c.label}</span>
+                  <span className="break-words">{c.label}</span>
                 </p>
                 {c.volumeLabel && (
                   <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-gray-700">
@@ -92,7 +93,7 @@ export function PlaceRankCaseCards({
               </span>
             </p>
             <p className="mt-1 text-xs text-gray-500">
-              {c.industry} · 애드랭크 측정 기록
+              {c.industry}
             </p>
           </article>
         );
