@@ -35,7 +35,7 @@ body[data-studio] :target{scroll-margin-top:24px}
 body[data-studio] .hr-shell+main>aside[aria-label]{margin-top:32px}
 @media(max-width:800px){
 .hr-shell .hr-head{min-height:68px;padding:0 6%}
-.hr-shell .hr-head nav{display:none}
+
 .hr-shell .hr-lead,.hr-shell.panorama .hr-lead{display:flex;flex-direction:column;align-items:stretch;min-height:0}
 .hr-shell .hr-lead .hr-copy,.hr-shell.panorama .hr-copy{width:100%;display:block;padding:32px 6% 36px}
 .hr-shell .hr-copy h1{font-size:clamp(28px,8.35vw,46px);margin:14px 0 18px;line-height:1.28}
@@ -50,3 +50,114 @@ body[data-studio] .hr-shell+main>aside[aria-label]{margin-top:32px}
 }
 @media(prefers-reduced-motion:reduce){.hr-shell .hr-copy a:hover{transform:none}}
 @media(min-width:801px){.hr-shell.panorama .hr-copy a{grid-area:3/2;margin-top:16px}}
+
+/* Keep navigation available at every width. */
+.hr-shell .hr-head small{font-size:14px}
+.hr-shell .hr-head nav a{display:grid;place-items:center;min-height:44px}
+.hr-shell .hr-copy h1{font-size:clamp(32px,4.05vw,64px);line-height:1.26;text-wrap:balance}
+.hr-shell .hr-copy p{line-height:1.72;text-wrap:pretty}
+.hr-shell .hr-copy a{line-height:1.45;max-width:100%}
+.hr-shell a:focus-visible,main.wrap :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+body[data-studio] main.wrap{--space:clamp(54px,7vw,104px);word-break:keep-all;overflow-wrap:anywhere}
+body[data-studio] main.wrap>*:first-child:not(.section){margin-top:var(--space)}
+body[data-studio] main.wrap .section{padding-block:var(--space)}
+body[data-studio] main.wrap .section-head{gap:32px;margin-bottom:clamp(26px,3.1vw,48px)}
+body[data-studio] main.wrap .section-head>*{min-width:0}
+body[data-studio] main.wrap h2{font-size:clamp(26px,3.05vw,44px);line-height:1.36;letter-spacing:-.042em;font-weight:620;text-wrap:balance;padding-block:2px}
+body[data-studio] main.wrap h3{line-height:1.45;letter-spacing:-.035em;text-wrap:pretty}
+body[data-studio] main.wrap p{font-size:clamp(16px,1.15vw,18px);line-height:1.76;text-wrap:pretty}
+body[data-studio] main.wrap .eyebrow{display:block;margin-bottom:14px;font-size:14px;line-height:1.5;letter-spacing:.085em}
+body[data-studio] main.wrap :is(.pill,.category,.code,article>b,article>span,.status,small,dt,dd,li,.map span),body[data-studio] footer.foot,body[data-studio] footer span{font-size:14px;line-height:1.65}
+body[data-studio] main.wrap :is(button:not(.product),legend,label,.choice span,.btn span,label span,.clinic-index a){font-size:15px;line-height:1.55;white-space:normal}
+body[data-studio] main.wrap :is(button,.btn,select,.clinic-index a){min-height:44px}
+body[data-studio] main.wrap .tabs{gap:10px 12px;flex-wrap:wrap}
+body[data-studio] main.wrap .choices{gap:12px}
+body[data-studio] main.wrap .choice{padding:15px 18px}
+body[data-studio] main.wrap .studio-download{margin-top:24px}
+body[data-studio] main.wrap :is(th,td){font-size:clamp(14px,1.12vw,17px);line-height:1.6;padding:18px 12px}
+body[data-studio] main.wrap table{width:100%;table-layout:fixed}
+body[data-studio] main.wrap :is(.lookbook,.catalog-grid,.course-board,.tech-grid){gap:clamp(24px,2.35vw,38px)}
+body[data-studio] main.wrap :is(.lookbook,.catalog-grid) img{height:auto;aspect-ratio:4/5;object-fit:cover}
+body[data-studio] main.wrap .manufacturing-view img{height:auto;max-height:none}
+body[data-studio=medical] main.wrap .clinic-index a{display:flex;align-items:center}
+body[data-studio=retail] main.wrap .tabs{margin-bottom:32px}
+body[data-studio=pro] main.wrap .document{max-width:980px;margin-inline:auto}
+body[data-studio] main.wrap :is(.banner,.pickup-grid){padding-block:clamp(36px,5vw,76px)}
+@media(max-width:1000px){
+ body[data-studio] main.wrap .section-head{display:grid;grid-template-columns:1fr;gap:16px}
+ body[data-studio] main.wrap .section-head p{margin:0;max-width:42em}
+ .hr-shell .hr-head{gap:12px}
+}
+@media(max-width:800px){
+ .hr-shell .hr-head{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:18px 6% 4px;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+ .hr-shell .hr-head nav{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .hr-shell .hr-head nav a{font-size:clamp(14px,3.7vw,16px);text-align:center;text-wrap:balance}
+ .hr-shell .hr-head nav a:first-child{justify-self:start}
+ .hr-shell .hr-head nav a:last-child{justify-self:end}
+ .hr-shell .hr-lead .hr-copy,.hr-shell.panorama .hr-copy{padding:clamp(38px,9vw,64px) 6%}
+ .hr-shell .hr-copy h1,.hr-shell.panorama .hr-copy h1{font-size:clamp(26px,8.35vw,46px);margin:16px 0 18px}
+ .hr-shell .hr-copy p{max-width:32em}
+ .hr-shell .hr-lead img{height:auto;aspect-ratio:auto}
+ .hr-shell.cover .hr-lead{min-height:0}
+ .hr-shell.cover .hr-lead img{position:static;order:-1}
+ .hr-shell.cover .hr-lead:after{display:none}
+ .hr-shell.cover .hr-copy{background:#152320;align-self:stretch}
+ .hr-shell.arch .hr-lead img{border-radius:48% 48% 0 0/32% 32% 0 0}
+ body[data-studio] main.wrap :is(.split>img,.space-diagnosis>img,.decision img,.room-detail img,.program-view img,.document>img){width:100%;height:auto;max-height:none}
+ body[data-studio] main.wrap :is(.lookbook,.catalog-grid,.course-board,.tech-grid,.workflow,.week-grid,.beans,.detail-grid,.pickup-grid,.split,.room-detail,.program-view,.space-diagnosis){grid-template-columns:minmax(0,1fr)}
+ body[data-studio] main.wrap :is(.split,.room-detail,.space-diagnosis,.pickup-grid){gap:32px}
+ body[data-studio] main.wrap :is(.lookbook,.catalog-grid) img{aspect-ratio:auto}
+ body[data-studio] main.wrap :is(td,th){padding:16px 6px;letter-spacing:-.025em}
+ body[data-studio] main.wrap :is(td,th):first-child{padding-left:0}
+ body[data-studio] main.wrap :is(td,th):last-child{padding-right:0}
+ body[data-studio] main.wrap .tabs button{padding:10px 16px}
+ body[data-studio] main.wrap .clinic-index{display:flex;gap:8px 18px;flex-wrap:wrap;position:static}
+ body[data-studio] main.wrap .clinic-index a{width:auto}
+ body[data-studio] main.wrap .section-head h2{margin:0}
+}
+
+/* Individual content layouts */
+body[data-studio=edu] .hr-shell{background:#eae8f7;color:#29274f}
+body[data-studio=edu] .hr-shell .hr-copy{--key:#49408b;--back:white}
+body[data-studio=edu] main.wrap #contact{display:block}
+body[data-studio=edu] main.wrap #contact>div{padding:clamp(24px,5vw,72px);background:var(--panel);border-radius:22px}
+body[data-studio=clean] main.wrap .space-diagnosis{display:block;margin-bottom:var(--space)}
+body[data-studio=clean] main.wrap .diagnose-panel{display:grid;grid-template-columns:1fr 1fr;gap:12px 6%;padding:clamp(24px,4vw,60px)}
+body[data-studio=clean] main.wrap .diagnose-panel h2{grid-column:1;grid-row:2/5}
+body[data-studio=clean] main.wrap .diagnose-panel .choice{grid-column:2;margin:0}
+body[data-studio=clean] main.wrap .diagnose-panel :is(.result,.btn){grid-column:1/-1}
+body[data-studio=leisure] main.wrap .space-photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:clamp(12px,2vw,30px)}
+body[data-studio=leisure] main.wrap .space-photos img{grid-area:auto;width:100%;height:auto}
+body[data-studio=leisure] .hr-shell.cover .hr-copy{--back:#31223d}
+body[data-studio] main.wrap .detail-grid img{width:100%;height:auto;max-height:none}
+body[data-studio] main.wrap :is(.catalog-grid,.lookbook) img{aspect-ratio:auto}
+body[data-studio] main.wrap .program-copy img{height:auto}
+@media(min-width:801px) and (max-width:1199px){
+ .hr-shell:not(.cover,.panorama) .hr-lead{min-height:0}
+ .hr-shell:not(.cover,.panorama) .hr-lead img{height:auto;position:static;align-self:center}
+ .hr-shell.portrait .hr-lead img{margin-right:5.55%}
+ .hr-shell.left .hr-lead img{order:-1}
+ .hr-shell .hr-copy{padding-block:56px}
+ body[data-studio] main.wrap :is(.split,.menu-grid,.project-gallery) img{height:auto;align-self:center}
+}
+@media(max-width:800px){
+ body[data-studio=clean] main.wrap .diagnose-panel{display:block}
+ body[data-studio=clean] main.wrap .diagnose-panel .choice{margin-top:14px}
+ body[data-studio=leisure] .hr-shell.cover .hr-copy{background:#31223d}
+ body[data-studio=stay] .hr-shell.cover .hr-copy{background:#293628}
+ body[data-studio] main.wrap .detail-grid img{margin-block:24px}
+}
+@media(max-width:560px){
+ body[data-studio=leisure] main.wrap .space-photos{grid-template-columns:1fr}
+}
+
+body[data-studio] main.wrap :is(.before-after,.car-strip){gap:clamp(20px,2vw,32px)}
+body[data-studio] main.wrap :is(h2,h3)+p{margin-top:16px}
+body[data-studio] main.wrap p+.btn{margin-top:24px}
+body[data-studio] main.wrap :is(.section-head,.course,.scope-bars,.workflow,.itemlist) p{opacity:1}
+body[data-studio] main.wrap .studio-download{width:fit-content;max-width:100%;justify-self:start}
+body[data-studio] main.wrap .course{padding:clamp(24px,3vw,42px)}
+@media(max-width:800px){
+ body[data-studio] main.wrap :is(.before-after,.car-strip){grid-template-columns:minmax(0,1fr);row-gap:34px}
+ body[data-studio] main.wrap :is(.before-after,.car-strip) img{height:auto}
+}

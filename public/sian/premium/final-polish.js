@@ -25,21 +25,21 @@ const [industry,question,a,b,c,d,action]=row;
 const host=document.createElement('aside');host.id='design-note';host.setAttribute('aria-label','하랑의 설계 예시');document.querySelector("main").append(host);
 const root=host.attachShadow({mode:'open'});
 root.innerHTML=`<style>
-:host{display:block;clear:both;grid-column:1/-1;width:100%;min-width:0;margin:32px auto;max-width:1280px}
+:host{display:block;clear:both;grid-column:1/-1;width:100%;min-width:0;margin:clamp(48px,6vw,90px) auto;max-width:1280px}
 *{box-sizing:border-box}
-article{font:15px/1.6 system-ui,sans-serif;letter-spacing:-.03em;text-align:left;color:var(--ink,#192625);background:var(--paper,#fffcf3);border-block:1px solid currentColor;padding:clamp(18px,3vw,42px) 4px;word-break:keep-all}
-small{font-size:12px;letter-spacing:.06em;font-weight:700}
-h2{font-size:clamp(22px,3vw,37px);line-height:1.3;letter-spacing:-.05em;margin:12px 0 22px}
+article{font:16px/1.7 Studio,system-ui,sans-serif;letter-spacing:-.03em;text-align:left;color:var(--ink,#192625);background:var(--paper,#fffcf3);border-block:1px solid currentColor;padding:clamp(18px,3vw,42px) 4px;word-break:keep-all}
+small{font-size:14px;letter-spacing:.06em;font-weight:700}
+h2{font-size:clamp(22px,3vw,37px);line-height:1.3;letter-spacing:-.05em;margin:16px 0 32px;text-wrap:balance}
 .grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px}
 section{position:relative;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);padding-top:14px}
 i{position:absolute;top:-5px;width:9px;height:9px;border-radius:50%;background:currentColor}
 b{display:block;font-size:clamp(16px,1.6vw,21px);margin-top:8px}
 button,a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;font:inherit;font-weight:650;cursor:pointer}
-button{border-radius:24px;background:transparent;border:1px solid currentColor;padding:6px 14px;margin:8px 4px 0 0}
+button{min-height:44px;font:inherit;color:inherit;border-radius:24px;background:transparent;border:1px solid currentColor;padding:6px 14px;margin:8px 4px 0 0}
 button[aria-pressed=true]{background:var(--ink,#192625);color:var(--paper,#fffcf3)}
 footer{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
-a{text-underline-offset:5px}
-@media(max-width:740px){.grid{grid-template-columns:1fr;gap:0}section{border:0;border-left:1px solid;padding:0 0 20px 20px}section:last-child{border:0;padding-bottom:0}i{left:-5px;top:0}b{margin-top:3px}button{padding:6px 10px}}
+a{text-underline-offset:5px;color:inherit;display:inline-flex;align-items:center;min-height:44px;font-weight:700} footer{gap:16px;margin-top:30px}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:0}section{border:0;border-left:1px solid;padding:0 0 30px 22px}section:last-child{border:0;padding-bottom:0}i{left:-5px;top:0}b{margin-top:3px}button{padding:6px 10px}}
 </style><article><small>하랑 디자인 노트　 /　${industry} 가상 시안</small>
 <h2>${question}</h2><div class="grid"><section><i></i><small>01　고객 상황을 골라 보세요</small><div><button>${a}</button><button>${b}</button></div></section>
 <section aria-live="polite"><i></i><small>02　먼저 보여줄 정보</small><b></b></section><section><i></i><small>03　다음 행동</small><b>${action}</b></section></div>
