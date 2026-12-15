@@ -98,6 +98,10 @@ export default function BaselinePanel({id,masked=false}:{id:number;masked?:boole
   {data&&<>
    <RankTrend key={id} history={data.history} masked={masked}/>
    {!masked&&<>
+   {snap?.channels?.map(url=>{
+     const place=/^https:\/\/m\.place\.naver\.com\/place\/(\d+)$/.exec(url);
+     return place?<a key={url} className="block py-2 font-bold text-blue-800" href={"/admin/ranks?place="+place[1]}>애드랭크에서 해당 매장 순위 확인 · {place[1]}</a>:null;
+   })}
    {snap&&data.captured_at?<>
     <p>{stamp(data.captured_at)} · {snap.source} · {snap.service||"서비스 확인 필요"}</p>
     <p>{[snap.business,snap.region,snap.industry].filter(Boolean).join(" · ")} {(!snap.business||!snap.channels.length)?" · 업체 또는 채널 보완 대기":" · 입력 정보 확인 필요"}</p>
