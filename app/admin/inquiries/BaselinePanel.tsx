@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import RankTrend from "./RankTrend";
 import Captures from "./Captures";
 import { metrics, type Baseline, type Observation } from "../../lib/inquiry-baseline";
 
@@ -46,7 +47,7 @@ export default function BaselinePanel({id,masked=false}:{id:number;masked?:boole
   }
   line("h1","하랑마케팅 · 전후 비교");
   const groups=new Map<string,number>();
-  for(const x of data.history){
+  for(const x of [...data.history].sort((a,b)=>a.observedOn.localeCompare(b.observedOn))){
     if(!metrics.includes(x.metric)||!Number.isSafeInteger(x.amount)||!/^\d{4}-\d{2}-\d{2}$/.test(x.observedOn)||!["before","after"].includes(x.stage))continue;
     const key=JSON.stringify([x.metric,x.subject]);
     if(!groups.has(key))groups.set(key,groups.size+1);
@@ -95,6 +96,7 @@ export default function BaselinePanel({id,masked=false}:{id:number;masked?:boole
   {error&&<p role="alert" className="text-red-700">{error} <button type="button" onClick={()=>{setError("");setVersion(v=>v+1);}}>다시 조회</button></p>}
   {!data&&!error&&<p>기록 확인 중</p>}
   {data&&<>
+   <RankTrend key={id} history={data.history} masked={masked}/>
    {!masked&&<>
    {snap&&data.captured_at?<>
     <p>{stamp(data.captured_at)} · {snap.source} · {snap.service||"서비스 확인 필요"}</p>
@@ -121,14 +123,14 @@ export default function BaselinePanel({id,masked=false}:{id:number;masked?:boole
    <hr/>
    {data.history.length===0&&<p>검증한 수치 보완 대기</p>}
    {data.history.map((x,i)=>{
+    if(x.metric==="검색 순위")return null;
     const before=data.history.find(o=>o.stage==="before"&&o.metric===x.metric&&o.subject===x.subject);
     const diff=before?x.amount-before.amount:0;
     const peak=Math.max(x.amount,before?.amount||0,1);
     return <div className="p-3 rounded-lg bg-slate-50 space-y-2" key={i}><b>{x.stage==="before"?"기준":"이후"} · {x.metric} · {masked?"조건 "+(1+data.history.findIndex(o=>o.metric===x.metric&&o.subject===x.subject)):x.subject}</b>
-     <p>{x.observedOn} · {x.amount} {x.stage==="after"&&before&&(" (기준 "+before.amount+" 대비 "+(x.metric==="검색 순위"?(diff===0?"유지":Math.abs(diff)+"계단 "+(diff<0?"상승":"하락")):(diff>0?"+":"")+diff)+")")}</p>
+     <p>{x.observedOn} · {x.amount} {x.stage==="after"&&before&&(" (기준 "+before.amount+" 대비 "+((diff>0?"+":"")+diff)+")")}</p>
      {before&&x.stage==="after"&&<div className="space-y-2">
-       {x.metric==="검색 순위"&&<span className="text-xs">순위는 숫자가 작을수록 높습니다.</span>}
-       {[before,x].map((v,j)=><div key={j} className="flex gap-3 items-center text-xs"><span>{j?"이후":"기준"}</span><span aria-hidden className="flex-1 bg-slate-200 rounded-full h-2"><span className={"block h-full rounded-full "+(j?"bg-blue-600":"bg-slate-500")} style={{width:v.amount/peak*100+"%"}}/></span><b>{v.amount.toLocaleString()}{x.metric==="검색 순위"?"위":""}</b></div>)}
+       {[before,x].map((v,j)=><div key={j} className="flex gap-3 items-center text-xs"><span>{j?"이후":"기준"}</span><span aria-hidden className="flex-1 bg-slate-200 rounded-full h-2"><span className={"block h-full rounded-full "+(j?"bg-blue-600":"bg-slate-500")} style={{width:v.amount/peak*100+"%"}}/></span><b>{v.amount.toLocaleString()}</b></div>)}
      </div>}
      {!masked&&<small>{x.evidence}</small>}</div>;
    })}
