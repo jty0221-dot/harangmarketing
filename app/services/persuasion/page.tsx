@@ -30,7 +30,7 @@ export default function PersuasionPage() {
     <>
       <Header />
       <SianMain>
-        <Film14 path="/services/persuasion" />
+        <div style={{paddingTop:"108px"}}><Film14 path="/services/persuasion" /></div>
         <PageHead
           where="상세페이지 · 홈페이지 구성 진단"
           title="손님이 사기 전에 하는 걱정 세 개부터 정합니다"
