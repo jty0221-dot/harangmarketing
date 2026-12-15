@@ -39,12 +39,13 @@ export default function HomepageGallery() {
   }, []);
 
   const visible = useMemo(() => {
+    if (!archiveOpen) return [];
     const key = q.trim().toLowerCase();
     return HP_DRAFTS.filter((d) => group === "all" || d.group === group)
       .filter((d) => mood === "all" || d.moods.includes(mood))
       .filter((d)=>petKind==="all"||d.slug.startsWith(petKind+"-"))
       .filter((d) => !key || (["반려동물","펫","애견","pet","동물"].includes(key)?/^(pet|vet|pethotel)-/.test(d.slug):`${d.name} ${d.industry} ${d.design} ${d.moods.join(" ")}`.toLowerCase().includes(key)));
-  }, [group, mood, q,petKind]);
+  }, [archiveOpen, group, mood, q,petKind]);
 
   const pick = (fn: () => void) => {
     fn();
@@ -55,6 +56,7 @@ export default function HomepageGallery() {
     <>
       <PremiumGallery onBrowseArchive={browsePets} />
       <details id="legacy-gallery" className="mt-10 scroll-mt-28" open={archiveOpen} onToggle={e=>setArchiveOpen(e.currentTarget.open)}><summary className="w-heading-3 mb-6 cursor-pointer">기존 업종별 시안 {HP_DRAFTS.length}개 더 살펴보기</summary>
+      {archiveOpen && <>
       <div className="relative mb-4">
         <Search size={16} strokeWidth={2.5} className="absolute left-4 top-1/2 -translate-y-1/2" style={{ color: "var(--w-label-assistive)" }} />
         <input
@@ -154,6 +156,7 @@ export default function HomepageGallery() {
           </button>
         </div>
       )}
+      </>}
       </details>
     </>
   );

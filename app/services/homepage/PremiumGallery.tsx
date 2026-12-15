@@ -27,6 +27,7 @@ export default function PremiumGallery({onBrowseArchive}:{onBrowseArchive?:(quer
  const [brief,setBrief]=useState(["신규 제작","규모 미정","자료 준비 중"]);
  const [rows,setRows]=useState<Design[]>([]),[failed,setFailed]=useState(false),[group,setGroup]=useState("all"),[query,setQuery]=useState(""),[mobile,setMobile]=useState(false);
  useEffect(() => {
+   setMobile(window.matchMedia("(max-width: 767px)").matches);
    let live = true;
    const params = new URLSearchParams(window.location.search);
    fetch("/sian/premium/catalog.json")

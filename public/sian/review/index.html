@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>하랑 디자인 시안 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#151d29;font:16px/1.55 system-ui,sans-serif;letter-spacing:-.025em;word-break:keep-all}main{max-width:1200px;padding:0 4% 60px;margin:auto}header{padding:26px 0 16px}small{font-size:13px;letter-spacing:.12em;font-weight:750;color:#2457be}h1{font-size:clamp(25px,4vw,40px);letter-spacing:-.05em;margin:7px 0}p{font-size:15px;color:#455369;margin:6px 0}nav{position:sticky;top:0;background:#f4f5f7;z-index:2;padding:8px 0 12px;border-bottom:1px solid #dbe0e7}select,button,a{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;min-height:45px;border:1px solid #dae0ea;border-radius:10px;background:white;cursor:pointer;font-weight:650}select{width:100%;padding:0 10px;min-width:0}button,a{display:flex;justify-content:center;align-items:center;padding:0 11px}button:focus-visible,a:focus-visible{outline:3px solid #2874ea}.row,.switch,.actions{display:flex;gap:6px;align-items:center}.row button{min-width:44px;font-size:22px}.switch{margin-top:8px}.switch button{font-size:14px;flex:1;padding:0 3px}.switch button[aria-pressed=true]{background:#1b2b41;color:white;border-color:#1b2b41}.switch button:nth-child(3){margin-left:6px}a{background:#164dc4;color:white;border:0;font-size:15px}.actions{justify-content:space-between;margin:16px 0;flex-wrap:wrap}.actions button{font-size:14px}#stage{margin:auto;max-width:100%;background:white;box-shadow:0 6px 25px #14244213}#stage img{display:block;width:100%;height:auto}#stage.mobile{max-width:430px}footer{margin-top:24px}#status{font-size:14px;color:#525e71}#status:empty{display:none}
+@media(min-width:850px){nav{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-block:14px}.switch{margin:0}main{padding-inline:32px}}
+</style></head><body><main><header><small>HARANG　/　DESIGN REVIEW</small><h1>업종별 디자인 비교</h1><p>15개 시안의 첫 화면부터 상담 영역까지 살펴보세요. ‘수정 전’은 사진 구도를 바꾸기 직전의 배치입니다. 시안 표기는 양쪽 모두 현재 문구로 맞췄습니다.</p></header>
+<nav><div class="row"><button id="prev" aria-label="이전 시안">‹</button><select aria-label="업종별 디자인 시안" id="list"></select><button id="next" aria-label="다음 시안">›</button></div><div class="switch"><button data-width="390">모바일</button><button data-width="1440">PC</button><button data-mode="before">수정 전</button><button data-mode="after">수정 후</button></div></nav>
+<div class="actions"><a id="open" target="_blank" rel="noopener">운영 시안 열기 ↗</a><button id="share">링크 복사</button></div>
+<div role="status" id="status"></div><div id="stage"></div><footer><p>PC 화면은 두 손가락으로 확대해 보세요. 메뉴와 상담 버튼은 운영 시안에서 사용할 수 있습니다.</p><button id="more">다음 시안 보기 →</button></footer></main>
+<script>
+const data=[{"slug": "home", "url": "/sian/premium/home/index.html", "name": "설비"}, {"slug": "home-project", "url": "/sian/premium/home-project/index.html", "name": "설비 공사"}, {"slug": "food", "url": "/sian/premium/food/index.html", "name": "동네 카페"}, {"slug": "food-roastery", "url": "/sian/premium/food-roastery/index.html", "name": "로스터리"}, {"slug": "beauty", "url": "/sian/premium/beauty/index.html", "name": "뷰티"}, {"slug": "stay", "url": "/sian/premium/stay/index.html", "name": "숙박"}, {"slug": "b2b", "url": "/sian/premium/b2b/index.html", "name": "제조"}, {"slug": "clean", "url": "/sian/premium/clean/index.html", "name": "청소"}, {"slug": "medical", "url": "/sian/premium/medical/index.html", "name": "의료"}, {"slug": "edu", "url": "/sian/premium/edu/index.html", "name": "교육"}, {"slug": "fitness", "url": "/sian/premium/fitness/index.html", "name": "운동"}, {"slug": "car", "url": "/sian/premium/car/index.html", "name": "자동차"}, {"slug": "pro", "url": "/sian/premium/pro/index.html", "name": "전문 상담"}, {"slug": "retail", "url": "/sian/premium/retail/index.html", "name": "꽃집"}, {"slug": "leisure", "url": "/sian/premium/leisure/index.html", "name": "공간 대여"}],el=id=>document.getElementById(id),list=el('list'),stage=el('stage'),msg=el('status');
+data.forEach((x,i)=>list.add(new Option(String(i+1).padStart(2,'0')+'　'+x.name,x.slug)));
+let i,w,mode,current;
+function read(){
+ const [slug,device,state]=location.hash.slice(1).split('/');
+ i=Math.max(0,data.findIndex(x=>x.slug===slug));w=['390','1440'].includes(device)?device:innerWidth<760?'390':'1440';mode=state==='before'?'before':'after';draw(true)
+}
+function draw(top=false){
+ const x=data[i],file=x.slug+'-'+w+'-'+mode+'.jpg';
+ history.replaceState(null,'','#'+x.slug+'/'+w+'/'+mode);list.value=x.slug;
+ document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.width===w||b.dataset.mode===mode)));
+ el('open').href=x.url;document.title=x.name+' | 하랑 디자인 비교';
+ const img=new Image();current=img;msg.textContent='화면을 불러오고 있습니다…';
+ img.alt=x.name+' '+(w==='390'?'모바일':'PC')+' '+(mode==='after'?'수정 후':'수정 전');
+ img.onload=()=>{if(img!==current)return;msg.textContent='';stage.className=w==='390'?'mobile':'';stage.replaceChildren(img)};
+ img.onerror=()=>{if(img===current){stage.replaceChildren();msg.textContent='화면을 불러오지 못했습니다. 다시 선택하거나 운영 시안을 열어주세요.'}};
+ img.src=file;if(top)scrollTo(0,0);
+}
+function move(n){i=(i+n+data.length)%data.length;draw(true)}
+list.onchange=()=>{i=list.selectedIndex;draw(true)};el('prev').onclick=()=>move(-1);el('next').onclick=el('more').onclick=()=>move(1);
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{if(b.dataset.width){w=b.dataset.width;draw(true)}else{mode=b.dataset.mode;draw()}});
+el('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);msg.textContent='현재 화면 주소를 복사했습니다.'}catch{prompt('주소를 복사하세요',location.href)}};
+addEventListener('hashchange',read);read()
+</script></body></html>

@@ -12,17 +12,30 @@ export default function FloatingCTA() {
   const [showScrollBottom, setShowScrollBottom] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0;
+    let previous = -1;
+    const measure = () => {
+      frame = 0;
       const y = window.scrollY;
-      const remaining = document.documentElement.scrollHeight - y - window.innerHeight;
-      setVisible(y > 300);
-      setShowScrollTop(y > 600);
-      setShowScrollBottom(remaining > 600);
+      const desktop = window.matchMedia("(min-width:768px)").matches;
+      const visible = y > 300;
+      const top = desktop && y > 600;
+      const bottom = desktop && visible && document.documentElement.scrollHeight - y - window.innerHeight > 600;
+      const state = Number(visible) + 2 * Number(top) + 4 * Number(bottom);
+      if (state === previous) return;
+      previous = state;
+      setVisible(visible);
+      setShowScrollTop(top);
+      setShowScrollBottom(bottom);
     };
-    onScroll();
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };

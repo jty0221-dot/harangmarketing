@@ -3,9 +3,8 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import FloatingCTA from "./FloatingCTA";
-import CafeNoticePopup from "./CafeNoticePopup";
-import SearchCarePopup from "./SearchCarePopup";
-import InfluencerPopup from "./InfluencerPopup";
+import dynamic from "next/dynamic";
+import { searchCareShowsOn } from "../lib/search-care-offer";
 import AttributionTracker from "./AttributionTracker";
 
 /**
@@ -22,19 +21,23 @@ import AttributionTracker from "./AttributionTracker";
  * CafeNoticePopup 만 성격이 다르다. 영업이 아니라 운영 공지라서 위 조건과 별개로
  * 뜨는 경로를 스스로 고른다. 그 목록은 app/lib/cafe-notice.ts 의 NOTICE_PATHS 다.
  */
+// Both offer campaigns use the same routes. The cafe notice is a subset.
+const ServiceNotices = dynamic(() => import("./ServiceNotices"), {ssr:false});
 const HIDE_ON = ["/r/", "/admin", "/dontstop-lecture", "/tools/procurement"];
 
 export default function SiteChrome() {
   const pathname = usePathname() || "";
+  const showNotices = searchCareShowsOn(pathname);
   const [allowOffers,setAllowOffers] = useState(false);
   useEffect(()=>{
+    if (!showNotices) return;
     const film = document.querySelector('[data-film]');
-    if (!film) {setAllowOffers(true);return}
+    if (!film || !("IntersectionObserver" in window)) {setAllowOffers(true);return}
     setAllowOffers(false);
     const observer=new IntersectionObserver(([e])=>setAllowOffers(!e.isIntersecting));
     observer.observe(film);
     return ()=>observer.disconnect();
-  },[pathname]);
+  },[pathname,showNotices]);
   useEffect(()=>{
     if(pathname!=="/")return;
     const header=document.querySelector<HTMLElement>("header.fixed");
@@ -63,11 +66,7 @@ export default function SiteChrome() {
         }
       `}</style>
       <div className="harang-floating"><FloatingCTA /></div>
-      <CafeNoticePopup />
-      {/* 블로그 마케팅 · 카페 배포에서만 뜨는 통합검색 월 관리 안내. 경로는 app/lib/search-care-offer.ts */}
-      {allowOffers && <SearchCarePopup />}
-      {/* 인플루언서 배포 안내. 위 두 장이 떠 있으면 기다렸다가 닫힌 자리에 뜬다 (app/lib/influencer-distribution.ts) */}
-      {allowOffers && <InfluencerPopup />}
+      {showNotices && <ServiceNotices allowOffers={allowOffers} />}
       {/* 광고 유입 경로 저장 + 카카오·전화 클릭 측정. 고객 전용 화면에서는 잴 이유가 없어 위 조건 뒤에 둔다 */}
       <AttributionTracker />
     </>
