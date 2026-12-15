@@ -43,6 +43,14 @@ function values(form:HTMLFormElement){
 }
 
 export function CaptureInbox({onRegistered,onOpen,revision}:{onRegistered:(id:number)=>void;onOpen:(id:number)=>void;revision:unknown}){
+  useEffect(()=>{
+    // Authenticated fallback for interrupted background tasks. Job claims remain atomic server-side.
+    const t=setTimeout(()=>{
+      void request("",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({op:"recover"})})
+        .catch(()=>setWarning(true));
+    },1000);
+    return ()=>clearTimeout(t);
+  },[]);
   const [alerts,setAlerts]=useState<number[]>([]);
   const [warning,setWarning]=useState(false);
   const [busy,setBusy]=useState(false);

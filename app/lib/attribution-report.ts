@@ -1,4 +1,4 @@
-export type Lead71={id:number;day:string;source:string|null;stage:string;amount:number|null;consulted:boolean;quality?:string};
+export type Lead71={id:number;day:string;source:string|null;stage:string;amount:number|null;consulted:boolean;quality?:string;v:number;due:string;cost:number|null;reason:string;proof:string;restricted:boolean};
 export type Cost71={bucket:string;spend:number};
 export const qualities=["미판정","유효","제외"];
 export const currentMonth=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,7);
@@ -36,4 +36,14 @@ export function group71(rows:Lead71[],costs:Cost71[]){
    signed:signed.length,missing:signed.length-deals.length,revenue:deals.reduce((n,r)=>n+r.amount!,0),
    cpa:spend!=null&&signed.length?Math.round(spend/signed.length):null};
  }).sort((a,b)=>b.signed-a.signed||b.rows.length-a.rows.length);
+}
+
+export function followup(row:Lead71,now:string){
+ if(row.restricted||["과거 완료","종료","연락 금지"].includes(row.stage))return "";
+ if(row.stage==="계약"&&row.amount==null)return "계약액 미입력";
+ if(row.quality==="제외"&&row.stage!=="계약")return "";
+ if(!row.due)return "일정 미정";
+ if(row.due<=now)return "기한 경과";
+ if(row.due.slice(0,10)===now.slice(0,10))return "오늘 예정";
+ return "";
 }

@@ -1,4 +1,5 @@
 "use client";
+import IndustryPath from "./IndustryPath";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { ExternalLink, Monitor, Smartphone, Search } from "lucide-react";
@@ -46,6 +47,7 @@ export default function PremiumGallery({onBrowseArchive}:{onBrowseArchive?:(quer
  }, []);
  const visible=useMemo(()=>rows.filter(r=>(group==="all"||r.group===group)&&(!query.trim()||[r.title,r.subtitle,premiumLabel(r.group)].join(" ").toLowerCase().includes(query.trim().toLowerCase()))),[rows,group,query]);
  return <section aria-label="업종별 프리미엄 홈페이지 시안" className="mb-12">
+ <IndustryPath />
  <div id="brief" className="scroll-mt-28 mb-10 rounded-2xl bg-slate-950 text-white p-5 md:p-8">
  <h3 className="text-xl font-bold">어떤 홈페이지가 필요하세요?</h3>
  <p className="text-sm text-slate-300 mt-2">세 가지를 고르면 상담 신청서에 그대로 옮겨 드립니다.</p>

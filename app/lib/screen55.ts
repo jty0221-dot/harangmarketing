@@ -9,9 +9,10 @@ export function target(raw:unknown,place=false){
  if(typeof raw!=="string"||!raw.trim()||raw.length>500)return "";
  try{
   const u=new URL(/^https?:\/\//i.test(raw.trim())?raw.trim():"https://"+raw.trim());
+  if(/(?:^|[.])(?:local|internal|localhost|lan|home|test|invalid)$/.test(u.hostname)||/^(?!https?:)[a-z][a-z0-9+.-]*:/i.test(raw.trim()))return "";
   if(u.username||u.password||u.port||!/^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(u.hostname))return "";
   if(place){
-   if(u.hostname==="naver.me"&&/^\/[\w-]+$/.test(u.pathname))return u.origin+u.pathname;
+   if(u.hostname==="naver.me"&&/^\/[\w-]+$/.test(u.pathname))return "https://naver.me"+u.pathname;
    const id=/^(?:(?:m\.)?place|map)\.naver\.com$/.test(u.hostname)&&u.pathname.match(/\/(?:restaurant|place|hospital|hairshop|accommodation|cafe|beauty|entry\/place)\/(\d{3,20})(?:\/|$)/);
    return id?"https://m.place.naver.com/place/"+id[1]+"/home":"";
   }
@@ -41,6 +42,7 @@ async function remote(url:URL,ua:string,referer:string,signal:AbortSignal){
  });
 }
 export async function shoot(url:string,mobile:boolean,isPlace:boolean){
+ if(!url||target(url,isPlace)!==url)throw Error("대상 주소 확인 필요");
  const {chromium}=await import("playwright-core");
  const local=process.platform==="win32";
  const server=local?null:(await import("@sparticuz/chromium")).default;

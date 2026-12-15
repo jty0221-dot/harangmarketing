@@ -12,9 +12,12 @@ export async function GET(req:NextRequest){
  try{
   const sql=getSql();
   const rows=await sql`select i.id::float8 id, i.source, to_char(i.created_at at time zone 'Asia/Seoul','YYYY-MM-DD') day,
-  coalesce(o.stage,'접수') stage,o.deal::float8 amount,
+  coalesce(o.stage,case when i.status='done' then '과거 완료' else '접수' end) stage,o.deal::float8 amount,
+  coalesce(o.v,0) v,coalesce(o.due,'') due,coalesce(o.proof,'미확인') proof,coalesce(o.reason,'없음') reason,o.expense::float8 cost,
+  exists(select 1 from inquiries j where nullif(regexp_replace(j.phone,'[^0-9]','','g'),'')=regexp_replace(i.phone,'[^0-9]','','g')
+   and (select l.stage from inquiry_ops_log l where l.ref=j.id order by l.v desc limit 1)='연락 금지') restricted,
   exists(select 1 from inquiry_ops_log h where h.ref=i.id and h.stage in ('상담 예약','제안 전달')) consulted
-  from inquiries i left join lateral (select stage,deal from inquiry_ops_log where ref=i.id order by v desc limit 1) o on true
+  from inquiries i left join lateral (select stage,deal,v,due,proof,reason,expense from inquiry_ops_log where ref=i.id order by v desc limit 1) o on true
   where to_char(i.created_at at time zone 'Asia/Seoul','YYYY-MM')=${month}
   order by i.created_at desc` as unknown as Lead71[];
   const [tables]=await sql`select to_regclass('public.harang_attr_quality') q,to_regclass('public.harang_attr_spend') s` as unknown as {q:string|null;s:string|null}[];

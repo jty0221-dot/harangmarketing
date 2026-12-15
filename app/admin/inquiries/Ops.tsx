@@ -29,7 +29,7 @@ export default function Ops({open,guard,revision,describe}:{describe?:(id:number
  const late=(r:Row62)=>!!r.due&&Date.parse(r.due+"+09:00")<=(data?.now||0);
  const today=new Date((data?.now||0)+32400000).toISOString().slice(0,10);
  const fresh=active.filter(r=>!r.due),soon=active.filter(r=>r.due.startsWith(today)&&!late(r));
- const deals=rows.filter(r=>r.amount!=null),known=deals.filter(r=>r.cost!=null);
+ const deals=rows.filter(r=>r.stage==="계약"&&r.amount!=null),known=deals.filter(r=>r.cost!=null);
  const won=(n:number)=>n.toLocaleString("ko-KR")+"원";
  const groups=[active,active.filter(late),active.filter(r=>r.stage==="대표 대기"),active.filter(r=>["미확인","주소 필요"].includes(r.proof)),rows.filter(r=>r.restricted||closed(r.stage)),undefined,undefined,fresh,soon,deals];
  const list=(groups[tab]||[]).slice().sort((a,b)=>Number(late(b))-Number(late(a))||a.due.localeCompare(b.due));
@@ -54,7 +54,7 @@ export default function Ops({open,guard,revision,describe}:{describe?:(id:number
  <div className="flex flex-wrap gap-1">{["진행","기한 경과","대표 대기","증빙 점검","종료·과거","운영 결정","최근 이력","미배정","오늘 예정","계약 금액"].map((n,i)=><button key={n} aria-pressed={tab===i} className={tab===i?"bg-blue-700 text-white px-3 py-2 min-h-11 rounded-lg font-bold":control} onClick={()=>{T(i);C(5);M("")}}>{n} {groups[i]?.length}</button>)}</div>
  <p role="status" className="text-blue-800">{msg}</p>
  {tab===9&&<div className="bg-slate-50 rounded-xl p-3 space-y-2">
- <b>누적 계약액 {won(deals.reduce((a,r)=>a+(r.amount??0),0))}</b>
+ <b>현재 계약액 {won(deals.reduce((a,r)=>a+(r.amount??0),0))}</b>
  <p>직접비 입력 {known.length}건 · 차액 {won(known.reduce((a,r)=>a+(r.amount??0)-(r.cost??0),0))}</p>
  <p>직접비 미입력 {deals.length-known.length}건은 차액에서 제외합니다. 입금액과 순이익은 별도입니다.</p>
  {["상담","진단"].map(k=>{const a=deals.filter(r=>r.source===k);return <p key={k}>{k} 접수 · {a.length}건 · {won(a.reduce((v,r)=>v+(r.amount??0),0))}</p>})}

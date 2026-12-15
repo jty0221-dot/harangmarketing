@@ -52,6 +52,10 @@ export async function POST(req:NextRequest){
  and (${!update||x.stage==="계약"||x.amount===null} or exists(select 1 from inquiry_ops_log where ref=${x.id} and v=${x.v} and deal is not null))
  and (${x.id}::bigint<0 or exists(select 1 from inquiries where id=${x.id}))
  on conflict(ref,v) do nothing returning v`;
+ if(saved.length&&x.id>0){
+   // The signed stage is authoritative even when the capture service is temporarily offline.
+   await import("../../../lib/archive55").then(m=>m.syncPlans(x.id)).catch(()=>console.error("캡처 계획 동기화 대기"));
+ }
  return saved.length?reply({ok:true}):reply({},409);
  }catch{return reply({},503)}
 }

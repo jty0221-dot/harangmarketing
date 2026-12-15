@@ -3,7 +3,7 @@ import {cookies} from "next/headers";
 import {ADMIN_COOKIE_NAME,verifySessionToken} from "../../../lib/admin-auth";
 import {getSql} from "../../../lib/db";
 import {saveInquiry} from "../../../lib/inquiries";
-import {queue,drain,follow,init} from "../../../lib/archive55";
+import {queue,drain,follow,init,syncPlans,sweep} from "../../../lib/archive55";
 import {target} from "../../../lib/screen55";
 export const maxDuration=300;
 async function auth(){return verifySessionToken((await cookies()).get(ADMIN_COOKIE_NAME)?.value);}
@@ -24,6 +24,7 @@ export async function GET(req:NextRequest){
   return json({alerts:alerts.map(r=>Number(r.inquiry_id))});
  }
  const id=Number(params.get("id"));if(!valid(id))return fail("번호 확인");
+
  const items=await sql`select id::int,kind,url,device,status,error,captured_at,stage,rank,keyword from capture_jobs where inquiry_id=${id} order by id desc`;
  const [plan]=await sql`select active from capture_plan where inquiry_id=${id}`;
  return json({items,active:!!plan?.active,candidate:items.some(a=>a.status==="ok"&&a.stage==="after"&&items.some(b=>b.status==="ok"&&b.stage==="before"&&b.url===a.url&&b.device===a.device&&b.keyword===a.keyword&&b.captured_at<a.captured_at))});
@@ -34,6 +35,10 @@ export async function POST(req:NextRequest){
  const str=(s:unknown,n=60)=>typeof s==="string"?s.trim().slice(0,n):"";
  const {op}=data,place=target(data.place,true),homepage=target(data.homepage),keyword=str(data.keyword);
  if((data.place&&!place)||(data.homepage&&!homepage)||(["targets","register"].includes(op)&&!place&&!homepage))return fail("공개 플레이스 또는 홈페이지 주소를 확인해 주세요.");
+ if(op==="recover"){
+  after(async()=>{await sweep()});
+  return json({ok:true});
+ }
  let id=Number(data.id);
  if(op==="register"){
   const business=str(data.business),phone=str(data.phone,40);
@@ -47,10 +52,15 @@ export async function POST(req:NextRequest){
  }else if(op==="retry"){
   await sql`update capture_jobs set status='pending',attempt=0,due=now() where inquiry_id=${id} and status='failed'`;
  }else if(op==="toggle"&&typeof data.active==="boolean"){
-  const changed=await sql`update capture_plan set active=${data.active},next_at=now()+interval '30 days' where inquiry_id=${id} returning inquiry_id`;
+  const changed=await sql`update capture_plan set active=${data.active},paused=${!data.active},next_at=now()+interval '30 days' where inquiry_id=${id} returning inquiry_id`;
   if(!changed.length)return fail("주소를 먼저 등록하세요.");
+  await syncPlans(id);
   return json({ok:true,id});
- }else if(op==="after")await follow(id);
+ }else if(op==="after"){
+  const result=await follow(id);
+  if(!result?.targets)return fail("작업 전 캡처가 확보된 대상이 없습니다. 주소와 수집 상태를 확인하세요.");
+  if(!result.added)return fail("오늘 이미 요청했거나 처리 중입니다. 실패한 경우 수집 재시도를 선택하세요.");
+ }
  else return fail("요청 확인");
  after(()=>drain(id));
  return json({ok:true,id});

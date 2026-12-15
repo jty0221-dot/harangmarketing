@@ -69,7 +69,7 @@ export async function submitInquiry(
       signal: AbortSignal.timeout(25_000),
     });
     const data = await response.json().catch(() => null);
-    if (response.ok && data?.ok === true && data?.saved === true) return { ok: true };
+    if (response.ok && data?.ok === true && data?.saved === true) { window.dispatchEvent(new Event("harang:saved")); return { ok: true }; }
     return {
       ok: false,
       error: typeof data?.error === "string" ? data.error : "접수 완료를 확인하지 못했습니다. 입력 내용은 그대로 유지됩니다.",
