@@ -2,6 +2,7 @@
 export const maxDuration=300;
 import { capturePublicBaseline } from "../../lib/baseline-public";
 import { after, NextRequest, NextResponse } from "next/server";
+import { enqueueReceipt } from "../../lib/dispatch64";
 import { saveInquiry } from "../../lib/inquiries";
 import { sendKakaoNotify, inquiryAdminLink } from "../../lib/kakao-notify";
 import { safeEventId, sendOpenAIConversion } from "../../lib/openai-capi";
@@ -56,6 +57,9 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  if ((body as {receiptRequested?:unknown}).receiptRequested===true) {
+    after(async()=>{try{await enqueueReceipt(inquiryId)}catch{console.error("접수 문자 대기 등록 실패")}});
+  }
   const text = [
     "[하랑마케팅 상담 신청]",
     `이름/업체명: ${input.name}`,

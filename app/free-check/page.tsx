@@ -122,6 +122,7 @@ export default function FreeCheckPage() {
     }
     setDiagLoading(false);
   };
+  const [receiptRequested, setReceipt] = useState(false);
   const [phone, setPhone] = useState("");
   const [rank, setRank] = useState("");
   const [sent, setSent] = useState(false);
@@ -167,6 +168,7 @@ export default function FreeCheckPage() {
     // 픽셀과 서버 전환이 같은 신청을 하나로 세도록 같은 id 를 쓴다
     const eventId = newEventId();
     const result = await submitInquiry({
+      receiptRequested,
       name,
       phone,
       industry: business,
@@ -516,6 +518,7 @@ export default function FreeCheckPage() {
                   <details className="my-3 text-sm"><summary className="cursor-pointer font-bold">매장 주소와 검색어 추가 (선택)</summary>
 {(['channel','homepage','keyword'] as const).map((k,i)=><label key={k} className="block my-2">{['네이버 플레이스 주소','홈페이지 주소','대표 검색어'][i]}<input className="block w-full border rounded-lg p-3 text-base" maxLength={i===2?60:500} value={links[k]} onChange={e=>setLinks({...links,[k]:e.target.value})}/></label>)}</details>
 <p className="text-xs text-gray-600">상담 전후 비교를 위해 공개 플레이스와 홈페이지 화면을 캡처해 내부 보관합니다. 비공개 주소는 입력하지 마세요.</p><p className="text-xs text-gray-600">상담을 신청하면 매장명과 지역으로 공개 검색 결과를 조회하고, 진단 시점의 자료를 저장해 이후 변화와 비교합니다.</p>{submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
+                  {process.env.NEXT_PUBLIC_RECEIPT_OPTION==="yes" && <label className="flex items-start gap-2 text-sm py-3"><input type="checkbox" checked={receiptRequested} onChange={e=>setReceipt(e.target.checked)}/> (선택) 상담 접수 안내 문자 1회 받기 · 본인 번호만 입력해 주세요.</label>}
                   <button
                     type="submit"
                     disabled={sending}

@@ -14,9 +14,10 @@ export type InquirySubmission = {
   homepage?: string; keyword?: string; area?: string; business?: string; channel?: string; diagnosis?: string;
   website?: string;
   eventId?: string;
+  receiptRequested?: boolean;
 };
 
-type ValidInput = Omit<InquirySubmission, "goals" | "website" | "eventId"> & { goals?: string };
+type ValidInput = Omit<InquirySubmission, "goals" | "website" | "eventId" | "receiptRequested"> & { goals?: string };
 type InputResult = { ok: true; value: ValidInput } | { ok: false; error: string };
 
 export function validateInquiryInput(body: unknown): InputResult {

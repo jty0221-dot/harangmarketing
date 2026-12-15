@@ -7,12 +7,14 @@ import {
   Copy, ClipboardCheck, Send, Smartphone, StickyNote, Save,
 } from "lucide-react";
 import { CaptureInbox } from "./Captures";
+import Dispatch from "./Dispatch";
 import Ops from "./Ops";
 import BaselinePanel from "./BaselinePanel";
 import { AdminHeader, AdminFooter } from "../AdminNav";
 import {
   INQUIRY_MEMO_MAX, INQUIRY_STATUS_LABEL, inquirySourceLabel, type InquiryStatus,
 } from "../../lib/inquiry-status";
+import { receiptText } from "../../lib/inquiry-receipt";
 import { buildInquiryReply, smsHref, type InquiryReply } from "../../lib/inquiry-reply";
 import { type InquiryResearch } from "../../lib/inquiry-links";
 import { inquiryServiceLabel } from "../../lib/inquiry-understanding";
@@ -44,7 +46,7 @@ interface Inquiry {
 
 /** open = 진행 중 (새 문의 + 확인함). 처음 화면이 open 이라 응대 완료로 바꾼 건은 목록에서 빠지고 응대 완료 탭으로 간다 */
 type Filter = InquiryStatus | "all" | "open";
-type ReplyChannel = "kakao" | "sms";
+type ReplyChannel = "kakao" | "sms" | "receipt";
 
 const STATUS_CHIP: Record<InquiryStatus, string> = {
   new: "bg-blue-50 text-blue-700 ring-blue-200",
@@ -281,6 +283,7 @@ export default function AdminInquiriesPage() {
           </button>
         </div>
 
+        <Dispatch/>
         <Ops open={id=>void openCapture(id)} guard={guard} revision={inquiries}/>
         <CaptureInbox revision={inquiries}
           onOpen={id=>openCapture(id)}
@@ -329,7 +332,7 @@ export default function AdminInquiriesPage() {
               const working = busy === q.id;
               const reply = open ? researchedReplies[q.id]?.reply || buildInquiryReply(q) : null;
               const researching = open && !!reply?.needsResearch && !reply.reviewed && !researchedReplies[q.id] && !researchErrors[q.id];
-              const replyText = reply ? (replyChannel === "kakao" ? reply.kakao : reply.sms) : "";
+              const replyText = reply ? (replyChannel === "kakao" ? reply.kakao : replyChannel === "receipt" ? receiptText(q.source) : reply.sms) : "";
               const copiedThis = copied === `${q.id}:${replyChannel}`;
               const memoText = memoDrafts[q.id] ?? q.memo ?? "";
               const memoDirty = memoText.trim() !== (q.memo ?? "");
@@ -442,7 +445,7 @@ export default function AdminInquiriesPage() {
                               <span className="font-bold text-gray-400">{reply.kindLabel}</span>
                             </div>
                             <div className="flex gap-1">
-                              {(["kakao", "sms"] as const).map((ch) => (
+                              {(["kakao", "sms", "receipt"] as const).map((ch) => (
                                 <button
                                   key={ch}
                                   type="button"
@@ -453,7 +456,7 @@ export default function AdminInquiriesPage() {
                                       : "bg-white text-gray-500 ring-gray-200 hover:bg-gray-100"
                                   }`}
                                 >
-                                  {ch === "kakao" ? "카톡용" : "문자용"}
+                                  {ch === "kakao" ? "카톡용" : ch === "receipt" ? "접수 문자" : "문자용"}
                                 </button>
                               ))}
                             </div>
@@ -473,16 +476,16 @@ export default function AdminInquiriesPage() {
                             </button>
                             {q.phone && !researching && !restricted && (
                               <a
-                                href={smsHref(q.phone, reply.sms)}
+                                href={smsHref(q.phone, replyChannel === "receipt" ? replyText : reply.sms)}
                                 className="flex items-center gap-1.5 rounded-xl bg-white ring-1 ring-gray-200 px-4 py-2.5 text-xs font-black text-gray-600 hover:bg-gray-100"
                               >
                                 <Smartphone size={13} />
-                                문자로 보내기
+                                {replyChannel === "receipt" ? "접수 문자 앱 열기" : "문자 앱 열기"}
                               </a>
                             )}
                           </div>
                           <p className="text-[11px] text-gray-400">
-                            카톡은 복사해서 붙여 넣고, 문자는 버튼을 누르면 문자 앱이 열립니다. 보내기 전에 한 번 읽고 고쳐 보내도 됩니다.
+                            {replyChannel === "receipt" ? "이미 답변한 문의인지 확인하세요. 긴 문자는 장문으로 전환될 수 있습니다. 문자 앱에서 직접 전송합니다." : "카톡은 복사해서 붙여 넣고, 문자 앱에서는 문자용 문안을 확인하고 보내세요."}
                           </p>
                         </div>
                       )}

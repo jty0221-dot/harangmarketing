@@ -163,13 +163,54 @@ export function composeUnderstoodReply(q: InquiryReplyInput, kind: InquiryKind, 
     evidence.some(e => e.state !== "read") ? `${evidence.filter(e => e.state !== "read").length}개 링크는 접속 제한이나 조회 오류로 내용을 읽지 못해 해당 페이지의 상태를 판단하지 않았습니다.` : "",
     pending > 0 ? "페이지 내용은 아직 확인 전이므로, 확인된 자료와 구분해서 검토하겠습니다." : ""].filter(Boolean) : [];
   if (isSupport) linkLines.splice(1); // A refund reply must not turn into a marketing audit.
-  const questions = a.missing.length ? `추가로 필요한 것은 ${a.missing.join(", ")}입니다. 이미 전달하신 자료는 다시 보내주실 필요 없습니다.` : "";
+  const context = [q.industry,m].filter(Boolean).join(" ");
+  const fitness = /필라테스|요가/.test(context);
+  const intro = /협업|제휴|협찬|채용|입사/.test(m) || isSupport || a.intents.includes("greeting") || a.intents.includes("program") ||
+    !/마케팅|홍보|모집|고객|예약|신규|리모델링|매출|유입|광고|문의가/.test(context) ? undefined :
+    fitness ? [/리모델링/.test(context) ? "리모델링을 준비하면서 기존 회원 안내와 신규 회원 모집을 함께 챙기셔야 하겠어요." : "처음 오시는 분은 내 몸에 맞는 수업인지부터 궁금하실 거예요.",
+      "수업별 대상과 첫 체험 과정을 함께 보여주는 방향을 제안드립니다. 이후 체험 문의가 실제 방문으로 이어지는지 살펴보겠습니다.",
+      "수업별 대상과 체험 신청 방법을 먼저 정리하고 실제 방문까지 살펴보겠습니다."] :
+    kind==="food" || kind==="cafe" ? ["처음 찾는 손님은 메뉴를 보고 나서도 가격과 방문 방법을 다시 찾아보게 됩니다.",
+      "대표 메뉴와 가격이 첫 화면에 함께 보이는지 먼저 살펴보겠습니다. 그다음 길찾기와 예약 중 어디에서 손님이 멈추는지 확인할 수 있는 지표를 정하겠습니다.",
+      "메뉴와 가격이 바로 보이는지부터 살피고 길찾기와 예약 경로를 점검하겠습니다."] :
+    kind==="beauty" ? ["사진에서 마음에 드는 스타일을 발견해도 어떤 메뉴로 예약할지 모르면 망설이게 됩니다.",
+      "먼저 시술 사진과 실제 예약 메뉴의 이름을 맞춰 보겠습니다. 다음으로 가격과 소요 시간이 예약 전에 보이는지 확인하겠습니다.",
+      "시술 사진을 보고 같은 메뉴를 예약할 수 있는지부터 살펴보겠습니다."] :
+    kind==="edu" ? ["학부모 입장에서는 자녀에게 맞는 반이 있는지 알아야 상담을 신청하기 쉽습니다.",
+      "학년과 수업 수준별로 어떤 반을 추천할지 정리한 뒤 시간표에서 상담까지 이어지는 경로를 살펴보겠습니다.",
+      "학생에게 맞는 반과 시간표를 찾고 상담하는 과정부터 점검하겠습니다."] :
+    kind==="shop" ? ["광고를 보고 들어온 고객이 구매를 망설이는 이유는 상품마다 다를 수 있습니다.",
+      "광고에서 강조한 장점이 상품 첫 화면에도 보이는지 확인하겠습니다. 그다음 옵션과 배송비를 확인하는 과정에서 막히는 부분을 살펴보겠습니다.",
+      "광고와 상품 첫 화면을 비교하고 옵션과 배송비가 잘 보이는지 살펴보겠습니다."] :
+    kind==="medical" ? ["처음 방문하는 분은 진료 시간과 예약 방법을 미리 확인하고 싶어 하실 수 있습니다.",
+      "공개된 진료 안내와 예약 경로를 먼저 살펴보고, 게시 전 검토할 표현을 따로 정리하겠습니다.",
+      "진료 안내와 예약 경로, 게시 전 검토할 표현부터 살펴보겠습니다."] : undefined;
+  if(intro && answers.length===1 && answers[0].startsWith("남겨주신 내용을 확인했습니다.")) answers.pop();
+  const missing = a.missing.filter(x=>!(fitness && x.startsWith("업종")));
+  const ask:Record<string,string>={
+    "업종과 필요한 작업":"어떤 업종에서 어떤 도움을 찾고 계실까요?",
+    "견적을 받을 서비스와 물량":"견적이 필요한 작업과 대략적인 수량을 알려주실 수 있을까요?",
+    "계약·주문 식별 정보":"확인을 위해 계약일이나 주문번호 중 하나만 알려주실 수 있을까요?",
+    "필요한 작업":"어떤 작업이 필요하실까요?",
+    "상품 종류와 제작 수량":"상세페이지는 몇 종이 필요하실까요?",
+    "촬영 지역과 메뉴 수 또는 공간 규모":"촬영하실 지역이 어디일까요?"
+  };
+  const questions=ask[missing[0]] || (intro && fitness && !/시간대|오전|오후|저녁|그룹|개인|체험반|신규반|주말|평일|\d+시/.test(context) ? "먼저 채우고 싶은 수업이나 시간대가 있으실까요?" : "");
   const preference = a.contactPreference === "message" ? "전화 대신 메시지로 안내드리겠습니다."
     : a.contactPreference === "email" ? "요청하신 이메일 안내 방식으로 준비하겠습니다."
       : a.contactPreference === "phone" ? (a.supplied.includes("희망시간") ? "남겨주신 통화 희망시간을 기준으로 연락 가능 여부를 확인하겠습니다." : "통화가 편하신 시간을 알려주시면 연락 가능 일정을 확인하겠습니다.") : "";
-  const kakao = [head, ...answers, linkLines.join(" "), [questions, preference].filter(Boolean).join(" ")].filter(Boolean).join("\n\n");
-  // Keep every requested answer in the SMS draft; silently dropping one is worse than a longer message.
-  return { kakao, sms: kakao.replace(/\s*\n\s*/g, " "), needsResearch: !isSupport && (pending > 0 || (a.intents.includes("price") && !q.knowledge)), assessment: a };
+  const question = preference.endsWith("?") || preference.includes("편하신 시간") ? "" : questions;
+  const kakao = [head,...answers,...linkLines,intro?.[0],intro?.[1],preference,question].filter(Boolean).join("\n\n");
+  // Preserve every substantive answer, including quoted prices and conditions.
+  const ack = links.length ? (pending || evidence.some(e=>e.state!=="read") ? "보내주신 링크 중 아직 확인하지 못한 내용이 있습니다." : "보내주신 링크를 확인했습니다.") : "";
+  const brief = answers.map(answer=>{
+    if(answer.startsWith("남겨주신 내용을 확인했습니다."))return "요청하신 작업의 담당 범위를 확인해 안내드리겠습니다.";
+    if(answer.startsWith("제작·작업 일정과"))return "착수와 전달 일정은 자료와 작업 가능일을 확인한 뒤 안내드리며, 노출 시점과는 별개입니다.";
+    if(answer.startsWith("순위나 매출은"))return "순위와 매출은 보장하기 어려워 실제 유입과 변화를 기준으로 살펴보겠습니다.";
+    return answer.replace(" 확인하지 않은 가격을 먼저 약속드리지는 않겠습니다.","");
+  });
+  const sms = [head.split("\n")[0].replace("마케팅 대행사 하랑 대표","하랑마케팅"), ...brief,ack,intro?.[2],preference,question].filter(Boolean).join(" ");
+  return { kakao, sms, needsResearch: !isSupport && (pending > 0 || (a.intents.includes("price") && !q.knowledge)), assessment: a };
 }
 
 export function inquiryServiceLabel(id: string): string {

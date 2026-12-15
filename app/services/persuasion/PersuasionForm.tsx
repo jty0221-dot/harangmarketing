@@ -14,6 +14,7 @@ export default function PersuasionForm() {
   const [subject, setSubject] = useState("");
   const [points, setPoints] = useState("");
   const [name, setName] = useState("");
+  const [receiptRequested, setReceipt] = useState(false);
   const [phone, setPhone] = useState("");
   const [website, setWebsite] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "fail">("idle");
@@ -25,6 +26,7 @@ export default function PersuasionForm() {
     setState("sending");
     setError("");
     const result = await submitInquiry({
+      receiptRequested,
       name,
       phone,
       industry: "구성 진단 (상세페이지 · 홈페이지)",
@@ -71,7 +73,8 @@ export default function PersuasionForm() {
       {state === "fail" && (
         <p className={p.fail} role="alert">{error}</p>
       )}
-      <button type="submit" className={p.submit} disabled={state === "sending"}>
+      {process.env.NEXT_PUBLIC_RECEIPT_OPTION==="yes" && <label className="flex items-start gap-2 text-sm py-3"><input type="checkbox" checked={receiptRequested} onChange={e=>setReceipt(e.target.checked)}/> (선택) 상담 접수 안내 문자 1회 받기 · 본인 번호만 입력해 주세요.</label>}
+                  <button type="submit" className={p.submit} disabled={state === "sending"}>
         {state === "sending" ? "보내는 중" : "무료 구성 진단 신청"}
       </button>
     </form>

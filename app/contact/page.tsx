@@ -102,6 +102,7 @@ export default function ContactPage() {
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
   // 봇 트랩 — 사람 눈에 안 보이는 칸이라 값이 차 있으면 자동 도배로 본다
+  const [receiptRequested, setReceipt] = useState(false);
   const [website, setWebsite] = useState("");
 
   const applyPrefill = useCallback((value: ReturnType<typeof inquiryPrefill>) => {
@@ -150,6 +151,7 @@ export default function ContactPage() {
     // 픽셀과 서버 전환이 같은 신청을 하나로 세도록 같은 id 를 쓴다
     const eventId = newEventId();
     const result = await submitInquiry({
+      receiptRequested,
       name: form.name,
       phone: form.phone,
       industry: indLabel,
@@ -357,6 +359,7 @@ export default function ContactPage() {
                     <h2 className="text-lg font-black text-gray-900 mb-1">어디로 연락드릴까요?</h2>
                     <p className="text-xs text-gray-500 mb-6">신청은 24시간 접수하고 하랑 대표가 직접 연락드립니다 · 무료 상담</p>
 
+                    <a href="/voice" className="block mb-5 text-blue-700 text-sm font-bold underline underline-offset-4">말로 먼저 상담해 보기 →</a>
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <input
                         type="text"
@@ -434,7 +437,8 @@ export default function ContactPage() {
                       </div>
 
                       {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
-                      <button type="submit" disabled={loading}
+                      {process.env.NEXT_PUBLIC_RECEIPT_OPTION==="yes" && <label className="flex items-start gap-2 text-sm py-3"><input type="checkbox" checked={receiptRequested} onChange={e=>setReceipt(e.target.checked)}/> (선택) 상담 접수 안내 문자 1회 받기 · 본인 번호만 입력해 주세요.</label>}
+                  <button type="submit" disabled={loading}
                         className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold text-base transition-colors shadow-sm">
                         {loading ? (
                           <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />처리 중...</>
