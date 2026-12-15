@@ -6,7 +6,7 @@ const cases={
  stay:['숙박','아이와 함께 묵을 수 있나요?','가족 여행','둘만의 휴식','최대 인원과 추가 침구','전용 공간과 전망','희망일과 인원 문의'],
  edu:['학원','지금 실력으로 따라갈 수 있을까요?','처음 배우기','심화 과정','첫 수업 예시와 준비물','반 배정 기준과 시간표','수준별 수업 상담'],
  pro:['전문 서비스','상담 전에 뭘 챙겨야 하죠?','개인 상담','사업자 상담','사건 경위와 관련 문서','계약서와 업무 일정','담당 분야 상담'],
- food:['음식점','모임 장소로 괜찮을까요?','가족 외식','단체 회식','인기 메뉴와 유아 의자','독립 공간과 주차','인원별 좌석 문의'],
+ food:['카페','어디에 앉으면 좋을까요?','혼자 읽기','친구와 모임','창가 자리와 조용한 시간','다인석과 주차 안내','인원별 좌석 문의'],
  'food-roastery':['카페','어떤 원두가 입에 맞을까요?','고소한 맛','산뜻한 맛','너트 향과 묵직한 질감','과일 향과 산미','추출 방식별 추천 요청'],
  home:['설비','기사님이 오기 전에 뭘 알려 드릴까요?','물 샘','배수 지연','발생 위치와 누수 사진','문제가 생긴 배수구와 시점','방문 점검 요청'],
  'home-project':['인테리어','어디까지 고칠 수 있나요?','부분 공사','전체 공사','공간별 마감재와 작업 범위','평면도와 공정별 소요 기간','공사 범위 상담'],
@@ -19,10 +19,10 @@ const cases={
  retail:['스토어','원하는 날까지 받을 수 있나요?','선물 포장','직접 수령','포장 구성과 발송일','수령 장소와 운영 시간','수령 일정 확인'],
  leisure:['공간 대관','우리 모임에 맞는 공간일까요?','워크숍','소규모 모임','좌석 배치와 영상 장비','공간 사진과 이용 규정','대관 일정 문의']
 };
-const key=document.body.dataset.studio, row=cases[key],first=document.querySelector('main')?.firstElementChild;
+const key=document.body.dataset.studio, row=cases[key],first=document.querySelector('.hr-shell');
 if(!row||!first)return;
 const [industry,question,a,b,c,d,action]=row;
-const host=document.createElement('aside');host.setAttribute('aria-label','하랑의 설계 예시');first.after(host);
+const host=document.createElement('aside');host.id='design-note';host.setAttribute('aria-label','하랑의 설계 예시');document.querySelector("main").append(host);
 const root=host.attachShadow({mode:'open'});
 root.innerHTML=`<style>
 :host{display:block;clear:both;grid-column:1/-1;width:100%;min-width:0;margin:32px auto;max-width:1280px}

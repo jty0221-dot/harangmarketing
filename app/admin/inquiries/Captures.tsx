@@ -114,7 +114,7 @@ function Shot({x}:{x:Item}){
     {x.status==="ok"&&!broken&&<><button type="button" className="w-full text-blue-700 font-semibold" onClick={()=>dialog.current?.showModal()}>
       {/* Authenticated same-origin image must not pass through a public optimizer. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image} alt={stage+" "+(types[x.kind]||x.kind)+" 캡처"} onError={()=>setBroken(true)} className="w-full object-contain max-h-96 bg-slate-100 rounded"/>
+      <img loading="lazy" src={image} alt={stage+" "+(types[x.kind]||x.kind)+" 캡처"} onError={()=>setBroken(true)} className="w-full object-contain max-h-96 bg-slate-100 rounded"/>
      화면 확대
     </button>
     <dialog ref={dialog} className="m-auto w-[96vw] max-w-5xl max-h-[90dvh] rounded-xl backdrop:bg-slate-950/75">
@@ -126,6 +126,73 @@ function Shot({x}:{x:Item}){
     {x.status!=="ok"&&x.error&&<p className="text-amber-900">{x.error}</p>}
   </figure>;
 }
+
+const time=(x:Item)=>Date.parse(x.captured_at||"");
+const day=(x:Item)=>new Date(time(x)+32400000).toISOString().slice(0,10);
+function pairs(rows:Item[]){
+  const ok=rows.filter(x=>x.status==="ok"&&x.url&&Number.isFinite(time(x)));
+  const before=ok.filter(x=>x.stage==="before").sort((a,b)=>time(a)-time(b))[0];
+  return {before,after:ok.filter(x=>before&&x.stage==="after"&&time(x)>time(before)).sort((a,b)=>time(b)-time(a))};
+}
+
+function RankPair({id,b,a}:{id:number;b:Item;a:Item}){
+  const [r,set]=useState<{day:string;rank:number|null}[]>();
+  const [error,warn]=useState(false);
+  useEffect(()=>{
+    const c=new AbortController();
+    fetch("/api/admin/capture-ranks?id="+id+"&before="+b.id+"&after="+a.id,{cache:"no-store",signal:c.signal})
+    .then(async res=>{
+      if(!res.ok)throw Error();
+      const rows=await res.json();
+      if(rows?.[0]?.day!==day(b)||rows?.[1]?.day!==day(a))throw Error();
+      if(!c.signal.aborted)set(rows);
+    }).catch(()=>{if(!c.signal.aborted)warn(true)});
+    return ()=>c.abort();
+  },[id,b.id,a.id,b.captured_at,a.captured_at]);
+  if(!r)return <p>{error?"애드랭크 비교 자료 확인 불가":"캡처일 순위 확인 중…"}</p>;
+  const diff=r[0].rank&&r[1].rank?r[0].rank-r[1].rank:null;
+  return <div className="rounded-lg p-3 bg-slate-900 text-white">
+    <b>애드랭크 · {diff===null?"비교 보류":diff===0?"유지":Math.abs(diff)+(diff>0?"계단 상승":"계단 하락")}</b>
+    <div className="grid grid-cols-2 gap-2 mt-2">{r.map(x=><div key={x.day}><small>{x.day}</small><strong className="block text-lg">{x.rank?x.rank+"위":"미집계"}</strong></div>)}</div>
+  </div>;
+}
+
+function Compare({id,rows}:{id:number;rows:Item[]}){
+  const {before:b,after}=pairs(rows);
+  const [selected,select]=useState(0);
+  const [split,setSplit]=useState(50);
+  const [side,toggle]=useState(false);
+  const [failed,fail]=useState<number[]>([]);
+  if(!b||!after.length)return <p className="bg-slate-50 p-3 rounded-lg">{!b?"작업 전 화면 미확보":"작업 전 "+stamp(b.captured_at!)+" · 이후 같은 조건의 작업 후 화면 대기"}</p>;
+  const a=after.find(x=>x.id===selected)||after[0];
+  return <div className="min-w-0 space-y-3">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <p className="p-2 bg-slate-50 rounded-lg"><b className="block">작업 전</b>{stamp(b.captured_at!)}</p>
+      <label className="min-w-0 p-2 bg-blue-50 rounded-lg font-bold">작업 후
+        <select className={field} value={a.id} onChange={e=>select(Number(e.target.value))}>
+          {after.map(x=><option key={x.id} value={x.id}>{stamp(x.captured_at!)}</option>)}
+        </select>
+      </label>
+    </div>
+    {/^(플레이스|place)$/.test(b.kind)&&b.keyword&&(day(b)!==day(a)?
+      <RankPair key={b.id+"-"+a.id} id={id} b={b} a={a}/>:<p>같은 날의 캡처는 일별 순위를 비교하지 않습니다.</p>)}
+    <div className="flex flex-wrap gap-2">{["밀어서 비교","나란히 보기"].map((label,i)=><button key={label} type="button" className={side===!!i?primary:button} aria-pressed={side===!!i} onClick={()=>toggle(!!i)}>{label}</button>)}</div>
+    {side?<div className="grid grid-cols-2 gap-2"><Shot key={b.id} x={b}/><Shot key={a.id} x={a}/></div>:
+      failed.includes(a.id)||failed.includes(b.id)?<p role="alert">캡처를 읽지 못했습니다. <button type="button" className={button} onClick={()=>fail([])}>다시 보기</button></p>:<>
+       <div className="flex justify-between font-semibold"><span>작업 전</span><span>작업 후</span></div>
+       <input type="range" min="0" max="100" aria-label="작업 전 화면 비율" aria-valuetext={"작업 전 "+split+"%"} className="w-full h-8 accent-blue-700" value={split} onChange={e=>setSplit(Number(e.target.value))}/>
+       <div className="overflow-auto max-h-[60vh] rounded-lg border border-slate-200">
+         <div className="relative grid bg-slate-100">
+          {[a,b].map((x,i)=>
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={x.id} src={api+"?image="+x.id} alt={i?"작업 전 캡처":"작업 후 캡처"} className="w-full min-w-0 h-auto self-start col-start-1 row-start-1" style={{clipPath:i?"inset(0 "+(100-split)+"% 0 0)":"inset(0 0 0 "+split+"%)"}} onError={()=>fail(ids=>[...ids,x.id])}/>)}
+          <span aria-hidden="true" className="absolute top-0 bottom-0 w-0.5 bg-blue-600" style={{left:split+"%"}}/>
+         </div>
+       </div>
+      </>}
+  </div>;
+}
+
 
 export default function Captures({id}:{id:number}){
   const [data,setData]=useState<Report|null>(null);
@@ -168,6 +235,7 @@ export default function Captures({id}:{id:number}){
     group.push(item);groups.set(key,group);
   }
   const problems=items.filter(x=>x.status==="failed"||x.status==="review");
+  const ready=Array.from(groups.values()).filter(rows=>pairs(rows).after.length).length;
   return <section className="border-t border-slate-200 pt-4 space-y-3" data-captures="" aria-label="화면 캡처">
     <h4 className="font-bold">작업 전후 화면 비교</h4>
     {warning&&<p className="text-red-700">최신 상태 미확인 · {warning}</p>}
@@ -190,13 +258,15 @@ export default function Captures({id}:{id:number}){
         </form>
       </details>
     </div>
-    {data?.candidate&&<p className="text-emerald-800 font-bold">사례 검토 후보 · 외부 공개 전 별도 검토가 필요합니다.</p>}
+    {data&&items.length>0&&<p className="font-bold">비교 가능 {ready} / {groups.size}개 조건 · 내부 검토용 · 외부 공개 금지</p>}
     {data&&!items.length&&<p>아직 확보한 화면이 없습니다. 대상 주소와 수집 상태를 확인하세요.</p>}
     {Array.from(groups,([key,rows])=>{
       const x=rows[0];
       return <section key={key} data-pair="" className="border-t border-slate-100 pt-3">
         <h5 className="font-bold">{types[x.kind]||x.kind} · {devices[x.device]||x.device} {x.keyword&&" · "+x.keyword}</h5>
         <p className="text-xs text-slate-500 mb-3 break-all">{x.url}</p>
+        <Compare rows={rows} id={id}/>
+        <details className="mt-3"><summary className="cursor-pointer py-2 font-bold text-blue-800">전체 캡처 이력 및 실패 사유 ({rows.length}건)</summary>
         <div data-shots="" className="grid gap-3 sm:grid-cols-2">
           {(["before","after"] as const).map(stage=>{
             const list=rows.filter(row=>row.stage===stage).sort((a,b)=>(b.captured_at||"").localeCompare(a.captured_at||"")||b.id-a.id);
@@ -205,7 +275,7 @@ export default function Captures({id}:{id:number}){
               {list.map(row=><Shot key={row.id} x={row}/>)}
             </div>;
           })}
-        </div>
+        </div></details>
       </section>;
     })}
   </section>;

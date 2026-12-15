@@ -1,0 +1,39 @@
+export type Lead71={id:number;day:string;source:string|null;stage:string;amount:number|null;consulted:boolean;quality?:string};
+export type Cost71={bucket:string;spend:number};
+export const qualities=["미판정","유효","제외"];
+export const currentMonth=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,7);
+export function cleanTag(v:string|undefined){
+ return (v||"").trim().replace(/[^가-힣a-zA-Z0-9._ -]/g,"").replace(/\s+/g," ").replace(/01[016789][- ]?\d{3,4}[- ]?\d{4}/g,"").trim();
+}
+export function splitTag(raw:string|null){
+ const s=(raw||"").replace(/^(web|free-check) · /,"");
+ if(s.startsWith("ad|")&&s.split("|").length===5){
+  const [,src,medium,campaign,creative]=s.split("|").map(cleanTag);
+  return [src||"미귀속",medium,campaign,creative];
+ }
+ if(s==="chatgpt ads")return ["chatgpt","클릭","",""];
+ if(/^clid (gclid|fbclid|n_media)$/.test(s))return [s.slice(5),"매체만 확인","",""];
+ if(s==="ref chatgpt.com"||s==="ref chat.openai.com")return ["ChatGPT 추천","광고 미확인","",""];
+ if(s.includes(" / "))return [...s.split(" / ").slice(0,3).map(cleanTag),"","","",""].slice(0,4).map((v,i)=>!i&&!v?"미귀속":v);
+ return ["미귀속","","",""];
+}
+export function group71(rows:Lead71[],costs:Cost71[]){
+ const map=new Map<string,{tags:string[];rows:Lead71[];spend:number|null}>();
+ for(const row of rows){
+  const tags=splitTag(row.source),bucket=tags.join("|");
+  if(!map.has(bucket))map.set(bucket,{tags,rows:[],spend:null});
+  map.get(bucket)!.rows.push(row);
+ }
+ for(const {bucket,spend} of costs){
+  if(!map.has(bucket))map.set(bucket,{tags:bucket.split("|"),rows:[],spend:null});
+  map.get(bucket)!.spend=spend;
+ }
+ return Array.from(map,([bucket,{tags,rows,spend}])=>{
+  const valid=rows.filter(r=>r.quality==="유효"||r.stage==="계약");
+  const signed=rows.filter(r=>r.stage==="계약");
+  const deals=signed.filter(r=>r.amount!=null);
+  return {bucket,tags,rows,spend,valid:valid.length,consults:rows.filter(r=>r.consulted).length,
+   signed:signed.length,missing:signed.length-deals.length,revenue:deals.reduce((n,r)=>n+r.amount!,0),
+   cpa:spend!=null&&signed.length?Math.round(spend/signed.length):null};
+ }).sort((a,b)=>b.signed-a.signed||b.rows.length-a.rows.length);
+}

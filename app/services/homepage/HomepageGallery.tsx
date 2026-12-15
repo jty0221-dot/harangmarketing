@@ -14,6 +14,7 @@ const off = { background: "var(--w-bg)", color: "var(--w-label-alt)", border: "1
 
 /** 업종군 · 무드 · 검색으로 시안을 걸러 보여준다. 카드를 누르면 시안이 새 창으로 열린다 */
 export default function HomepageGallery() {
+  const [compare,choose]=useState<string[]>([]);
   const [group, setGroup] = useState("all");
   const [mood, setMood] = useState("all");
   const [q, setQ] = useState("");
@@ -90,6 +91,13 @@ export default function HomepageGallery() {
         시안 {visible.length}개
       </p>
 
+      {compare.length>0&&<section aria-label="선택한 디자인 비교" className="mb-6 rounded-xl bg-slate-100 p-4 text-slate-950">
+       <div className="flex justify-between items-center"><h3 className="text-lg font-bold">시안 비교 · {compare.length}/2</h3><button type="button" className="p-3" onClick={()=>choose([])}>초기화</button></div>
+       <div className="grid grid-cols-2 gap-3">{compare.map(slug=>{
+        const d=HP_DRAFTS.find(x=>x.slug===slug)!;
+        return <div key={slug} className="min-w-0"><a href={hpDemoUrl(slug)} target="_blank" rel="noopener noreferrer"><img alt={d.industry+" 시안"} src={hpThumb(slug)} className="w-full aspect-[8/5] object-cover object-top"/><strong className="block mt-2">{d.name} ↗</strong></a><p className="text-sm my-1">{d.industry} · {d.moods.join(" / ")}</p><button type="button" onClick={()=>choose(compare.filter(x=>x!==slug))} className="py-2 text-sm underline">비교에서 빼기</button></div>})}
+        {compare.length===1&&<p className="self-center text-sm">아래에서 한 가지 더 골라보세요.</p>}</div>
+        <a className="w-btn w-btn-primary mt-4" href={"/contact?service=homepage&plan="+encodeURIComponent("시안 비교 "+compare.join(" + "))}>선택한 시안으로 상담하기</a></section>}
       {visible.length === 0 ? (
         <p className="w-body-2 py-16 text-center" style={{ color: "var(--w-label-assistive)" }}>
           조건에 맞는 시안이 없습니다. 다른 업종이나 무드를 골라 보세요.
@@ -97,13 +105,13 @@ export default function HomepageGallery() {
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.slice(0, shown).map((d) => (
+            <article key={d.slug} className="flex flex-col min-w-0">
             <a
-              key={d.slug}
               href={hpDemoUrl(d.slug)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => GA_EVENTS.demoView(d.slug)}
-              className="w-card group flex flex-col overflow-hidden transition-shadow hover:shadow-[var(--w-shadow-md)]"
+              className="w-card group flex flex-1 flex-col overflow-hidden transition-shadow hover:shadow-[var(--w-shadow-md)]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden" style={{ background: "var(--w-cn-98)" }}>
                 {/* 공장에서 1280 화면을 560px webp 로 줄여 저장한 시안 첫 화면 */}
@@ -133,6 +141,8 @@ export default function HomepageGallery() {
                 </span>
               </div>
             </a>
+            <button type="button" disabled={!compare.includes(d.slug)&&compare.length===2} aria-pressed={compare.includes(d.slug)} className="mt-2 min-h-11 rounded-lg border text-sm disabled:opacity-50 aria-pressed:bg-blue-100" onClick={()=>{choose(compare.includes(d.slug)?compare.filter(x=>x!==d.slug):[...compare,d.slug]);if(compare.length===1&&!compare.includes(d.slug))requestAnimationFrame(()=>document.querySelector('[aria-label="선택한 디자인 비교"]')?.scrollIntoView({block:'center'}))}}>{compare.includes(d.slug)?"선택 해제":compare.length===2?"두 개 선택 완료":"비교에 담기"}</button>
+            </article>
           ))}
         </div>
       )}

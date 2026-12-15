@@ -1,3 +1,4 @@
+import {cleanTag} from "./attribution-report";
 /**
  * 유입 경로 기록 (브라우저 전용)
  *
@@ -72,6 +73,9 @@ export function captureAttribution(): void {
     const v = params.get(k);
     if (v) next[k] = v.slice(0, 80);
   }
+  next.utm_content = params.get("ad_id") || params.get("n_ad") || next.utm_content;
+  next.utm_campaign ||= params.get("campaign_id") || params.get("n_campaign") || undefined;
+  if(!next.utm_source && params.get("n_ad")) next.utm_source="naver";
   for (const k of CLICK_ID_KEYS) {
     const v = params.get(k);
     if (v) {
@@ -83,7 +87,7 @@ export function captureAttribution(): void {
   const ref = referrerHost();
   if (ref) next.referrer = ref.slice(0, 80);
 
-  const hasCampaign = Boolean(next.utm_source || next.click_id);
+  const hasCampaign = Boolean(next.utm_source || next.click_id || next.utm_content || next.utm_campaign);
   const fromChatGPT = ref !== undefined && CHATGPT_HOSTS.includes(ref);
   if (!hasCampaign && !fromChatGPT) return;
 
@@ -105,8 +109,12 @@ export function getAttribution(): Attribution | null {
  */
 export function attributionLabel(a: Attribution | null = getAttribution()): string {
   if (!a) return "";
-  if (a.utm_source) {
-    return [a.utm_source, a.utm_medium, a.utm_campaign].filter(Boolean).join(" / ");
+  if (a.utm_source || a.utm_campaign || a.utm_content) {
+    const inferred=({oppref:"chatgpt",gclid:"google",n_media:"naver",fbclid:"meta"} as Record<string,string>)[a.click_id_type||""];
+    const tags=[cleanTag(a.utm_source||inferred).toLowerCase(),cleanTag(a.utm_medium),cleanTag(a.utm_campaign),cleanTag(a.utm_content)];
+    // Preserve complete identifiers. Never merge campaigns by truncating distinct IDs.
+    const label="ad|"+tags.join("|");
+    return label.length<=107 ? label : "ad|"+tags[0].slice(0,24)+"|||";
   }
   if (a.click_id_type === "oppref") return "chatgpt ads";
   if (a.click_id_type) return `clid ${a.click_id_type}`;

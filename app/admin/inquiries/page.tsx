@@ -272,6 +272,7 @@ export default function AdminInquiriesPage() {
         <nav aria-label="상담 관리 메뉴" className="flex flex-wrap gap-3 sm:gap-5 mb-5 border-b border-slate-200">
           {["문의함","일정·계약","전화·문자"].map((x,i)=><button key={x} hidden={mask&&i!==0} aria-pressed={i===panel} onClick={()=>select(i)} className={"pb-3 text-sm font-bold border-b-2 "+(i===panel?"border-blue-700 text-blue-700":"border-transparent text-slate-600")}>{x}</button>)}
           {!mask&&<a className="pb-3 text-sm font-bold text-blue-700" href="/admin/ranks">애드랭크 순위</a>}
+          {!mask&&<a className="pb-3 text-sm font-bold text-blue-700" href="/admin/attribution">광고별 계약</a>}
         </nav>
         <div hidden={panel!==2||mask}>
           <a href="/admin/connection" className="block mb-4 rounded-xl bg-slate-900 text-white p-5 font-bold">전화 수신 상태 · 갤럭시 연결 시험 →</a>

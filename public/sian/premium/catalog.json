@@ -11,10 +11,10 @@
   {
     "slug": "home-project",
     "group": "home",
-    "title": "설비 · 공사 범위와 과정",
+    "title": "설비 공사 · 현장 진단과 보수",
     "subtitle": "공사 전문형",
     "url": "/sian/premium/home-project/index.html",
-    "image": "/sian/premium/home-project/assets/0.jpg",
+    "image": "/sian/premium/home-project/assets/2.jpg",
     "decisionLed": true
   },
   {
@@ -32,7 +32,7 @@
     "title": "카페 · 디자인 로스터리",
     "subtitle": "디자인 로스터리",
     "url": "/sian/premium/food-roastery/index.html",
-    "image": "/sian/premium/food-roastery/assets/0.jpg",
+    "image": "/sian/premium/food-roastery/assets/2.jpg",
     "decisionLed": true
   },
   {

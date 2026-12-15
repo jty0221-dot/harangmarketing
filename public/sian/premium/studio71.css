@@ -1,0 +1,52 @@
+body[data-studio] .hr-shell,body[data-studio] .hr-shell *{box-sizing:border-box;margin:0;min-width:0;letter-spacing:-.035em;text-transform:none;text-align:left;line-height:1.5;font-family:inherit}
+body[data-studio] .hr-shell{width:100%;max-width:none;background:var(--back);color:var(--type);font:16px/1.5 Studio,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+.hr-shell .hr-head,.hr-shell .hr-lead{width:min(100%,1600px);margin-inline:auto!important;position:relative;display:flex;align-items:center;justify-content:space-between}
+.hr-shell .hr-head{padding:0 5.55%;min-height:86px;gap:20px}
+.hr-shell .hr-head a{text-decoration:none;color:inherit;font-size:15px;font-weight:600}
+.hr-shell .hr-head nav{display:flex;gap:2.3vw;align-items:center}
+.hr-shell .hr-head a:hover{text-decoration:underline;text-underline-offset:6px}
+.hr-shell .hr-head strong{font-size:clamp(21px,2vw,30px)}
+.hr-shell .hr-head small{font-size:13px;opacity:.8}
+.hr-shell .hr-lead{isolation:isolate;min-height:clamp(584px,53vw,810px);overflow:hidden}
+.hr-shell .hr-copy{width:50%;padding:5% 4% 5% 5.55%;z-index:1}
+.hr-shell .hr-copy span{font-size:clamp(15px,1.3vw,20px);font-weight:700;color:var(--key)}
+.hr-shell .hr-copy h1{font-size:clamp(32px,4.25vw,68px);line-height:1.22;letter-spacing:-.055em;margin:22px 0 30px;font-weight:750;overflow-wrap:anywhere}
+.hr-shell.serial h1,.hr-shell.serial strong{font-family:"Batang","AppleMyungjo","Noto Serif KR",serif}
+.hr-shell .hr-copy p{font-size:clamp(17px,1.45vw,22px);max-width:24em;text-wrap:pretty}
+.hr-shell .hr-copy a{display:inline-flex;justify-content:space-between;gap:28px;align-items:center;padding:16px 25px;margin-top:36px;font-weight:700;color:var(--back);background:var(--key);text-decoration:none;border-radius:4px;font-size:clamp(16px,1.25vw,20px);transition:transform .2s}
+.hr-shell .hr-copy a:hover{transform:translateY(-3px)}
+.hr-shell.serial .hr-copy a{border-radius:50px}
+.hr-shell .hr-lead img{position:absolute;inset:0 0 0 auto;width:50%;height:100%;max-height:none;object-fit:cover;border-radius:0;display:block}
+.hr-shell.left img{left:0}
+.hr-shell.left .hr-copy{margin-left:auto}
+.hr-shell.arch img{border-radius:50% 50% 0 0/46% 46% 0 0}
+.hr-shell.portrait img{width:37%;right:5.55%}
+.hr-shell.cover img{width:100%;z-index:-2}
+.hr-shell.cover .hr-lead:after{position:absolute;content:"";inset:0;background:linear-gradient(90deg,#08130fee,#08130f88 47%,transparent 92%);z-index:-1}
+.hr-shell.cover .hr-copy{color:white;align-self:flex-end;padding-bottom:8%;--key:white;--back:#152320}
+.hr-shell.panorama .hr-lead{display:block}
+.hr-shell.panorama .hr-copy{width:100%;display:grid;grid-template-columns:54% 43%;column-gap:3%;padding:3% 5.55%}
+.hr-shell.panorama h1{grid-row:2/4;margin:12px 0 0}
+.hr-shell.panorama .hr-copy p{grid-area:2/2;align-self:center}
+.hr-shell.panorama a{justify-self:start;align-self:start}
+.hr-shell.panorama img{width:100%;height:clamp(345px,30vw,510px);position:static}
+body[data-studio] main.wrap{padding-top:0}
+body[data-studio] :target{scroll-margin-top:24px}
+body[data-studio] .hr-shell+main>aside[aria-label]{margin-top:32px}
+@media(max-width:800px){
+.hr-shell .hr-head{min-height:68px;padding:0 6%}
+.hr-shell .hr-head nav{display:none}
+.hr-shell .hr-lead,.hr-shell.panorama .hr-lead{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+.hr-shell .hr-lead .hr-copy,.hr-shell.panorama .hr-copy{width:100%;display:block;padding:32px 6% 36px}
+.hr-shell .hr-copy h1{font-size:clamp(28px,8.35vw,46px);margin:14px 0 18px;line-height:1.28}
+.hr-shell .hr-copy p{font-size:16px;line-height:1.6}
+.hr-shell .hr-copy a{margin-top:25px;padding:14px 20px}
+.hr-shell .hr-lead img{position:static;width:100%;height:clamp(300px,94vw,530px)}
+.hr-shell.cover .hr-lead{min-height:clamp(550px,83svh,810px);justify-content:flex-end}
+.hr-shell.cover .hr-copy{padding-bottom:54px}
+.hr-shell.cover .hr-lead:after{background:linear-gradient(0deg,#08130ff5,#08130f90 51%,transparent 94%)}
+.hr-shell.cover img{position:absolute;height:100%}
+.hr-shell.portrait img{width:88%;margin-inline:auto}
+}
+@media(prefers-reduced-motion:reduce){.hr-shell .hr-copy a:hover{transform:none}}
+@media(min-width:801px){.hr-shell.panorama .hr-copy a{grid-area:3/2;margin-top:16px}}

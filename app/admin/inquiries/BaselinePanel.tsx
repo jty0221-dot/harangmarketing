@@ -96,6 +96,18 @@ export default function BaselinePanel({id,masked=false}:{id:number;masked?:boole
   {error&&<p role="alert" className="text-red-700">{error} <button type="button" onClick={()=>{setError("");setVersion(v=>v+1);}}>다시 조회</button></p>}
   {!data&&!error&&<p>기록 확인 중</p>}
   {data&&<>
+   <div className="grid gap-2 sm:grid-cols-2">
+    {data.history.filter(x=>x.stage==="before").map((base,i)=>{
+      const latest=data.history.filter(x=>x.stage==="after"&&x.metric===base.metric&&x.subject===base.subject&&x.observedOn>base.observedOn).sort((a,b)=>b.observedOn.localeCompare(a.observedOn))[0];
+      const rank=base.metric==="검색 순위",unit=rank?"위":"";
+      const diff=latest?(latest.amount-base.amount)*(rank?-1:1):null;
+      return <article key={i} className="bg-slate-50 p-3 rounded-xl">
+       <p className="font-bold">{base.metric} · {masked?"조건 "+(i+1):base.subject}</p>
+       <div className="my-2 grid grid-cols-2 gap-2">{[base,latest].map((v,j)=><div key={j}><small>{j?"최근":"기준"} {v?.observedOn}</small><strong className="block text-lg">{v?v.amount.toLocaleString()+unit:"미측정"}</strong></div>)}</div>
+       <b className={diff===null||!diff?"text-slate-600":diff>0?"text-blue-800":"text-amber-900"}>{diff===null?"후속 기록 대기":diff===0?"변동 없음":Math.abs(diff).toLocaleString()+(rank?(diff>0?"계단 상승":"계단 하락"):(diff>0?" 증가":" 감소"))}</b>
+      </article>;
+    })}
+   </div>
    <RankTrend key={id} history={data.history} masked={masked}/>
    {!masked&&<>
    {snap?.channels?.map(url=>{
@@ -128,7 +140,7 @@ export default function BaselinePanel({id,masked=false}:{id:number;masked?:boole
    {data.history.length===0&&<p>검증한 수치 보완 대기</p>}
    {data.history.map((x,i)=>{
     if(x.metric==="검색 순위")return null;
-    const before=data.history.find(o=>o.stage==="before"&&o.metric===x.metric&&o.subject===x.subject);
+    const before=data.history.find(o=>o.stage==="before"&&o.metric===x.metric&&o.subject===x.subject&&o.observedOn<x.observedOn);
     const diff=before?x.amount-before.amount:0;
     const peak=Math.max(x.amount,before?.amount||0,1);
     return <div className="p-3 rounded-lg bg-slate-50 space-y-2" key={i}><b>{x.stage==="before"?"기준":"이후"} · {x.metric} · {masked?"조건 "+(1+data.history.findIndex(o=>o.metric===x.metric&&o.subject===x.subject)):x.subject}</b>
