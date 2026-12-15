@@ -53,9 +53,9 @@ export default function YouTubeCard({ videoId, title, desc, badge }: YouTubeCard
           )}
         </button>
       )}
-      <div className="p-4">
-        <p className="text-gray-900 font-bold text-sm leading-snug mb-1 line-clamp-2">{title}</p>
-        {desc && <p className="text-gray-600 text-xs leading-relaxed line-clamp-2">{desc}</p>}
+      <div className="p-5">
+        <p className="text-gray-900 font-bold text-base leading-relaxed [word-break:keep-all] [overflow-wrap:anywhere]">{title}</p>
+        {desc && <p className="text-gray-600 mt-3 text-sm leading-7 [word-break:keep-all] [overflow-wrap:anywhere]">{desc}</p>}
       </div>
     </div>
   );

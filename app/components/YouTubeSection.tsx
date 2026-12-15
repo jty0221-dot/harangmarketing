@@ -219,20 +219,20 @@ function CurriculumCard({
       href={`https://www.youtube.com/watch?v=${videoId}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex gap-4 md:gap-5 p-4 md:p-5 rounded-2xl bg-white border border-gray-100 hover:border-gray-300 hover:shadow-md transition-all"
+      className="group grid grid-cols-1 gap-4 sm:flex sm:items-start sm:gap-6 p-5 md:p-6 rounded-2xl bg-white border border-gray-100 hover:border-gray-300 hover:shadow-md transition-all"
     >
-      <div className="shrink-0 flex flex-col items-center gap-2 pt-0.5">
+      <div className="shrink-0 flex flex-col items-start sm:items-center gap-2 sm:pt-0.5">
         <span className={`${stepColor} text-white text-[11px] font-black px-2.5 py-1 rounded-lg whitespace-nowrap`}>
           {step}
         </span>
-        <div className="w-px flex-1 bg-gray-100 min-h-[20px]" />
+        <div className="hidden sm:block w-px flex-1 bg-gray-100 min-h-[20px]" />
       </div>
 
-      <div className="shrink-0 w-28 md:w-36 rounded-xl overflow-hidden aspect-video bg-gray-100 relative">
+      <div className="shrink-0 self-start w-full sm:w-36 md:w-44 rounded-xl overflow-hidden aspect-video bg-gray-100 relative">
         <img
           src={thumb}
           alt={title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          className="w-full h-full object-contain transition-transform duration-300"
         />
         <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
         <div className="absolute inset-0 flex items-center justify-center">
@@ -249,10 +249,10 @@ function CurriculumCard({
           <span className="text-[11px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">{badge}</span>
           <span className="text-[11px] text-gray-600">{duration}</span>
         </div>
-        <h3 className="text-sm md:text-base font-black leading-snug mb-1.5 line-clamp-2" style={{ color: "var(--h-dark)" }}>
+        <h3 className="text-base md:text-lg font-bold leading-relaxed [word-break:keep-all] [overflow-wrap:anywhere]" style={{ color: "var(--h-dark)" }}>
           {title}
         </h3>
-        <p className="text-xs leading-relaxed line-clamp-2 hidden sm:block" style={{ color: "var(--h-muted)" }}>
+        <p className="mt-3 text-sm leading-7 [word-break:keep-all] [overflow-wrap:anywhere]" style={{ color: "var(--h-muted)" }}>
           {desc}
         </p>
       </div>
