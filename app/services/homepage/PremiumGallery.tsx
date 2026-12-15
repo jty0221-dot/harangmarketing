@@ -23,6 +23,7 @@ const DESIGN_FLOW:Record<string,{flow:string;tags:string[]}>= {
 };
 const premiumLabel=(key:string)=>key==="retail"?"상점 · 상품":HP_GROUPS.find(g=>g.key===key)?.label||key;
 export default function PremiumGallery({onBrowseArchive}:{onBrowseArchive?:(query:string)=>void}){
+ const [brief,setBrief]=useState(["신규 제작","규모 미정","자료 준비 중"]);
  const [rows,setRows]=useState<Design[]>([]),[failed,setFailed]=useState(false),[group,setGroup]=useState("all"),[query,setQuery]=useState(""),[mobile,setMobile]=useState(false);
  useEffect(() => {
    let live = true;
@@ -45,6 +46,14 @@ export default function PremiumGallery({onBrowseArchive}:{onBrowseArchive?:(quer
  }, []);
  const visible=useMemo(()=>rows.filter(r=>(group==="all"||r.group===group)&&(!query.trim()||[r.title,r.subtitle,premiumLabel(r.group)].join(" ").toLowerCase().includes(query.trim().toLowerCase()))),[rows,group,query]);
  return <section aria-label="업종별 프리미엄 홈페이지 시안" className="mb-12">
+ <div id="brief" className="scroll-mt-28 mb-10 rounded-2xl bg-slate-950 text-white p-5 md:p-8">
+ <h3 className="text-xl font-bold">어떤 홈페이지가 필요하세요?</h3>
+ <p className="text-sm text-slate-300 mt-2">세 가지를 고르면 상담 신청서에 그대로 옮겨 드립니다.</p>
+ <div className="my-5 grid gap-3 md:grid-cols-3">
+ {[["제작 목적","신규 제작","기존 사이트 개편","문의 동선 개선"],["페이지 수","규모 미정","메인 + 서브 3장","메인 + 서브 5장","메인 + 서브 10장 이상"],["사진과 원고","자료 준비 중","자료 보유","촬영 필요"]].map(([title,...options],i)=><label key={title} className="text-sm">{title}<select className="mt-2 block w-full rounded-lg bg-white p-3 text-base text-slate-900" value={brief[i]} onChange={e=>setBrief(brief.map((x,j)=>j===i?e.target.value:x))}>{options.map(x=><option key={x}>{x}</option>)}</select></label>)}
+ </div>
+ <a className="inline-flex min-h-11 items-center font-bold underline underline-offset-4" href={"/contact?service=homepage&plan="+encodeURIComponent("제작 견적 · "+brief.join(" · "))}>이 조건으로 견적 문의하기 →</a>
+ </div>
  <div className="mb-5 flex flex-wrap items-end justify-between gap-4"><div><p className="w-caption-1 font-bold" style={{color:"var(--w-primary)"}}>새로운 프리미엄 디자인 컬렉션</p><h3 className="w-heading-3 mt-2">고객이 찾는 정보부터 다르게</h3><p className="w-body-2 mt-2" style={{color:"var(--w-label-alt)"}}>업종별 구성과 이용 목적을 비교해 보세요. 설비와 카페는 서로 다른 두 방향을 함께 볼 수 있습니다</p></div><div className="flex gap-1" aria-label="캡처 기기"><button type="button" onClick={()=>setMobile(false)} aria-pressed={!mobile} className="w-btn w-btn-sm min-h-[44px]" style={{background:!mobile?"var(--w-label-strong)":"var(--w-bg)",color:!mobile?"#fff":"var(--w-label-alt)"}}><Monitor size={15}/>PC</button><button type="button" onClick={()=>setMobile(true)} aria-pressed={mobile} className="w-btn w-btn-sm min-h-[44px]" style={{background:mobile?"var(--w-label-strong)":"var(--w-bg)",color:mobile?"#fff":"var(--w-label-alt)"}}><Smartphone size={15}/>모바일</button></div></div>
  <div className="mb-4 flex flex-col gap-3 sm:flex-row"><div className="relative min-w-0 flex-1"><Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2"/><input value={query} onChange={e=>setQuery(e.target.value)} aria-label="프리미엄 시안 검색" placeholder="업종이나 구성 방향 검색" className="w-input w-full" style={{paddingLeft:44}}/></div><div className="w-full sm:w-48 sm:shrink-0"><select value={group} onChange={e=>{if(e.target.value==="pet"){setQuery("반려동물");setGroup("all");onBrowseArchive?.("반려동물")}else setGroup(e.target.value)}} aria-label="프리미엄 업종 선택" className="w-input min-h-[44px]" style={{width:"100%"}}><option value="all">모든 업종</option>{HP_GROUPS.map(g=><option value={g.key} key={g.key}>{premiumLabel(g.key)}</option>)}<option value="pet">반려동물 · 기존 시안 6개</option></select></div></div>
  <p className="w-caption-1 mb-4" aria-live="polite" style={{color:"var(--w-label-alt)"}}>{failed?"시안을 불러오지 못했습니다. 새로고침해 주세요":rows.length?`${visible.length}개 디자인 · 실제 PC·모바일 페이지 캡처`:"시안 불러오는 중"}</p>

@@ -119,18 +119,22 @@ export default function HomepageServicePage() {
               HOMEPAGE
             </span>
             <h1 className="w-heading-1 mt-3" style={{ color: "var(--w-label-strong)" }}>
-              예쁘게 만든 홈페이지,
+              방문은 있는데,
               <br />
-              고객이 찾고 문의할 수 있어야 합니다
+              왜 문의까지 이어지지 않을까요?
             </h1>
             <p className="w-body-1 mt-3 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
-              하랑은 업종에 맞는 디자인에 SEO·GEO·AEO와 상담 동선을 함께 설계합니다.
-              고객이 서비스를 발견하고, 필요한 내용을 이해하고, 문의할 수 있는 홈페이지를 만듭니다
+              검색으로 들어온 손님이 가격, 사례, 예약 조건을 찾다 떠나지 않도록 첫 화면부터 정리합니다.
+              신규 제작과 리뉴얼 모두 검색 기본 설정과 문의 동선을 포함합니다.
             </p>
+            <p className="mt-4 w-label-1 font-bold">라이트 {TIERS[0].build}부터 · 부가세 별도 · 계약금 입금 후 15영업일</p>
+            <p className="w-caption-1 mt-1">자료 전달이 늦어지면 일정이 조정됩니다.</p>
             <div className="mt-6 flex flex-wrap gap-2">
+              <a href="#brief" className="w-btn w-btn-secondary min-h-[44px]">제작 견적 받기</a>
+              <a href="/contact?service=homepage&plan=문의동선진단" className="w-btn w-btn-secondary min-h-[44px]">기존 사이트 진단 상담</a>
               <a href="#gallery" className="w-btn w-btn-primary min-h-[44px]">
                 <LayoutGrid size={16} strokeWidth={2.5} />
-                우리 업종 시안 비교하기
+                업종별 시안 비교하기
               </a>
               <a href={SITE.kakaoChat} target="_blank" rel="noopener noreferrer" className="w-btn w-btn-secondary min-h-[44px]">
                 <MessageCircle size={16} strokeWidth={2.5} />

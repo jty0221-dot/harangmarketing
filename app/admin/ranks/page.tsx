@@ -43,6 +43,7 @@ export default function Ranks(){
   }).catch(e=>{if(!c.signal.aborted)warn(e.message)});
   return ()=>c.abort();
  },[]);
+ const today=new Date(Date.now()+32400000).toISOString().slice(0,10);
  const items=data?.items||[];
  const places=Array.from(new Map(items.map(r=>[r[0],r[1]])).entries()).sort((a,b)=>a[1].localeCompare(b[1],"ko"));
  const group=items.filter(r=>(!place||r[0]===place)&&clean(r[1]+r[2]).includes(clean(query)));
@@ -62,6 +63,11 @@ export default function Ranks(){
    </header>
    {error?<p role="alert">{error} <button onClick={()=>location.reload()}>다시 조회</button></p>:!data?<p>순위 확인 중…</p>:<>
     <p className="text-sm text-slate-600">{date(data.day,0)} ~ {data.day} · {places.length}개 매장 · {items.length}개 조합 · 마지막 날 {items.filter(r=>r[3][29]!=null).length}건 측정</p>
+    <div role="status" className={"rounded-xl px-4 py-3 text-sm "+(today===data.day?"bg-emerald-50 text-emerald-900":"bg-amber-50 text-amber-950")}>
+     <b>{today===data.day?"오늘 측정분 반영":"오늘 자료 대기 중 · 마지막 측정 "+data.day}</b>
+     <p>한국 시간 13:35 갱신 예정 · 미수집 시 19:35 재시도</p>
+     <button className="underline py-2" onClick={()=>location.reload()}>저장된 순위 다시 확인</button>
+    </div>
     {!mask&&<div className="grid gap-2 md:grid-cols-[1fr_1fr_auto]">
      <select aria-label="매장" className="min-w-0 rounded-lg bg-white border px-3 py-3" value={place} onChange={e=>{reset();select(e.target.value)}}><option value="">전체 매장</option>{place&&!places.some(x=>x[0]===place)&&<option value={place}>연결된 매장 없음</option>}{places.map(([id,name])=><option key={id} value={id}>{name} · {id}</option>)}</select>
      <input type="search" aria-label="검색" placeholder="매장명 또는 검색어 찾기" className="min-w-0 rounded-lg bg-white border px-3 py-3" value={query} onChange={e=>{search(e.target.value);filter(0);choose(undefined)}}/>
@@ -81,6 +87,9 @@ export default function Ranks(){
       <h2 className="font-bold text-lg">{mask?"항목 "+(items.indexOf(row)+1):row[1]+" · "+row[2]}</h2>
       <select aria-label="순위 항목 이동" className="w-full rounded-lg border py-3 px-2 text-sm" value={list.indexOf(row)} onChange={e=>choose(list[Number(e.target.value)])}>{list.map((r,i)=><option key={i} value={i}>{mask?"항목 "+(items.indexOf(r)+1):r[1]+" · "+r[2]} · {fmt(r[3][29])}</option>)}</select>
       <p className="text-sm">{data.day} 기준 <b>{fmt(row[3][29])}</b> · 전일 대비 {trend(delta(row))}</p>
+      <div className="grid grid-cols-3 gap-2 text-sm">
+       {[["7일 전",fmt(row[3][22])],["30일 최고",history.length?fmt(Math.min(...row[3].filter((v):v is number=>v!==null))):"미집계"],["측정일",history.length+" / 30"]].map(([label,value])=><div className="bg-slate-50 rounded-lg p-2" key={label}>{label}<b className="block text-base">{value}</b></div>)}
+      </div>
       <Overview values={row[3]} day={data.day}/>
       <p className="text-xs text-slate-600">빈 구간은 순위 미집계입니다. 아래 상세 그래프는 측정된 날짜만 비교합니다.</p>
       {history.length?<RankTrend key={items.indexOf(row)} history={history} masked={mask}/>:<p>이 기간에 측정된 순위가 없습니다.</p>}
