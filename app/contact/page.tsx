@@ -359,7 +359,6 @@ export default function ContactPage() {
                     <h2 className="text-lg font-black text-gray-900 mb-1">어디로 연락드릴까요?</h2>
                     <p className="text-xs text-gray-500 mb-6">신청은 24시간 접수하고 하랑 대표가 직접 연락드립니다 · 무료 상담</p>
 
-                    <a href="/voice" className="block mb-5 text-blue-700 text-sm font-bold underline underline-offset-4">말로 먼저 상담해 보기 →</a>
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <input
                         type="text"

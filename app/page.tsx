@@ -133,7 +133,6 @@ export default function HomePage() {
               {industries.map(([name, question]) => <Link key={name} href={`/contact?industry=${encodeURIComponent(name)}`}><span>{name}<small>{question}</small></span><ArrowUpRight size={18} /></Link>)}
             </div>
             <div className={styles.links}>
-              <Link href="/voice">음성 상담</Link>
               <Link href="/contact">일반 상담 신청</Link>
               <a href={`${SITE.kakao}/chat`} target="_blank" rel="noopener noreferrer">카카오톡 상담</a>
               <a href={`tel:${SITE.phone}`}>{SITE.phone}</a>
