@@ -261,18 +261,18 @@ export default function IndustryPath(){
  const at=paths.indexOf(active);
  return <section className={styles.wrap} id="industry" aria-label="업종별 홈페이지 설계">
  <div className={styles.heading}>
- <h3>고객이 먼저 찾는 정보</h3>
+ <div><span className={styles.kicker}>업종별 설계</span><h3>고객이 먼저 찾는 정보</h3></div>
  <div className={styles.tabs}>
- <label>업종 선택<select value={id} onChange={e=>pick(e.target.value)} aria-controls="industry-path">{paths.map(r=><option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
+ <label><span className="sr-only">업종 선택</span><select value={id} onChange={e=>pick(e.target.value)} aria-controls="industry-path">{paths.map(r=><option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
  <button type="button" aria-label="이전 업종" onClick={()=>pick(paths[(at+paths.length-1)%paths.length].id)}>←</button>
  <button type="button" aria-label="다음 업종" onClick={()=>pick(paths[(at+1)%paths.length].id)}>→</button>
  </div></div>
  <div id="industry-path" className={styles.panel} data-format={active.layout} style={{background:active.bg,color:active.ink}} aria-live="polite">
  <div className={styles.photo}><Image key={id} src={active.image} alt="" unoptimized fill loading="lazy" style={{objectFit:"contain"}}/></div>
  <div className={styles.copy}>
- <strong style={{color:active.accent}}>{active.label}　/　홈페이지 설계</strong>
+ <strong style={{color:active.accent}}>{active.label}</strong>
  <h4>{active.title}</h4><p>{active.body}</p>
  <ol>{active.steps.map((s,i)=><li key={s} style={{borderColor:active.accent}}><small style={{color:active.accent}}>0{i+1}</small>{s}</li>)}</ol>
- <a style={{background:active.accent,color:active.bg}} href={"/contact?service=homepage&industry="+encodeURIComponent(active.label)+"&plan="+encodeURIComponent("홈페이지 · "+active.steps.join(" → "))} onClick={()=>trackEvent("industry_consult",{industry:id})}>이 방향으로 상담하기</a>
+ <a style={{background:active.accent,color:active.bg}} href={"/contact?service=homepage&industry="+encodeURIComponent(active.label)+"&plan="+encodeURIComponent("홈페이지 · "+active.steps.join(" → "))} onClick={()=>trackEvent("industry_consult",{industry:id})}>이 방향으로 상담하기 <span aria-hidden="true">↗</span></a>
  </div></div></section>
 }

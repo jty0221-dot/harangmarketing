@@ -21,14 +21,39 @@
 .wrap .copy h4{line-height:1.42;letter-spacing:-.035em;text-wrap:balance}
 .wrap .copy p{line-height:1.85;text-wrap:pretty}
 .copy li{line-height:1.6}
-@media(max-width:860px){
- .panel{grid-template-columns:100%}
- .panel .photo,.panel[data-format] .photo{order:0;margin:0;min-height:0;aspect-ratio:auto}
- .panel .photo img{position:static!important;width:100%!important;height:auto!important;max-height:52svh;display:block}
- .copy{padding:32px clamp(18px,6vw,36px) 36px}
- .wrap .copy h4{margin:18px 0;font-size:clamp(23px,6.5vw,30px)}
- .copy ol{margin:30px 0;display:block}
- .copy li{border-top:1px solid;display:flex;align-items:center;gap:22px;padding:14px 0;font-size:16px}
- .copy small{margin:0}.copy a{width:100%;text-align:center;line-height:1.6}
- .wrap{margin:52px auto}.tabs{max-width:none}
+.wrap .kicker{font-size:14px;color:#1358c2;font-weight:700;display:block;margin-bottom:12px}
+.wrap .heading{align-items:center;margin-bottom:32px;gap:24px}
+.wrap .tabs{flex-basis:290px;max-width:338px;align-items:center;gap:12px}
+.wrap .tabs button,.wrap .tabs select{margin:0;height:50px;border-color:#cdd5e0}
+.wrap .tabs select{padding:0 16px;border-radius:14px;font-weight:650}
+.wrap .tabs button{border-radius:50%;flex-basis:50px}
+.wrap .panel{border-radius:24px;grid-template-columns:1fr 1fr;align-items:center;overflow:visible}
+.wrap .panel[data-format] .photo{margin:0;min-height:0;background:none;border-radius:0;padding:32px}
+.wrap .panel .photo img{position:static!important;width:100%!important;height:auto!important;display:block;border-radius:16px;max-height:560px}
+.wrap .copy{padding:clamp(32px,4vw,56px);min-width:0}
+.wrap .copy h4{font-size:clamp(28px,2.65vw,38px);line-height:1.42;margin:20px 0 22px;font-weight:750}
+.wrap .copy p{font-size:17px;line-height:1.9}
+.wrap .copy ol{margin:36px 0 40px;gap:16px}
+.wrap .copy li{padding-top:16px;font-size:16px}
+.wrap .copy small{margin-bottom:10px}
+.wrap .copy a{border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:22px;font-size:16px;line-height:1.6;padding:16px 24px}
+.copy a span{font-size:19px}
+@media(max-width:920px){
+ .wrap .panel{grid-template-columns:100%}
+ .wrap .panel[data-format] .photo{order:0;padding:0}
+ .wrap .panel .photo img{border-radius:22px 22px 0 0;max-height:64svh}
+ .wrap .copy{padding:36px clamp(22px,6vw,48px) 38px}
+ .wrap .copy h4{font-size:clamp(25px,6vw,32px);margin:16px 0 20px}
+ .wrap .copy p{font-size:16px}
+ .wrap .tabs{max-width:100%}
 }
+@media(max-width:620px){
+ .wrap .heading{display:block}
+ .wrap .tabs{margin-top:22px;gap:10px}
+ .wrap .copy ol{margin:24px 0 32px;display:block}
+ .wrap .copy li{border-top-width:1px;display:flex;align-items:center;gap:22px;padding:16px 0}
+ .wrap .copy small{margin:0}
+ .wrap .copy a{width:100%;gap:8px;padding:16px 18px}
+ .wrap{margin:68px auto}
+}
+@media(max-width:359px){.wrap .tabs button{flex-basis:44px;height:44px}.wrap .tabs select{padding:0 8px}.wrap .copy{padding-inline:18px}.wrap .copy a{font-size:15px}}

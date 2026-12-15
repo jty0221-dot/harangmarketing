@@ -35,11 +35,34 @@ export default function SiteChrome() {
     observer.observe(film);
     return ()=>observer.disconnect();
   },[pathname]);
+  useEffect(()=>{
+    if(pathname!=="/")return;
+    const header=document.querySelector<HTMLElement>("header.fixed");
+    const hero=document.querySelector<HTMLElement>('main > section[aria-labelledby="home-title"]');
+    if(!header||!hero)return;
+    const measure=()=>{
+      const h=Math.ceil(header.getBoundingClientRect().height);
+      if(h>0&&h<180)hero.style.setProperty("--harang-header",h+"px");
+    };
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(header);
+    return ()=>{observer.disconnect();hero.style.removeProperty("--harang-header")};
+  },[pathname]);
   if (HIDE_ON.some((prefix) => pathname.startsWith(prefix))) return null;
 
   return (
     <>
-      <FloatingCTA />
+      <style>{`
+        main > section[aria-labelledby="home-title"] {padding-top:var(--harang-header,106px)}
+        @media(max-width:767px){
+          main > section[aria-labelledby="home-title"] {padding-top:var(--harang-header,102px)}
+          html {scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+          .harang-floating:has(> div.fixed) {padding-bottom:env(safe-area-inset-bottom,0px)}
+          body:has(main :is(input,textarea,select,[contenteditable=true]):focus) .harang-floating > div.fixed {display:none}
+        }
+      `}</style>
+      <div className="harang-floating"><FloatingCTA /></div>
       <CafeNoticePopup />
       {/* 블로그 마케팅 · 카페 배포에서만 뜨는 통합검색 월 관리 안내. 경로는 app/lib/search-care-offer.ts */}
       {allowOffers && <SearchCarePopup />}

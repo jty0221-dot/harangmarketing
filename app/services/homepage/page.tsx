@@ -1,3 +1,4 @@
+import layout74 from "./Layout74.module.css";
 import Film14 from "@/app/components/Film14";
 import Link from "next/link";
 import { RESULT_CASES } from "../../lib/result-cases";
@@ -113,7 +114,7 @@ export default function HomepageServicePage() {
       <main className="min-h-screen pt-[104px] md:pt-[108px]" style={{ background: "var(--w-bg-alt)" }}>
         <Film14 path="/services/homepage" />
         <JsonLd data={LD} />
-        <div className="mx-auto max-w-[1100px] px-5 py-12 md:py-16">
+        <div className={layout74.page}>
           {/* 소개 */}
           <section className="mb-10">
             <span className="w-chip w-chip-blue">
@@ -121,27 +122,20 @@ export default function HomepageServicePage() {
               HOMEPAGE
             </span>
             <h1 className="w-heading-1 mt-3" style={{ color: "var(--w-label-strong)" }}>
-              방문은 있는데,
+              방문은 있는데
               <br />
-              왜 문의까지 이어지지 않을까요?
+              왜 문의가 없을까요?
             </h1>
             <p className="w-body-1 mt-3 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
-              검색으로 들어온 손님이 가격, 사례, 예약 조건을 찾다 떠나지 않도록 첫 화면부터 정리합니다.
-              신규 제작과 리뉴얼 모두 검색 기본 설정과 문의 동선을 포함합니다.
+              고객이 가격과 작업 사례를 확인한 뒤 바로 문의할 수 있게 첫 화면부터 설계합니다.
+
             </p>
             <p className="mt-4 w-label-1 font-bold">라이트 {TIERS[0].build}부터 · 부가세 별도 · 계약금 입금 후 15영업일</p>
             <p className="w-caption-1 mt-1">자료 전달이 늦어지면 일정이 조정됩니다.</p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <a href="#brief" className="w-btn w-btn-secondary min-h-[44px]">제작 견적 받기</a>
-              <a href="/contact?service=homepage&plan=문의동선진단" className="w-btn w-btn-secondary min-h-[44px]">기존 사이트 진단 상담</a>
-              <a href="#evidence" className="w-btn w-btn-primary min-h-[44px]">
-                <LayoutGrid size={16} strokeWidth={2.5} />
-                실제 작업 전후 보기
-              </a>
-              <a href={SITE.kakaoChat} target="_blank" rel="noopener noreferrer" className="w-btn w-btn-secondary min-h-[44px]">
-                <MessageCircle size={16} strokeWidth={2.5} />
-                카카오톡 상담
-              </a>
+            <div className={layout74.actions}>
+              <a href="#evidence" className="w-btn w-btn-primary"><LayoutGrid size={17}/>실제 작업 전후 보기</a>
+              <a href="#industry" className="w-btn w-btn-secondary">업종별 설계 보기</a>
+              <a href="#brief" className="w-btn w-btn-secondary">제작 견적 받기</a>
             </div>
             <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
               {stats.map((s) => (
@@ -158,12 +152,20 @@ export default function HomepageServicePage() {
 
         <section id="evidence" className="my-16 scroll-mt-36 leading-relaxed [word-break:keep-all]">
           <h2 className="w-heading-2">실제 진단과 작업 전후</h2>
-          {SITE_AUDIT_CASES.map(c=><article key={c.slug} className="my-6 bg-slate-950 text-white rounded-2xl p-6 md:p-9">
-            <p className="text-sm text-sky-200">{c.industry} · 기존 홈페이지 모바일 진단 · {c.measuredAt}</p>
-            <h3 className="text-xl md:text-3xl font-bold my-6 leading-relaxed">첫 화면의 주요 콘텐츠가 보이기까지 {c.before.lcp}</h3>
-            <p className="text-slate-200 leading-7">첫 방문에 내려받는 데이터는 {c.before.weight}였습니다. 영상이 늦게 떠도 상담 버튼과 서비스 설명을 먼저 볼 수 있게 하고, 큰 영상은 필요한 시점에 불러오는 방식을 권합니다.</p>
-            <p className="text-sm leading-7 mt-6 text-slate-300">공개 동의를 받은 기존 사이트의 진단 기록입니다. 개선 후 실측값은 포함하지 않았습니다.</p>
-            <a className="inline-block font-bold mt-5 underline underline-offset-4" href="/contact?service=homepage&plan=모바일첫화면진단">우리 홈페이지 진단 상담 →</a>
+          {SITE_AUDIT_CASES.map(c=><article key={c.slug} className={layout74.audit}>
+            <div>
+              <p>{c.industry} · 모바일 진단</p>
+              <h3>첫 화면이 늦게 뜨는 이유</h3>
+              <dl>
+                <div><dt>주요 콘텐츠 표시</dt><dd>{c.before.lcp}</dd></div>
+                <div><dt>첫 방문 데이터</dt><dd>{c.before.weight}</dd></div>
+              </dl>
+            </div>
+            <div>
+              <p>영상이 로딩되는 동안에도 고객이 서비스 설명과 상담 버튼을 볼 수 있도록, 용량이 큰 영상은 재생할 때 불러오도록 제안했습니다.</p>
+              <small>{c.measuredAt} 측정 · 공개 동의를 받은 개선 전 기록입니다.</small>
+              <a href="/contact?service=homepage&plan=모바일첫화면진단">우리 홈페이지 진단 상담 <ArrowRight size={18}/></a>
+            </div>
           </article>)}
           {pair&&<article className="my-10">
             <p className="w-caption-1">외식업 · 네이버 플레이스 운영 기록</p>
@@ -213,14 +215,14 @@ export default function HomepageServicePage() {
             <p className="w-body-2 mt-2 mb-6 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
               업종별로 필요한 기능을 확인하고, 제작 목적과 페이지 수를 선택해 주세요.
             </p>
-            <Link
+            <div className={layout74.links}><Link
               href="/services/homepage/tax"
               className="w-card mb-6 flex flex-wrap items-center justify-between gap-3 p-5 transition-shadow hover:shadow-[var(--w-shadow-md)]"
             >
               <div className="min-w-0">
                 <p className="w-caption-1 font-bold" style={{ color: "var(--w-primary)" }}>업종별 소개</p>
                 <p className="w-title-3 mt-1" style={{ color: "var(--w-label-strong)" }}>세무사 · 세무법인 홈페이지</p>
-                <p className="w-body-2 mt-1" style={{ color: "var(--w-label-alt)" }}>상담 세무사 소개 · 기장료 안내 · 서비스별 페이지를 갖춘 세무 틀과 분석 · 개선안 사례를 모았습니다</p>
+                <p className="w-body-2 mt-1" style={{ color: "var(--w-label-alt)" }}>담당 세무사와 기장료를 소개하고, 업무별 상담으로 연결하는 구성을 살펴보세요.</p>
               </div>
               <span className="inline-flex items-center gap-1 text-sm font-semibold" style={{ color: "var(--w-primary)" }}>
                 자세히 보기
@@ -241,6 +243,7 @@ export default function HomepageServicePage() {
                 <ArrowRight size={14} strokeWidth={2.5} />
               </span>
             </Link>
+            </div>
             <HomepageGallery />
           </section>
 

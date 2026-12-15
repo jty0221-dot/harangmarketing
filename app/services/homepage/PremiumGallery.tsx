@@ -48,13 +48,13 @@ export default function PremiumGallery({onBrowseArchive}:{onBrowseArchive?:(quer
  const visible=useMemo(()=>rows.filter(r=>(group==="all"||r.group===group)&&(!query.trim()||[r.title,r.subtitle,premiumLabel(r.group)].join(" ").toLowerCase().includes(query.trim().toLowerCase()))),[rows,group,query]);
  return <section aria-label="업종별 프리미엄 홈페이지 시안" className="mb-12">
  <IndustryPath />
- <div id="brief" className="scroll-mt-28 mb-10 rounded-2xl bg-slate-950 text-white p-5 md:p-8">
+ <div id="brief" className="scroll-mt-36 rounded-3xl bg-slate-950 text-white">
  <h3 className="text-xl font-bold">어떤 홈페이지가 필요하세요?</h3>
- <p className="text-sm text-slate-300 mt-2">세 가지를 고르면 상담 신청서에 그대로 옮겨 드립니다.</p>
+ <p className="text-sm text-slate-300 mt-2">선택한 조건을 상담 신청서에 미리 담아 드립니다.</p>
  <div className="my-5 grid gap-3 md:grid-cols-3">
  {[["제작 목적","신규 제작","기존 사이트 개편","문의 동선 개선"],["페이지 수","규모 미정","메인 + 서브 3장","메인 + 서브 5장","메인 + 서브 10장 이상"],["사진과 원고","자료 준비 중","자료 보유","촬영 필요"]].map(([title,...options],i)=><label key={title} className="text-sm">{title}<select className="mt-2 block w-full rounded-lg bg-white p-3 text-base text-slate-900" value={brief[i]} onChange={e=>setBrief(brief.map((x,j)=>j===i?e.target.value:x))}>{options.map(x=><option key={x}>{x}</option>)}</select></label>)}
  </div>
- <a className="inline-flex min-h-11 items-center font-bold underline underline-offset-4" href={"/contact?service=homepage&plan="+encodeURIComponent("제작 견적 · "+brief.join(" · "))}>이 조건으로 견적 문의하기 →</a>
+ <a className="inline-flex min-h-11 items-center font-bold underline underline-offset-4" href={"/contact?service=homepage&plan="+encodeURIComponent("제작 견적 · "+brief.join(" · "))}>이 조건으로 견적 받기 →</a>
  </div>
  <details open={!!query||group!=="all"}><summary className="py-5 mb-4 cursor-pointer border-y font-bold">디자인 참고용 시안 15개 더 보기</summary>
  <div className="mb-5 flex flex-wrap items-end justify-between gap-4"><div><p className="w-caption-1 font-bold" style={{color:"var(--w-primary)"}}>새로운 프리미엄 디자인 컬렉션</p><h3 className="w-heading-3 mt-2">고객이 찾는 정보부터 다르게</h3><p className="w-body-2 mt-2" style={{color:"var(--w-label-alt)"}}>업종별 구성과 이용 목적을 비교해 보세요. 설비와 카페는 서로 다른 두 방향을 함께 볼 수 있습니다</p></div><div className="flex gap-1" aria-label="캡처 기기"><button type="button" onClick={()=>setMobile(false)} aria-pressed={!mobile} className="w-btn w-btn-sm min-h-[44px]" style={{background:!mobile?"var(--w-label-strong)":"var(--w-bg)",color:!mobile?"#fff":"var(--w-label-alt)"}}><Monitor size={15}/>PC</button><button type="button" onClick={()=>setMobile(true)} aria-pressed={mobile} className="w-btn w-btn-sm min-h-[44px]" style={{background:mobile?"var(--w-label-strong)":"var(--w-bg)",color:mobile?"#fff":"var(--w-label-alt)"}}><Smartphone size={15}/>모바일</button></div></div>

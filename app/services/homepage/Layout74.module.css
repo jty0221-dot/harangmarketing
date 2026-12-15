@@ -1,0 +1,57 @@
+.page{max-width:1140px;margin:auto;padding:clamp(52px,7vw,96px) clamp(20px,5vw,40px) calc(100px + env(safe-area-inset-bottom));word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.022em}
+.page>section{margin:0;scroll-margin-top:144px}
+.page>section+section{margin-top:clamp(72px,9vw,124px)}
+.page h1,.page h2,.page h3{letter-spacing:-.042em;text-wrap:balance;line-height:1.4}
+.page h1{font-size:clamp(30px,4vw,50px);margin:20px 0 24px}
+.page h2{font-size:clamp(24px,3vw,34px);margin-bottom:24px}
+.page p{line-height:1.83;text-wrap:pretty}
+.page :global(.w-body-2){font-size:16px}
+.page :global(.w-caption-1){font-size:14px;line-height:1.72}
+.page :global(.w-card){min-width:0;padding:clamp(22px,3vw,32px)}
+.page :global(.w-card) p+p{margin-top:12px}
+.page :global(.w-card) li{line-height:1.85}
+.page summary{min-height:50px;line-height:1.65;padding-block:16px}
+.page :is(a,button,select,summary):focus-visible{outline:3px solid #377bff;outline-offset:4px}
+.page :is(a,button,input,select,summary){scroll-margin:146px 0 106px}
+.page :global(.w-btn){min-height:52px;white-space:normal;height:auto;line-height:1.55;padding:14px 20px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 44px}
+.audit{border-radius:24px;background:#0b1c37;color:white;display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px);padding:clamp(26px,4vw,56px);margin:32px 0 64px;align-items:center}
+.audit>div:first-child p{color:#a9d5ff;font-weight:600;font-size:15px}
+.audit h3{font-size:clamp(22px,2.4vw,30px);font-weight:700;margin:16px 0 30px;color:#fff}
+.audit dl{display:flex;gap:24px;justify-content:space-between;border-top:1px solid #465772;padding-top:24px}
+.audit dt{color:#cbd8e7;font-size:14px}
+.audit dd{font-size:clamp(25px,2.6vw,36px);font-weight:700;margin-top:8px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.audit small{display:block;color:#becde2;font-size:14px;line-height:1.8;margin:22px 0}
+.audit a{display:inline-flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #94bad9;color:white;font-weight:700}
+.page article figure{margin:0;max-width:100%}
+.page article figure img{display:block;width:100%;height:auto;object-fit:contain}
+.page article h3:global(.w-heading-3){font-weight:700;font-size:clamp(21px,2.2vw,28px);margin:14px 0 20px}
+.page article>p+div{margin-top:30px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:32px 0}
+.page .links>a{display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin:0;border-radius:18px}
+.page :global(#brief){padding:clamp(24px,5vw,54px);margin-bottom:50px;background:#101f37;color:white;border-radius:22px}
+.page :global(#brief) h3{font-size:clamp(22px,2.3vw,30px);font-weight:700}
+.page :global(#brief) p{margin-top:16px;color:#dae4f3;font-size:16px}
+.page :global(#brief)>div{margin:32px 0;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.page :global(#brief) label{font-size:15px;line-height:1.7;font-weight:600;min-width:0}
+.page :global(#brief) select{min-height:54px;margin-top:12px;font-size:16px;padding:12px 16px;max-width:100%;font-weight:500}
+.page :global(#brief) a{display:inline-flex;min-height:54px;background:#e3efff;color:#123964;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;padding:14px 22px;font-size:16px;font-weight:700;line-height:1.6}
+@media(max-width:900px){
+ .audit,.page :global(#brief)>div{grid-template-columns:100%}
+ .audit dl{justify-content:flex-start;gap:9vw}
+ .page :global(#brief)>div{gap:26px}
+ .page :global(#brief) a{width:100%}
+}
+@media(max-width:680px){
+ .page{padding-inline:clamp(18px,5.6vw,30px)}
+ .page .links,.actions{display:grid;grid-template-columns:100%}
+ .page .actions{gap:12px;margin-bottom:34px}
+ .page>section:first-child :global(.w-card){padding:18px 14px}
+ .audit{gap:26px;padding:32px 22px}
+ .audit dl{gap:16px;justify-content:space-between}
+ .audit dt{font-size:13px}
+ .page :global(#brief){padding:32px 22px}
+ .page :global(#brief) a{padding-inline:10px}
+ .page article figure+figure{margin-top:8px}
+}
+@media(max-width:359px){.audit dl{display:grid}.page :global(#brief){padding-inline:18px}.page :global(#brief) a{font-size:15px}.page>section:first-child :global(.grid){grid-template-columns:100%}}
