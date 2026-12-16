@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { captureAttribution, attributionLabel } from "../lib/attribution";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { GA_EVENTS, trackEvent } from "./Analytics";
 
 /**
@@ -14,6 +14,16 @@ import { GA_EVENTS, trackEvent } from "./Analytics";
  *
  * 화면에는 아무것도 그리지 않는다.
  */
+function LandingTags(){
+  const path=usePathname(), query=useSearchParams()?.toString();
+  const initial=useRef(true);
+  useEffect(()=>{
+    captureAttribution(initial.current);
+    initial.current=false;
+  },[path,query]);
+  return null;
+}
+
 export default function AttributionTracker() {
   const path=usePathname();
   useEffect(()=>{
@@ -44,7 +54,7 @@ export default function AttributionTracker() {
     return ()=>{leave();document.removeEventListener("timeupdate",video,true);document.removeEventListener("input",input,true);window.removeEventListener("harang:saved",saved);window.removeEventListener("pagehide",leave)};
   },[path]);
   useEffect(() => {
-    captureAttribution();
+
 
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]");
@@ -59,5 +69,5 @@ export default function AttributionTracker() {
     return () => document.removeEventListener("click", onClick, { capture: true });
   }, []);
 
-  return null;
+  return <Suspense fallback={null}><LandingTags /></Suspense>;
 }

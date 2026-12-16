@@ -8,6 +8,7 @@
  * checked : 봤다 (전화 전이거나 통화 중)
  * done    : 응대가 끝났다
  */
+import {splitTag} from "./attribution-report";
 export const INQUIRY_STATUSES = ["new", "checked", "done"] as const;
 export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
 
@@ -42,6 +43,12 @@ export function inquirySourceLabel(source: string | null): string {
   if (source === "free-check") return "무료 진단";
   // 광고 유입이 붙은 값: 'web · chatgpt / cpc / place-check' (app/lib/attribution.ts)
   const [form, via] = source.split(" · ");
+  if(source==="web · persuasion")return "구성 진단";
+  if(via?.startsWith("ad|")){
+    const [src,medium,campaign,code]=splitTag(source);
+    const label=form==="free-check"?"무료 진단":form==="persuasion"?"구성 진단":"상담 신청 폼";
+    return [label,src,medium,campaign,code||"소재 미확인"].filter(Boolean).join(" · ");
+  }
   if (via && (form === "web" || form === "free-check")) {
     return `${form === "web" ? "상담 신청 폼" : "무료 진단"} · ${via}`;
   }

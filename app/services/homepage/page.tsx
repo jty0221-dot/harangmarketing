@@ -1,3 +1,5 @@
+import ClinicEntry from "./ClinicEntry";
+import { Suspense } from "react";
 import layout74 from "./Layout74.module.css";
 import Film14 from "@/app/components/Film14";
 import Link from "next/link";
@@ -112,6 +114,7 @@ export default function HomepageServicePage() {
     <>
       <Header />
       <main className="min-h-screen pt-[104px] md:pt-[108px]" style={{ background: "var(--w-bg-alt)" }}>
+        <Suspense fallback={null}><ClinicEntry placement="first" /></Suspense>
         <Film14 path="/services/homepage" />
         <JsonLd data={LD} />
         <div className={layout74.page}>
@@ -229,20 +232,7 @@ export default function HomepageServicePage() {
                 <ArrowRight size={14} strokeWidth={2.5} />
               </span>
             </Link>
-            <Link
-              href="/services/homepage/clinic"
-              className="w-card mb-6 flex flex-wrap items-center justify-between gap-3 p-5 transition-shadow hover:shadow-[var(--w-shadow-md)]"
-            >
-              <div className="min-w-0">
-                <p className="w-caption-1 font-bold" style={{ color: "var(--w-primary)" }}>업종별 소개</p>
-                <p className="w-title-3 mt-1" style={{ color: "var(--w-label-strong)" }}>병원 · 의원 홈페이지</p>
-                <p className="w-body-2 mt-1" style={{ color: "var(--w-label-alt)" }}>진료과목 · 의료진 · 진료시간 정리와 의료법 문구 검수, 검색 기본 세팅을 함께 하는 병원 홈페이지 제작</p>
-              </div>
-              <span className="inline-flex items-center gap-1 text-sm font-semibold" style={{ color: "var(--w-primary)" }}>
-                자세히 보기
-                <ArrowRight size={14} strokeWidth={2.5} />
-              </span>
-            </Link>
+            <Suspense fallback={<Link href="/services/homepage/clinic">병의원 홈페이지 제작</Link>}><ClinicEntry placement="directory" /></Suspense>
             </div>
             <HomepageGallery />
           </section>

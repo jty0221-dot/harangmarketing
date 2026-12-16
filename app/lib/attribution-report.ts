@@ -5,16 +5,24 @@ export const currentMonth=()=>new Date(Date.now()+9*3600000).toISOString().slice
 export function cleanTag(v:string|undefined){
  return (v||"").trim().replace(/[^가-힣a-zA-Z0-9._ -]/g,"").replace(/\s+/g," ").replace(/01[016789][- ]?\d{3,4}[- ]?\d{4}/g,"").trim();
 }
+// Unexpanded ad macros are not creative identifiers. Older clients stripped the braces.
+export function creativeCode(raw?:string){
+ const id=(raw||"").trim();
+ return id.length<=80 && id===cleanTag(id) && !/^(ad_id|adid|creative_id|utm_content|undefined|null)$/i.test(id)?id:"";
+}
 export function splitTag(raw:string|null){
- const s=(raw||"").replace(/^(web|free-check) · /,"");
+ const s=(raw||"").replace(/^(web|free-check|persuasion) · /,"");
  if(s.startsWith("ad|")&&s.split("|").length===5){
   const [,src,medium,campaign,creative]=s.split("|").map(cleanTag);
-  return [src||"미귀속",medium,campaign,creative];
+  return [src||"미귀속",medium,campaign,creativeCode(creative)];
  }
  if(s==="chatgpt ads")return ["chatgpt","클릭","",""];
  if(/^clid (gclid|fbclid|n_media)$/.test(s))return [s.slice(5),"매체만 확인","",""];
  if(s==="chatgpt.com"||s==="chat.openai.com"||s==="ref chatgpt.com"||s==="ref chat.openai.com")return ["ChatGPT 추천","광고 미확인","",""];
- if(s.includes(" / "))return [...s.split(" / ").slice(0,3).map(cleanTag),"","","",""].slice(0,4).map((v,i)=>!i&&!v?"미귀속":v);
+ if(s.includes(" / ")){
+  const [src,medium,campaign,creative]=s.split(" / ");
+  return [cleanTag(src).toLowerCase()||"미귀속",cleanTag(medium).toLowerCase(),cleanTag(campaign),creativeCode(creative)];
+ }
  return ["미귀속","","",""];
 }
 export function group71(rows:Lead71[],costs:Cost71[]){

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import p from "../../components/persuasion.module.css";
+import { attributionLabel } from "../../lib/attribution";
 import { submitInquiry } from "../../lib/inquiry-submission";
 
 /*
@@ -25,13 +26,14 @@ export default function PersuasionForm() {
     if (state === "sending") return;
     setState("sending");
     setError("");
+    const via=attributionLabel();
     const result = await submitInquiry({
       receiptRequested,
       name,
       phone,
       industry: "구성 진단 (상세페이지 · 홈페이지)",
       message: `상품명 또는 업체명: ${subject}\n특징: ${points}`,
-      business: subject.trim(), ...links, source: "web · persuasion",
+      business: subject.trim(), ...links, source: via ? "persuasion · "+via : "web · persuasion",
       website,
     });
     if (!result.ok) setError(result.error);

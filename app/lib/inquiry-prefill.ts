@@ -18,7 +18,7 @@ export function inquiryPrefill(query: URLSearchParams) {
   const rawCount = Number(query.get("checklist") || 0);
   const count = Number.isFinite(rawCount) ? Math.min(99, Math.max(0, Math.floor(rawCount))) : 0;
   const known: [string, RegExp][] = [
-    ["medical", /의원|병원|치과|한의원|피부과/],
+    ["medical", /의원|병원|치과|한의원|피부과|성형외과/],
     ["cafe", /카페|베이커리/], ["food", /음식점|식당/],
     ["clean", /청소|시설관리/], ["beauty", /미용|네일|뷰티/],
     ["edu", /학원|교육/], ["shop", /쇼핑몰|스토어|온라인/],

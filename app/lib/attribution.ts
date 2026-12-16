@@ -1,4 +1,4 @@
-import {cleanTag} from "./attribution-report";
+import {cleanTag,creativeCode} from "./attribution-report";
 /**
  * 유입 경로 기록 (브라우저 전용)
  *
@@ -51,20 +51,24 @@ function referrerHost(): string | undefined {
   }
 }
 
+let current: Attribution | null = null;
+function fresh(a: Attribution | null) {
+  return !!a && Number.isFinite(a.ts) && a.ts<=Date.now() && Date.now()-a.ts<TTL_MS;
+}
 function read(): Attribution | null {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return null;
-    const a = JSON.parse(raw) as Attribution;
-    if (!a?.ts || Date.now() - a.ts > TTL_MS) return null;
-    return a;
-  } catch {
-    return null;
+  if(fresh(current)) return current;
+  // Keep separate active tabs independent, with 30-day fallback on a direct return.
+  for(const key of ["sessionStorage","localStorage"] as const){
+    try {
+      const a=JSON.parse(window[key].getItem(KEY)||"null") as Attribution|null;
+      if(fresh(a)) return a;
+    } catch { /* Storage can be blocked per browser. */ }
   }
+  return null;
 }
 
 /** 첫 화면에서 한 번 부른다. 광고·캠페인 흔적이 있을 때만 저장을 바꾼다 */
-export function captureAttribution(): void {
+export function captureAttribution(initial=true): void {
   if (typeof window === "undefined") return;
   const params = new URLSearchParams(location.search);
   const next: Attribution = { ts: Date.now(), landing: location.pathname.slice(0, 80) };
@@ -73,7 +77,7 @@ export function captureAttribution(): void {
     const v = params.get(k);
     if (v) next[k] = v.slice(0, 80);
   }
-  next.utm_content = params.get("ad_id") || params.get("n_ad") || next.utm_content;
+  next.utm_content = creativeCode(params.get("utm_content")||"") || creativeCode(params.get("ad_id")||"") || creativeCode(params.get("n_ad")||"") || undefined;
   next.utm_campaign ||= params.get("campaign_id") || params.get("n_campaign") || undefined;
   if(!next.utm_source && params.get("n_ad")) next.utm_source="naver";
   for (const k of CLICK_ID_KEYS) {
@@ -84,17 +88,22 @@ export function captureAttribution(): void {
       break;
     }
   }
-  const ref = referrerHost();
+  const ref = initial ? referrerHost() : undefined;
   if (ref) next.referrer = ref.slice(0, 80);
 
   const hasCampaign = Boolean(next.utm_source || next.click_id || next.utm_content || next.utm_campaign);
   const fromChatGPT = ref !== undefined && CHATGPT_HOSTS.includes(ref);
-  if (!hasCampaign && !fromChatGPT) return;
+  if (!hasCampaign && !fromChatGPT) {
+    if(initial) current=read();
+    return;
+  }
+  current=next;
+  try { sessionStorage.setItem(KEY,JSON.stringify(next)); } catch { /* In-memory fallback. */ }
 
   try {
     localStorage.setItem(KEY, JSON.stringify(next));
   } catch {
-    /* 저장소 차단 — 기록 없이 진행 */
+    /* 현재 페이지에서는 메모리 기록 사용 */
   }
 }
 
@@ -111,7 +120,7 @@ export function attributionLabel(a: Attribution | null = getAttribution()): stri
   if (!a) return "";
   if (a.utm_source || a.utm_campaign || a.utm_content) {
     const inferred=({oppref:"chatgpt",gclid:"google",n_media:"naver",fbclid:"meta"} as Record<string,string>)[a.click_id_type||""];
-    const tags=[cleanTag(a.utm_source||inferred).toLowerCase(),cleanTag(a.utm_medium),cleanTag(a.utm_campaign),cleanTag(a.utm_content)];
+    const tags=[cleanTag(a.utm_source||inferred).toLowerCase(),cleanTag(a.utm_medium),cleanTag(a.utm_campaign),creativeCode(a.utm_content)];
     // Preserve complete identifiers. Never merge campaigns by truncating distinct IDs.
     const label="ad|"+tags.join("|");
     return label.length<=107 ? label : "ad|"+tags[0].slice(0,24)+"|||";

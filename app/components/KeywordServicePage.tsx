@@ -1,3 +1,4 @@
+import { clinicQuote } from "../services/homepage/clinic-options";
 import Film14 from "@/app/components/Film14";
 import Link from "next/link";
 import { ArrowRight, Phone, ListChecks, Ban, Coins, ClipboardList, PackageCheck } from "lucide-react";
@@ -42,6 +43,8 @@ export interface KeywordServiceData {
 }
 
 export default function KeywordServicePage({ d, children, top }: { d: KeywordServiceData; children?: React.ReactNode; /** 머리 바로 아래 (쉬운 풀이) */ top?: React.ReactNode }) {
+  const opening = clinicQuote(d.path, "개원 홈페이지 제작");
+  const renewal = clinicQuote(d.path, "기존 홈페이지 개편");
   const questions = d.faqs.filter(item=>item.q!==d.answer.question || item.a!==d.answer.answer);
   const URL = `${SITE.base}${d.path}`;
   const LD = [
@@ -86,7 +89,11 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
             </div>
             <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-5">{d.h1}</h1>
             <p className="speakable text-base md:text-lg text-gray-700 leading-relaxed mb-8 max-w-3xl">{d.intro}</p>
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              {opening && renewal && <>
+                <Link href={opening} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800">개원 홈페이지 견적 받기</Link>
+                <Link href={renewal} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-blue-800 bg-white px-5 py-3 font-bold text-blue-700">기존 사이트 개편 상담</Link>
+              </>}
               <a
                 href={SITE.kakaoChat}
                 target="_blank"
@@ -224,7 +231,7 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
             <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-8 max-w-2xl mx-auto">{d.ctaBody}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
-                href={d.ctaHref}
+                href={clinicQuote(d.path, "제작 범위 상담") ?? d.ctaHref}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm md:text-base font-bold text-white shadow-sm hover:bg-blue-700 transition-colors"
               >
                 무료 상담 신청

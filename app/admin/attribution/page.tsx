@@ -2,14 +2,15 @@
 import {useState,useEffect} from "react";
 import {AdminHeader,AdminFooter} from "../AdminNav";
 import {closed,stages,reasons,valid,type Record62} from "../../lib/ops62";
-import {followup,cleanTag,group71,currentMonth,qualities,type Lead71,type Cost71} from "../../lib/attribution-report";
+import {creativeSummary,matchCreative} from "./creatives";
+import {creativeCode,followup,cleanTag,group71,currentMonth,qualities,type Lead71,type Cost71} from "../../lib/attribution-report";
 type Actual={name:string;through:string;views:number;clicks:number;spend:number};
 type Report={actuals:Actual[];captures:{id:number;kind:string;stage:string;status:string;missing:boolean}[];month:string;rows:Lead71[];costs:Cost71[]};
 const money=(n:number|null)=>n===null?"—":n.toLocaleString("ko-KR")+"원";
 const field="bg-white border border-slate-300 rounded-lg px-3 py-3 min-w-0 min-h-12 max-w-full text-base";
 export default function AttributionPage(){
  const [month,change]=useState(currentMonth),[data,set]=useState<Report>(),[notice,say]=useState(""),[busy,wait]=useState(false),[version,refresh]=useState(0);
- const [tags,edit]=useState(["chatgpt","cpc","homepage",""]);
+ const [tags,edit]=useState(["chatgpt","paid","harang-homepage",""]);
  const link="https://www.harangmarketing.com/services/homepage?"+new URLSearchParams(Object.fromEntries(["utm_source","utm_medium","utm_campaign","utm_content"].map((key,i)=>[key,cleanTag(tags[i])])));
  useEffect(()=>{
   const c=new AbortController();
@@ -70,6 +71,19 @@ export default function AttributionPage(){
  <div className="h-1 bg-slate-700"><div className="h-full bg-sky-300" style={{width:100*x.clicks/Math.max(1,...actuals.map(a=>a.clicks))+"%"}}/></div></div>)}</details>
  <p className="text-xs text-slate-300">막대는 소재별 클릭 수입니다. 비용은 정산 과정에서 달라질 수 있습니다. 아래 접수월 기준 계약 집계와 기간이 다를 수 있으며 광고비를 임의로 배분하지 않습니다.</p></>:<p>선택한 기간과 범위에 불러온 광고 실적이 없습니다.</p>}
  </section>
+ <section className="rounded-2xl border border-slate-300 p-4 md:p-6 space-y-4">
+ <h2 className="text-xl font-bold">GPT 광고별 문의에서 계약까지</h2>
+ <p className="text-sm text-slate-600">접수월 기준으로 캠페인과 소재 코드가 함께 맞거나 광고 ID가 일치한 문의만 합산합니다. 추천 방문과 미치환 코드는 제외합니다. 전화·카카오 버튼 클릭만으로는 문의로 집계하지 않습니다.</p>
+ {creativeSummary(data.rows).map(({creative:c,result:g})=><div key={c.id||c.code} className="border-t pt-4">
+ <h3 className="font-bold">{c.name}</h3>
+ <dl className="grid grid-cols-2 md:grid-cols-5 gap-3 py-3">
+ {[["문의",g?.rows.length??0],["유효",g?.valid??0],["상담·제안",g?.consults??0],["계약",g?.signed??0],["계약액 · VAT 별도",g?.missing?money(g.revenue)+" + 미입력 "+g.missing+"건":g?.signed?money(g.revenue):"—"]].map(([label,value])=><div key={label}><dt className="text-xs text-slate-600">{label}</dt><dd className="font-bold tabular-nums">{value}</dd></div>)}
+ </dl>
+ <details><summary className="cursor-pointer text-sm text-blue-800">소재 식별값과 연결된 문의</summary>
+ <p className="text-sm">{c.campaign} · {c.code||"광고 ID 기준"}<br/>{c.id}</p>
+ {g?.rows.map(r=><a key={r.id} className="block py-3 underline" href={"/admin/inquiries?id="+r.id}>{r.day} · #{r.id} · {r.stage}{r.stage==="계약"?" · "+money(r.amount):""}</a>)}
+ </details></div>)}
+ </section>
  {data.captures.length>0&&<details className="border border-amber-300 rounded-xl p-4"><summary className="font-bold cursor-pointer">작업 전후 화면 수집 확인 · 전체 기간 {data.captures.length}건</summary>
  {data.captures.map((x,i)=><a key={i} className="block py-3 underline" href={"/admin/inquiries?id="+x.id}>문의 #{x.id} · {x.kind} · {x.stage==="before"?"작업 전":"작업 후"} · {x.missing?"주소 입력 필요":x.status==="pending"?"대기 중":x.status==="failed"?"수집 실패":"확인 필요"} →</a>)}</details>}
  <h2 className="text-xl font-bold">홈페이지 접수 {data.rows.length}건 · 소재 코드 확인 {groups?.filter(g=>g.tags[3]).reduce((n,g)=>n+g.rows.length,0)}건</h2>
@@ -87,7 +101,7 @@ export default function AttributionPage(){
  <details className="border rounded-xl p-4"><summary className="font-bold cursor-pointer">홈페이지 제작 광고용 추적 링크 만들기</summary>
  <p className="my-3 text-sm">소재마다 다른 고유 코드를 사용하세요. 고객 정보는 입력하지 마세요. 유입 후 30일 내 마지막 태그 기준이며 광고 설정은 변경되지 않습니다.</p>
  <div className="grid gap-2 md:grid-cols-4">{["매체","유형","캠페인","소재 코드"].map((name,i)=><label key={name}>{name}<input className={field+" w-full"} maxLength={[15,10,30,40][i]} value={tags[i]} onChange={e=>edit(tags.map((t,j)=>i===j?e.target.value:t))}/></label>)}</div>
- {tags.every(t=>t&&t===cleanTag(t))?<textarea className={field+" mt-3 w-full"} aria-label="추적 링크" readOnly value={link} onFocus={e=>e.currentTarget.select()}/>:<p>한글·영문·숫자·마침표·밑줄·하이픈으로 네 항목을 채워 주세요.</p>}</details>
+ {tags.every(t=>t&&t===cleanTag(t))&&creativeCode(tags[3])?<textarea className={field+" mt-3 w-full"} aria-label="추적 링크" readOnly value={link} onFocus={e=>e.currentTarget.select()}/>:<p>한글·영문·숫자·마침표·밑줄·하이픈으로 네 항목을 채워 주세요.</p>}</details>
  <p role="status">{busy?"저장 중…":notice}</p>
  {!groups&&!notice&&<p>조회 중…</p>}
  {groups?.length===0&&<p>이 달의 접수 기록이 없습니다.</p>}
@@ -103,7 +117,7 @@ export default function AttributionPage(){
  <button className="bg-blue-800 text-white px-4 py-2 rounded-lg disabled:opacity-40" disabled={busy||!valid(draft)}>기록 저장</button>
  <button type="button" className="ml-2 p-2" disabled={busy} onClick={()=>modify(null)}>취소</button></form>}
  {groups?.filter(g=>!pending||g.rows.some(follow)).map(g=><section key={month+g.bucket} className="border rounded-2xl p-4 space-y-4">
- <h2 className="font-bold text-lg">{g.tags.slice(0,3).filter(Boolean).join(" / ")} · {g.tags[3]||"소재 미확인"}</h2>
+ <h2 className="font-bold text-lg">{matchCreative(g.tags)?.name&&<span className="block text-blue-800">{matchCreative(g.tags)?.name}</span>}{g.tags.slice(0,3).filter(Boolean).join(" / ")} · {g.tags[3]||"소재 미확인"}</h2>
  <dl className="grid grid-cols-1 min-[380px]:grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 bg-slate-50 p-4 rounded-lg">
  {[["문의",g.rows.length],["유효",g.valid],["상담·제안",g.consults],["계약",g.signed],["전환율",g.rows.some(r=>r.quality!=="제외"||r.stage==="계약")?(g.signed/g.rows.filter(r=>r.quality!=="제외"||r.stage==="계약").length*100).toFixed(1)+"%":"—"],["계약액 · VAT 별도",g.signed===g.missing&&g.missing?"미입력":money(g.revenue)],["광고비",money(g.spend)],["계약당 광고비",money(g.cpa)]].map(([k,v])=><div key={k}><dt className="text-xs text-slate-600">{k}</dt><dd className="font-bold">{v}</dd></div>)}</dl>
  {g.missing>0&&<p>계약액 미입력 {g.missing}건</p>}
