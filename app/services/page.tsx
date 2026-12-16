@@ -1,3 +1,4 @@
+import { googleProfilePlans, profileWon } from "../lib/google-profile-prices";
 import Film14 from "@/app/components/Film14";
 import ServiceFinder from "../components/ServiceFinder";
 import { Plain, SearchSketch } from "../components/PlainBlock";
@@ -404,15 +405,13 @@ const SERVICES = [
     subtitle: "영업시간부터 길찾기까지, 방문 전에 보는 정보를 관리합니다.",
     desc: "이전한 매장의 옛 주소, 휴무일에도 열려 있는 영업 표시, 다른 지점으로 걸리는 전화까지 구글 검색과 지도에서 직접 확인합니다.",
     timeline: "소유자 인증과 구글 검토 일정에 따라 달라집니다.",
-    deliverables: [
-      { label: "등록 전", value: "중복 확인", note: "기존 프로필·권한" },
-      { label: "정보 정비", value: "지점별 설정", note: "주소·전화·영업시간" },
-      { label: "등록 후", value: "공개 확인", note: "검색·지도 대조" },
-    ],
+    deliverables: googleProfilePlans.map(({name,fee,unit}) => ({
+      label:name,value:profileWon(fee),note:unit+" · 부가세 별도"
+    })),
     features: ["신규 등록과 기존 프로필 관리 권한 확인", "방문 매장과 출장 업체에 맞는 주소·서비스 지역 설정", "사진과 서비스 설명 정리, 리뷰 답글 초안 작성"],
     rec: "이전·개업을 앞두거나 여러 지점을 운영하는 사장님",
     result: "고객이 원하는 지점으로 전화하고 길을 찾기 쉬워집니다.",
-    href: "/services/google-business-profile", hrefLabel: "지점별 작업 사례와 대행 범위 보기",
+    href: "/services/google-business-profile", hrefLabel: "대행 가격과 지점별 작업 사례 보기",
   },
   {
     id: "kakaomap",
@@ -577,6 +576,7 @@ const UNIT_PRICES: { item: string; unit: string; price: string; note?: string }[
   { item: "홈페이지형 블로그 디자인 DELUXE", unit: "1회", price: "20만원", note: "PC와 모바일, 위젯 15개 이하입니다." },
   { item: "홈페이지형 블로그 디자인 PREMIUM", unit: "1회", price: "30만원", note: "섹션과 위젯 수에 제한이 없습니다." },
   { item: "홈페이지 제작", unit: "건별", price: "1,000,000원부터", note: "부가세 별도 · 업종별 시안은 /services/homepage" },
+  ...googleProfilePlans.map(({name,unit,fee}) => ({item:"구글 비즈니스 프로필 "+name, unit, price:profileWon(fee)})),
   { item: "네이버 광고 세팅·운영대행", unit: "월", price: "15만원" },
   { item: "키워드 설계 · 리뷰 동선 · 순위 모니터링", unit: "월", price: "계약 시 포함" },
 ];

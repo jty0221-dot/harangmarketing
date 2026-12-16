@@ -32,7 +32,11 @@
 .scope>div,.record dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .scope article{display:flex;flex-direction:column;border-top:2px solid #07594d;padding:22px 12px 0 0}
 .scope article p{flex:1;font-size:16px}
-.scope a{background:#e8f4ef;color:#064d42}
+.scope a{background:#07594d;color:white}
+.scope h3{margin:0;color:#07594d;font-size:19px}
+.scope .intro{margin:0 0 30px;font-size:16px}
+.cost{display:flex;align-items:baseline;gap:10px;margin:10px 0 18px;font-size:clamp(28px,3vw,36px);font-weight:800;line-height:1.25;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.cost span{font-size:16px;font-weight:600;color:#455961}
 .scope>p,.faq a{display:block;font-size:15px;margin-top:23px}
 .record,.end{padding:clamp(24px,5vw,64px);border-radius:22px;background:#073d37;color:white}
 .record strong{color:#99e3cc}

@@ -103,7 +103,7 @@ export function ogImage(alt?: string): { url: string; width: number; height: num
 export const PAGE_UPDATED: Record<string, string> = {
   "/": "2026-10-28",
   "/about": "2026-10-02",
-  "/services": "2026-10-28",
+  "/services": "2026-12-17",
   "/services/cafe": "2026-10-02",
   "/services/clinic": "2026-10-28",
   "/services/clinic/medical-ad-guide": "2026-10-28",
@@ -118,7 +118,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/services/review": "2026-10-02",
   "/services/blog-marketing": "2026-10-08",
   "/services/powercontents": "2026-10-08",
-  "/services/google-business-profile": "2026-12-16",
+  "/services/google-business-profile": "2026-12-17",
   "/services/place": "2026-10-02",
   "/services/instagram": "2026-09-24",
   "/services/detail-page": "2026-10-02",
