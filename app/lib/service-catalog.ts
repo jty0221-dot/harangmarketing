@@ -10,6 +10,7 @@ export const PUBLIC_SERVICES = [
   { id: 'detail-page', title: '스마트스토어 상세페이지 제작', href: '/services/detail-page', icon: 'LayoutTemplate', desc: '상품의 설명 순서와 카피를 기획하고 상세 이미지를 제작합니다.' },
   { id: 'powercontents', title: '파워컨텐츠 원고 설계·검수', href: '/services#powercontents', icon: 'FileText', desc: '광고에 사용할 원고를 설계하고 검수 대응을 준비합니다.' },
   { id: 'naver-ads', title: '네이버 광고 세팅·운영대행', href: '/services#naver-ads', icon: 'BarChart3', desc: '광고 세팅과 운영을 대행합니다. 광고 집행비는 별도입니다.' },
+  { id: 'google-business-profile', title: '구글 비즈니스 프로필 대행', href: '/services/google-business-profile', icon: 'MapPin', desc: '구글 지도 등록과 홈페이지 관리, 구글 마케팅에 필요한 SEO·GEO 점검을 안내합니다.' },
   { id: 'kakaomap', title: '카카오맵 매장 관리', href: '/services#kakaomap', icon: 'MapPin', desc: '카카오맵의 매장 정보와 사진을 정리합니다.' },
   { id: 'startup', title: '창업 지원 · 홈페이지형 블로그', href: '/services#startup', icon: 'Palette', desc: '홈페이지형 블로그와 로고, 명함, 메뉴판 등 개업에 필요한 디자인을 안내합니다.' },
   { id: 'studio', title: '하랑 스튜디오', href: '/studio', icon: 'Camera', desc: '사진 정리와 동영상 GIF 변환을 위한 윈도우 프로그램입니다.' },

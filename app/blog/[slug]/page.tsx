@@ -534,43 +534,30 @@ const POSTS: Record<string, {
     cta: "뷰티·네일 마케팅 상담하기",
   },
   "google-maps-seo": {
-    title: "구글 지도 마케팅 · 외국인 관광객·MZ 고객 유입 전략",
+    title: "구글 지도에서 우리 매장을 찾는 손님을 위한 점검법",
     tag: "플레이스 SEO",
     tagColor: "bg-blue-50 text-blue-600",
-    readTime: "6분",
-    result: "구글 비즈니스 프로필 완성 · 리뷰 확보",
-    summary: "네이버만 보다가 구글 지도를 놓치면 MZ세대와 외국인 방문객을 잃습니다. 구글 비즈니스 프로필 최적화, 리뷰 전략, 사진 관리법을 공개합니다.",
+    readTime: "2분",
+    result: "매장 위치와 연락처 확인",
+    summary: "구글 지도에서 길찾기를 누르면 매장 입구에 도착할까요? 방문 전 손님이 보는 위치, 영업시간, 사진과 리뷰를 차례로 점검해 보세요.",
     sections: [
       {
-        heading: "왜 구글 지도인가?",
-        body: "젊은 층과 외국인 방문객은 구글 지도로 먼저 찾습니다. 관광지 인근이나 젊은 상권이라면 구글 최적화가 필수입니다.",
-        tips: [
-          "외국인 방문객 · 한국어 검색이 어려워 구글 지도로 찾는다",
-          "구글 리뷰 · 구글 검색 결과 우측 패널에 노출. 신뢰 지표",
-          "구글 포토 · 사진이 많을수록 노출 가산점",
-        ],
+        heading: "매장 앞에서 길찾기를 눌러 보세요",
+        body: "주소가 맞아도 지도 핀이 건물 뒤편을 가리키면 처음 오는 손님은 헤맬 수 있습니다. 휴대폰에서 상호와 지역을 함께 검색해 보세요.",
+        tips: ["도착 위치와 실제 출입구 비교", "이전 주소나 같은 이름의 지점이 함께 뜨는지 확인", "출장 전문 업체는 고객이 방문할 수 없는 주소를 숨기고 서비스 지역 확인"],
       },
       {
-        heading: "구글 비즈니스 프로필 100% 완성하기",
-        body: "구글 비즈니스 프로필(GBP)을 완성하는 것이 첫 번째입니다. 정보가 비어있으면 알고리즘에서 불이익을 받습니다.",
-        tips: [
-          "영업시간·주소·전화번호 정확히 입력 (네이버와 동일하게 유지)",
-          "사진 최소 20장 이상 · 메뉴·외관·내부·음식 각각",
-          "카테고리 세분화 · 주 카테고리 + 보조 카테고리 2~3개",
-          "Q&A 사전 작성 · 자주 묻는 질문을 직접 등록",
-        ],
+        heading: "오늘 문을 여는지, 어디로 전화할지 확인하세요",
+        body: "공휴일에 영업시간이 달라지면 평소 시간표만 보고 찾아온 손님이 헛걸음할 수 있습니다.",
+        tips: ["휴일 영업시간과 임시 휴무 확인", "전화 버튼에 연결된 지점 번호 대조", "웹사이트 링크에서 해당 지점의 예약 화면까지 이동"],
       },
       {
-        heading: "구글 리뷰 늘리는 실전 방법",
-        body: "구글 리뷰는 네이버보다 요청하기 어렵습니다. 구글 계정 로그인이 필요해 이탈률이 높기 때문입니다. QR 코드와 직접 링크로 마찰을 줄이는 것이 핵심입니다.",
-        tips: [
-          "구글 리뷰 단축 URL 생성 후 QR코드 → 테이블·영수증에 배치",
-          "카카오 채널 자동 메시지에 구글 리뷰 링크 포함",
-          "네이버 리뷰 요청 시 구글 리뷰도 동시 요청",
-        ],
+        heading: "사진과 리뷰에서 자주 나오는 질문을 찾아보세요",
+        body: "주차장 위치를 묻는 전화가 반복된다면 차가 들어오는 방향에서 찍은 사진이 도움이 됩니다.",
+        tips: ["간판과 주변 건물이 함께 보이는 외관 사진 준비", "실제 방문 고객에게 솔직한 후기 요청", "개인정보를 드러내지 않고 문의 내용에 답변"],
       },
     ],
-    cta: "구글·플레이스 마케팅 상담하기",
+    cta: "구글 비즈니스 프로필 관리가 필요하세요?",
   },
   "keyword-research-local": {
     title: "소상공인을 위한 로컬 키워드 발굴 완전 가이드",
@@ -952,10 +939,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p className="text-blue-100 text-sm mb-7">상담 비용 0원 · 업종 분석 무료 · 카카오톡 24시간 접수</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
-                href="/contact"
+                href={slug === "google-maps-seo" ? "/services/google-business-profile" : "/contact"}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-blue-700 font-black text-sm hover:bg-blue-50 transition-colors shadow-sm"
               >
-                무료 상담 신청 <ArrowRight size={14} />
+                {slug === "google-maps-seo" ? "구글 지도 대행 범위 보기" : "무료 상담 신청"} <ArrowRight size={14} />
               </Link>
               <a
                 href="https://pf.kakao.com/_MuUkG/chat"

@@ -209,6 +209,11 @@ export default function HomepageServicePage() {
               {icon:Bot,title:"GEO · 업체와 서비스가 분명하도록",desc:"상호·위치·서비스·대상·제공 조건을 확인된 정보로 정리합니다. 다른 매체와의 정보 일관성과 설명을 뒷받침하는 근거를 함께 살핍니다"},
               {icon:MessageCircle,title:"AEO · 질문에 명확히 답하도록",desc:"실제 상담에서 나오는 질문을 바탕으로 답과 적용 조건을 구성합니다. FAQ와 읽기 쉬운 문단 구조를 사용하고, 답을 확인한 뒤 문의할 수 있게 연결합니다"},
             ]}/>
+            <Link href="/services/google-business-profile#google-seo" className="w-card mt-4 block p-5">
+              <h3 className="w-title-3">구글 마케팅과 홈페이지 관리도 함께 맡길 수 있나요?</h3>
+              <p className="w-body-2 mt-2">구글 지도에서 찾은 매장과 홈페이지의 영업시간, 전화번호, 예약 링크를 대조합니다. 지점별 구글 SEO 최적화와 AI 검색을 위한 GEO 관리 범위도 확인하세요.</p>
+              <span className="mt-3 inline-block font-bold text-blue-700">구글 비즈니스 프로필 대행 보기 →</span>
+            </Link>
             <div className="w-card mt-4 p-5"><h3 className="w-title-3">상담할 때 함께 정하는 제작 범위</h3><p className="w-body-2 mt-2" style={{color:"var(--w-label-alt)"}}>업종별 페이지 구성안, 제목·설명과 사업 정보 정리, 질문·답변 초안, 문의 버튼 위치, 모바일 화면과 기본 검색 설정을 확인합니다. 페이지 수·연동·콘텐츠 추가·운영 점검은 선택한 제작 및 관리 계약을 기준으로 정합니다</p><p className="w-caption-1 mt-3" style={{color:"var(--w-label-alt)"}}>검색 순위·검색 서비스의 추천이나 인용·매출은 보장하지 않습니다. 오픈 후에도 실제 유입과 문의를 살펴 개선해야 합니다</p></div>
           </section>
 

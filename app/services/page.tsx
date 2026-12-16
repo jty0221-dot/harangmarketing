@@ -3,7 +3,9 @@ import ServiceFinder from "../components/ServiceFinder";
 import { Plain, SearchSketch } from "../components/PlainBlock";
 import { PLAIN_TERMS } from "../lib/plain-terms";
 import { PUBLIC_SERVICES, isProgram } from "../lib/service-catalog";
-import { HP_DRAFTS, HP_STATS, hpThumb } from "../lib/homepage-portfolio";
+import MapCover from "./google-business-profile/MapCover";
+import PortfolioCover from "./PortfolioCover";
+import { HP_STATS } from "../lib/homepage-portfolio";
 import { FOOD_PLANS, STAY_PLANS } from "../lib/photo-pricing";
 import type { Metadata } from "next";
 import Header from "../components/Header";
@@ -131,25 +133,14 @@ const HL_CARD_COVERS: ServiceCover[] = HL_COVERS.slice(0, 5).map((c) => ({
   h: c.h,
 }));
 
-/**
- * 사진촬영 카드 커버 — 음식 셋 · 공간 둘.
- *
- * 가로로 담기는 자리라 세로 컷은 넣지 않았다. 세로를 눕히면 위아래가 잘려
- * 무엇을 찍은 컷인지 알아볼 수 없게 된다.
- * alt 는 데이터가 가진 장면 문장을 그대로 쓴다 (협력사 상호는 쓰지 않는다).
- */
+// Keep alternating food and spaces even when only two columns fit.
 const PHOTO_CARD_COVERS: ServiceCover[] = [
-  FOOD_SHOTS[0],
-  FOOD_SHOTS[1],
-  FOOD_SHOTS[2],
-  SPACE_SHOTS[0],
-  SPACE_SHOTS[7],
-].map((s) => ({ src: s.src, alt: s.alt, w: s.w, h: s.h }));
-
-/** 홈페이지 제작 카드 커버 — 업종이 겹치지 않게 시안 다섯 장. 업종별 디자인 시안으로 표기한다. */
-const HP_CARD_COVERS: ServiceCover[] = HP_DRAFTS.filter((d, i, a) => a.findIndex((x) => x.industry === d.industry) === i)
-  .slice(0, 5)
-  .map((d) => ({ src: hpThumb(d.slug), alt: `${d.industry} 업종 홈페이지 시안`, w: 1280, h: 800 }));
+  FOOD_SHOTS.find(x=>x.src.endsWith("/food-05.jpg"))!,
+  SPACE_SHOTS.find(x=>x.src.endsWith("/space-01.jpg"))!,
+  FOOD_SHOTS.find(x=>x.src.endsWith("/styled-dessert-water.webp"))!,
+  SPACE_SHOTS.find(x=>x.src.endsWith("/space-02.jpg"))!,
+  FOOD_SHOTS.find(x=>x.src.endsWith("/84/09.jpg"))!,
+].filter(Boolean).map(({src,alt,w,h})=>({src,alt,w,h}));
 
 const SERVICES = [
   {
@@ -407,6 +398,23 @@ const SERVICES = [
     hrefLabel: "인스타 안내 보기",
   },
   {
+    id: "google-business-profile",
+    title: "구글 비즈니스 프로필 대행",
+    icon: MapPin, color: "bg-teal-800", tag: "구글 지도",
+    subtitle: "영업시간부터 길찾기까지, 방문 전에 보는 정보를 관리합니다.",
+    desc: "이전한 매장의 옛 주소, 휴무일에도 열려 있는 영업 표시, 다른 지점으로 걸리는 전화까지 구글 검색과 지도에서 직접 확인합니다.",
+    timeline: "소유자 인증과 구글 검토 일정에 따라 달라집니다.",
+    deliverables: [
+      { label: "등록 전", value: "중복 확인", note: "기존 프로필·권한" },
+      { label: "정보 정비", value: "지점별 설정", note: "주소·전화·영업시간" },
+      { label: "등록 후", value: "공개 확인", note: "검색·지도 대조" },
+    ],
+    features: ["신규 등록과 기존 프로필 관리 권한 확인", "방문 매장과 출장 업체에 맞는 주소·서비스 지역 설정", "사진과 서비스 설명 정리, 리뷰 답글 초안 작성"],
+    rec: "이전·개업을 앞두거나 여러 지점을 운영하는 사장님",
+    result: "고객이 원하는 지점으로 전화하고 길을 찾기 쉬워집니다.",
+    href: "/services/google-business-profile", hrefLabel: "지점별 작업 사례와 대행 범위 보기",
+  },
+  {
     id: "kakaomap",
     icon: Navigation,
     color: "bg-blue-600",
@@ -436,11 +444,10 @@ const SERVICES = [
     color: "bg-blue-700",
     tag: "홈페이지",
     title: "홈페이지 제작",
-    subtitle: "업종별 시안을 먼저 보고 고르는 제작",
-    desc: `업종 ${HP_STATS.industries}개 · 시안 ${HP_STATS.drafts}개를 미리 만들어 두었습니다. 마음에 드는 시안을 고르시면 대표님 업체의 상호 · 사진 · 문구로 바꿔 넘겨 드리고, 네이버 통합검색에 필요한 기본 설정과 자주 묻는 질문까지 정리합니다.`,
+    subtitle: "업종별 디자인과 모바일 화면을 직접 비교해 보세요",
+    desc: `업종 ${HP_STATS.industries}개 · 시안 ${HP_STATS.drafts}개를 미리 만들어 두었습니다. 시안을 고르면 매장 사진과 소개 글을 담고, 방문자가 예약이나 견적 문의까지 쉽게 이어가도록 화면을 구성합니다.`,
     timeline: "계약금 입금일부터 15영업일",
     href: "/services/homepage",
-    covers: HP_CARD_COVERS,
     deliverables: [
       { label: "제작비", value: "1,000,000원부터", note: "부가세 별도 · 3단 구성" },
       { label: "월 관리", value: "선택", note: "오픈 후 3개월 오류 수정 무상" },
@@ -815,7 +822,7 @@ export default function ServicesPage() {
                   {/* 커버 — 상품마다 자기 화면을 쓴다. 캡처를 공용으로 돌려 쓰면
                       다른 서비스의 화면이 붙어 고객을 오인시킨다. 없으면 브랜드 밴드.
                       세로로 긴 화면(상세페이지)은 한 장을 눕히면 여백만 남아서 여러 칸으로 세워 넣는다. */}
-                  {"covers" in s && s.covers ? (
+                  {s.id === "google-business-profile" ? <MapCover /> : s.id === "homepage" ? <PortfolioCover /> : "covers" in s && s.covers ? (
                     <div className="relative h-48 md:h-60 bg-gray-100 p-3">
                       {/* 칸 수와 보여줄 장수를 같이 움직인다. 칸만 줄이면 나머지가 아랫줄로
                           흘러 한 장이 납작해진다 — 좁은 화면에서는 아예 장수를 줄인다. */}
@@ -832,7 +839,7 @@ export default function ServicesPage() {
                             /* 세로로 긴 상세페이지는 위에서부터 잘라 담는다(cover).
                                비율이 섞여 있는 커버는 잘리면 안에 넣은 글자가 날아가므로 통째로 담는다(contain). */
                             className={`h-full w-full rounded-lg border border-gray-200 bg-white ${
-                              s.coverFit === "contain" ? "object-contain p-1" : "object-cover object-top"
+                              s.id === "photo" ? "object-cover object-center" : s.coverFit === "contain" ? "object-contain p-1" : "object-cover object-top"
                             } ${
                               i === 2 ? "hidden sm:block" : i === 3 ? "hidden md:block" : i >= 4 ? "hidden lg:block" : "block"
                             }`}
@@ -855,7 +862,7 @@ export default function ServicesPage() {
                         height={290}
                         loading="lazy"
                         decoding="async"
-                        className="block h-44 w-full object-cover object-top"
+                        className="block max-h-96 w-full object-contain bg-slate-100"
                       />
                       <span
                         className="absolute left-4 top-4 rounded-full px-3 py-1.5 text-[11px] font-black text-white"

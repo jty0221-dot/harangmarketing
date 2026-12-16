@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/services/blog-marketing`, lastModified: lm("/services/blog-marketing"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/services/powercontents`, lastModified: lm("/services/powercontents"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/services/review`,         lastModified: lm("/services/review"), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/services/google-business-profile`, lastModified: lm("/services/google-business-profile"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/services/place`,          lastModified: new Date(updatedAt("/services/place", SNAPSHOT_DATE)), changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/services/instagram`,      lastModified: lm("/services/instagram"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/services/homepage`,        lastModified: lm("/services/homepage"), changeFrequency: "monthly", priority: 0.8 },

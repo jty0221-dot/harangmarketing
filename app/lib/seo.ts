@@ -118,6 +118,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/services/review": "2026-10-02",
   "/services/blog-marketing": "2026-10-08",
   "/services/powercontents": "2026-10-08",
+  "/services/google-business-profile": "2026-12-16",
   "/services/place": "2026-10-02",
   "/services/instagram": "2026-09-24",
   "/services/detail-page": "2026-10-02",

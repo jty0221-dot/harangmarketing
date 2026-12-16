@@ -8,9 +8,9 @@ import { PUBLIC_SERVICES } from '../lib/service-catalog';
 
 const goals = [
   { id: 'all', label: '전체 보기', services: PUBLIC_SERVICES.map(s => s.id) as readonly string[] },
-  { id: 'search', label: '검색 유입', services: ['place', 'blog', 'cafe-distribution', 'review', 'powercontents', 'naver-ads', 'kakaomap'] },
+  { id: 'search', label: '검색 유입', services: ['place', 'blog', 'cafe-distribution', 'review', 'powercontents', 'naver-ads', 'google-business-profile', 'kakaomap'] },
   { id: 'content', label: '콘텐츠 제작', services: ['homepage', 'photo', 'detail-page', 'sns', 'blog', 'powercontents'] },
-  { id: 'opening', label: '개업 준비', services: ['startup', 'homepage', 'photo', 'place', 'kakaomap', 'sns'] },
+  { id: 'opening', label: '개업 준비', services: ['startup', 'homepage', 'photo', 'place', 'google-business-profile', 'kakaomap', 'sns'] },
   { id: 'operation', label: '운영 효율', services: ['studio', 'kakao-sender', 'blog', 'sns', 'naver-ads'] },
 ];
 

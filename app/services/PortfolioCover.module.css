@@ -1,0 +1,10 @@
+.portfolio{background:#f1f4f7;color:#16232e;padding:12px clamp(12px,3vw,32px) 5px;font-family:Pretendard,sans-serif;word-break:keep-all}
+.choices{display:flex;justify-content:center;gap:clamp(3px,2.8vw,40px);margin-bottom:18px}
+.choices button{min-width:0;flex:1 1 0;max-width:94px;min-height:46px;background:none;border:0;border-bottom:2px solid transparent;font:600 clamp(13px,1.5vw,16px) Pretendard,sans-serif;cursor:pointer;color:#49596a;padding:0}
+.choices button[aria-pressed=true]{color:#084ab7;border-color:currentColor;font-weight:800}
+.stage{max-width:870px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 21.6%;align-items:center;gap:3.5%;text-decoration:none}
+.stage img{display:block;width:100%;height:auto;box-sizing:border-box;box-shadow:0 10px 22px -9px #14253842,0 1px 3px #14253830;border-radius:5px}
+.stage img+img{border-radius:12px;outline:4px solid #22282c}
+.caption{display:flex;justify-content:space-between;gap:12px;align-items:center;max-width:870px;margin:12px auto 0;font-size:15px;line-height:1.5}
+.caption a{display:inline-flex;align-items:center;min-height:46px;font-weight:700;white-space:nowrap;color:#084ab7}
+@media(max-width:620px){.stage{display:block}.stage img+img{display:none}.choices{margin-bottom:12px}.caption{font-size:14px;flex-wrap:wrap;gap:0}.caption a{margin-left:auto}}
