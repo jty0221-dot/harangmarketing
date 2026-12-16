@@ -89,6 +89,7 @@ function ContactParams({ onPrefill }: { onPrefill: (value: ReturnType<typeof inq
 export default function ContactPage() {
   // 주소창 쿼리는 아래 ContactParams 가 하이드레이션 뒤에 채운다.
   // 값이 안 와도 화면은 그대로 동작한다. 문구 한 줄과 메모 초안이 더 붙을 뿐이다.
+  const [clinicLabel,setClinicLabel] = useState("");
   const [checklistCount, setChecklistCount] = useState(0);
 
   const [step, setStep] = useState<"industry" | "form" | "done" | "blocked">("industry");
@@ -107,6 +108,8 @@ export default function ContactPage() {
 
   const applyPrefill = useCallback((value: ReturnType<typeof inquiryPrefill>) => {
     setChecklistCount(value.count);
+    setClinicLabel(value.quickClinic || "");
+    if (value.quickClinic) setStep(current => current === "industry" ? "form" : current);
     if (value.industryId) setSelectedIndustry((current) => current || value.industryId);
     if (value.message) setForm((current) => current.message ? current : { ...current, message: value.message });
   }, []);
@@ -351,7 +354,7 @@ export default function ContactPage() {
                       </button>
                       {selectedInd && (
                         <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">
-                          {selectedInd.label}
+                          {selectedInd.id === "medical" && clinicLabel || selectedInd.label}
                         </span>
                       )}
                     </div>

@@ -1,3 +1,4 @@
+import {clinicAd} from './clinic-ad';
 const SERVICES: Record<string, string> = {
   "google-business-profile": "구글 비즈니스 프로필 대행",
   place: "플레이스 마케팅",
@@ -12,8 +13,9 @@ const SERVICES: Record<string, string> = {
 
 export function inquiryPrefill(query: URLSearchParams) {
   const text = (key: string) => (query.get(key) || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 120);
-  const industry = text("industry");
-  const service = text("service");
+  const ad = clinicAd(query.get("clinicAd") || "");
+  const industry = ad?.industry || text("industry");
+  const service = ad?.service || text("service");
   const region = text("region");
   const plan = text("plan");
   const rawCount = Number(query.get("checklist") || 0);
@@ -32,5 +34,5 @@ export function inquiryPrefill(query: URLSearchParams) {
     region && `지역: ${region}`,
     count > 0 && `홈페이지 자가진단에서 ${count}가지 문제를 확인했습니다.`,
   ].filter(Boolean).join("\n");
-  return { count, industryId, message };
+  return { count, industryId, message, ...(ad ? {quickClinic:ad.industry} : {}) };
 }

@@ -1,3 +1,5 @@
+import {Suspense} from 'react';
+import ClinicAdSlot from './ClinicAdSlot';
 import ServicePlayer from './ServicePlayer';
 import {ArrowUpRight,ArrowDown} from 'lucide-react';
 import copy from '../lib/film14.json';
@@ -66,19 +68,29 @@ export default function Film14({path,consultHref}:{path:string;consultHref?:stri
  const href=diagnostic?'#instant':contact?'#consult-start':learn?'#service-body':place?'/free-check#instant':'/contact?mode=quick&service='+encodeURIComponent(name)+'#consult-start';
  const calls:Record<string,string>={'/services/academy':'지역 마케팅 상담','/services/beauty':'예약 동선 상담','/services/clinic':'병원 마케팅 상담','/services/instagram':'콘텐츠 방향 상담','/services/blog-marketing':'키워드 상담하기','/services/restaurant':'매장 마케팅 상담','/services/homepage':'제작 방향 상담','/services/detail-page':'상품 구성 상담','/services#naver-ads':'광고비 점검 상담','/services/cafe':'카페 마케팅 상담','/kakao-sender':'도입 문의하기'};
  const action=calls[path]|| (diagnostic?'무료진단 시작하기':contact?'상담 내용 입력하기':learn?'자세히 보기':place?'우리 매장 무료진단':path.includes('/photo')?'촬영 상담하기':'상담 신청하기');
- return <div className={s.shell} data-film={film} data-route={path}>
- <div className={s.wrap}>
-  <div className={s.heading}>
+ const heading = <>
    <div className={s.tag}><span/>{name}</div>
    <p className={s.title}>{a}<br/>{b}</p>
-  </div>
-  <div className={s.stage}>
-    <ServicePlayer agency={agency} key={film} film={film} name={name} steps={entry.slice(4)}/>
-    <small className={s.note}>{agency?<>인물과 상담 장면은 AI로 연출했습니다.　<a href={'/agency59/'+film+'.mp4'} target="_blank" rel="noopener" className="underline">4K 편집본 보기</a></>:["services", "academy", "beauty", "blog-marketing", "cafe", "cafe-distribution", "cafe-examples", "clinic", "medical-ad-guide", "detail-page", "detail-examples", "homepage", "clinic-site", "dental", "derma", "geo", "oriental", "plastic", "tax", "instagram", "persuasion", "photo", "price", "powercontents", "restaurant", "review", "shopping", "free-check", "cases", "place-rank", "contact", "portfolio", "process", "about", "blog", "faq", "location", "seoul", "gyeonggi", "incheon", "kakao-sender", "services-naver-ads", "services-kakaomap", "services-startup"].includes(film)?'업종 이해를 위한 연출 이미지입니다.':'하랑마케팅 보유 자료로 구성했습니다.'}</small>
-  </div>
-  <div className={s.copy}>
+  </>;
+ const bodySlot = <>
    <p className={s.lead}>{text}</p>
    <div className={s.actions}><a href={consultHref || href}>{action}<ArrowUpRight size={18}/></a>{!learn&&!anchor&&<a href="#service-body">상세 보기<ArrowDown size={16}/></a>}</div>
+  </>;
+ const stage = <>
+    <ServicePlayer agency={agency} key={film} film={film} name={name} steps={entry.slice(4)}/>
+    <small className={s.note}>{agency?<>인물과 상담 장면은 AI로 연출했습니다.　<a href={'/agency59/'+film+'.mp4'} target="_blank" rel="noopener" className="underline">4K 편집본 보기</a></>:["services", "academy", "beauty", "blog-marketing", "cafe", "cafe-distribution", "cafe-examples", "clinic", "medical-ad-guide", "detail-page", "detail-examples", "homepage", "clinic-site", "dental", "derma", "geo", "oriental", "plastic", "tax", "instagram", "persuasion", "photo", "price", "powercontents", "restaurant", "review", "shopping", "free-check", "cases", "place-rank", "contact", "portfolio", "process", "about", "blog", "faq", "location", "seoul", "gyeonggi", "incheon", "kakao-sender", "services-naver-ads", "services-kakaomap", "services-startup"].includes(film)?'업종 이해를 위한 연출 이미지입니다.':'하랑마케팅 보유 자료로 구성했습니다.'}</small>
+  </>;
+ const slot = (content:React.ReactNode, heading:boolean, media=false) =>
+   ['/services/blog-marketing','/services/place','/services/clinic'].includes(path)
+     ? <Suspense fallback={content}><ClinicAdSlot path={path} heading={heading} media={media}>{content}</ClinicAdSlot></Suspense>
+     : content;
+ return <div className={s.shell} data-film={film} data-route={path}>
+ <div className={s.wrap}>
+  <div className={s.heading}>{slot(heading, true)}
+  </div>
+  <div className={s.stage}>{slot(stage, false, true)}
+  </div>
+  <div className={s.copy}>{slot(bodySlot, false)}
   </div>
  </div>
  <div id={anchor?undefined:"service-body"} className={s.anchor}/>
