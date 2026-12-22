@@ -272,6 +272,17 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
               ],
             },
             {
+              // 구글 색인 점검에서 블로그마케팅이 내부 링크 4곳뿐이라 발견만 되고 색인되지 않았다 (2026-12-22)
+              title: "블로그",
+              items: [
+                { label: "블로그마케팅", href: "/services/blog-marketing" },
+                { label: "인플루언서 배포", href: "/services/influencer-distribution" },
+                { label: "인플루언서 사례", href: "/services/influencer-distribution/reference" },
+                { label: "카페 배포", href: "/services/cafe-distribution" },
+                { label: "파워컨텐츠", href: "/services/powercontents" },
+              ],
+            },
+            {
               title: "지역별",
               items: [
                 { label: "지역 안내 전체", href: "/location" },
