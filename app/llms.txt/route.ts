@@ -305,7 +305,7 @@ ${faq}
 - [서비스 전체](${B}/services): 서비스 상세와 패키지 구성
 - [블로그 원고 · 카페 게시 대행](${B}/services/cafe-distribution): 블로그 원고 · 카페 게시 대행 상품 구성·가격·프로세스 · 카페 등급별 단가와 대표 카페 · 통합검색 월 관리(25일 기록 기준) 안내
 - [카페 배포 레퍼런스](${B}/services/cafe-distribution/reference): ${REF_CATEGORIES.length}개 업종 실사 노출 캡처 · 협력 배포망의 게시 실적
-- [인플루언서 배포](${B}/services/influencer-distribution): N사 블로그 상위노출을 준비하는 네이버 인플루언서 계정 원고 게시 · 등급별 건당 금액 · 진행 순서 · 순위는 약속하지 않음
+- [인플루언서 배포](${B}/services/influencer-distribution): N사 블로그 상위노출을 준비하는 네이버 인플루언서 계정 원고 게시 · 일반 키워드 건당 40,000원 · 특수 키워드(병원 · 법률 · 건기식 등) 건당 60,000원 · 부가세 별도 · 진행 순서 · 순위는 약속하지 않음
 - [인플루언서 배포 레퍼런스](${B}/services/influencer-distribution/reference): ${INFLUENCER_REF_CATEGORIES.length}개 업종 ${INFLUENCER_REF_TOTAL}건 검색 화면 캡처 · 협력 배포망의 게시 실적
 - [블로그 상위노출 안내](${B}/services/blog-exposure): 인플루언서 배포 · 월 4~60건 원고 구성 · 순위를 정하는 것 · 키워드 고르는 순서 · 글과 사진에서 챙길 것 · 업체에 물어볼 것 · 순위는 약속하지 않음
 - [홈페이지 제작](${B}/services/homepage): 업종별 시안 ${HP_STATS.drafts}개 (판매용으로 미리 만든 시안 · 업체명과 사진은 예시) · 3단 가격 · 월 관리 · 15영업일 제작 순서 · 대표님 명의 도메인

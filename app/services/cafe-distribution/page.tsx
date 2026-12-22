@@ -731,7 +731,7 @@ export default function CafeDistributionPage() {
           </div>
         </section>
 
-        {/* ══ 관련 상품 — 인플루언서 배포 (2026-11-19 대표 지시 · 금액은 2026-11-20 대표 결정 건당 준최적화 40,000원 · 최적화 60,000원) ══ */}
+        {/* ══ 관련 상품 — 인플루언서 배포 (2026-11-19 대표 지시 · 금액은 2026-12-22 대표 지시 건당 일반 키워드 40,000원 · 특수 키워드 60,000원) ══ */}
         <section id="influencer" className="scroll-mt-28 bg-white py-14 md:py-[66px]">
           <div className={INNER}>
             <p className="mb-4 text-[13px] font-bold tracking-[2px] md:text-[14px]" style={{ color: "var(--cd-primary)" }}>
@@ -798,15 +798,12 @@ export default function CafeDistributionPage() {
                     <li key={t.name}>
                       <div className="flex items-center gap-2 text-[14px] font-bold" style={{ color: "var(--cd-body)" }}>
                         {t.name}
-                        {t.recommended && (
-                          <span className="rounded-md px-1.5 py-0.5 text-[12px] font-bold text-white" style={{ background: "var(--cd-primary)" }}>추천</span>
-                        )}
                       </div>
                       <div className="cd-display text-[24px] tabular-nums" style={{ color: "var(--cd-ink)" }}>{t.price}</div>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-[14px] font-semibold leading-[1.65]" style={{ color: "var(--cd-body)" }}>{INFLUENCER_OFFER.recommend}</p>
+                <p className="mt-3 text-[14px] font-semibold leading-[1.65]" style={{ color: "var(--cd-body)" }}>{INFLUENCER_OFFER.tierNote}</p>
                 <p className="mt-1.5 text-[14px] leading-[1.65]" style={{ color: "var(--cd-body-2)" }}>{INFLUENCER_OFFER.priceNote}</p>
                 <Link
                   href={INFLUENCER_CTA_HREF}

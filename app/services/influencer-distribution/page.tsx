@@ -61,13 +61,12 @@ export default function Page() {
                   <li key={t.name} className="flex flex-wrap items-baseline justify-between gap-2 py-3 first:pt-0">
                     <span className="text-sm font-semibold text-gray-700 md:text-base">
                       {t.name}
-                      {t.recommended && <span className="ml-2 rounded-md bg-blue-600 px-1.5 py-0.5 text-xs font-bold text-white">추천</span>}
                     </span>
                     <span className="text-xl font-black tabular-nums text-gray-900">{t.price}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-sm leading-relaxed text-gray-700">{INFLUENCER_OFFER.recommend}</p>
+              <p className="mt-3 text-sm leading-relaxed text-gray-700">{INFLUENCER_OFFER.tierNote}</p>
               <p className="mt-1 text-sm leading-relaxed text-gray-600">{INFLUENCER_OFFER.priceNote}</p>
               <Link href={INFLUENCER_CTA_HREF} className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-blue-600 px-5 font-bold text-white transition-colors hover:bg-blue-700">
                 {INFLUENCER_OFFER.cta}
