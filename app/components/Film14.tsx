@@ -65,7 +65,9 @@ export default function Film14({path,consultHref}:{path:string;consultHref?:stri
  const contact=path==='/contact';
  const learn=path==='/services/review'||path==='/studio';
  const place=/place|^\/cases$/.test(path);
- const href=diagnostic?'#instant':contact?'#consult-start':learn?'#service-body':place?'/free-check#instant':'/contact?mode=quick&service='+encodeURIComponent(name)+'#consult-start';
+ // 옛 머리 단추가 문의 폼에 넘기던 지역 · 업종 값. 그 단추를 걷어 낸 쪽은 영상 머리 단추가 대신 넘긴다.
+ const prefill:Record<string,string>={'/location/seoul':'region=서울','/location/gyeonggi':'region=경기도','/location/incheon':'region=인천','/services/academy':'industry=학원','/services/photo':'industry=사진촬영','/services/restaurant':'industry=음식점','/services/shopping':'industry=쇼핑몰'};
+ const href=diagnostic?'#instant':contact?'#consult-start':learn?'#service-body':place?'/free-check#instant':'/contact?mode=quick&service='+encodeURIComponent(name)+(prefill[path]?'&'+encodeURI(prefill[path]):'')+'#consult-start';
  const calls:Record<string,string>={'/services/academy':'지역 마케팅 상담','/services/beauty':'예약 동선 상담','/services/clinic':'병원 마케팅 상담','/services/instagram':'콘텐츠 방향 상담','/services/blog-marketing':'키워드 상담하기','/services/restaurant':'매장 마케팅 상담','/services/homepage':'제작 방향 상담','/services/detail-page':'상품 구성 상담','/services#naver-ads':'광고비 점검 상담','/services/cafe':'카페 마케팅 상담','/kakao-sender':'도입 문의하기'};
  const action=calls[path]|| (diagnostic?'무료진단 시작하기':contact?'상담 내용 입력하기':learn?'자세히 보기':place?'우리 매장 무료진단':path.includes('/photo')?'촬영 상담하기':'상담 신청하기');
  const heading = <>

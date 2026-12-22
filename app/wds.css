@@ -155,3 +155,8 @@
 
 /* 숫자는 자릿수가 흔들리지 않게 */
 .w-num { font-variant-numeric: tabular-nums; }
+
+/* ── 구역 제목 (전 사이트 공용) ──
+   h2 구역 제목과 하위 쪽 본문 첫 구역의 h1 이 같이 쓴다. 색 · 여백은 쓰는 쪽에서 준다. */
+.w-section-title    { font-size: clamp(26px, 2.75vw, 38px); line-height: 1.36; letter-spacing: -.055em; font-weight: 700; }
+.w-section-subtitle { font-size: clamp(21px, 1.9vw, 28px);  line-height: 1.4;  letter-spacing: -.045em; font-weight: 700; }
