@@ -25,6 +25,13 @@ export function AdminHeader() {
             홈페이지 문의
           </Link>
           <Link
+            href="/admin/feedback"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
+          >
+            <MessageSquare size={13} />
+            프로그램 의견
+          </Link>
+          <Link
             href="/admin/notify-test"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
           >

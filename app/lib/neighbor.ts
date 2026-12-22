@@ -1,0 +1,67 @@
+/**
+ * 하랑 이웃 매니저 · 내려받기 페이지 데이터 (/neighbor)
+ *
+ * 버전은 여기 박지 않는다. 프로그램 공개 저장소의 최신 배포에 붙은 version.json 을 읽는다
+ * (/kakao-sender 와 같은 방식). 새 버전을 공개하면 이 페이지는 한 시간 안에 따라 바뀐다.
+ */
+import type { FaqItem } from "./seo";
+
+const REPO = "https://github.com/jty0221-dot/harang-neighbor/releases";
+const VERSION_RE = /^\d{1,3}(\.\d{1,3}){1,3}$/;
+
+export const NB = { name: "하랑 이웃 매니저", trialCount: 30 } as const;
+
+export type NeighborRelease = { version: string | null; date: string | null; size: string | null; downloadUrl: string };
+
+export async function getNeighborRelease(): Promise<NeighborRelease> {
+  // 정보를 못 읽어도 사람은 받을 수 있게 배포 목록으로 보낸다
+  const fallback: NeighborRelease = { version: null, date: null, size: null, downloadUrl: `${REPO}/latest` };
+  try {
+    const res = await fetch(`${REPO}/latest/download/version.json`, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return fallback;
+    const d = (await res.json()) as Record<string, unknown>;
+    const version = typeof d.version === "string" ? d.version.trim() : "";
+    if (!VERSION_RE.test(version)) return fallback;
+    const text = (v: unknown, re: RegExp) => (typeof v === "string" && re.test(v) ? v : null);
+    return {
+      version,
+      date: text(d.date, /^\d{4}-\d{2}-\d{2}( \([월화수목금토일]\))?$/),
+      size: text(d["크기"], /^\d+(\.\d+)?MB$/),
+      downloadUrl: `${REPO}/download/v${version}/HarangNeighbor-${version}.zip`,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+export const NB_SHOTS = [
+  { src: "/neighbor/send.png", title: "서로이웃 신청", caption: "오늘 보낼 수 있는 건수와 속도를 보고 시작합니다" },
+  { src: "/neighbor/collect.png", title: "대상 모으기", caption: "키워드로 신청할 블로그를 찾아 담습니다" },
+  { src: "/neighbor/accounts.png", title: "업체 관리", caption: "업체마다 계정과 키워드, 신청 글을 따로 둡니다" },
+  { src: "/neighbor/clean.png", title: "이웃 정리", caption: "답 없는 신청을 확인하고 골라서 취소합니다" },
+] as const;
+
+export const NB_STEPS = [
+  { step: "내려받아 압축 풀기", detail: "받은 압축 파일을 원하는 폴더에 풀어 주세요." },
+  { step: "실행하기", detail: "파란 경고창이 뜨면 추가 정보를 누른 뒤 실행을 누릅니다." },
+  { step: "업체 등록하기", detail: "네이버 계정과 키워드, 신청 글을 넣고 저장합니다." },
+  { step: "대상 모으고 신청하기", detail: "대상 모으기를 먼저 누르고, 서로이웃 신청에서 시작합니다." },
+] as const;
+
+export const NB_CAUTIONS = [
+  "하루 신청은 네이버 한도인 100건을 넘지 않게 막아 두었습니다. 받는 분께 폐가 되지 않게 꼭 필요한 만큼만 보내 주세요.",
+  "자동으로 움직이는 프로그램이라 네이버 운영정책에 따라 추가 확인이나 이용 제한이 생길 수 있습니다. 제한이 생기지 않는다고 약속드리지 않습니다.",
+  "추가 확인 화면이 뜨면 프로그램은 멈추고 기다립니다. 대신 풀어 주지 않으니 창에서 직접 확인해 주세요.",
+  "네이버와 제휴한 프로그램이 아닙니다. 하랑마케팅이 따로 만들었습니다.",
+] as const;
+
+export const NB_FAQ: FaqItem[] = [
+  { q: "휴대폰이나 맥에서도 되나요?", a: "윈도우 10 또는 11 PC 에서만 쓸 수 있습니다. 크롬이나 엣지 브라우저도 설치되어 있어야 합니다." },
+  { q: "무료로 어디까지 써 볼 수 있나요?", a: `정품키 없이 신청 ${NB.trialCount}건까지 보내실 수 있습니다. 대상 모으기와 이웃 정리는 건수에 들어가지 않습니다.` },
+  { q: "이미 쓰고 있는데 새 버전으로 바꾸려면 어떻게 하나요?", a: "프로그램을 끄고 새로 받은 실행 파일로 바꿔 주세요. 같은 폴더에 있는 data 폴더에 업체와 이력이 들어 있으니 지우지 말고 그대로 두셔야 합니다." },
+  { q: "네이버 비밀번호는 어디에 저장되나요?", a: "내 PC 안에 잠가서 저장합니다. 하랑마케팅으로 보내지 않습니다. 저장하지 않고 창에서 직접 로그인하셔도 됩니다." },
+  { q: "실행하면 파란 경고창이 떠요", a: "새로 나온 프로그램에 윈도우가 보여 주는 안내입니다. 이 페이지에서 받은 파일이 맞는지 확인하신 뒤 추가 정보, 실행 순서로 눌러 주세요." },
+];
