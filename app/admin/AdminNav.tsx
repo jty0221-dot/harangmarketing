@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Home, BookOpen, ExternalLink, ShoppingBag, Wallet, FileText, Users, Clapperboard, MessageSquare, Bell } from "lucide-react";
 
