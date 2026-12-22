@@ -275,6 +275,29 @@ export function byVolume(limit?: number, skip = 0): PlaceRankCase[] {
 }
 
 /**
+ * 홈 첫 화면 순위 모션에 돌릴 기록을 고른다. byVolume 순서 그대로이고 값은 손대지 않는다.
+ *
+ * 올라간 기록만 (유지 · 게시 순위를 그대로 둔 카드는 뺀다), 업종이 겹치지 않게 앞에서부터 담는다.
+ * 병 · 의원으로 읽힐 글자가 업종 · 키워드 · 표기 어디에든 있으면 뺀다 (의료광고 문구는 따로 검수받는다).
+ */
+const HERO_RANK_EXCLUDE = /병원|의원|치과|한의|피부|성형|약국/;
+export function heroRankCases(limit = 8): PlaceRankCase[] {
+  const picked: PlaceRankCase[] = [];
+  const industries = new Set<string>();
+  for (const c of byVolume()) {
+    const k = c.keywords[0];
+    if (!k || c.trend !== "상승" || c.kept || k.to > 5) continue;
+    if (!(k.from > k.to || k.fromLabel === "미노출")) continue;
+    if (HERO_RANK_EXCLUDE.test(c.industry + k.detail + c.label)) continue;
+    if (industries.has(c.industry)) continue;
+    industries.add(c.industry);
+    picked.push(c);
+    if (picked.length === limit) break;
+  }
+  return picked;
+}
+
+/**
  * 시작 순위가 낮았던 순서로 고른다. 정렬일 뿐이고 평균 같은 집계값을 만들지 않는다.
  *
  * 기본 정렬은 이제 byVolume 이다 (2026-09-05 (토) 대표 지시 — 많이 찾는 키워드를 앞에).

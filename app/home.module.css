@@ -11,7 +11,7 @@
 .actions,.links,.heading,.tabs,.gallery figcaption {display:flex;align-items:center}
 .actions {gap:26px;margin-top:36px}
 .actions a,.heading a,.gallery a,.story a,.industries a,.links a {display:inline-flex;align-items:center;gap:7px;font-weight:600;min-height:44px;letter-spacing:-.025em}
-.actions .primary {color:white;background:var(--w-primary);padding:0 22px;min-height:54px;border-radius:9px;gap:18px}
+.actions .primary {color:white;background:var(--w-primary);padding:0 22px;min-height:54px;border-radius:12px;gap:18px}
 .actions .primary:hover {background:var(--w-primary-heavy)}
 .gallery {min-width:0}
 .frame {position:relative;aspect-ratio:1.42;overflow:hidden;border-radius:14px;background:var(--w-bg-alt)}
@@ -31,6 +31,9 @@
 .tabs span {margin-left:auto;font-size:14px;color:var(--w-label-alt)}
 .list,.industries {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%}
 .list a,.industries a {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:23px 0;border-bottom:1px solid var(--w-line);word-break:keep-all}
+.list a>div {flex:1;min-width:0}
+.list .thumb {flex:none;width:88px;height:56px;border-radius:8px;object-fit:cover}
+.list .thumbIcon {display:grid;place-items:center;background:var(--w-primary-bg);color:var(--w-primary)}
 .list h3 {font-weight:700;font-size:19px;letter-spacing:-.035em}
 .list p {margin-top:5px;color:var(--w-label-alt);font-size:15px;line-height:1.55}
 .list svg,.industries svg {flex:none;transition:transform .2s}
@@ -60,7 +63,8 @@
   .tabs button {font-size:14px}
   .tabs span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .links {font-size:14px;gap:0 18px}
-  .list a {padding:18px 0}
+  .list a {padding:18px 0;gap:12px}
+  .list .thumb {width:72px;height:46px}
 }
 @media(max-width:480px){
   .lead {font-size:clamp(13px,3.9vw,16px)}
@@ -102,9 +106,10 @@
 @media(max-width:850px){.workStrip{gap:12px;padding-bottom:40px}.workStrip strong{font-size:16px}}
 @media(max-width:650px){.workStrip{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%;padding-inline:5%;scroll-padding-left:5%}.workStrip a{flex:0 0 82%;scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.workStrip img{transition:none}}
-.stage{padding-top:96px;background:#101d30;color:white;margin-bottom:54px}
-.field{width:min(100%,2000px);margin:auto;display:grid;grid-template-columns:30% 70%;align-items:center}
-.pitch{padding:30px 2.4vw 36px 3vw}
+.stage{padding-top:96px;background:var(--h-dark);color:white;margin-bottom:54px}
+/* 왼쪽 시작선 = 머리글 로고 줄 (90% · 최대 1200px). vw 가 아니라 % 라서 스크롤바 폭만큼 어긋나지 않는다. 영상은 오른쪽 화면 끝까지 간다 */
+.field{margin-left:max(5%,calc((100% - 1200px) / 2));display:grid;grid-template-columns:minmax(300px,30fr) 70fr;align-items:center}
+.pitch{padding:30px 2.4vw 36px 0}
 .pitch .label{color:#9cc8ff;font-size:clamp(13px,1vw,17px)}
 .pitch h1{font-size:clamp(35px,3.95vw,78px);line-height:1.15;letter-spacing:-.062em;font-weight:700;margin:18px 0}
 .explain{font-size:clamp(15px,1.14vw,21px);color:#dde6f2;line-height:1.65;letter-spacing:-.025em}
@@ -117,20 +122,20 @@
 .pitch .primary{padding:0 16px;gap:9px}
 .pitch button,.cinema button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:5px;font-weight:600}
 .cinema,.field .gallery{margin:0;min-width:0}
-.cinema video{display:block;width:100%;aspect-ratio:16/9;background:#101d30;object-fit:contain}
+.cinema video{display:block;width:100%;aspect-ratio:16/9;background:var(--h-dark);object-fit:contain}
 .field .frame{aspect-ratio:16/9;border-radius:0}
 .cinema figcaption{display:flex;align-items:center;gap:14px;font-weight:600;font-size:clamp(14px,1.25vw,22px);letter-spacing:-.035em;padding:10px 3vw 10px 0}
 .cinema figcaption span{color:#9cc8ff;font-size:15px;letter-spacing:.06em}
 .cinema button{width:44px;border-radius:50%;border:1px solid #62728a;margin-left:auto}
 .field .gallery figcaption{padding-right:3vw}.field .gallery small,.field .gallery a:hover{color:#bcd8ff}
-.field .gallery button:hover{color:#101d30}
+.field .gallery button:hover{color:var(--h-dark)}
 .timeline{display:flex;gap:5px;padding-right:3vw;margin-bottom:22px}
 .timeline i{height:3px;background:#435168;flex:1}
 .timeline i[data-current=true]{background:#82b9ff}
-@media(max-width:1150px){.field{grid-template-columns:34% 66%}.pitch{padding:20px 2vw}.pitch .actions{gap:10px}.pitch .primary{min-height:46px;padding:0 12px}.proof{margin-top:16px;padding-top:12px}}
+@media(max-width:1150px){.field{grid-template-columns:34% 66%}.pitch{padding:20px 2vw 20px 0}.pitch .actions{gap:10px}.pitch .primary{min-height:46px;padding:0 12px}.proof{margin-top:16px;padding-top:12px}}
 @media(max-width:900px){
  .stage{padding-top:90px;margin-bottom:32px}
- .field{display:flex;flex-direction:column-reverse;gap:16px}
+ .field{display:flex;flex-direction:column-reverse;gap:16px;margin-left:0}
  .cinema,.pitch,.field .gallery{width:100%}
  .pitch{padding:0 5% 28px}
  .field .gallery figcaption,.cinema figcaption{padding:5px 5%;gap:8px;font-size:clamp(13px,3.4vw,16px)}
@@ -140,10 +145,41 @@
  .explain{font-size:clamp(14px,3.72vw,17px);line-height:1.55}
  .pitch .actions{margin-top:16px;gap:20px}
  .pitch .primary{padding:0 16px;min-height:48px}
- .proof{gap:3px}
+ .proof,.proofItem{gap:3px}
 }
 @media(max-width:360px){.pitch .actions{gap:12px}.pitch .primary{padding:0 12px}.cinema figcaption{gap:5px;font-size:12px}}
 
 .movie{position:relative}
 .chatTarget{position:absolute;left:50%;top:80.74%;transform:translate(-50%,-50%);width:46%;height:16%;min-height:44px;border-radius:100px}
 .chatTarget:focus-visible,.chatTarget:hover{outline:3px solid white;outline-offset:4px}
+
+/* 첫 화면 순위 기록 모션 (components/HeroRankMotion.tsx). 움직이는 것은 transform 과 opacity 뿐이다 */
+.proofItem{grid-area:1/1;display:grid;gap:6px;align-content:start;visibility:hidden;opacity:0}
+.proofOn{visibility:visible;opacity:1;animation:rankIn .45s cubic-bezier(.23,1,.32,1);transition:opacity .4s cubic-bezier(.23,1,.32,1)}
+.proofStill{animation:none;transition:none}
+.proofLeave{opacity:0}
+@keyframes rankIn{from{opacity:0}}
+.rankCard{display:none;position:absolute;right:3vw;bottom:18px;width:300px;padding:14px 16px 12px;border-radius:16px;background:var(--w-bg);color:var(--w-label-strong);box-shadow:var(--w-shadow-md);pointer-events:none;transition:opacity .3s cubic-bezier(.23,1,.32,1)}
+.rankOff{opacity:0}
+.rankBody{animation:rankIn .45s cubic-bezier(.23,1,.32,1);transition:opacity .4s cubic-bezier(.23,1,.32,1)}
+.rankLeave{opacity:0}
+.rankQuery{display:flex;align-items:center;gap:7px;height:34px;padding:0 11px;border:1px solid var(--w-line-strong);border-radius:10px;font-size:14px;letter-spacing:-.03em;white-space:nowrap}
+.rankQuery svg{flex:none;color:var(--w-primary)}
+.rankQuery b{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.rankQuery span{margin-left:auto;font-size:12px;color:var(--w-label-alt);font-variant-numeric:tabular-nums}
+/* 높이 = 다섯 줄(28px 간격) + 목록 아래 대기 자리 한 줄. HeroRankMotion 의 PITCH 와 같이 움직인다 */
+.rankList{position:relative;height:174px;margin-top:10px}
+.rankList i{position:absolute;left:30px;top:7px;height:10px;max-width:calc(100% - 30px);border-radius:5px;background:var(--w-line)}
+.rankList em{position:absolute;left:0;width:22px;height:24px;line-height:24px;text-align:center;font-style:normal;font-size:12px;font-weight:600;color:var(--w-label-assistive);font-variant-numeric:tabular-nums}
+.rankOurs{position:absolute;inset:0 0 auto 0;height:24px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:7px;background:var(--w-primary);color:white;font-size:13px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.rankOurs b{min-width:40px;font-weight:700}
+.rankOurs::after{content:'';position:absolute;inset:-3px;border:1.5px solid var(--w-primary);border-radius:10px;opacity:0}
+.rankLit::after{animation:rankRing .7s cubic-bezier(.23,1,.32,1)}
+@keyframes rankRing{35%{opacity:1}}
+.rankList i,.rankOurs{transition:transform 1.2s cubic-bezier(.23,1,.32,1),opacity .6s cubic-bezier(.23,1,.32,1)}
+.rankFoot{margin-top:8px;font-size:12px;color:var(--w-label-alt);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rankStill .rankBody,.rankStill .rankList i,.rankStill .rankOurs,.rankStill .rankOurs::after{animation:none;transition:none}
+/* 1100px 아래에서는 카드가 영상의 3분의 1 넘게 가려서 띄우지 않는다 */
+@media(min-width:1100px){.rankCard{display:block}}
+@media(min-width:1280px){.rankCard{width:320px}}
+@media(prefers-reduced-motion:reduce){.proofOn,.rankCard,.rankBody,.rankList i,.rankOurs,.rankLit::after{animation:none;transition:none}}

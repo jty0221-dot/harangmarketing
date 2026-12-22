@@ -62,19 +62,16 @@ export default function FaqAccordion({
 
   return (
     <section className="py-10 md:py-16 bg-white" aria-labelledby="faq-heading">
-      <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center shrink-0 ring-1 ring-blue-800/20">
-            <HelpCircle size={16} className="text-white" strokeWidth={2.5} />
-          </div>
-          <h2
-            id="faq-heading"
-            className="text-2xl md:text-3xl font-black"
-            style={{ color: "var(--h-dark)", letterSpacing: "-0.03em" }}
-          >
-            {title}
-          </h2>
-        </div>
+      {/* 시작선은 머리글 로고 줄(1200px · 90%)에 맞추고, 질문 카드는 읽기 좋은 폭(896px)까지만 넓힌다 */}
+      <div className="w-[min(1200px,90%)] mx-auto">
+        <div className="max-w-4xl">
+        <h2
+          id="faq-heading"
+          className="w-section-title mb-3"
+          style={{ color: "var(--h-dark)" }}
+        >
+          {title}
+        </h2>
 
         {subtitle && (
           <p className="text-sm md:text-[15px] mb-6 leading-relaxed" style={{ color: "var(--h-muted)" }}>
@@ -114,6 +111,7 @@ export default function FaqAccordion({
             <MessageCircle size={15} strokeWidth={2.5} />
             여기에 없는 질문 물어보기
           </a>
+        </div>
         </div>
       </div>
     </section>

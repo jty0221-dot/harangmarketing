@@ -35,14 +35,14 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
         className="group block transition-opacity hover:opacity-95"
         style={{ background: "var(--w-primary)" }}
       >
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between md:px-6 md:py-6 lg:px-8">
+        <div className="mx-auto flex w-[90%] max-w-[1200px] flex-col items-start gap-3 py-5 sm:flex-row sm:items-center sm:justify-between md:py-6">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             {/* 요소를 빼지 않고 hidden 으로 감춘다. 이 푸터는 use client 페이지(홈 · 사례 · 상담)에서도
                 그려지는데, 빌드 때 만든 HTML 과 브라우저 첫 렌더가 날짜 때문에 갈리면 하이드레이션 오류가 난다 */}
             <span
               hidden={!showNewBadge}
               suppressHydrationWarning
-              className="rounded-full bg-white px-2.5 py-1 text-[11px] font-black"
+              className="rounded-full bg-white px-2.5 py-1 text-xs font-black"
               style={{ color: "var(--w-primary)" }}
             >
               신규 출시
@@ -63,7 +63,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
 
       {/* Pre-footer CTA strip */}
       <div style={{ background: "var(--w-blue-95)" }}>
-        <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-10">
+        <div className="w-[90%] max-w-[1200px] mx-auto py-8 md:py-10">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
             <div>
               <div className="flex items-center gap-1.5 mb-2">
@@ -77,7 +77,8 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                 상담 비용 없음 · 계약 강요 없음 · 카카오톡 24시간 접수
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
+            {/* 767px 이하에서는 화면 아래 고정 바(FloatingCTA)에 카카오 상담 · 무료 진단 단추가 늘 떠 있어 여기서는 글만 남긴다 */}
+            <div className="hidden md:flex gap-2.5 shrink-0">
               <Link href="/contact"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 md:py-2.5 rounded-xl text-white font-bold text-sm hover:opacity-90 transition-opacity shadow-sm"
                 style={{ background: "var(--h-blue)" }}>
@@ -96,7 +97,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
 
       {/* Top band */}
       <div className="border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-12">
+        <div className="w-[90%] max-w-[1200px] mx-auto py-10 md:py-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-10">
             {/* Brand */}
             <div className="md:col-span-1">
@@ -151,7 +152,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                     >
                       {label}
                       {isNew && (
-                        <span className="rounded px-1.5 py-0.5 text-[11px] font-black leading-none text-white"
+                        <span className="rounded px-1.5 py-0.5 text-xs font-black leading-none text-white"
                           style={{ background: "var(--h-blue)" }}>
                           NEW
                         </span>
@@ -207,7 +208,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                   </div>
                   <div>
                     <div className="text-gray-900 text-sm font-bold group-hover:text-blue-600 transition-colors">010-7905-3788</div>
-                    <div className="text-[11px] text-gray-500">전화 상담</div>
+                    <div className="text-xs text-gray-500">전화 상담</div>
                   </div>
                 </a>
                 <a href="https://pf.kakao.com/_MuUkG/chat" target="_blank" rel="noopener noreferrer"
@@ -217,7 +218,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                   </div>
                   <div>
                     <div className="text-gray-900 text-sm font-bold">카카오톡 상담</div>
-                    <div className="text-[11px] text-gray-500">빠른 답변</div>
+                    <div className="text-xs text-gray-500">빠른 답변</div>
                   </div>
                 </a>
                 <a href="mailto:harangmarketing@naver.com"
@@ -229,13 +230,13 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                       태블릿 폭(768px)에서 푸터 컬럼 밖으로 삐져나간다 */}
                   <div className="min-w-0">
                     <div className="truncate text-gray-700 text-xs group-hover:text-gray-900 transition-colors">harangmarketing@naver.com</div>
-                    <div className="text-[11px] text-gray-500">이메일 문의</div>
+                    <div className="text-xs text-gray-500">이메일 문의</div>
                   </div>
                 </a>
               </div>
               <div className="flex items-start gap-2">
                 <MapPin size={11} className="text-gray-500 shrink-0 mt-0.5" />
-                <span className="text-gray-500 text-[11px] leading-relaxed">
+                <span className="text-gray-500 text-xs leading-relaxed">
                   경기 고양시 일산동구 장백로19<br />더루벤투스카운티 501호
                 </span>
               </div>
@@ -249,7 +250,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
           /location 허브는 sitemap 에만 있고 들어갈 링크가 한 곳도 없어 고립돼 있었다.
           모든 화면 하단에서 열리도록 여기에 둔다. */}
       <div className="border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-6 space-y-3">
+        <div className="w-[90%] max-w-[1200px] mx-auto py-6 space-y-3">
           {[
             {
               title: "업종별",
@@ -293,7 +294,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
             },
           ].map((row) => (
             <div key={row.title} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-              <span className="shrink-0 text-[11px] font-bold tracking-widest text-gray-500 sm:w-12">
+              <span className="shrink-0 text-xs font-bold tracking-widest text-gray-500 sm:w-12">
                 {row.title}
               </span>
               <div className="flex flex-wrap gap-x-4 gap-y-0.5">
@@ -313,7 +314,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
       </div>
 
       {/* Bottom */}
-      <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-6">
+      <div className="w-[90%] max-w-[1200px] mx-auto py-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div className="text-xs text-gray-500 space-y-1">
             <p>대표: 전태영 · 사업자등록번호: 706-68-00281 · 통신판매업신고: 2020-서울강서-1482</p>
@@ -328,7 +329,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
             <Link href="/refund" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-gray-900 transition-colors">환불/취소 정책</Link>
           </div>
         </div>
-        <div className="mt-5 pt-4 border-t border-gray-200 flex flex-wrap gap-x-6 gap-y-1 text-[11px] text-gray-500">
+        <div className="mt-5 pt-4 border-t border-gray-200 flex flex-wrap gap-x-6 gap-y-1 text-xs text-gray-500">
           {[
             ["2020년 개업", `${companyYear()}년차`],
             ["상담 비용 0원", "계약 강요 없음"],
@@ -343,7 +344,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-gray-500 mt-3" suppressHydrationWarning>© {kstYear()} 하랑마케팅. All rights reserved.</p>
+        <p className="text-xs text-gray-500 mt-3" suppressHydrationWarning>© {kstYear()} 하랑마케팅. All rights reserved.</p>
       </div>
     </footer>
   );

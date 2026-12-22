@@ -88,19 +88,19 @@ export default function FloatingCTA() {
               </div>
               <div className="flex items-center gap-1.5 mb-1">
                 <Handshake size={10} className="text-blue-400" strokeWidth={2.5} />
-                <span className="text-[11px] text-gray-600">10년 경력 누적 500건 프로젝트</span>
+                <span className="text-xs text-gray-600">10년 경력 누적 500건 프로젝트</span>
               </div>
               {/* 응답 약속 · 2026-09-30 대표 결정 (하루 이내) */}
               <div className="flex items-center gap-1.5 mt-1.5">
                 <Clock size={10} className="text-blue-400" strokeWidth={2.5} />
-                <span className="text-[11px] text-gray-600">카카오톡 24시간 접수 · 하루 이내 답변</span>
+                <span className="text-xs text-gray-600">카카오톡 24시간 접수 · 하루 이내 답변</span>
               </div>
             </div>
 
             {/* Trust badge */}
             <div className="bg-blue-50 border border-blue-100 rounded-xl px-3 py-2 mb-2 flex items-center gap-2">
               <Shield size={11} className="text-blue-500 shrink-0" strokeWidth={2.5} />
-              <p className="text-[11px] font-bold text-blue-700">게시 URL 전체 전달 · 작업 내역 공개</p>
+              <p className="text-xs font-bold text-blue-700">게시 URL 전체 전달 · 작업 내역 공개</p>
             </div>
 
             {/* Buttons */}
@@ -113,7 +113,7 @@ export default function FloatingCTA() {
               >
                 <MessageCircle size={14} strokeWidth={2.5} />
                 <span className="flex-1">카카오톡 바로 상담</span>
-                <span className="text-[11px] text-gray-600">문의 접수</span>
+                <span className="text-xs text-gray-600">문의 접수</span>
               </a>
               <a
                 href="tel:010-7905-3788"
@@ -125,7 +125,7 @@ export default function FloatingCTA() {
               <Link
                 href="/free-check"
                 onClick={() => setExpanded(false)}
-                className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 transition-colors shadow-sm"
+                className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[var(--w-primary)] text-white font-bold text-sm hover:bg-[var(--w-primary-strong)] transition-colors shadow-sm"
               >
                 무료 플레이스 진단
                 <ArrowRight size={13} />
@@ -139,7 +139,7 @@ export default function FloatingCTA() {
           className={`relative w-14 h-14 rounded-2xl shadow-xl flex items-center justify-center transition-all font-bold text-white ${
             expanded
               ? "bg-gray-700 hover:bg-gray-800"
-              : "bg-blue-600 hover:bg-blue-700 hover:shadow-blue-600/30 hover:shadow-2xl hover:-translate-y-0.5"
+              : "bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] hover:shadow-blue-600/30 hover:shadow-2xl hover:-translate-y-0.5"
           }`}
           aria-label="상담 메뉴"
           aria-expanded={expanded}
@@ -162,7 +162,7 @@ export default function FloatingCTA() {
           </a>
           <Link
             href="/free-check"
-            className="flex-1 flex items-center justify-center gap-1 min-h-12 rounded-xl bg-blue-600 text-white font-black text-sm"
+            className="flex-1 flex items-center justify-center gap-1 min-h-12 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] text-white font-black text-sm"
           >
             무료 진단
             <ArrowRight size={13} />

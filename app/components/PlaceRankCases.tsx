@@ -1,4 +1,7 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
+import RankCardsFold from "./RankCardsFold";
+import SectionLabel from "./SectionLabel";
 import { ArrowRight, Check, Clock, Search, ShieldCheck, Store } from "lucide-react";
 import {
   PLACE_RANK_LABEL_NOTE,
@@ -27,9 +30,18 @@ export const RANK_CASE_NOTE = "애드랭크로 측정한 네이버 플레이스 
 export function PlaceRankCaseCards({
   cases,
   columns = 4,
+  fold,
+  showDate = false,
 }: {
   cases: PlaceRankCase[];
   columns?: 2 | 3 | 4;
+  /**
+   * 홈처럼 카드가 많은 자리에서만 준다. 앞에서 이 수만큼만 펴 두고 나머지는 단추로 편다 (651px 이상).
+   * 650px 이하에서는 전부 가로로 넘기는 두 줄짜리 줄이 된다. 어느 쪽이든 카드는 전부 문서에 남는다.
+   */
+  fold?: number;
+  /** 카드마다 측정일을 작게 적는다 */
+  showDate?: boolean;
 }) {
   if (cases.length === 0) return null;
 
@@ -40,16 +52,13 @@ export function PlaceRankCaseCards({
         ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
         : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
 
-  return (
-    <div className={`grid ${grid} gap-3 md:gap-4`}>
-      <p className="col-span-full text-sm font-semibold text-gray-600">애드랭크 측정 기록</p>
-      {cases.map((c) => {
+  const card = (c: PlaceRankCase) => {
         const k = c.keywords[0];
         return (
           <article
             key={c.code}
             id={`case-${c.code.toLowerCase()}`}
-            className="bg-white border border-gray-200 rounded-2xl p-4 md:p-5 shadow-sm min-w-0"
+            className="bg-white border border-gray-200 rounded-2xl p-4 md:p-5 shadow-sm min-w-0 snap-start"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
@@ -66,7 +75,7 @@ export function PlaceRankCaseCards({
                 )}
               </div>
               {c.page1 && (
-                <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[11px] font-semibold text-gray-500">
+                <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-xs font-semibold text-gray-500">
                   <Check size={10} strokeWidth={3} />
                   1~5위
                 </span>
@@ -94,10 +103,34 @@ export function PlaceRankCaseCards({
             </p>
             <p className="mt-1 text-xs text-gray-500">
               {c.industry}
+              {showDate && <span className="tabular-nums whitespace-nowrap"> · {c.asOf} 측정</span>}
             </p>
           </article>
         );
-      })}
+  };
+
+  if (typeof fold === "number") {
+    // 650px 이하: 바깥 상자가 가로 줄이 되고 안쪽 두 묶음은 풀려서(contents) 카드가 한 줄에 같이 선다
+    const cells = `max-[650px]:contents grid ${grid} gap-3 md:gap-4`;
+    return (
+      <div>
+        <p className="mb-3 md:mb-4 text-sm font-semibold text-gray-600">애드랭크 측정 기록</p>
+        <div className="max-[650px]:grid max-[650px]:grid-flow-col max-[650px]:grid-rows-2 max-[650px]:auto-cols-[78%] max-[650px]:gap-3 max-[650px]:overflow-x-auto max-[650px]:snap-x max-[650px]:snap-mandatory max-[650px]:-mx-[5vw] max-[650px]:px-[5vw] max-[650px]:scroll-px-[5vw] max-[650px]:pb-1 scrollbar-hide">
+          <div className={cells}>{cases.slice(0, fold).map(card)}</div>
+          {cases.length > fold && (
+            <RankCardsFold label={`기록 ${cases.length}건 전체 펼쳐 보기`}>
+              <div className={`${cells} min-[651px]:pt-3 md:pt-4`}>{cases.slice(fold).map(card)}</div>
+            </RankCardsFold>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`grid ${grid} gap-3 md:gap-4`}>
+      <p className="col-span-full text-sm font-semibold text-gray-600">애드랭크 측정 기록</p>
+      {cases.map(card)}
     </div>
   );
 }
@@ -111,11 +144,14 @@ export default function PlaceRankCasesSection({
   columns = 4,
   compact = false,
   background = "bg-white",
+  fold,
 }: {
   cases: PlaceRankCase[];
   eyebrow?: string;
   title: string;
-  description?: string;
+  description?: ReactNode;
+  /** 홈 전용. 카드 접기 · 모바일 가로 줄 · 카드 측정일을 같이 켠다 */
+  fold?: number;
   cta?: { href: string; label: string };
   columns?: 2 | 3 | 4;
   /** 좁은 자리에서는 아래 안내 문장을 한 줄로 줄인다 */
@@ -126,13 +162,11 @@ export default function PlaceRankCasesSection({
 
   return (
     <section className={`py-10 md:py-14 border-t border-gray-100 ${background}`}>
-      <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div className="w-[min(1200px,90%)] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6 md:mb-8">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--w-primary)" }}>
-              {eyebrow}
-            </p>
-            <h2 className="text-xl md:text-2xl font-black text-gray-900">{title}</h2>
+            <SectionLabel>{eyebrow}</SectionLabel>
+            <h2 className="w-section-title text-gray-900">{title}</h2>
             {description && (
               <p className="mt-2 text-sm text-gray-500 leading-relaxed max-w-2xl">{description}</p>
             )}
@@ -149,7 +183,7 @@ export default function PlaceRankCasesSection({
           )}
         </div>
 
-        <PlaceRankCaseCards cases={cases} columns={columns} />
+        <PlaceRankCaseCards cases={cases} columns={columns} fold={fold} showDate={typeof fold === "number"} />
 
         <p className="mt-5 text-xs text-gray-500 leading-relaxed">
           {RANK_CASE_NOTE}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import YouTubeCard from "./YouTubeCard";
+import SectionLabel from "./SectionLabel";
 import { FALLBACK_LATEST, type YTVideo } from "../lib/youtube-rss";
 import { SITE } from "../lib/seo";
 
@@ -18,7 +19,7 @@ const YT_ICON = (
 const CURRICULUM = [
   {
     step: "STEP 1",
-    stepColor: "bg-blue-600",
+    stepColor: "bg-[var(--w-primary)]",
     videoId: "1oiqvVTtF_w",
     title: "네이버 플레이스 등록부터 SEO 최적화 세팅까지, 이 영상 하나로 종결",
     desc: "플레이스 신규 등록 방법과 정보 정비를 위한 SEO 세팅 완전 정복. 대행사에 맡기기 전 이것만 알아도 됩니다.",
@@ -27,7 +28,7 @@ const CURRICULUM = [
   },
   {
     step: "STEP 2",
-    stepColor: "bg-blue-600",
+    stepColor: "bg-[var(--w-primary)]",
     videoId: "owgcIulD8xk",
     title: "네이버 스마트 플레이스 예약·쿠폰·마케팅 메시지 완벽 활용 가이드",
     desc: "1페이지 노출됐는데 매출이 그대로인 이유. 예약·쿠폰·메시지로 방문 전환율 높이는 실전 가이드.",
@@ -36,7 +37,7 @@ const CURRICULUM = [
   },
   {
     step: "STEP 3",
-    stepColor: "bg-blue-600",
+    stepColor: "bg-[var(--w-primary)]",
     videoId: "LWjHEAujJr0",
     title: "2026년 네이버 정책 변경, 리뷰 하나 잘못 썼다가 가게 망한다",
     desc: "영수증 리뷰 100개보다 키워드 리뷰 10개가 강한 이유. 합법적인 리뷰 마케팅 전략 완전 공개.",
@@ -45,7 +46,7 @@ const CURRICULUM = [
   },
   {
     step: "필독",
-    stepColor: "bg-blue-600",
+    stepColor: "bg-[var(--w-primary)]",
     videoId: "YA2mETS3y0w",
     title: "마케팅 대행사에 300만 원 입금 전, 제발 이 영상 보세요 (2026 최신 사기수법)",
     desc: "'월 5만 원에 정보 정비 보장' 그 말 믿고 입금하는 순간 돈은 사라집니다. 사기꾼들의 3가지 수법 폭로.",
@@ -54,18 +55,27 @@ const CURRICULUM = [
   },
 ];
 
+// 올린 지 30일 안쪽인 영상에만 '최신' 딱지를 붙인다
+const NEW_WITHIN_MS = 30 * 24 * 60 * 60 * 1000;
+
 // variant="latest" 는 최신 영상 칸만 그린다 (회사소개 등 다른 페이지용). 커리큘럼·구독 배너는 홈 전용.
 export default function YouTubeSection({ variant = "full" }: { variant?: "full" | "latest" }) {
   // 초기엔 최신 fallback 을 보여주고(SSR·즉시 표시), 마운트 후 API 로 실시간 최신을 받아 교체한다.
   // 채널에 새 영상이 올라오면 별도 배포 없이 최대 1시간 안에 자동 반영된다.
   const [latest, setLatest] = useState<YTVideo[]>(FALLBACK_LATEST);
+  // '최신' 딱지는 서버가 응답에 찍은 시각(Date 머리글)으로 잰다. 방문자 기기 시계를 믿지 않고,
+  // 목록을 못 받아 예비 목록이 떠 있을 때는 딱지를 붙이지 않는다.
+  const [serverNow, setServerNow] = useState<number | null>(null);
 
   useEffect(() => {
     let alive = true;
     fetch("/api/youtube")
-      .then((r) => r.json())
-      .then((d) => {
-        if (alive && Array.isArray(d.videos) && d.videos.length > 0) setLatest(d.videos);
+      .then((r) => r.json().then((d) => ({ d, now: Date.parse(r.headers.get("date") ?? "") })))
+      .then(({ d, now }) => {
+        if (alive && Array.isArray(d.videos) && d.videos.length > 0) {
+          setLatest(d.videos);
+          setServerNow(Number.isNaN(now) ? null : now);
+        }
       })
       .catch(() => {});
     return () => {
@@ -77,36 +87,34 @@ export default function YouTubeSection({ variant = "full" }: { variant?: "full" 
     <>
       {/* 1. 최신 영상 */}
       <section className="py-10 md:py-16 bg-[var(--w-blue-99)]">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+        <div className="w-[min(1200px,90%)] mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 md:mb-10">
             <div>
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-7 h-7 rounded-lg bg-red-600 flex items-center justify-center text-white">
-                  <span className="w-4 h-4">{YT_ICON}</span>
-                </div>
-                <span className="text-[11px] font-black text-red-500 uppercase tracking-[0.18em]">마대남 YouTube</span>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900 leading-tight mb-1.5" style={{ letterSpacing: "-0.03em" }}>
+              <SectionLabel>마대남 YouTube</SectionLabel>
+              <h2 className="w-section-title text-gray-900 mb-1.5">
                 마케팅 노하우,<br className="md:hidden" /> 영상으로 무료 공개합니다
               </h2>
               <p className="text-gray-600 text-sm">최신 영상이 올라올 때마다 자동 업데이트됩니다. 구독하면 놓치지 않아요</p>
             </div>
-            <a
-              href={SUBSCRIBE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-sm transition-colors"
-            >
-              <span className="w-4 h-4">{YT_ICON}</span>
-              채널 구독하기
-            </a>
+            {/* 구독 단추는 유튜브 구역에 하나만 둔다. 홈은 바로 아래 구독 안내에 있어 여기서는 뺀다 */}
+            {variant === "latest" && (
+              <a
+                href={SUBSCRIBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 self-start md:self-auto inline-flex items-center gap-2.5 min-h-12 px-6 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-sm transition-colors"
+              >
+                <span className="w-4 h-4">{YT_ICON}</span>
+                채널 구독하기
+              </a>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {latest.map((v, i) => (
               <div key={v.videoId} className="relative">
-                {i === 0 && (
-                  <span className="absolute -top-2.5 left-3 z-10 bg-red-600 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">
+                {i === 0 && serverNow !== null && v.published && serverNow - Date.parse(v.published) < NEW_WITHIN_MS && (
+                  <span className="absolute -top-2.5 left-3 z-10 bg-[var(--w-primary)] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">
                     최신
                   </span>
                 )}
@@ -129,33 +137,32 @@ export default function YouTubeSection({ variant = "full" }: { variant?: "full" 
       </section>
 
       {variant === "full" && (<>
-      {/* 2. 구독 유도 CTA 배너 */}
-      <section className="relative overflow-hidden bg-red-600">
-        <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      {/* 2. 구독 안내. 빨강은 유튜브 아이콘과 구독 단추 하나에만 쓴다 */}
+      <section className="bg-white border-y border-[var(--w-line)]">
+        <div className="w-[min(1200px,90%)] mx-auto py-8 md:py-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
-            <p className="text-white text-xs font-bold uppercase tracking-widest mb-1.5">무료 마케팅 강의</p>
-            <h3 className="text-xl md:text-2xl font-black text-white mb-1" style={{ letterSpacing: "-0.02em" }}>
+            <h3 className="w-section-subtitle text-gray-900 mb-1">
               새 영상 올라올 때마다 알림 받아보세요
             </h3>
-            <p className="text-white text-sm">
+            <p className="text-gray-600 text-sm">
               네이버 플레이스 · 블로그 · 리뷰 · SNS 실전 노하우를 무료로 공개합니다
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
               href={SUBSCRIBE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-red-600 font-black text-sm hover:bg-red-50 transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-colors"
             >
-              <span className="w-4 h-4 text-red-600">{YT_ICON}</span>
+              <span className="w-4 h-4">{YT_ICON}</span>
               구독하기
             </a>
             <a
               href={CHANNEL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-white/30 text-white font-bold text-sm hover:border-white/60 transition-colors"
+              className="inline-flex items-center justify-center min-h-12 px-6 rounded-xl border border-[var(--w-line-strong)] text-gray-800 font-semibold text-sm hover:bg-[var(--w-bg-alt)] transition-colors"
             >
               채널 방문
             </a>
@@ -165,14 +172,10 @@ export default function YouTubeSection({ variant = "full" }: { variant?: "full" 
 
       {/* 3. 교육교재 커리큘럼 */}
       <section className="py-10 md:py-16" style={{ background: "var(--h-surface)" }}>
-        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-          <div className="mb-10">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-6 h-[2px]" style={{ background: "var(--h-amber)" }} />
-              <span className="text-[11px] font-black uppercase tracking-[0.22em]" style={{ color: "var(--w-primary-strong)" }}>마케팅 교과서</span>
-              <div className="w-6 h-[2px]" style={{ background: "var(--h-amber)" }} />
-            </div>
-            <h2 className="text-2xl md:text-3xl font-black mb-2" style={{ color: "var(--h-dark)", letterSpacing: "-0.03em" }}>
+        <div className="w-[min(1200px,90%)] mx-auto">
+          <div className="mb-8 md:mb-10">
+            <SectionLabel>마케팅 교과서</SectionLabel>
+            <h2 className="w-section-title mb-2" style={{ color: "var(--h-dark)" }}>
               대표님이 꼭 봐야 할 영상 4편
             </h2>
             <p className="text-sm" style={{ color: "var(--h-muted)" }}>
@@ -180,26 +183,12 @@ export default function YouTubeSection({ variant = "full" }: { variant?: "full" 
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {CURRICULUM.map((item) => (
               <CurriculumCard key={item.videoId} {...item} />
             ))}
           </div>
 
-          <div className="mt-8 pt-8 border-t border-gray-200 text-center">
-            <p className="text-sm mb-4" style={{ color: "var(--h-muted)" }}>
-              영상이 도움됐다면 구독과 좋아요로 응원해주세요. 더 좋은 콘텐츠를 만드는 힘이 됩니다
-            </p>
-            <a
-              href={SUBSCRIBE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-sm transition-colors"
-            >
-              <span className="w-4 h-4">{YT_ICON}</span>
-              마대남 채널 구독하기
-            </a>
-          </div>
         </div>
       </section>
       </>)}
@@ -213,7 +202,8 @@ function CurriculumCard({
   step: string; stepColor: string; videoId: string; title: string;
   desc: string; duration: string; badge: string;
 }) {
-  const thumb = `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
+  // 480x360 은 늘 있고(위아래 검은 띠는 16:9 칸에서 object-cover 로 잘린다), 1280x720 은 네 편 모두 있는 것을 확인했다 (2026-12-22)
+  const thumb = `https://img.youtube.com/vi/${videoId}`;
   return (
     <a
       href={`https://www.youtube.com/watch?v=${videoId}`}
@@ -222,7 +212,7 @@ function CurriculumCard({
       className="group grid grid-cols-1 gap-4 sm:flex sm:items-start sm:gap-6 p-5 md:p-6 rounded-2xl bg-white border border-gray-100 hover:border-gray-300 hover:shadow-md transition-all"
     >
       <div className="shrink-0 flex flex-col items-start sm:items-center gap-2 sm:pt-0.5">
-        <span className={`${stepColor} text-white text-[11px] font-black px-2.5 py-1 rounded-lg whitespace-nowrap`}>
+        <span className={`${stepColor} text-white text-xs font-black px-2.5 py-1 rounded-lg whitespace-nowrap`}>
           {step}
         </span>
         <div className="hidden sm:block w-px flex-1 bg-gray-100 min-h-[20px]" />
@@ -230,13 +220,15 @@ function CurriculumCard({
 
       <div className="shrink-0 self-start w-full sm:w-36 md:w-44 rounded-xl overflow-hidden aspect-video bg-gray-100 relative">
         <img loading="lazy"
-          src={thumb}
+          src={`${thumb}/hqdefault.jpg`}
+          srcSet={`${thumb}/hqdefault.jpg 480w, ${thumb}/hq720.jpg 1280w`}
+          sizes="(max-width: 639px) 90vw, 176px"
           alt={title}
-          className="w-full h-full object-contain transition-transform duration-300"
+          className="w-full h-full object-cover transition-transform duration-300"
         />
         <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full bg-red-600/90 flex items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="w-8 h-8 rounded-full bg-black/60 flex items-center justify-center group-hover:scale-110 transition-transform">
             <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-white ml-0.5">
               <path d="M8 5v14l11-7z" />
             </svg>
@@ -246,8 +238,8 @@ function CurriculumCard({
 
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-center gap-2 mb-1.5">
-          <span className="text-[11px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">{badge}</span>
-          <span className="text-[11px] text-gray-600">{duration}</span>
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full text-[var(--w-primary-heavy)] bg-[var(--w-blue-95)]">{badge}</span>
+          <span className="text-xs text-gray-600">{duration}</span>
         </div>
         <h3 className="text-base md:text-lg font-bold leading-relaxed [word-break:keep-all] [overflow-wrap:anywhere]" style={{ color: "var(--h-dark)" }}>
           {title}

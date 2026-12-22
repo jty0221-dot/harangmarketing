@@ -63,22 +63,12 @@ export default function ClientLogosSection() {
       }}
       aria-labelledby="partners-heading"
     >
-      <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-        <div className="flex items-center gap-4">
-          <p
-            className="text-[11px] font-black uppercase tracking-[0.18em] shrink-0"
-            style={{ color: "var(--h-muted)" }}
-          >
-            지금 함께하는 곳
-          </p>
-          <div className="h-px flex-1" style={{ background: "var(--h-border)" }} />
-        </div>
-
-        <div className="mt-4 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+      <div className="w-[min(1200px,90%)] mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
           <div className="max-w-2xl">
             <h2
               id="partners-heading"
-              className="text-xl md:text-2xl font-black tracking-tight"
+              className="w-section-title"
               style={{ color: "var(--h-dark)" }}
             >
               지금 함께하고 있는 곳들

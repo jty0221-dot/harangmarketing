@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Pause } from 'lucide-react';
 import styles from '../home.module.css';
+import { RankCard, RankProof, useRankCycle, type RankMotionCase } from './HeroRankMotion';
 
 const work = [
   { image:'/photo-partner/restaurant/chunnam-gangnam/menu-15.jpg', alt:'장갑을 낀 손으로 들어 올린 양념 게 요리', caption:'음식 촬영 · 게 요리', href:'/services/photo/food/chunnam-gangnam' },
@@ -26,15 +27,18 @@ const shots = [
 
 ] as const;
 
-type Proof = { link: string; example: string; result: string; date: string };
+// 순위 카드가 숨는 장면. 영상이 같은 기록(횟집)과 카카오 단추를 직접 보여 주는 구간이라 카드가 그 위를 덮지 않게 한다
+const RANK_CARD_OFF_FROM = 6;
 
-export default function HeroSection({ proof }: { proof?: Proof }) {
+export default function HeroSection({ rankCases = [] }: { rankCases?: RankMotionCase[] }) {
   const [index, setIndex] = useState(0);
   const [showFilm, setShowFilm] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [shot, setShot] = useState(0);
   const video = useRef<HTMLVideoElement>(null);
   const pausedByVisitor = useRef(false);
+  // 영상이 도는 동안만 순위 모션이 돈다. 일시정지 · 화면 밖 · 숨은 탭에서는 영상과 같이 멈춘다
+  const rankCycle = useRankCycle(rankCases.length, playing);
   const current = work[index];
   const move = (step: number) => setIndex(i => (i + step + work.length) % work.length);
 
@@ -82,11 +86,7 @@ export default function HeroSection({ proof }: { proof?: Proof }) {
           <p className={styles.label}>하랑마케팅 · 소상공인 마케팅</p>
           <h1 id="home-title">우리 매장에 <br />어떤 홍보가 <br />필요할까요?</h1>
           <p className={styles.explain}>검색은 늘었는데 예약이 뜸한가요? 손님이 매장을 찾고 예약하기까지 어디서 망설이는지 살펴보고, 지금 손볼 일과 비용을 아껴도 될 일을 짚어드립니다.</p>
-          {proof && <a className={styles.proof} href={proof.link}>
-            <span>네이버 플레이스 순위 사례 · {proof.example}</span>
-            <strong>{proof.result} <ArrowUpRight size={21}/></strong>
-            <small>{proof.date} 측정 · 개별 사례로 결과는 매장마다 다릅니다.</small>
-          </a>}
+          {rankCases.length > 0 && <RankProof cases={rankCases} cycle={rankCycle} />}
           <div className={styles.actions}>
             <Link className={styles.primary} href="/free-check">우리 매장 무료 진단 <ArrowRight size={18} /></Link>
             <button type="button" onClick={() => { setShot(0); setPlaying(false); setShowFilm(v => !v); }}>
@@ -107,6 +107,7 @@ export default function HeroSection({ proof }: { proof?: Proof }) {
             <source media="(min-width: 901px)" src="/harang-hero-dec-4k.mp4?v=2" type="video/mp4" />
             <source src="/harang-hero-dec.mp4" type="video/mp4" />
           </video>
+          {rankCases.length > 0 && <RankCard item={rankCases[rankCycle.i]} cycle={rankCycle} hidden={shot >= RANK_CARD_OFF_FROM} />}
           {shot === shots.length - 1 && (
             <a className={styles.chatTarget} href="https://pf.kakao.com/_MuUkG/chat"
               target="_blank" rel="noopener noreferrer" aria-label="하랑마케팅 카카오톡 상담하기 (새 창)" />

@@ -1,4 +1,3 @@
-import { BookMarked } from "lucide-react";
 import { DEFINITIONS } from "../lib/seo";
 
 /**
@@ -11,19 +10,14 @@ import { DEFINITIONS } from "../lib/seo";
 export default function GlossarySection() {
   return (
     <section className="py-10 md:py-16" style={{ background: "var(--h-surface)" }} aria-labelledby="glossary-heading">
-      <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center shrink-0 ring-1 ring-blue-700/20">
-            <BookMarked size={16} className="text-white" strokeWidth={2.5} />
-          </div>
-          <h2
-            id="glossary-heading"
-            className="text-2xl md:text-3xl font-black"
-            style={{ color: "var(--h-dark)", letterSpacing: "-0.03em" }}
-          >
-            마케팅 용어, 쉽게 정리했습니다
-          </h2>
-        </div>
+      <div className="w-[min(1200px,90%)] mx-auto">
+        <h2
+          id="glossary-heading"
+          className="w-section-title mb-3"
+          style={{ color: "var(--h-dark)" }}
+        >
+          마케팅 용어, 쉽게 정리했습니다
+        </h2>
         <p className="text-sm md:text-[15px] mb-6 leading-relaxed" style={{ color: "var(--h-muted)" }}>
           상담 중 가장 많이 나오는 용어를 대표님 눈높이에서 풀어썼습니다.
         </p>

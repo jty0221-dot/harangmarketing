@@ -18,7 +18,7 @@ import {
 } from "./lib/seo";
 import PlaceRankCasesSection from "./components/PlaceRankCases";
 import {
-  byVolume, PLACE_RANK_AS_OF, fmtMoveDays,
+  byVolume, heroRankCases, fromText, PLACE_RANK_AS_OF,
 } from "./lib/place-rank-cases";
 
 /* ─── AEO/GEO 구조화 데이터 (홈) ───────────────────
@@ -50,25 +50,36 @@ const industries = [
 ];
 
 export default function HomePage() {
-  const proof = byVolume(4).find(item => item.code === 'P-0077' && !item.kept && item.trend === '상승');
+  // 첫 화면에 돌릴 순위 기록. 고르는 기준은 lib 에 있고 여기서는 화면에 쓸 값만 그대로 옮긴다
+  const rankCases = heroRankCases(8).map(c => {
+    const k = c.keywords[0];
+    return {
+      id: c.code,
+      link: '/cases/place-rank#case-' + c.code.toLowerCase(),
+      industry: c.industry,
+      store: c.label,
+      keyword: k.detail,
+      volume: c.volumeLabel,
+      start: fromText(k),
+      from: k.from,
+      to: k.to,
+      days: k.days,
+      asOf: c.asOf,
+    };
+  });
   return (
     <>
       <JsonLd data={HOME_LD} />
       <Header />
       <main className={styles.home}>
-        <HeroSection proof={proof && {
-          link: '#case-' + proof.code.toLowerCase(),
-          example: proof.industry + ' (지역 비공개)',
-          result: fmtMoveDays(proof.keywords[0]),
-          date: proof.asOf,
-        }} />
+        <HeroSection rankCases={rankCases} />
         <section className={styles.workStrip} aria-label="분야별 작업물">
           {[
             ['/services/photo/food/63','/photo-partner/restaurant/63/01.jpg','조리 현장 촬영','숯불에 불꽃이 튀는 순간'],
             ['/services/photo/stay/83','/photo-partner/stay/83/04.jpg','숙소 야경 촬영','저녁 불빛이 깃든 한옥 마당'],
             ['/services/photo/food/chungmuro-2cheungjip','/photo-partner/restaurant/chungmuro-2cheungjip/menu-03.jpg','상차림 촬영','한 상에 담은 고기와 곁들임'],
           ].map(([href,src,label,text])=><Link href={href} key={src}>
-            <div><Image src={src} alt={text} fill sizes="(max-width:650px) 80vw, 420px" unoptimized /></div>
+            <div><Image src={src} alt={text} fill sizes="(max-width:650px) 74vw, (max-width:1340px) 30vw, 384px" /></div>
             <small>{label}</small><strong>{text}<ArrowUpRight size={18}/></strong>
           </Link>)}
         </section>
@@ -91,9 +102,10 @@ export default function HomePage() {
           cases={byVolume()}
           eyebrow="네이버 플레이스"
           title="검색 순위가 어떻게 달라졌을까요?"
-          description={`같은 검색어로 측정한 순위를 날짜별로 비교해 보세요. 매장 이름과 지역은 공개하지 않습니다. 최근 측정일은 ${PLACE_RANK_AS_OF}입니다.`}
+          description={<>같은 검색어로 측정한 순위를 날짜별로 비교해 보세요. 매장 이름과 지역은 공개하지 않습니다. 최근 측정일은 <span className="whitespace-nowrap">{PLACE_RANK_AS_OF}</span>입니다.</>}
           cta={{ href: '/cases/place-rank', label: '순위 기록 전체 보기' }}
           compact
+          fold={12}
         />
         <ClientLogosSection />
         <section className={styles.story} aria-labelledby="belief-heading">
