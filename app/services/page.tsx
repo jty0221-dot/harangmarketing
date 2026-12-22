@@ -146,7 +146,7 @@ const PHOTO_CARD_COVERS: ServiceCover[] = [
 
 const SERVICES = [
   {
-    id: "powercontents", icon: ScrollText, color: "bg-blue-700", tag: "광고 원고", href: "/services/powercontents",
+    id: "powercontents", icon: ScrollText, color: "bg-[var(--w-primary-strong)]", tag: "광고 원고", href: "/services/powercontents",
     title: "파워컨텐츠 원고 설계·검수", subtitle: "원고 설계와 검수 대응",
     desc: "파워컨텐츠 광고에 사용할 원고를 설계하고 검수 대응을 준비합니다.",
     timeline: "키워드와 원고 범위를 확인한 뒤 일정 협의",
@@ -155,7 +155,7 @@ const SERVICES = [
     rec: "파워컨텐츠 광고에 사용할 원고가 필요한 매장", result: "작업 범위를 정한 뒤 진행합니다",
   },
   {
-    id: "naver-ads", icon: BarChart3, color: "bg-blue-700", tag: "광고 운영",
+    id: "naver-ads", icon: BarChart3, color: "bg-[var(--w-primary-strong)]", tag: "광고 운영",
     title: "네이버 광고 세팅·운영대행", subtitle: "광고 설정과 운영 관리",
     desc: "네이버 광고 세팅과 운영을 대행합니다. 운영대행비와 광고 집행비를 구분해 안내합니다.",
     timeline: "광고 계정과 진행 범위를 확인한 뒤 일정 협의",
@@ -166,7 +166,7 @@ const SERVICES = [
   {
     id: "cafe-distribution",
     icon: Layers,
-    color: "bg-blue-700",
+    color: "bg-[var(--w-primary-strong)]",
     tag: "배포",
     title: "블로그 원고 · 카페 게시 대행",
     subtitle: "원고 작성과 게시 URL 보고",
@@ -197,7 +197,7 @@ const SERVICES = [
     // 단가·일정은 /services/detail-page 의 PLANS 가 정본이고 여기는 요약만 적는다 (C-22).
     id: "detail-page",
     icon: LayoutTemplate,
-    color: "bg-blue-700",
+    color: "bg-[var(--w-primary-strong)]",
     tag: "상세페이지",
     title: "스마트스토어 상세페이지 제작",
     subtitle: "기획 · 카피 · 이미지까지 9단 구성",
@@ -290,7 +290,7 @@ const SERVICES = [
     id: "blog",
     href: "/services/blog-marketing",
     icon: BookOpen,
-    color: "bg-blue-600",
+    color: "bg-[var(--w-primary)]",
     tag: "SEO",
     title: "블로그 마케팅",
     subtitle: "키워드 원고 → 원고 작성·게시 주소 보고",
@@ -314,7 +314,7 @@ const SERVICES = [
   {
     id: "place",
     icon: MapPin,
-    color: "bg-blue-700",
+    color: "bg-[var(--w-primary-strong)]",
     tag: "플레이스",
     title: "네이버 플레이스 SEO",
     subtitle: "플레이스 정보 정비 → 지도 상단 노출 관리",
@@ -341,7 +341,7 @@ const SERVICES = [
   {
     id: "review",
     icon: Star,
-    color: "bg-blue-600",
+    color: "bg-[var(--w-primary)]",
     tag: "리뷰",
     title: "리뷰 마케팅 · 체험단",
     subtitle: "리뷰 요청 동선 → 리뷰 축적 · 답글 관리",
@@ -369,7 +369,7 @@ const SERVICES = [
   {
     id: "sns",
     icon: AtSign,
-    color: "bg-blue-700",
+    color: "bg-[var(--w-primary-strong)]",
     tag: "SNS",
     title: "SNS · 인스타그램 마케팅",
     subtitle: "릴스 · 피드 운영 → 예약 동선 연결",
@@ -417,7 +417,7 @@ const SERVICES = [
   {
     id: "kakaomap",
     icon: Navigation,
-    color: "bg-blue-600",
+    color: "bg-[var(--w-primary)]",
     tag: "카카오맵",
     title: "카카오맵 매장 관리",
     subtitle: "카카오맵 매장 정보 정비 → 카카오 검색 노출 관리",
@@ -441,7 +441,7 @@ const SERVICES = [
   {
     id: "homepage",
     icon: Globe2,
-    color: "bg-blue-700",
+    color: "bg-[var(--w-primary-strong)]",
     tag: "홈페이지",
     title: "홈페이지 제작",
     subtitle: "업종별 디자인과 모바일 화면을 직접 비교해 보세요",
@@ -460,7 +460,7 @@ const SERVICES = [
   {
     id: "startup",
     icon: Palette,
-    color: "bg-blue-800",
+    color: "bg-[var(--w-primary-heavy)]",
     tag: "창업지원",
     title: "창업 지원 · 홈페이지형 블로그",
     subtitle: "개업 전 온라인 세팅 → 오픈 첫날 정보 준비 완료",
@@ -485,7 +485,7 @@ const SERVICES = [
     // 2026-09-21 대표 지시로 신설. 촬영 협력사와 함께 진행한다.
     id: "photo",
     icon: Camera,
-    color: "bg-blue-700",
+    color: "bg-[var(--w-primary-strong)]",
     tag: "촬영",
     title: "매장 사진촬영",
     subtitle: "음식 사진 · 매장 공간 촬영",
@@ -564,7 +564,7 @@ const INDUSTRY_LINKS = [
    배포 두 줄과 두 번째 예시는 lib/cafe-distribution.ts 에서 파생한다 (2026-09-07 (월) 매입 단가 기준 갱신).
    ──────────────────────────────────────────────────────────── */
 
-const UNIT_PRICES: { item: string; unit: string; price: string; note?: string }[] = [
+const UNIT_PRICES: { item: string; unit: string; price: string; note?: string; link?: { href: string; label: string } }[] = [
   { item: "플레이스 SEO 최적화", unit: "1회 세팅", price: "10~15만원", note: "업종마다 다릅니다. 음식점 · 카페는 메뉴를 전부 넣고 메뉴마다 설명을 써야 해 작업이 더 많습니다." },
   { item: "대표키워드 정보 정비·계측", unit: "키워드 1개 · 월", price: "키워드 확인 후 안내" },
   { item: "블로그 관리대행", unit: "1편", price: "평균 3~5만원", note: "업종마다 다릅니다. 병원 · 법률처럼 단가가 높은 키워드는 확인할 것이 많아 따로 안내합니다." },
@@ -573,10 +573,9 @@ const UNIT_PRICES: { item: string; unit: string; price: string; note?: string }[
   // 단가표 행을 고치면 llms.txt 단가표도 같이 맞춘다
   { item: "체험단", unit: "1회 (5~30명)", price: "상담 시 안내", note: "업종과 인원에 따라 달라집니다. 병·의원은 체험단을 권하지 않습니다." },
   { item: "파워컨텐츠 원고 설계·검수 대응", unit: "1편", price: "5만원" },
-  { item: "홈페이지형 블로그 디자인 STANDARD", unit: "1회", price: "10만원", note: "PC 전용입니다." },
-  { item: "홈페이지형 블로그 디자인 DELUXE", unit: "1회", price: "20만원", note: "PC와 모바일, 위젯 15개 이하입니다." },
-  { item: "홈페이지형 블로그 디자인 PREMIUM", unit: "1회", price: "30만원", note: "섹션과 위젯 수에 제한이 없습니다." },
-  { item: "홈페이지 제작", unit: "건별", price: "1,000,000원부터", note: "부가세 별도 · 업종별 시안은 /services/homepage" },
+  { item: "홈페이지형 블로그 디자인 (위젯 5개)", unit: "1회", price: "10만원", note: "모바일 커버 포함" },
+  { item: "홈페이지형 블로그 디자인 (위젯 6개 이상)", unit: "1회", price: "15만원", note: "위젯이 많고 세팅 범위가 넓은 구성 · 모바일 커버 포함" },
+  { item: "홈페이지 제작", unit: "건별", price: "1,000,000원부터", note: "부가세 별도", link: { href: "/services/homepage", label: "업종별 시안 보기" } },
   ...googleProfilePlans.map(({name,unit,fee}) => ({item:"구글 비즈니스 프로필 "+name, unit, price:profileWon(fee)})),
   { item: "네이버 광고 세팅·운영대행", unit: "월", price: "15만원" },
   { item: "키워드 설계 · 리뷰 동선 · 순위 모니터링", unit: "월", price: "계약 시 포함" },
@@ -618,12 +617,12 @@ const CALC_EXAMPLES: {
     sub: "리뷰 0건 · 가격표 13개 중 10개가 공란이던 청소업체",
     lines: [
       { label: "플레이스 SEO 최적화", calc: "10만원 × 1회", amount: "100,000" },
-      { label: "홈페이지형 블로그 디자인 DELUXE", calc: "20만원 × 1회", amount: "200,000" },
+      { label: "홈페이지형 블로그 디자인 (위젯 6개 이상)", calc: "15만원 × 1회", amount: "150,000" },
       { label: "블로그 관리대행", calc: "평균 4만원 × 10편", amount: "400,000" },
       { label: "파워컨텐츠 원고 설계·검수", calc: "5만원 × 1편", amount: "50,000" },
       { label: "네이버 광고 세팅·운영대행", calc: "계약 포함", amount: "0" },
     ],
-    total: "750,000",
+    total: "700,000",
     note: "부가세 별도 금액입니다. 1회성 세팅비가 빠지는 2개월차부터 월 450,000원",
   },
 ];
@@ -667,7 +666,7 @@ const INDUSTRY_PRICE_DIFF: { industry: string; behavior: string; channel: string
 const WHY_PRICE_DIFFERS: { title: string; body: string }[] = [
   {
     title: "출발점이 다릅니다",
-    body: "리뷰가 0건이고 가격표가 비어 있으면 세팅부터 해야 합니다. 실제로 첫 달 750,000원이던 견적이 세팅이 끝난 2개월차에 450,000원으로 내려갔습니다 (부가세 별도). 이미 갖춰진 매장은 이 비용이 아예 붙지 않습니다.",
+    body: "리뷰가 0건이고 가격표가 비어 있으면 세팅부터 해야 합니다. 위 예시처럼 첫 달 700,000원인 견적이 세팅이 끝난 2개월차에는 450,000원으로 내려갑니다 (부가세 별도). 이미 갖춰진 매장은 이 비용이 아예 붙지 않습니다.",
   },
   {
     title: "지금 순위가 다릅니다",
@@ -726,18 +725,11 @@ export default function ServicesPage() {
         <Film14 path="/services" />
         {/* Hero */}
         <section
-          className="relative overflow-hidden py-14 md:py-20"
+          className="relative overflow-hidden py-12 md:py-16"
           style={{ background: "var(--w-blue-99)" }}
         >
-          <div className="pointer-events-none absolute right-1/3 top-0 h-72 w-72 rounded-full bg-blue-50 blur-3xl" />
           <div className="relative mx-auto max-w-5xl px-4 md:px-6 lg:px-8">
-            <p className="mb-4 text-[13px] font-bold tracking-[2px]" style={{ color: "var(--h-blue)" }}>
-              SERVICES
-            </p>
-            <h1
-              className="cd-display mb-5 text-[34px] leading-[1.15] text-gray-900 md:text-[52px]"
-              style={{ letterSpacing: "-2px" }}
-            >
+            <h1 className="w-section-title mb-5 text-gray-900">
               업종별로 다른 전략,
               <br />
               <span style={{ color: "var(--h-blue)" }}>결과로 증명합니다</span>
@@ -848,7 +840,7 @@ export default function ServicesPage() {
                         ))}
                       </div>
                       <span
-                        className="absolute left-5 top-5 rounded-full px-3 py-1.5 text-[11px] font-black text-white"
+                        className="absolute left-5 top-5 rounded-full px-3 py-1.5 text-xs font-black text-white"
                         style={{ background: "var(--cd-primary)" }}
                       >
                         {s.coverBadge}
@@ -866,7 +858,7 @@ export default function ServicesPage() {
                         className="block max-h-96 w-full object-contain bg-slate-100"
                       />
                       <span
-                        className="absolute left-4 top-4 rounded-full px-3 py-1.5 text-[11px] font-black text-white"
+                        className="absolute left-4 top-4 rounded-full px-3 py-1.5 text-xs font-black text-white"
                         style={{ background: "var(--cd-primary)" }}
                       >
                         {s.coverBadge}
@@ -890,15 +882,15 @@ export default function ServicesPage() {
                       </div>
                       <div className="flex-1">
                         <div className="flex flex-wrap items-center gap-2 mb-2">
-                          <span className={`px-2 py-0.5 rounded-full ${s.color} text-white text-[11px] font-black`}>
+                          <span className={`px-2 py-0.5 rounded-full ${s.color} text-white text-xs font-black`}>
                             {s.tag}
                           </span>
-                          <span className="text-[11px] text-gray-500 flex items-center gap-1">
+                          <span className="text-xs text-gray-500 flex items-center gap-1">
                             <Clock size={10} />
                             {s.timeline}
                           </span>
                         </div>
-                        <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-1">{s.title}</h2>
+                        <h2 className="w-section-subtitle text-gray-900 mb-1">{s.title}</h2>
                         <p className="text-sm font-semibold text-blue-600 mb-2">{s.subtitle}</p>
                         <p className="text-sm text-gray-500 leading-relaxed">{s.desc}</p>
                       </div>
@@ -913,9 +905,9 @@ export default function ServicesPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {s.deliverables.map((d) => (
                         <div key={d.label} className="bg-white rounded-xl p-4 border border-gray-100">
-                          <div className="text-[11px] text-gray-500 mb-1">{d.label}</div>
+                          <div className="text-xs text-gray-500 mb-1">{d.label}</div>
                           <div className="text-base font-black text-gray-900">{d.value}</div>
-                          <div className="text-[11px] text-gray-500 mt-0.5">{d.note}</div>
+                          <div className="text-xs text-gray-500 mt-0.5">{d.note}</div>
                         </div>
                       ))}
                     </div>
@@ -939,13 +931,13 @@ export default function ServicesPage() {
                       </div>
                       <div className="space-y-3">
                         <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
-                          <div className="text-[11px] font-bold text-blue-600 mb-1 flex items-center gap-1">
+                          <div className="text-xs font-bold text-blue-600 mb-1 flex items-center gap-1">
                             <Users size={10} />이런 분께 추천
                           </div>
                           <p className="text-xs text-blue-800 leading-relaxed">{s.rec}</p>
                         </div>
                         <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
-                          <div className="text-[11px] font-bold text-blue-600 mb-1 flex items-center gap-1">
+                          <div className="text-xs font-bold text-blue-600 mb-1 flex items-center gap-1">
                             <TrendingUp size={10} />기대 성과
                           </div>
                           <p className="text-xs text-blue-800 leading-relaxed font-semibold">{s.result}</p>
@@ -959,7 +951,7 @@ export default function ServicesPage() {
                     {"href" in s && s.href && (
                       <Link
                         href={s.href}
-                        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-black text-white transition-colors hover:bg-blue-700 sm:w-auto"
+                        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-5 py-3 text-sm font-black text-white transition-colors hover:bg-[var(--w-primary-strong)] sm:w-auto"
                       >
                         {"hrefLabel" in s && s.hrefLabel ? s.hrefLabel : "상품 상세 · 가격 보기"} <ArrowRight size={14} />
                       </Link>
@@ -976,7 +968,7 @@ export default function ServicesPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-8">
               <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-3">업종별 추천</p>
-              <h2 className="text-xl md:text-2xl font-black text-gray-900">내 업종엔 어떤 서비스가 맞나요?</h2>
+              <h2 className="w-section-title text-gray-900">내 업종엔 어떤 서비스가 맞나요?</h2>
               <p className="text-gray-500 text-sm mt-2">업종별로 성과가 가장 빠른 서비스를 먼저 추천합니다</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -984,17 +976,17 @@ export default function ServicesPage() {
                 <div key={ind.industry} className="bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all">
                   <div className="px-4 py-3" style={{ backgroundColor: "var(--w-primary)" }}>
                     <div className="font-black text-white text-sm">{ind.industry}</div>
-                    <div className="text-white text-[11px] mt-0.5">{ind.result}</div>
+                    <div className="text-white text-xs mt-0.5">{ind.result}</div>
                   </div>
                   <div className="p-4">
-                    <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">우선 추천</div>
-                    <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-black mb-3">
+                    <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">우선 추천</div>
+                    <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--w-primary)] text-white text-xs font-black mb-3">
                       {ind.firstRec}
                     </div>
-                    <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">추가 옵션</div>
+                    <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">추가 옵션</div>
                     <div className="flex gap-1 flex-wrap">
                       {ind.recs.map((r) => (
-                        <span key={r} className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-[11px] font-medium">{r}</span>
+                        <span key={r} className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">{r}</span>
                       ))}
                     </div>
                   </div>
@@ -1002,7 +994,7 @@ export default function ServicesPage() {
               ))}
             </div>
             <div className="text-center mt-6">
-              <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 transition-colors shadow-sm">
+              <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--w-primary)] text-white font-bold text-sm hover:bg-[var(--w-primary-strong)] transition-colors shadow-sm">
                 내 업종 맞춤 추천 받기 <ArrowRight size={14} />
               </Link>
             </div>
@@ -1027,7 +1019,7 @@ export default function ServicesPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10 md:mb-12">
               <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-3">가격 산출 근거</p>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">필요한 일을 먼저 고르고, 금액은 그 합으로 정합니다</h2>
+              <h2 className="w-section-title text-gray-900 mb-3">필요한 일을 먼저 고르고, 금액은 그 합으로 정합니다</h2>
               <p className="text-gray-500 text-sm max-w-2xl mx-auto leading-relaxed">
                 항목별 단가를 정해두고 매장에 필요한 항목만 더해 견적을 냅니다.
                 아래 단가는 실제로 나간 견적서에 쓰인 금액 그대로이고, 계산 과정도 그대로 공개합니다.
@@ -1037,7 +1029,7 @@ export default function ServicesPage() {
             {/* 1) 항목별 단가 */}
             <div className="mb-12 md:mb-14">
               <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-[var(--w-primary)] flex items-center justify-center shrink-0">
                   <Calculator size={15} className="text-white" strokeWidth={2.5} />
                 </div>
                 <h3 className="text-base md:text-lg font-black text-gray-900">1) 항목별 단가</h3>
@@ -1057,7 +1049,10 @@ export default function ServicesPage() {
                         <td className="px-4 py-3 text-gray-800 font-bold">
                           {u.item}
                           {u.note && (
-                            <span className="block mt-1 text-[11px] font-normal leading-relaxed text-gray-500">{u.note}</span>
+                            <span className="block mt-1 text-xs font-normal leading-relaxed text-gray-500">
+                              {u.note}
+                              {u.link && <> · <Link href={u.link.href} className="font-semibold text-[var(--w-primary-strong)] underline underline-offset-2">{u.link.label}</Link></>}
+                            </span>
                           )}
                         </td>
                         <td className="px-4 py-3 text-gray-500 whitespace-nowrap">{u.unit}</td>
@@ -1067,7 +1062,7 @@ export default function ServicesPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-[11px] text-gray-500 mt-2.5 leading-relaxed">
+              <p className="text-xs text-gray-500 mt-2.5 leading-relaxed">
                 모든 금액은 부가세 별도입니다. 네이버·인스타 광고 집행비는 매체에 직접 나가는 실비라 대행료에 넣지 않습니다.
               </p>
             </div>
@@ -1075,7 +1070,7 @@ export default function ServicesPage() {
             {/* 2) 산출 예시 */}
             <div className="mb-12 md:mb-14">
               <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-[var(--w-primary)] flex items-center justify-center shrink-0">
                   <Package size={15} className="text-white" strokeWidth={2.5} />
                 </div>
                 <h3 className="text-base md:text-lg font-black text-gray-900">2) 실제 견적 3건이 어떻게 나왔는가</h3>
@@ -1100,7 +1095,7 @@ export default function ServicesPage() {
                         <span className="text-xs font-black text-gray-500">월 합계</span>
                         <span className="text-lg font-black text-blue-600 tabular-nums">{c.total}원</span>
                       </div>
-                      <p className="text-[11px] text-gray-500 mt-2 leading-relaxed">{c.note}</p>
+                      <p className="text-xs text-gray-500 mt-2 leading-relaxed">{c.note}</p>
                     </div>
                   </div>
                 ))}
@@ -1110,7 +1105,7 @@ export default function ServicesPage() {
             {/* 3) 조합 방식 — 월 금액 구간표를 걷어낸 자리 */}
             <div className="mb-12 md:mb-14">
               <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-[var(--w-primary)] flex items-center justify-center shrink-0">
                   <ListChecks size={15} className="text-white" strokeWidth={2.5} />
                 </div>
                 <h3 className="text-base md:text-lg font-black text-gray-900">3) 필요한 것만 골라서 조합합니다</h3>
@@ -1119,24 +1114,24 @@ export default function ServicesPage() {
                 {HOW_WE_COMPOSE.map((c, i) => (
                   <div key={c.step} className="rounded-2xl border border-gray-200 bg-white shadow-sm p-4 md:p-5">
                     <div className="flex items-center gap-2 mb-2.5">
-                      <span className="w-5 h-5 rounded-md bg-blue-600 text-white text-[11px] font-black flex items-center justify-center shrink-0 tabular-nums">
+                      <span className="w-5 h-5 rounded-md bg-[var(--w-primary)] text-white text-[11px] font-black flex items-center justify-center shrink-0 tabular-nums">
                         {i + 1}
                       </span>
-                      <span className="text-[11px] font-black text-blue-700 tracking-wide">{c.step}</span>
+                      <span className="text-xs font-black text-blue-700 tracking-wide">{c.step}</span>
                     </div>
                     <h4 className="font-black text-gray-900 text-sm mb-1.5 leading-snug">{c.title}</h4>
                     <p className="text-xs text-gray-600 leading-relaxed">{c.body}</p>
                   </div>
                 ))}
               </div>
-              <p className="text-[11px] text-gray-500 mt-2.5 leading-relaxed">
+              <p className="text-xs text-gray-500 mt-2.5 leading-relaxed">
                 그래서 &lsquo;월 얼마짜리 패키지&rsquo; 를 미리 만들어두지 않습니다. 같은 예산이어도 매장 상황에 따라 들어가는 항목이 달라지기 때문입니다.
               </p>
             </div>
             {/* 4) 업종별 차이 */}
             <div className="mb-12 md:mb-14">
               <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-[var(--w-primary)] flex items-center justify-center shrink-0">
                   <Layers size={15} className="text-white" strokeWidth={2.5} />
                 </div>
                 <h3 className="text-base md:text-lg font-black text-gray-900">4) 업종마다 구성이 달라지는 지점</h3>
@@ -1163,7 +1158,7 @@ export default function ServicesPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-[11px] text-gray-500 mt-2.5 leading-relaxed">
+              <p className="text-xs text-gray-500 mt-2.5 leading-relaxed">
                 같은 예산이어도 업종에 따라 쓰는 곳이 달라집니다. 음식점은 배포 건수로, 청소업은 블로그 편수로, 카페는 사진과 인스타로 갑니다.
               </p>
             </div>
@@ -1171,7 +1166,7 @@ export default function ServicesPage() {
             {/* 5) 왜 다를 수밖에 없는가 */}
             <div>
               <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-[var(--w-primary)] flex items-center justify-center shrink-0">
                   <TrendingUp size={15} className="text-white" strokeWidth={2.5} />
                 </div>
                 <h3 className="text-base md:text-lg font-black text-gray-900">5) 가격이 다를 수밖에 없는 이유</h3>
@@ -1200,7 +1195,7 @@ export default function ServicesPage() {
                 </p>
                 <Link
                   href="/contact"
-                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-black transition-colors"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] text-white text-sm font-black transition-colors"
                 >
                   내 매장 견적 받기
                   <ArrowRight size={15} strokeWidth={2.5} />
@@ -1215,7 +1210,7 @@ export default function ServicesPage() {
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
               <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-3">하랑의 약속</p>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
+              <h2 className="w-section-title text-gray-900 mb-3">
                 결과를 숫자로 말하는 대행사입니다
               </h2>
               <p className="text-gray-500 text-sm max-w-xl mx-auto">
@@ -1264,7 +1259,7 @@ export default function ServicesPage() {
                   <div key={s.label}>
                     <div className="text-2xl md:text-3xl font-black text-gray-900 mb-0.5">{s.val}</div>
                     <div className="text-xs font-bold text-gray-700">{s.label}</div>
-                    <div className="text-[11px] text-gray-600 mt-0.5">{s.sub}</div>
+                    <div className="text-xs text-gray-600 mt-0.5">{s.sub}</div>
                   </div>
                 ))}
               </div>
@@ -1301,19 +1296,19 @@ export default function ServicesPage() {
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
               <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-3">진행 순서</p>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">계약 후 무엇이 언제 진행되나요?</h2>
+              <h2 className="w-section-title text-gray-900 mb-3">계약 후 무엇이 언제 진행되나요?</h2>
               <p className="text-gray-500 text-sm">성과가 나는 시점을 약속드리는 표가 아니라, 작업이 진행되는 순서입니다.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               {[
-                { period: "1주차", title: "분석 완료", desc: "업종·키워드·경쟁사 분석 리포트 + 전략 미팅", color: "bg-gray-900", dot: "bg-gray-400" },
-                { period: "2~4주", title: "첫 콘텐츠 발행", desc: "블로그·플레이스 초기 콘텐츠 세팅, 첫 글 발행과 노출 위치 확인 시작", color: "bg-blue-600", dot: "bg-blue-400" },
+                { period: "1주차", title: "분석 완료", desc: "업종·키워드·경쟁사 분석 리포트 + 전략 미팅", color: "bg-[var(--h-dark)]", dot: "bg-gray-400" },
+                { period: "2~4주", title: "첫 콘텐츠 발행", desc: "블로그·플레이스 초기 콘텐츠 세팅, 첫 글 발행과 노출 위치 확인 시작", color: "bg-[var(--w-primary)]", dot: "bg-blue-400" },
                 { period: "1~2개월", title: "순위 계측 공개", desc: "키워드별 순위를 정해진 시각에 재서 저장하고 월간 리포트로 확인", color: "bg-indigo-600", dot: "bg-indigo-400" },
-                { period: "3개월+", title: "누적 콘텐츠 관리", desc: "발행물이 쌓이며 검색 유입 경로가 늘어나는 구간", color: "bg-blue-800", dot: "bg-blue-600" },
+                { period: "3개월+", title: "누적 콘텐츠 관리", desc: "발행물이 쌓이며 검색 유입 경로가 늘어나는 구간", color: "bg-[var(--w-primary-heavy)]", dot: "bg-[var(--w-primary)]" },
               ].map((step, i) => (
                 <div key={i} className="relative bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
                   <div className={`${step.color} px-4 py-3`}>
-                    <div className="text-[11px] font-black text-white uppercase tracking-widest mb-0.5">STEP {i + 1}</div>
+                    <div className="text-xs font-black text-white uppercase tracking-widest mb-0.5">STEP {i + 1}</div>
                     <div className="text-white font-black text-sm">{step.period}</div>
                   </div>
                   <div className="p-4">
@@ -1331,7 +1326,7 @@ export default function ServicesPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
               <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-3">구성 예시</p>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">실제로 이런 조합으로 계약합니다</h2>
+              <h2 className="w-section-title text-gray-900 mb-3">실제로 이런 조합으로 계약합니다</h2>
               <p className="text-gray-500 text-sm max-w-2xl mx-auto leading-relaxed">
                 세 가지 중 하나를 고르는 게 아니라, 여기서 필요 없는 항목은 빼고 부족한 항목은 더해 매장에 맞게 다시 짜드립니다.
               </p>
@@ -1364,9 +1359,9 @@ export default function ServicesPage() {
                   key={pkg.tier}
                   className={`rounded-2xl overflow-hidden border ${pkg.highlight ? "border-blue-200 shadow-xl shadow-blue-100/50 scale-[1.02]" : "border-gray-100 shadow-sm"} transition-all`}
                 >
-                  <div className={`px-6 py-6 ${pkg.highlight ? "bg-blue-600" : "bg-[var(--w-blue-95)]"}`}>
+                  <div className={`px-6 py-6 ${pkg.highlight ? "bg-[var(--w-primary)]" : "bg-[var(--w-blue-95)]"}`}>
                     {pkg.highlight && (
-                      <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 text-white text-[11px] font-black mb-3">
+                      <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 text-white text-xs font-black mb-3">
                         기본 추천
                       </div>
                     )}
@@ -1386,12 +1381,12 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
-                    <div className="text-[11px] text-blue-600 font-bold bg-blue-50 rounded-xl px-3 py-2 border border-blue-100 mb-4">
+                    <div className="text-xs text-blue-600 font-bold bg-blue-50 rounded-xl px-3 py-2 border border-blue-100 mb-4">
                       목표: {pkg.result}
                     </div>
                     <Link
                       href="/contact"
-                      className={`flex items-center justify-center gap-1.5 w-full py-3 rounded-xl text-sm font-black transition-colors ${pkg.highlight ? "bg-blue-600 text-white hover:bg-blue-700" : "bg-gray-100 text-gray-800 hover:bg-gray-200"}`}
+                      className={`flex items-center justify-center gap-1.5 w-full py-3 rounded-xl text-sm font-black transition-colors ${pkg.highlight ? "bg-[var(--w-primary)] text-white hover:bg-[var(--w-primary-strong)]" : "bg-gray-100 text-gray-800 hover:bg-gray-200"}`}
                     >
                       이 구성으로 상담 신청
                     </Link>
@@ -1399,7 +1394,7 @@ export default function ServicesPage() {
                 </div>
               ))}
             </div>
-            <p className="text-center text-[11px] text-gray-500 mt-6 leading-relaxed">
+            <p className="text-center text-xs text-gray-500 mt-6 leading-relaxed">
               * 실제 계약·견적 9건에서 뽑은 구성입니다. 항목마다 물량은 매장마다 다르게 잡으므로 진단 후에 항목별로 다시 계산합니다.
             </p>
           </div>
@@ -1409,7 +1404,7 @@ export default function ServicesPage() {
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
               <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-3">왜 하랑인가</p>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">일반 대행사와 무엇이 다른가요?</h2>
+              <h2 className="w-section-title text-gray-900 mb-3">일반 대행사와 무엇이 다른가요?</h2>
               <p className="text-gray-500 text-sm">클라이언트가 바꾸고 나서 가장 많이 하는 말을 정리했습니다</p>
             </div>
 
@@ -1421,7 +1416,7 @@ export default function ServicesPage() {
                 <div className="px-4 py-4 text-center bg-gray-50 border-l border-gray-100">
                   <div className="text-xs font-black text-gray-500 uppercase tracking-wider">일반 대행사</div>
                 </div>
-                <div className="px-4 py-4 text-center bg-blue-600 border-l border-blue-500">
+                <div className="px-4 py-4 text-center bg-[var(--w-primary)] border-l border-blue-500">
                   <div className="text-xs font-black text-white uppercase tracking-wider">하랑마케팅</div>
                 </div>
               </div>
@@ -1485,7 +1480,7 @@ export default function ServicesPage() {
             <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 items-start">
               <div className="lg:sticky lg:top-24">
                 <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-3">FAQ</p>
-                <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-3">자주 묻는 질문</h2>
+                <h2 className="w-section-title text-gray-900 mb-3">자주 묻는 질문</h2>
                 <p className="text-sm text-gray-500 leading-relaxed mb-4">상담 전에 가장 많이 물어보시는 내용을 정리했습니다.</p>
                 <a href="https://pf.kakao.com/_MuUkG/chat" target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-11 md:min-h-0 rounded-xl bg-yellow-400 text-gray-900 text-xs font-bold hover:bg-yellow-300 transition-colors">
@@ -1497,7 +1492,7 @@ export default function ServicesPage() {
                   <details key={i} className="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-blue-100 transition-colors">
                     <summary className="flex items-center justify-between gap-3 p-5 cursor-pointer font-bold text-gray-800 text-[15px] list-none select-none hover:bg-white transition-colors">
                       <span className="flex items-start gap-3">
-                        <span className="text-[11px] font-black text-blue-700 bg-blue-50 rounded-lg px-2 py-1 shrink-0 mt-0.5">Q{i + 1}</span>
+                        <span className="text-xs font-black text-blue-700 bg-blue-50 rounded-lg px-2 py-1 shrink-0 mt-0.5">Q{i + 1}</span>
                         {faq.q}
                       </span>
                       <ChevronDown size={16} className="text-gray-500 group-open:rotate-180 transition-transform shrink-0" />
@@ -1525,7 +1520,7 @@ export default function ServicesPage() {
           </div>
           <div className="relative max-w-3xl mx-auto px-4 md:px-6 text-center">
             <p className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-4">무료 진단</p>
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-4 leading-tight">
+            <h2 className="w-section-title text-gray-900 mb-4 leading-tight">
               어떤 서비스가 맞는지<br />모르겠다면?
             </h2>
             <p className="text-gray-700 text-sm md:text-base mb-8 max-w-md mx-auto leading-relaxed">
@@ -1549,7 +1544,7 @@ export default function ServicesPage() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm">
+              <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[var(--w-primary)] text-white font-bold hover:bg-[var(--w-primary-strong)] transition-colors shadow-sm">
                 무료 전략 진단 신청 <ArrowRight size={15} />
               </Link>
               <a href="https://pf.kakao.com/_MuUkG/chat" target="_blank" rel="noopener noreferrer"
@@ -1573,7 +1568,7 @@ export default function ServicesPage() {
                 </p>
               </div>
               <Link href="/contact"
-                className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white font-black text-sm hover:bg-blue-700 transition-colors shadow-sm">
+                className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--w-primary)] text-white font-black text-sm hover:bg-[var(--w-primary-strong)] transition-colors shadow-sm">
                 무료 진단 신청 <ArrowRight size={14} />
               </Link>
             </div>
@@ -1587,7 +1582,7 @@ export default function ServicesPage() {
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-2">업종별 전문 전략 보기</h2>
+              <h2 className="w-section-title text-gray-900 mb-2">업종별 전문 전략 보기</h2>
               <p className="text-gray-500 text-sm">업종마다 효과적인 채널과 전략이 다릅니다. 내 업종 전용 페이지를 확인하세요</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
