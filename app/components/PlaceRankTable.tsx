@@ -67,7 +67,7 @@ export default function PlaceRankTable({
           >
             {eyebrow}
           </p>
-          <h2 className="text-xl md:text-2xl font-black text-gray-900">{title}</h2>
+          <h2 className="w-section-title text-gray-900">{title}</h2>
           <p className={`mt-2 text-sm text-gray-500 leading-relaxed max-w-2xl ${center ? "mx-auto" : ""}`}>
             같은 키워드를 정해진 시각에 측정하고 순위 변화를 확인합니다. 1~5위를 기록한 사례별로 처음 순위와 확인한 순위, 걸린 기간을 비교해 보세요.
           </p>

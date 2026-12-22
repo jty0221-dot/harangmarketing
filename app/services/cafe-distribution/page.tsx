@@ -202,7 +202,7 @@ function PackageRow({ p }: { p: CafePackage }) {
           </span>
           {p.featured && (
             <span
-              className="rounded-full px-2.5 py-1 text-[11px] font-black md:text-[12px]"
+              className="rounded-full px-2.5 py-1 text-xs font-black"
               style={{ background: "var(--cd-tint-2)", color: "var(--cd-primary)" }}
             >
               먼저 권하는 구성
@@ -321,8 +321,8 @@ export default function CafeDistributionPage() {
             </div>
 
             <h1
-              className="cd-display mt-8 text-[40px] leading-[1.06] text-white md:mt-10 md:text-[62px]"
-              style={{ letterSpacing: "-2px" }}
+              className="cd-display mt-8 text-[clamp(26px,2.75vw,38px)] leading-[1.36] text-white md:mt-10"
+              style={{ letterSpacing: "-.055em" }}
             >
               블로그 원고 · 카페 게시 대행
               <br />
@@ -533,7 +533,7 @@ export default function CafeDistributionPage() {
                       style={{ background: "var(--cd-tint)", borderBottom: "1px solid var(--cd-border-2)" }}
                     >
                       <span
-                        className="shrink-0 rounded-[5px] px-2 py-1 text-[11px] font-black text-white"
+                        className="shrink-0 rounded-[5px] px-2 py-1 text-xs font-black text-white"
                         style={{ background: "var(--cd-primary)" }}
                       >
                         N

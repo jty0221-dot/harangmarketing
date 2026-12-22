@@ -12,7 +12,7 @@ import {
 } from "../lib/studio";
 import {
   MonitorDown, Check, X, ArrowRight, Clock, ShieldCheck, Info,
-  Zap, MessageCircle, Phone, Download, Users, Star,
+  MessageCircle, Phone, Download, Users, Star,
 } from "lucide-react";
 
 /**
@@ -95,16 +95,11 @@ export default function StudioPage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/studio" />
         {/* ───────────────────────── 첫 화면 ───────────────────────── */}
-        <section className="bg-slate-50 pt-10 pb-12 md:pt-16 md:pb-16">
+        <section className="bg-slate-50 pt-12 pb-12 md:pt-16 md:pb-16">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-8 lg:gap-12 items-center">
               <div>
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1.5 text-[11px] font-black text-blue-700 ring-1 ring-blue-100">
-                  <Zap size={12} strokeWidth={2.5} />
-                  마케팅 대행사가 직접 만들어 매일 쓰는 도구
-                </div>
-
-                <h1 className="mt-4 text-[28px] leading-[1.25] font-black tracking-tight text-gray-900 md:text-[40px] md:leading-[1.2]">
+                <h1 className="w-section-title text-gray-900">
                   촬영한 영상은 GIF로,
                   <br />
                   <span className="text-blue-600">사진은 한 번에 보정</span>
@@ -134,7 +129,7 @@ export default function StudioPage() {
                     href={KAKAO}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-blue-700"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-[var(--w-primary-strong)]"
                   >
                     <Download size={16} strokeWidth={2.2} />
                     윈도우 변환 프로그램 체험판 받기
@@ -181,14 +176,14 @@ export default function StudioPage() {
                   <div className="text-sm font-bold text-gray-900">{m.job}</div>
                   <div className="mt-3 flex items-center gap-3">
                     <div className="flex-1">
-                      <div className="text-[11px] font-black uppercase tracking-wider text-gray-600">
+                      <div className="text-xs font-black uppercase tracking-wider text-gray-600">
                         손으로
                       </div>
                       <div className="mt-0.5 text-sm text-gray-600 line-through">{m.manual}</div>
                     </div>
                     <ArrowRight size={16} className="shrink-0 text-blue-700" strokeWidth={2.2} />
                     <div className="flex-1">
-                      <div className="text-[11px] font-black uppercase tracking-wider text-blue-700">
+                      <div className="text-xs font-black uppercase tracking-wider text-blue-700">
                         프로그램
                       </div>
                       <div className="mt-0.5 text-base font-black text-gray-900">{m.withApp}</div>
@@ -204,11 +199,11 @@ export default function StudioPage() {
         <section className="bg-white py-10 md:py-16">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-8 flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 shadow-sm ring-1 ring-blue-800/20">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--w-primary)] shadow-sm ring-1 ring-blue-800/20">
                 <MonitorDown size={16} className="text-white" strokeWidth={2.5} />
               </div>
               <div>
-                <h2 className="text-xl font-black text-gray-900 md:text-2xl">무엇이 되나요</h2>
+                <h2 className="w-section-title text-gray-900">무엇이 되나요</h2>
                 <p className="text-sm text-gray-500">여섯 가지가 프로그램 하나에 들어 있습니다</p>
               </div>
             </div>
@@ -223,7 +218,7 @@ export default function StudioPage() {
                   <div className="grid grid-cols-1 lg:grid-cols-2">
                     {/* 홀수 번째는 사진을 오른쪽에 두어 눈이 지그재그로 흐르게 한다 */}
                     <div className={`p-5 md:p-7 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-                      <span className="inline-block rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-black text-blue-700">
+                      <span className="inline-block rounded-full bg-blue-50 px-2.5 py-1 text-xs font-black text-blue-700">
                         {f.tag}
                       </span>
                       <h3 className="mt-3 text-lg font-black text-gray-900 md:text-xl">{f.title}</h3>
@@ -270,7 +265,7 @@ export default function StudioPage() {
                   className="block w-full"
                 />
                 <div className="p-5 md:p-7">
-                  <span className="inline-block rounded-full bg-white px-2.5 py-1 text-[11px] font-black text-gray-500 ring-1 ring-gray-200">
+                  <span className="inline-block rounded-full bg-white px-2.5 py-1 text-xs font-black text-gray-500 ring-1 ring-gray-200">
                     결과물 예시
                   </span>
                   <h3 className="mt-3 text-lg font-black text-gray-900">
@@ -290,7 +285,7 @@ export default function StudioPage() {
         {/* ───────────────────────── 무료 사이트와의 차이 ───────────────────────── */}
         <section className="bg-gray-50 py-10 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-xl font-black text-gray-900 md:text-2xl">
+            <h2 className="w-section-title text-gray-900">
               무료 변환 사이트로 하면 되지 않나요
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-gray-600">
@@ -303,13 +298,13 @@ export default function StudioPage() {
               <table className="w-full min-w-[520px] overflow-hidden rounded-2xl bg-white text-sm shadow-sm ring-1 ring-gray-200">
                 <thead>
                   <tr className="border-b border-gray-100 bg-gray-50/70">
-                    <th className="px-4 py-3 text-left text-[11px] font-black uppercase tracking-wider text-gray-400">
+                    <th className="px-4 py-3 text-left text-xs font-black uppercase tracking-wider text-gray-400">
                       항목
                     </th>
-                    <th className="px-4 py-3 text-left text-[11px] font-black uppercase tracking-wider text-gray-400">
+                    <th className="px-4 py-3 text-left text-xs font-black uppercase tracking-wider text-gray-400">
                       무료 변환 사이트
                     </th>
-                    <th className="px-4 py-3 text-left text-[11px] font-black uppercase tracking-wider text-blue-600">
+                    <th className="px-4 py-3 text-left text-xs font-black uppercase tracking-wider text-blue-600">
                       하랑 스튜디오
                     </th>
                   </tr>
@@ -345,7 +340,7 @@ export default function StudioPage() {
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 shadow-sm ring-1 ring-emerald-800/20">
                 <Users size={16} className="text-white" strokeWidth={2.5} />
               </div>
-              <h2 className="text-xl font-black text-gray-900 md:text-2xl">
+              <h2 className="w-section-title text-gray-900">
                 이런 분들이 쓰십니다
               </h2>
             </div>
@@ -365,10 +360,10 @@ export default function StudioPage() {
         <section id="price" className="scroll-mt-20 bg-gray-50 py-10 md:py-16">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-2 flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 shadow-sm ring-1 ring-orange-700/20">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--w-primary)] shadow-sm ring-1 ring-orange-700/20">
                 <Star size={16} className="text-white" strokeWidth={2.5} />
               </div>
-              <h2 className="text-xl font-black text-gray-900 md:text-2xl">가격</h2>
+              <h2 className="w-section-title text-gray-900">가격</h2>
             </div>
             <p className="mb-6 text-sm text-gray-600">
               먼저 무료 {STUDIO.trialCount}장을 써보시고 결정하셔도 됩니다. 자동 결제가 아니라
@@ -380,11 +375,11 @@ export default function StudioPage() {
                 <div
                   key={p.id}
                   className={`relative rounded-2xl bg-white p-5 shadow-sm ${
-                    p.best ? "ring-2 ring-blue-600" : "ring-1 ring-gray-200"
+                    p.best ? "ring-2 ring-[var(--w-primary)]" : "ring-1 ring-gray-200"
                   }`}
                 >
                   {p.best && (
-                    <span className="absolute -top-2.5 left-5 rounded-full bg-blue-600 px-2.5 py-0.5 text-[11px] font-black text-white">
+                    <span className="absolute -top-2.5 left-5 rounded-full bg-[var(--w-primary)] px-2.5 py-0.5 text-xs font-black text-white">
                       추천
                     </span>
                   )}
@@ -401,7 +396,7 @@ export default function StudioPage() {
                     </div>
                   )}
                   {p.pcs > 1 && (
-                    <div className="mt-2 inline-block rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-black text-indigo-700">
+                    <div className="mt-2 inline-block rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-black text-indigo-700">
                       PC {p.pcs}대
                     </div>
                   )}
@@ -432,7 +427,7 @@ export default function StudioPage() {
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="rounded-2xl bg-blue-50 p-5 ring-1 ring-blue-200 md:p-6">
               <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 shadow-sm ring-1 ring-blue-800/20">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--w-primary)] shadow-sm ring-1 ring-blue-800/20">
                   <Info size={16} className="text-white" strokeWidth={2.5} />
                 </div>
                 <div>
@@ -456,7 +451,7 @@ export default function StudioPage() {
             <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
               {SPECS.map((s) => (
                 <div key={s.label} className="rounded-xl bg-gray-50 p-3.5 ring-1 ring-gray-200">
-                  <div className="text-[11px] font-black uppercase tracking-wider text-gray-400">
+                  <div className="text-xs font-black uppercase tracking-wider text-gray-400">
                     {s.label}
                   </div>
                   <div className="mt-1 text-sm font-bold text-gray-900">{s.value}</div>
@@ -475,7 +470,7 @@ export default function StudioPage() {
                 <ShieldCheck size={16} className="text-white" strokeWidth={2.5} />
               </div>
               <div>
-                <h2 className="text-xl font-black text-gray-900 md:text-2xl">
+                <h2 className="w-section-title text-gray-900">
                   파란 경고창이 뜨면 이렇게 하세요
                 </h2>
                 <p className="text-sm text-gray-500">
@@ -499,7 +494,7 @@ export default function StudioPage() {
                 {SMARTSCREEN_STEPS.map((s, i) => (
                   <div key={s.step} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-200">
                     <div className="flex items-start gap-3">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-xs font-black text-white">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--w-primary)] text-xs font-black text-white">
                         {i + 1}
                       </span>
                       <div>
@@ -535,13 +530,13 @@ export default function StudioPage() {
               </div>
               <p className="mt-2 text-xs leading-relaxed text-gray-600">
                 걱정되시면 파일 지문을 직접 맞춰보실 수 있습니다. 명령 프롬프트에{" "}
-                <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-800">
+                <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs text-gray-800">
                   certutil -hashfile &quot;파일경로&quot; SHA256
                 </code>{" "}
                 을 입력하시면 나오는 값이 아래와 같아야 합니다.
               </p>
               <div className="mt-3 overflow-x-auto">
-                <code className="block whitespace-nowrap rounded-xl bg-gray-900 px-4 py-3 font-mono text-[11px] leading-relaxed text-emerald-300 md:text-xs">
+                <code className="block whitespace-nowrap rounded-xl bg-gray-900 px-4 py-3 font-mono text-xs leading-relaxed text-emerald-300">
                   {STUDIO.sha256}
                 </code>
               </div>
@@ -557,9 +552,9 @@ export default function StudioPage() {
         />
 
         {/* ───────────────────────── 맺음 ───────────────────────── */}
-        <section className="bg-blue-600 py-12 md:py-16">
+        <section className="bg-[var(--w-primary)] py-12 md:py-16">
           <div className="max-w-3xl mx-auto px-4 text-center md:px-6">
-            <h2 className="text-2xl font-black tracking-tight text-white md:text-3xl">
+            <h2 className="w-section-title tracking-tight text-white">
               먼저 {STUDIO.trialCount}장 써보시고 결정하세요
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-blue-50 md:text-base">

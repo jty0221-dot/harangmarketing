@@ -4,7 +4,7 @@ export default function ManuscriptPlans() {
   return (
     <section className="bg-white py-14 md:py-20">
       <div className="mx-auto max-w-5xl px-4 md:px-6 lg:px-8">
-        <h2 className="text-2xl font-black text-gray-900 md:text-3xl">블로그 원고는 월 {MANUSCRIPT_RANGE}까지 고릅니다</h2>
+        <h2 className="w-section-title text-gray-900">블로그 원고는 월 {MANUSCRIPT_RANGE}까지 고릅니다</h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-700 md:text-base">
           매장 상황과 예산에 맞춰 발행 간격을 정합니다. 아래 구성 사이의 편수도 상담에서 맞춰 드립니다.
         </p>

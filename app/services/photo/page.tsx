@@ -5,7 +5,6 @@ import { PLAIN_TERMS } from "../../lib/plain-terms";
 import Link from "next/link";
 import {
   ArrowRight,
-  Camera,
   UtensilsCrossed,
   Building2,
   MapPin,
@@ -143,21 +142,9 @@ export default function PhotoPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/services/photo" />
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage:
-                "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
-              <Camera size={12} className="text-blue-700" />
-              <span className="text-gray-600 text-xs font-medium">매장 사진촬영</span>
-            </div>
-            <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
+            <h1 className="w-section-title text-gray-900 mb-5">
               손님은 들어오기 전에
               <br />
               <span className="text-blue-700">사진부터</span> 봅니다
@@ -167,13 +154,6 @@ export default function PhotoPage() {
               상세페이지에 맞는 규격으로 올리는 것까지 같이 합니다.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link
-                href="/contact?industry=사진촬영"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-white font-bold text-sm transition-opacity hover:opacity-90"
-                style={{ background: "var(--w-primary)" }}
-              >
-                촬영 상담 신청 <ArrowRight size={15} />
-              </Link>
               <Link
                 href="/services/photo/price"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors"
@@ -195,7 +175,7 @@ export default function PhotoPage() {
 
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-7"><div><h2 className="text-2xl font-black text-gray-900 mb-2">매장에 맞춰 보는 두 가지 버전</h2><p className="text-sm text-gray-500">메뉴가 중심인 매장과 공간 자체가 상품인 곳은 촬영 순서가 다릅니다.</p></div><Link href="/services/photo/price" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700">촬영 가격표 보기 <ReceiptText size={16} /></Link></div>
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-7"><div><h2 className="w-section-title text-gray-900 mb-2">매장에 맞춰 보는 두 가지 버전</h2><p className="text-sm text-gray-500">메뉴가 중심인 매장과 공간 자체가 상품인 곳은 촬영 순서가 다릅니다.</p></div><Link href="/services/photo/price" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-5 py-3 text-sm font-bold text-white hover:bg-[var(--w-primary-strong)]">촬영 가격표 보기 <ReceiptText size={16} /></Link></div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4"><Link href="/services/photo/food" className="group rounded-2xl border border-gray-200 bg-gray-50 p-5 md:p-6 shadow-sm hover:border-blue-300 hover:bg-blue-50"><UtensilsCrossed size={20} className="text-blue-600 mb-4" /><h3 className="text-lg font-black text-gray-900">음식점·요식업 촬영</h3><p className="mt-2 text-sm text-gray-600 leading-relaxed">메뉴, 상차림, 매장 동선을 중심으로 잡아 플레이스와 블로그에 나눠 쓸 컷을 만듭니다.</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-600">음식점 포트폴리오 보기 <ArrowRight size={15} /></span></Link><Link href="/services/photo/stay" className="group rounded-2xl border border-gray-200 bg-gray-50 p-5 md:p-6 shadow-sm hover:border-blue-300 hover:bg-blue-50"><Building2 size={20} className="text-blue-600 mb-4" /><h3 className="text-lg font-black text-gray-900">공간·펜션 촬영</h3><p className="mt-2 text-sm text-gray-600 leading-relaxed">객실, 공용공간, 외부 동선을 나눠 예약 전에 머무는 장면이 그려지는 컷을 만듭니다.</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-600">공간 포트폴리오 보기 <ArrowRight size={15} /></span></Link></div>
           </div>
         </section>
@@ -204,7 +184,7 @@ export default function PhotoPage() {
 
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl font-black text-gray-900 mb-4">사진이 먼저 걸립니다</h2>
+            <h2 className="w-section-title text-gray-900 mb-4">사진이 먼저 걸립니다</h2>
             <div className="space-y-4 text-sm md:text-[15px] text-gray-600 leading-relaxed">
               <p>
                 네이버 플레이스를 열면 상호보다 사진이 먼저 보입니다. 사진에서 넘어가면 글은 읽히지 않습니다.
@@ -221,7 +201,7 @@ export default function PhotoPage() {
 
         <section className="py-14 md:py-20 bg-gray-50">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl font-black text-gray-900 mb-2">촬영 갈래</h2>
+            <h2 className="w-section-title text-gray-900 mb-2">촬영 갈래</h2>
             <p className="text-gray-500 text-sm mb-6">무엇을 찍는지에 따라 준비하는 것이 다릅니다</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {KINDS.map((k) => (
@@ -242,7 +222,7 @@ export default function PhotoPage() {
 
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl font-black text-gray-900 mb-2">음식점 촬영 예시</h2>
+            <h2 className="w-section-title text-gray-900 mb-2">음식점 촬영 예시</h2>
             <p className="text-gray-500 text-sm mb-6">
               촬영 협력사와 함께 작업한 컷입니다. 업체별 전체 사진은 위쪽 포트폴리오에서 보실 수 있습니다.
             </p>
@@ -252,7 +232,7 @@ export default function PhotoPage() {
 
         <section className="py-14 md:py-20 bg-gray-50">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl font-black text-gray-900 mb-2">메뉴 컷 촬영 예시</h2>
+            <h2 className="w-section-title text-gray-900 mb-2">메뉴 컷 촬영 예시</h2>
             <p className="text-gray-500 text-sm mb-6">
               배경을 지우고 메뉴 하나만 남긴 컷입니다. 주문 화면과 메뉴판, 상세페이지에 그대로 올라갑니다.
             </p>
@@ -269,7 +249,7 @@ export default function PhotoPage() {
 
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl font-black text-gray-900 mb-2">공간 촬영 예시</h2>
+            <h2 className="w-section-title text-gray-900 mb-2">공간 촬영 예시</h2>
             <p className="text-gray-500 text-sm mb-6">
               머무는 곳과 마당, 객실처럼 넓은 공간을 담은 컷입니다. 같은 자리라도 낮과 저녁을 나눠 찍습니다.
             </p>
@@ -279,7 +259,7 @@ export default function PhotoPage() {
 
         <section className="py-14 md:py-20 bg-gray-50">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl font-black text-gray-900 mb-2">촬영 흐름</h2>
+            <h2 className="w-section-title text-gray-900 mb-2">촬영 흐름</h2>
             <p className="text-gray-500 text-sm mb-6">연락부터 채널 등록까지 네 단계로 진행합니다</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {FLOW.map((f) => (
@@ -304,7 +284,7 @@ export default function PhotoPage() {
         <section className="py-14 bg-[var(--w-blue-99)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
             <p className="text-gray-500 text-xs mb-5">촬영 협력사와 함께 진행합니다</p>
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">촬영 상담 받기</h2>
+            <h2 className="w-section-title text-gray-900 mb-3">촬영 상담 받기</h2>
             <p className="text-gray-600 text-sm mb-7">
               찍을 메뉴와 공간, 쓸 자리를 먼저 듣고 일정을 잡습니다. 상담은 0원입니다.
             </p>

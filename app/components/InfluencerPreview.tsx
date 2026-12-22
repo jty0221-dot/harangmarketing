@@ -17,7 +17,7 @@ export default function InfluencerPreview() {
   return (
     <section className="bg-white py-14 md:py-20">
       <div className="mx-auto max-w-5xl px-4 md:px-6 lg:px-8">
-        <h2 className="text-2xl font-black text-gray-900 md:text-3xl">인플루언서 배포 검색 화면 {INFLUENCER_REF_TOTAL}건</h2>
+        <h2 className="w-section-title text-gray-900">인플루언서 배포 검색 화면 {INFLUENCER_REF_TOTAL}건</h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-700 md:text-base">
           {INFLUENCER_REF_CATEGORIES.length}개 업종 키워드로 검색한 날의 화면입니다. 가장 최근 캡처는 {shortDate(INFLUENCER_REF_LATEST)}입니다.
         </p>
@@ -35,7 +35,7 @@ export default function InfluencerPreview() {
         <p className="mt-4 text-[13px] leading-relaxed text-gray-600">
           하랑이 함께 쓰는 협력 배포망의 게시 실적입니다. 하랑이 단독으로 진행한 건만 모은 것은 아닙니다. {INFLUENCER_OFFER.footnote}
         </p>
-        <Link href={INFLUENCER_REF_HREF} className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 font-bold text-white transition-colors hover:bg-blue-700 md:w-auto">
+        <Link href={INFLUENCER_REF_HREF} className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-6 font-bold text-white transition-colors hover:bg-[var(--w-primary-strong)] md:w-auto">
           업종별 캡처 전체 보기 <ArrowRight size={18} strokeWidth={2.5} />
         </Link>
       </div>

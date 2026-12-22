@@ -7,7 +7,7 @@ import { RESULT_CASES } from "../../lib/result-cases";
 import { SITE_AUDIT_CASES } from "../../lib/site-audit-cases";
 import { Plain, SearchSketch } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
-import { ArrowRight, Bot, Camera, FileText, Globe2, ImageOff, LayoutGrid, MapPin, MessageCircle, Phone, Search, ShieldCheck, Smartphone, } from "lucide-react";
+import { ArrowRight, Bot, Camera, FileText, ImageOff, LayoutGrid, MapPin, MessageCircle, Phone, Search, ShieldCheck, Smartphone, } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import JsonLd from "../../components/JsonLd";
@@ -120,11 +120,7 @@ export default function HomepageServicePage() {
         <div className={layout74.page}>
           {/* 소개 */}
           <section className="mb-10">
-            <span className="w-chip w-chip-blue">
-              <Globe2 size={12} strokeWidth={2.5} />
-              HOMEPAGE
-            </span>
-            <h1 className="w-heading-1 mt-3" style={{ color: "var(--w-label-strong)" }}>
+            <h1 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>
               방문은 있는데
               <br />
               왜 문의가 없을까요?
@@ -154,7 +150,7 @@ export default function HomepageServicePage() {
           </section>
 
         <section id="evidence" className="my-16 scroll-mt-36 leading-relaxed [word-break:keep-all]">
-          <h2 className="w-heading-2">실제 진단과 작업 전후</h2>
+          <h2 className="w-section-title">실제 진단과 작업 전후</h2>
           {SITE_AUDIT_CASES.map(c=><article key={c.slug} className={layout74.audit}>
             <div>
               <p>{c.industry} · 모바일 진단</p>
@@ -175,7 +171,7 @@ export default function HomepageServicePage() {
             <h3 className="w-heading-3 mt-2">사진과 설명이 없던 메뉴를 어떻게 바꿨을까요?</h3>
             <p className="my-3 w-body-2">{pair.caption}</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-9 md:gap-8">{[[pair.before,pair.beforeDate,"작업 전"],[pair.after,pair.afterDate,"작업 후"]].map(([src,date,label])=><figure key={label} className="min-w-0"><figcaption className="text-base mb-4"><b>{label}</b> · {date}</figcaption><a href={src} target="_blank" rel="noopener noreferrer"><img loading="lazy" className="w-full rounded-lg border" src={src} alt={"플레이스 메뉴 "+label+" 확대"}/></a></figure>)}</div>
-            <a className="w-btn w-btn-secondary mt-5" href="/portfolio/cases/case-02">작업 내역과 측정 결과 확인하기 →</a>
+            <Link className="w-btn w-btn-secondary mt-5" href="/portfolio/cases/case-02">작업 내역과 측정 결과 확인하기 →</Link>
           </article>}
           <details className="border-y py-4"><summary className="font-bold cursor-pointer">업종별 실제 마케팅 보고서 {reports.length}건</summary>
           {reports.map(c=><a key={c.id} href={"/portfolio/cases/"+c.id} className="block py-4 border-t mt-2"><b>{c.industry} ↗</b><p className="mt-1 text-sm">{c.summary}</p></a>)}</details>
@@ -191,7 +187,7 @@ export default function HomepageServicePage() {
         </Plain>
 
           <section className="mb-14" aria-labelledby="why-homepage">
-            <h2 id="why-homepage" className="w-heading-2">홈페이지는 고객이 판단하는 기준이 됩니다</h2>
+            <h2 id="why-homepage" className="w-section-title">홈페이지는 고객이 판단하는 기준이 됩니다</h2>
             <p className="w-body-2 mt-3 max-w-[780px]" style={{ color: "var(--w-label-alt)" }}>블로그·플레이스·SNS에서 관심을 가진 고객에게 서비스 범위, 선택 이유와 문의 방법을 한곳에서 안내할 수 있습니다. 검색 결과에서 업체를 비교하는 고객에게도, 정확하고 확인 가능한 정보를 제공할 준비가 필요합니다. 디자인만으로는 검색 유입과 문의 전환까지 해결하기 어렵습니다</p>
             <ol className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {[
@@ -203,7 +199,7 @@ export default function HomepageServicePage() {
             </ol>
           </section>
           <section className="mb-14" aria-labelledby="search-design">
-            <h2 id="search-design" className="w-heading-2">디자인과 함께 설계하는 검색·정보·문의 구조</h2>
+            <h2 id="search-design" className="w-section-title">디자인과 함께 설계하는 검색·정보·문의 구조</h2>
             <CardGrid items={[
               {icon:Search,title:"SEO · 검색이 읽을 수 있도록",desc:"페이지별 제목·설명, 서비스별 정보 구조, 사이트맵과 검색 도구 등록을 준비합니다. 고객이 쓰는 검색어와 페이지 내용이 맞는지 확인합니다"},
               {icon:Bot,title:"GEO · 업체와 서비스가 분명하도록",desc:"상호·위치·서비스·대상·제공 조건을 확인된 정보로 정리합니다. 다른 매체와의 정보 일관성과 설명을 뒷받침하는 근거를 함께 살핍니다"},
@@ -219,7 +215,7 @@ export default function HomepageServicePage() {
 
           {/* 시안 갤러리 */}
           <section id="gallery" className="scroll-mt-28">
-            <h2 className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>제작 조건과 견적</h2>
+            <h2 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>제작 조건과 견적</h2>
             <p className="w-body-2 mt-2 mb-6 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
               업종별로 필요한 기능을 확인하고, 제작 목적과 페이지 수를 선택해 주세요.
             </p>
@@ -244,13 +240,13 @@ export default function HomepageServicePage() {
 
           {/* 사진 안내 (발주 2026-10-04) */}
           <section className="mt-16">
-            <h2 className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>사진이 없어도 시작할 수 있습니다</h2>
+            <h2 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>사진이 없어도 시작할 수 있습니다</h2>
             <CardGrid items={PHOTO_NOTES} />
           </section>
 
           {/* 포함 사항 */}
           <section className="mt-16">
-            <h2 className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>제작에 기본으로 들어가는 것</h2>
+            <h2 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>제작에 기본으로 들어가는 것</h2>
             <CardGrid items={INCLUDED} />
           </section>
 
@@ -259,7 +255,7 @@ export default function HomepageServicePage() {
 
           {/* 가격 */}
           <section className="mt-16">
-            <h2 className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>제작 · 관리 가격</h2>
+            <h2 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>제작 · 관리 가격</h2>
             <p className="w-body-2 mt-2" style={{ color: "var(--w-label-alt)" }}>
               제작비와 월 관리비 모두 부가세 별도입니다. 도메인 · 서버 실비(연 수만 원)는 대표님 명의로 직접 결제하십니다
             </p>
@@ -285,7 +281,7 @@ export default function HomepageServicePage() {
 
           {/* 진행 순서 */}
           <section className="mt-16">
-            <h2 className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>15영업일 진행 순서</h2>
+            <h2 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>15영업일 진행 순서</h2>
             <ol className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="w-card p-5">
@@ -301,7 +297,7 @@ export default function HomepageServicePage() {
 
           {/* 자주 묻는 질문 (FAQPage 스키마와 같은 내용) */}
           <section className="mt-16">
-            <h2 className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>자주 묻는 질문</h2>
+            <h2 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>자주 묻는 질문</h2>
             <div className="mt-6 space-y-3">
               {FAQ.map((f) => (
                 <details key={f.q} className="w-card p-5">

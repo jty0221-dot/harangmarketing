@@ -87,12 +87,12 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
               <PackageCheck size={14} className="text-blue-700" strokeWidth={2.5} />
               <span className="text-xs md:text-[13px] font-bold text-blue-700">{d.badge}</span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-5">{d.h1}</h1>
+            <h1 className="w-section-title text-gray-900 mb-5">{d.h1}</h1>
             <p className="speakable text-base md:text-lg text-gray-700 leading-relaxed mb-8 max-w-3xl">{d.intro}</p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
               {opening && renewal && <>
-                <Link href={opening} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800">개원 홈페이지 견적 받기</Link>
-                <Link href={renewal} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-blue-800 bg-white px-5 py-3 font-bold text-blue-700">기존 사이트 개편 상담</Link>
+                <Link href={opening} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--w-primary-strong)] px-5 py-3 font-bold text-white hover:bg-[var(--w-primary-heavy)]">개원 홈페이지 견적 받기</Link>
+                <Link href={renewal} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--w-primary-heavy)] bg-white px-5 py-3 font-bold text-blue-700">기존 사이트 개편 상담</Link>
               </>}
               <a
                 href={SITE.kakaoChat}
@@ -119,7 +119,7 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
         {/* 포함 항목 */}
         {d.includes?.length ? <section className="py-14 md:py-20 bg-white">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-8 md:mb-10">{d.includesTitle ?? "무엇이 포함되나요"}</h2>
+            <h2 className="w-section-title text-gray-900 mb-8 md:mb-10">{d.includesTitle ?? "무엇이 포함되나요"}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               {d.includes.map((k) => (
                 <div key={k.title} className="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm">
@@ -139,7 +139,7 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
         {/* 진행 순서 */}
         {d.steps?.length ? <section className="py-14 md:py-20 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-8 md:mb-10">{d.stepsTitle ?? "진행 순서"}</h2>
+            <h2 className="w-section-title text-gray-900 mb-8 md:mb-10">{d.stepsTitle ?? "진행 순서"}</h2>
             <ol className="space-y-3 md:space-y-4">
               {d.steps.map((s, i) => (
                 <li key={s.name} className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6 shadow-sm">
@@ -163,7 +163,7 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
               <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
                 <Coins size={16} className="text-white" strokeWidth={2.5} />
               </div>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900">비용을 정하는 것</h2>
+              <h2 className="w-section-title text-gray-900">비용을 정하는 것</h2>
             </div>
             <ul className="space-y-3 mb-6">
               {d.costFactors.map((c) => (
@@ -182,7 +182,7 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
         {/* 하지 않는 것 */}
         {d.never?.length ? <section className="py-14 md:py-20 bg-[var(--w-blue-99)]">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-8 md:mb-10">하지 않는 것</h2>
+            <h2 className="w-section-title text-gray-900 mb-8 md:mb-10">하지 않는 것</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
               {d.never.map((n) => (
                 <div key={n.title} className="rounded-2xl bg-white border border-gray-200 ring-1 ring-gray-200 p-5 md:p-6">
@@ -204,7 +204,7 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
               <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
                 <ClipboardList size={16} className="text-white" strokeWidth={2.5} />
               </div>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900">{d.report ? "결과는 이렇게 보고합니다" : "이어서 볼 곳"}</h2>
+              <h2 className="w-section-title text-gray-900">{d.report ? "결과는 이렇게 보고합니다" : "이어서 볼 곳"}</h2>
             </div>
             {d.report && <p className="text-sm md:text-base text-gray-600 leading-relaxed max-w-3xl">{d.report}</p>}
             {d.related.length > 0 && (
@@ -227,12 +227,12 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
         {/* CTA */}
         <section className="py-14 md:py-16 bg-[var(--w-blue-99)]">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-4">{d.ctaTitle}</h2>
+            <h2 className="w-section-title text-gray-900 mb-4">{d.ctaTitle}</h2>
             <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-8 max-w-2xl mx-auto">{d.ctaBody}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href={clinicQuote(d.path, "제작 범위 상담") ?? d.ctaHref}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm md:text-base font-bold text-white shadow-sm hover:bg-blue-700 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-6 py-3.5 text-sm md:text-base font-bold text-white shadow-sm hover:bg-[var(--w-primary-strong)] transition-colors"
               >
                 무료 상담 신청
                 <ArrowRight size={18} strokeWidth={2.5} />

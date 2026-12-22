@@ -9,7 +9,7 @@ export default function IndustrySteps({ industry }: { industry: IndustryKey }) {
   return (
     <section className="py-12 md:py-16 bg-white border-t border-gray-100">
       <div className="max-w-4xl mx-auto px-4 md:px-6">
-        <h2 className="text-xl md:text-2xl font-black text-gray-900 text-center mb-2">{d.label} 진행 순서</h2>
+        <h2 className="w-section-title text-gray-900 text-center mb-2">{d.label} 진행 순서</h2>
         <p className="text-sm text-gray-500 text-center mb-8">하랑 대표가 상담부터 계측까지 직접 맡습니다.</p>
 
         <ol className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">

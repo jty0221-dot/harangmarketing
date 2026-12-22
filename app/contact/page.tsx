@@ -183,17 +183,15 @@ export default function ContactPage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/contact" />
         {/* Hero */}
-        <section className="bg-[var(--w-blue-99)] border-b border-blue-100 py-14 md:py-20 relative overflow-hidden">
-          <div className="absolute top-0 right-1/4 w-72 h-72 bg-blue-600/8 rounded-full blur-3xl pointer-events-none" />
+        <section className="bg-[var(--w-blue-99)] border-b border-blue-100 py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             {checklistCount >= 3 && (
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-50 border border-blue-200 mb-5">
-                <span className="w-2 h-2 rounded-full bg-blue-600" />
+                <span className="w-2 h-2 rounded-full bg-[var(--w-primary)]" />
                 <span className="text-blue-800 text-sm font-bold">자가진단에서 {checklistCount}가지 문제를 확인하셨군요. 어디부터 손볼지 함께 정해보세요.</span>
               </div>
             )}
-            <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-4">Contact</p>
-            <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-4 leading-tight">
+            <h1 className="w-section-title text-gray-900 mb-4">
               무료 전략 진단 신청
             </h1>
             <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-xl mb-6">
@@ -240,13 +238,13 @@ export default function ContactPage() {
               {PROCESS_STEPS.map((s, i) => (
                 <div key={s.step} className="flex items-center gap-2 md:gap-3">
                   <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 transition-colors ${
-                    (step === "form" && i <= 1) || step === "done" ? "bg-blue-600 text-white" : i === 0 ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600"
+                    (step === "form" && i <= 1) || step === "done" ? "bg-[var(--w-primary)] text-white" : i === 0 ? "bg-[var(--w-primary)] text-white" : "bg-gray-100 text-gray-600"
                   }`}>
                     {s.step}
                   </div>
                   <div className="hidden sm:block">
                     <div className="text-xs font-bold text-gray-700">{s.title}</div>
-                    <div className="text-[11px] text-gray-600">{s.desc}</div>
+                    <div className="text-xs text-gray-600">{s.desc}</div>
                   </div>
                   {i < PROCESS_STEPS.length - 1 && <ChevronRight size={12} className="text-gray-200 hidden md:block" />}
                 </div>
@@ -293,18 +291,18 @@ export default function ContactPage() {
 
                     {selectedInd && (
                       <div className="rounded-xl border border-blue-100 overflow-hidden mb-6">
-                        <div className="bg-blue-600 px-4 py-3 flex items-center justify-between">
+                        <div className="bg-[var(--w-primary)] px-4 py-3 flex items-center justify-between">
                           <div>
-                            <p className="text-[11px] font-black text-white/70 uppercase tracking-wider">업종별 진행 방향</p>
+                            <p className="text-xs font-black text-white/70 uppercase tracking-wider">업종별 진행 방향</p>
                             <p className="text-white font-black text-base">{selectedInd.result}</p>
                           </div>
-                          <p className="text-white/70 text-[11px] text-right">{selectedInd.case}</p>
+                          <p className="text-white/70 text-xs text-right">{selectedInd.case}</p>
                         </div>
                         <div className="bg-blue-50 px-4 py-3">
-                          <p className="text-[11px] font-black text-blue-600 uppercase tracking-wider mb-2">추천 서비스</p>
+                          <p className="text-xs font-black text-blue-600 uppercase tracking-wider mb-2">추천 서비스</p>
                           <div className="flex flex-wrap gap-1.5">
                             {selectedInd.rec.map((r) => (
-                              <span key={r} className="px-2.5 py-1 rounded-full bg-blue-600 text-white text-xs font-semibold">{r}</span>
+                              <span key={r} className="px-2.5 py-1 rounded-full bg-[var(--w-primary)] text-white text-xs font-semibold">{r}</span>
                             ))}
                           </div>
                         </div>
@@ -336,7 +334,7 @@ export default function ContactPage() {
                       type="button"
                       onClick={() => setStep("form")}
                       disabled={!selectedIndustry}
-                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-white font-bold text-base transition-colors"
+                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] disabled:bg-gray-200 disabled:text-gray-400 text-white font-bold text-base transition-colors"
                     >
                       다음 단계: 연락처 입력
                       <ArrowRight size={16} />
@@ -434,14 +432,14 @@ export default function ContactPage() {
                         <CheckCircle2 size={14} className="text-blue-500 shrink-0 mt-0.5" strokeWidth={2.5} />
                         <div>
                           <p className="text-xs font-bold text-blue-800">제출하셔도 아무런 계약 의무가 없습니다</p>
-                          <p className="text-[11px] text-blue-600 mt-0.5">분석 리포트와 전략을 먼저 확인하신 후 진행 여부를 결정하세요</p>
+                          <p className="text-xs text-blue-600 mt-0.5">분석 리포트와 전략을 먼저 확인하신 후 진행 여부를 결정하세요</p>
                         </div>
                       </div>
 
                       {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
                       {process.env.NEXT_PUBLIC_RECEIPT_OPTION==="yes" && <label className="flex items-start gap-2 text-sm py-3"><input type="checkbox" checked={receiptRequested} onChange={e=>setReceipt(e.target.checked)}/> (선택) 상담 접수 안내 문자 1회 받기 · 본인 번호만 입력해 주세요.</label>}
                   <button type="submit" disabled={loading}
-                        className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold text-base transition-colors shadow-sm">
+                        className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] disabled:bg-blue-400 text-white font-bold text-base transition-colors shadow-sm">
                         {loading ? (
                           <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />처리 중...</>
                         ) : (
@@ -457,7 +455,7 @@ export default function ContactPage() {
                 {/* Done */}
                 {step === "done" && (
                   <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center mx-auto mb-5 shadow-md">
+                    <div className="w-16 h-16 rounded-2xl bg-[var(--w-primary)] flex items-center justify-center mx-auto mb-5 shadow-md">
                       <CheckCircle2 size={28} className="text-white" strokeWidth={2} />
                     </div>
                     <h2 className="text-xl font-black text-gray-900 mb-2">신청이 완료됐습니다</h2>
@@ -474,7 +472,7 @@ export default function ContactPage() {
                       <ol className="space-y-1.5">
                         {["대표가 신청 내용 확인 후 연락드립니다", "20~30분 무료 전략 상담 진행", "업종·경쟁사 분석 리포트 전달", "필요한 작업과 항목별 견적 안내"].map((s, i) => (
                           <li key={i} className="flex items-center gap-2.5 text-xs text-gray-600">
-                            <span className="w-4 h-4 rounded-full bg-blue-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">{i + 1}</span>
+                            <span className="w-4 h-4 rounded-full bg-[var(--w-primary)] text-white text-[11px] font-black flex items-center justify-center shrink-0">{i + 1}</span>
                             {s}
                           </li>
                         ))}
@@ -548,7 +546,7 @@ export default function ContactPage() {
                     </a>
                     <a href="tel:010-7905-3788"
                       className="flex items-center gap-3 p-3.5 rounded-xl bg-blue-50 hover:bg-blue-100 transition-colors group">
-                      <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shadow-sm shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] flex items-center justify-center shadow-sm shrink-0">
                         <Phone size={16} className="text-white" strokeWidth={2.5} />
                       </div>
                       <div className="flex-1">
@@ -603,9 +601,9 @@ export default function ContactPage() {
                           <div key={row.ind} className="flex items-center gap-2">
                             <div className="flex-1 min-w-0">
                               <div className="text-xs font-bold text-gray-800 truncate">{row.ind}</div>
-                              <div className="text-[11px] text-gray-600">{r.keyword}</div>
+                              <div className="text-xs text-gray-600">{r.keyword}</div>
                             </div>
-                            <div className="shrink-0 px-2.5 py-1 rounded-lg border text-[11px] font-black text-blue-700 bg-blue-50 border-blue-100 tabular-nums">
+                            <div className="shrink-0 px-2.5 py-1 rounded-lg border text-xs font-black text-blue-700 bg-blue-50 border-blue-100 tabular-nums">
                               {row.clinic
                                 ? (r.heldPage1 ? `${r.days}일 계측 동안 1페이지 · 확인 순위 ${r.to}위` : `${r.days}일 계측 · 시작 ${r.from}위 · 확인 ${r.to}위`)
                                 : `${r.days}일 계측 ${fmt(r)}`}
@@ -618,7 +616,7 @@ export default function ContactPage() {
                 )}
 
                 {/* What you get */}
-                <div className="bg-blue-600 rounded-2xl p-5">
+                <div className="bg-[var(--w-primary)] rounded-2xl p-5">
                   <h4 className="font-bold text-white text-sm mb-3">무료 진단에서 받는 것</h4>
                   <ul className="space-y-2">
                     {["업종·경쟁사 현황 분석", "최적 마케팅 채널 추천", "현실적인 목표 기간 안내", "우선할 작업과 제외할 항목", "예산별 우선순위 가이드"].map((item) => (

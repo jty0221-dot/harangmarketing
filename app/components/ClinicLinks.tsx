@@ -15,7 +15,7 @@ export function ClinicTextFive() {
           <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
             <FileText size={16} className="text-white" strokeWidth={2.5} />
           </div>
-          <h2 className="text-2xl md:text-3xl font-black text-gray-900">병원 홈페이지에 글자로 있어야 할 다섯 가지</h2>
+          <h2 className="w-section-title text-gray-900">병원 홈페이지에 글자로 있어야 할 다섯 가지</h2>
         </div>
         <ol className="grid grid-cols-2 md:grid-cols-5 gap-3">
           {items.map((t, i) => (
@@ -39,7 +39,7 @@ export function ClinicProcess() {
           <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
             <ShieldCheck size={16} className="text-white" strokeWidth={2.5} />
           </div>
-          <h2 className="text-2xl md:text-3xl font-black text-gray-900">의료광고 검수 공정</h2>
+          <h2 className="w-section-title text-gray-900">의료광고 검수 공정</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {MEDICAL_PROCESS.map((m) => (
@@ -66,7 +66,7 @@ export function ClinicSubpages() {
     <section className="py-14 md:py-20 bg-gray-50">
       <JsonLd data={itemListLd({ path: CLINIC_HUB_PATH, name: "진료과목별 병원 홈페이지", items: subs.map((p) => ({ name: p.title, path: p.path, description: p.h1 })) })} />
       <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-8">진료과목별 병원 홈페이지</h2>
+        <h2 className="w-section-title text-gray-900 mb-8">진료과목별 병원 홈페이지</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {subs.map((p) => (
             <Link key={p.path} href={p.path} className="group rounded-2xl border border-gray-200 bg-white p-4 md:p-6 shadow-sm hover:border-[var(--w-primary)] transition-colors">

@@ -20,7 +20,7 @@ export default function ClinicEntry({ placement }: {placement: "first" | "direct
           </Link>
         )}
       </div>
-      <Link href="/contact?industry=병의원&service=homepage&plan=제작 범위와 견적" className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-blue-700 px-5 py-3 text-base font-bold text-white hover:bg-blue-800">병의원 홈페이지 견적 받기</Link>
+      <Link href="/contact?industry=병의원&service=homepage&plan=제작 범위와 견적" className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-[var(--w-primary-strong)] px-5 py-3 text-base font-bold text-white hover:bg-[var(--w-primary-heavy)]">병의원 홈페이지 견적 받기</Link>
     </section>
   );
 }

@@ -219,7 +219,7 @@ const VERDICT_COUNT_LINE = `세어 보면 ${VERDICT_COUNTS.map((v) => `${v.verdi
 )} 합이 ${CHANNELS.length}입니다.`;
 
 const VERDICT_STYLE: Record<Verdict, string> = {
-  "심의 대상": "bg-blue-600 text-white",
+  "심의 대상": "bg-[var(--w-primary)] text-white",
   "대상 아님": "bg-gray-100 text-gray-700 border border-gray-200",
   "확인 불가": "bg-amber-50 text-amber-700 border border-amber-200",
   "광고 자체 금지": "bg-red-50 text-red-700 border border-red-200",
@@ -414,7 +414,7 @@ function SectionHead({
         >
           <Icon size={16} className="text-white" strokeWidth={2.5} />
         </div>
-        <h2 className="text-xl md:text-2xl font-black text-gray-900 leading-snug">{title}</h2>
+        <h2 className="w-section-subtitle text-gray-900 leading-snug">{title}</h2>
       </div>
       {lead && <p className="text-sm md:text-[15px] text-gray-600 leading-relaxed">{lead}</p>}
     </div>
@@ -431,13 +431,13 @@ export default function MedicalAdGuidePage() {
       <main className="pt-[104px] md:pt-[108px] overflow-x-hidden">
         <Film14 path="/services/clinic/medical-ad-guide" />
         {/* Hero */}
-        <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-700 mb-4">
               <Stethoscope size={13} strokeWidth={2.5} />
               Medical Ad Review
             </p>
-            <h1 className="text-2xl md:text-4xl font-black text-gray-900 leading-tight">
+            <h1 className="w-section-title text-gray-900">
               의료광고,
               <br />
               심의부터 보고 시작합니다
@@ -497,7 +497,7 @@ export default function MedicalAdGuidePage() {
                   key={e.basis}
                   className="bg-gray-50 border border-gray-200 rounded-2xl p-4 md:p-5 shadow-sm flex items-start gap-3"
                 >
-                  <span className="w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-black flex items-center justify-center shrink-0 tabular-nums">
+                  <span className="w-7 h-7 rounded-lg bg-[var(--w-primary)] text-white text-xs font-black flex items-center justify-center shrink-0 tabular-nums">
                     {i + 1}
                   </span>
                   <div className="min-w-0">
@@ -556,7 +556,7 @@ export default function MedicalAdGuidePage() {
                 >
                   <div className="flex flex-wrap items-center gap-2 mb-2">
                     <span
-                      className={`text-[11px] font-black px-2.5 py-1 rounded-lg shrink-0 ${VERDICT_STYLE[c.verdict]}`}
+                      className={`text-xs font-black px-2.5 py-1 rounded-lg shrink-0 ${VERDICT_STYLE[c.verdict]}`}
                     >
                       {c.verdict}
                     </span>
@@ -606,7 +606,7 @@ export default function MedicalAdGuidePage() {
               {BANNED_15.map((b) => (
                 <div key={b.no} className="p-4 md:p-5">
                   <div className="flex items-start gap-3">
-                    <span className="text-[11px] font-black text-blue-700 bg-blue-50 border border-blue-100 px-2 py-1 rounded-lg shrink-0">
+                    <span className="text-xs font-black text-blue-700 bg-blue-50 border border-blue-100 px-2 py-1 rounded-lg shrink-0">
                       {b.no}
                     </span>
                     <div className="min-w-0">
@@ -673,9 +673,9 @@ export default function MedicalAdGuidePage() {
                 >
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
                     <span
-                      className={`text-[11px] font-black px-2.5 py-1 rounded-lg shrink-0 ${
+                      className={`text-xs font-black px-2.5 py-1 rounded-lg shrink-0 ${
                         p.ok
-                          ? "bg-blue-600 text-white"
+                          ? "bg-[var(--w-primary)] text-white"
                           : "bg-red-50 text-red-700 border border-red-200"
                       }`}
                     >
@@ -850,12 +850,12 @@ export default function MedicalAdGuidePage() {
         />
 
         {/* CTA */}
-        <section className="py-14 md:py-20 bg-blue-600">
+        <section className="py-14 md:py-20 bg-[var(--w-primary)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
             <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-5">
               <Stethoscope size={22} className="text-white" strokeWidth={2.5} />
             </div>
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">
+            <h2 className="w-section-title text-white mb-3">
               우리 병원 글이 지금 어느 축에 있는지부터 봅니다
             </h2>
             <p className="text-blue-50 text-sm mb-7 leading-relaxed">

@@ -117,7 +117,7 @@ export default function ReferenceClient({ initialSlug }: { initialSlug: string }
                 className={
                   "flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13px] font-bold transition-colors md:text-sm " +
                   (i === active
-                    ? "bg-blue-600 text-white"
+                    ? "bg-[var(--w-primary)] text-white"
                     : "border border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300")
                 }
               >
@@ -175,7 +175,7 @@ export default function ReferenceClient({ initialSlug }: { initialSlug: string }
                       <span className="block truncate text-[13px] font-bold text-gray-900 md:text-sm" title={w.title}>
                         {w.title}
                       </span>
-                      <span className="mt-0.5 block text-[11px] text-gray-500 md:text-xs">
+                      <span className="mt-0.5 block text-xs text-gray-500">
                         {w.when} · {w.cuts}컷
                       </span>
                     </span>
@@ -201,7 +201,7 @@ export default function ReferenceClient({ initialSlug }: { initialSlug: string }
             <div className="min-w-0 flex-1">
               {/* 화살표로 넘길 때 바뀐 작업물 이름을 화면 낭독기가 읽도록 알림 영역으로 둔다 */}
               <p aria-live="polite" aria-atomic="true" className="truncate text-sm font-bold text-white md:text-base">{shown.title}</p>
-              <p className="truncate text-[11px] text-gray-400 md:text-xs">
+              <p className="truncate text-xs text-gray-400">
                 {tab.label} · {shown.when} · 하랑마케팅
               </p>
             </div>

@@ -111,14 +111,9 @@ export default function GyeonggiPage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/location/gyeonggi" />
         {/* Hero */}
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
-              <MapPin size={12} className="text-blue-700" />
-              <span className="text-gray-600 text-xs font-medium">경기도 전 지역 · 현장 방문 가능</span>
-            </div>
-            <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
+            <h1 className="w-section-title text-gray-900 mb-5">
               경기도 소상공인<br />
               <span className="text-blue-700">마케팅 대행사</span>
             </h1>
@@ -127,10 +122,6 @@ export default function GyeonggiPage() {
               지역 상권과 경쟁 구도를 정확히 파악하고 있습니다.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/contact?region=경기도"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-colors">
-                경기도 무료 상담 신청 <ArrowRight size={15} />
-              </Link>
               <Link href="/free-check"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors">
                 내 매장 무료 진단
@@ -171,7 +162,7 @@ export default function GyeonggiPage() {
         <section className="py-14 md:py-20 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-10 text-center">
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-2">경기도 상권별 특성</h2>
+              <h2 className="w-section-title text-gray-900 mb-2">경기도 상권별 특성</h2>
               <p className="text-gray-500 text-sm">지역마다 고객이 찾아오는 경로가 다릅니다. 상권에 맞춰 채널을 나눕니다</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -191,7 +182,7 @@ export default function GyeonggiPage() {
         {/* 왜 지역 특화인가 */}
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3 text-center">
+            <h2 className="w-section-title text-gray-900 mb-3 text-center">
               경기도 상권, 수도권과 다릅니다
             </h2>
             <p className="text-gray-500 text-sm text-center mb-10">같은 업종이라도 지역 상권 특성에 맞는 전략이 달라야 합니다</p>
@@ -231,7 +222,7 @@ export default function GyeonggiPage() {
         {/* CTA */}
         <section className="py-14 md:py-20 bg-[var(--w-blue-99)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
+            <h2 className="w-section-title text-gray-900 mb-3">
               경기도 매장, 무료로 진단받으세요
             </h2>
             <p className="text-gray-600 text-sm mb-7">
@@ -239,7 +230,7 @@ export default function GyeonggiPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/contact?region=경기도"
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-7 py-3.5 rounded-xl transition-colors text-sm">
+                className="inline-flex items-center gap-2 bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] text-white font-bold px-7 py-3.5 rounded-xl transition-colors text-sm">
                 무료 상담 신청 <ArrowRight size={15} />
               </Link>
               <Link href="/cases"

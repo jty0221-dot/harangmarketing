@@ -24,7 +24,7 @@ export default function NotFound() {
                 404
               </div>
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center shadow-xl shadow-blue-200">
+                <div className="w-16 h-16 rounded-2xl bg-[var(--w-primary)] flex items-center justify-center shadow-xl shadow-blue-200">
                   <Search size={28} className="text-white" strokeWidth={2} />
                 </div>
               </div>
@@ -53,7 +53,7 @@ export default function NotFound() {
                   <div className="text-sm font-bold text-gray-800 group-hover:text-blue-600 transition-colors mb-0.5">
                     {link.label}
                   </div>
-                  <div className="text-[11px] text-gray-600">{link.sub}</div>
+                  <div className="text-xs text-gray-600">{link.sub}</div>
                 </Link>
               ))}
             </div>
@@ -61,7 +61,7 @@ export default function NotFound() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
               <Link
                 href="/"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white font-black text-sm hover:bg-blue-700 transition-colors shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--w-primary)] text-white font-black text-sm hover:bg-[var(--w-primary-strong)] transition-colors shadow-sm"
               >
                 <Home size={15} />
                 홈으로 돌아가기

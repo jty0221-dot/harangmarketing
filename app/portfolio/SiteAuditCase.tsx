@@ -15,7 +15,7 @@ export default function SiteAuditCase() {
           <ScanSearch size={12} strokeWidth={2.5} />
           SITE AUDIT
         </span>
-        <h2 className="w-heading-2 mt-3" style={{ color: "var(--w-label-strong)" }}>
+        <h2 className="w-section-title mt-3" style={{ color: "var(--w-label-strong)" }}>
           홈페이지 분석 · 개선안 사례
         </h2>
         <p className="w-body-2 mt-3 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>

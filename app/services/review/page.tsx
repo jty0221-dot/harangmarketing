@@ -200,14 +200,9 @@ export default function ReviewServicePage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/services/review" />
         {/* 히어로 */}
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-200 px-3 py-1.5 mb-6">
-              <Users size={14} className="text-blue-700" strokeWidth={2.5} />
-              <span className="text-xs md:text-[13px] font-bold text-blue-700">체험단 · 리뷰 마케팅</span>
-            </div>
-
-            <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-tight mb-5">
+            <h1 className="w-section-title text-gray-900 mb-5">
               블로그 체험단 ·<br className="md:hidden" /> 인플루언서 체험단 모집 대행
             </h1>
 
@@ -218,7 +213,7 @@ export default function ReviewServicePage() {
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 href={CTA_HREF}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-base font-bold text-white shadow-sm hover:bg-blue-700 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-base font-bold text-white shadow-sm hover:bg-[var(--w-primary-strong)] transition-colors"
               >
                 무료로 구성안 받기
                 <ArrowRight size={18} strokeWidth={2.5} />
@@ -268,7 +263,7 @@ export default function ReviewServicePage() {
         {/* 두 갈래 */}
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
+            <h2 className="w-section-title text-gray-900 mb-3">
               두 갈래가 있습니다
             </h2>
             <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-8 md:mb-10 max-w-2xl">
@@ -281,7 +276,7 @@ export default function ReviewServicePage() {
                   key={k.title}
                   className="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center mb-4">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center mb-4">
                     <k.icon size={16} className="text-white" strokeWidth={2.5} />
                   </div>
                   <h3 className="text-base md:text-lg font-bold text-gray-900 mb-1">{k.title}</h3>
@@ -301,7 +296,7 @@ export default function ReviewServicePage() {
         {/* 진행 순서 */}
         <section className="py-14 md:py-20 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
+            <h2 className="w-section-title text-gray-900 mb-3">
               진행 순서
             </h2>
             <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-8 md:mb-10 max-w-2xl">
@@ -315,7 +310,7 @@ export default function ReviewServicePage() {
                   className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6 shadow-sm"
                 >
                   <div className="flex items-start gap-3 md:gap-4">
-                    <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
                       <s.icon size={16} className="text-white" strokeWidth={2.5} />
                     </div>
                     <div className="min-w-0">
@@ -338,10 +333,10 @@ export default function ReviewServicePage() {
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="flex items-start gap-3 mb-3">
-              <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
                 <ClipboardList size={16} className="text-white" strokeWidth={2.5} />
               </div>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900">
+              <h2 className="w-section-title text-gray-900">
                 실제로 진행한 기록
               </h2>
             </div>
@@ -380,7 +375,7 @@ export default function ReviewServicePage() {
         {/* 하지 않는 것 */}
         <section className="py-14 md:py-20 bg-[var(--w-blue-99)]">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
+            <h2 className="w-section-title text-gray-900 mb-3">
               하지 않는 것
             </h2>
             <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-8 md:mb-10 max-w-2xl">
@@ -394,7 +389,7 @@ export default function ReviewServicePage() {
                   key={n.title}
                   className="rounded-2xl bg-white border border-gray-200 ring-1 ring-gray-200 p-5 md:p-6"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center mb-4">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center mb-4">
                     <n.icon size={16} className="text-gray-900" strokeWidth={2.5} />
                   </div>
                   <h3 className="text-base md:text-lg font-bold text-gray-900 mb-2">{n.title}</h3>
@@ -422,7 +417,7 @@ export default function ReviewServicePage() {
         {/* CTA */}
         <section className="py-14 md:py-16 bg-[var(--w-blue-99)]">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-4">
+            <h2 className="w-section-title text-gray-900 mb-4">
               몇 명을 언제 부를지부터 같이 정합니다
             </h2>
             <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-8 max-w-2xl mx-auto">
@@ -432,7 +427,7 @@ export default function ReviewServicePage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href={CTA_HREF}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm md:text-base font-bold text-white shadow-sm hover:bg-blue-700 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-6 py-3.5 text-sm md:text-base font-bold text-white shadow-sm hover:bg-[var(--w-primary-strong)] transition-colors"
               >
                 무료로 구성안 받기
                 <ArrowRight size={18} strokeWidth={2.5} />

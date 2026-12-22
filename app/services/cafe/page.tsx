@@ -17,7 +17,7 @@ import { byKeyword, fmt, fmtSentence } from "../../lib/rank-records";
 import Link from "next/link";
 import {
   CheckCircle2, ArrowRight, TrendingUp, Star, MapPin,
-  Coffee, MessageSquare, BarChart3,
+  MessageSquare, BarChart3,
 } from "lucide-react";
 
 /*
@@ -141,13 +141,9 @@ export default function CafeLandingPage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/services/cafe" />
         {/* Hero */}
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold px-3 py-1.5 rounded-full mb-6">
-              <Coffee size={12} strokeWidth={2.5} />
-              카페 · 디저트 전문
-            </div>
-            <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-tight mb-4">
+            <h1 className="w-section-title text-gray-900 mb-4">
               카페 마케팅,<br />
               <span className="text-blue-700">이렇게 하면 됩니다</span>
             </h1>
@@ -156,12 +152,6 @@ export default function CafeLandingPage() {
               전국 카페 30곳 이상을 직접 진행하며 정리한 전략.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-xl transition-colors text-sm"
-              >
-                무료 상담 신청 <ArrowRight size={15} />
-              </Link>
               <Link
                 href="/free-check"
                 className="inline-flex items-center justify-center gap-2 border border-gray-200 hover:border-gray-200 text-gray-900 font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
@@ -197,7 +187,7 @@ export default function CafeLandingPage() {
         {/* 체크리스트 */}
         <section className="py-12 md:py-16 bg-gray-50">
           <div className="max-w-3xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 text-center mb-2">
+            <h2 className="w-section-title text-gray-900 text-center mb-2">
               이 중 하나라도 해당되면 지금 바로 시작하세요
             </h2>
             <p className="text-gray-500 text-sm text-center mb-8">방치할수록 경쟁 카페에 자리를 뺏깁니다</p>
@@ -221,7 +211,7 @@ export default function CafeLandingPage() {
         {/* 카페 업종 계측 — 숫자는 app/lib/place-rank-cases.ts 한 곳에서만 온다 */}
         <PlaceRankCasesSection
           cases={byIndustry("카페")}
-          eyebrow="Place Rank"
+          eyebrow="네이버 플레이스"
           title="카페 매장에서 잰 순위"
           description={`카페 업종에서 키워드별로 측정한 순위와 걸린 기간을 확인해 보세요.`}
           cta={{ href: "/cases/place-rank", label: "다른 업종 기록도 보기" }}
@@ -232,7 +222,7 @@ export default function CafeLandingPage() {
         {/* 서비스 구성 */}
         <section className="py-12 md:py-16 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 text-center mb-8">카페 전용 마케팅 패키지</h2>
+            <h2 className="w-section-title text-gray-900 text-center mb-8">카페 전용 마케팅 패키지</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {SERVICES.map((s, i) => (
                 <div key={i} className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm flex items-start gap-4">
@@ -262,12 +252,12 @@ export default function CafeLandingPage() {
         />
 
         {/* CTA */}
-        <section className="py-14 md:py-20 bg-blue-600">
+        <section className="py-14 md:py-20 bg-[var(--w-primary)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
             <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-5">
               <TrendingUp size={22} className="text-white" strokeWidth={2.5} />
             </div>
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">
+            <h2 className="w-section-title text-white mb-3">
               내 카페도 가능한지 먼저 확인하세요
             </h2>
             <p className="text-blue-50 text-sm mb-7">

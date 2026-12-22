@@ -27,7 +27,7 @@ function Heading({ icon: Icon, children }: { icon: LucideIcon; children: React.R
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--w-primary)] shadow-sm">
         <Icon size={16} className="text-white" strokeWidth={2.5} aria-hidden />
       </div>
-      <h2 className="text-xl font-black text-gray-900 md:text-2xl">{children}</h2>
+      <h2 className="w-section-subtitle text-gray-900">{children}</h2>
     </div>
   );
 }

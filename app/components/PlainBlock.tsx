@@ -60,7 +60,7 @@ export function Plain({ what, who, terms = [], bare, children }: {
   return (
     <Shell id="plain" label="쉽게 말하면 이런 일입니다" bare={bare}>
       <p className="text-sm font-bold" style={{ color: "var(--w-primary)" }}>처음이시라면</p>
-      <h2 className="mt-1 text-xl md:text-2xl font-black" style={{ color: "var(--h-dark)" }}>
+      <h2 className="mt-1 w-section-subtitle" style={{ color: "var(--h-dark)" }}>
         쉽게 말하면 이런 일입니다
       </h2>
       <p className="mt-2 text-sm" style={{ color: "var(--h-muted)" }}>
@@ -91,7 +91,7 @@ export function SketchCard({ eyebrow, title, desc, terms, children }: {
   return (
     <Shell label={title}>
       {eyebrow && <p className="text-sm font-bold" style={{ color: "var(--w-primary)" }}>{eyebrow}</p>}
-      <h2 className="mt-1 text-xl md:text-2xl font-black" style={{ color: "var(--h-dark)" }}>{title}</h2>
+      <h2 className="mt-1 w-section-subtitle" style={{ color: "var(--h-dark)" }}>{title}</h2>
       <p className="mt-2 text-sm" style={{ color: "var(--h-muted)" }}>{desc}</p>
       <SketchBox>{children}</SketchBox>
       <TermCards terms={terms} />
@@ -103,7 +103,7 @@ export function SketchCard({ eyebrow, title, desc, terms, children }: {
 export function PersuasionSection({ bare, children }: { bare?: boolean; children: ReactNode }) {
   return (
     <Shell id="persuasion" label="걱정부터 정하고 짠 시안" bare={bare}>
-      <h2 className="text-xl md:text-2xl font-black" style={{ color: "var(--h-dark)" }}>
+      <h2 className="w-section-subtitle" style={{ color: "var(--h-dark)" }}>
         걱정부터 정하고 짠 시안
       </h2>
       <p className="mt-2 mb-5 text-sm" style={{ color: "var(--h-muted)" }}>
@@ -132,7 +132,7 @@ export function CaseShots({ slug, label }: { slug: string; label: string }) {
     <section className="py-12 md:py-16 bg-gray-50" aria-label={`${label} 진행 사례`}>
       <div className="max-w-4xl mx-auto px-4 md:px-6">
         <div className="text-center mb-8">
-          <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">{label} 진행 사례</h2>
+          <h2 className="w-section-title text-gray-900 mb-2">{label} 진행 사례</h2>
           <p className="text-gray-500 text-sm">하랑 블로그에 올린 실제 진행 기록입니다. 사진을 누르면 원문으로 갑니다.</p>
         </div>
         <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">

@@ -39,7 +39,7 @@ export default function CustomerConfidenceSection() {
     <section className="bg-white py-14 md:py-20" aria-labelledby="confidence-heading">
       <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[11px] font-black uppercase tracking-[0.2em]" style={{ color: "var(--w-primary-strong)" }}>
+          <p className="text-xs font-black uppercase tracking-[0.2em]" style={{ color: "var(--w-primary-strong)" }}>
             계약 전, 먼저 확인할 것
           </p>
           <h2 id="confidence-heading" className="mt-3 text-2xl font-black leading-tight md:text-4xl" style={{ color: "var(--h-dark)", letterSpacing: "-0.035em" }}>

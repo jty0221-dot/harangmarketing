@@ -355,16 +355,9 @@ export default function InstagramServicePage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/services/instagram" />
         {/* 히어로 */}
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-200 px-3 py-1.5 mb-6">
-              <AtSign size={14} className="text-blue-700" strokeWidth={2.5} />
-              <span className="text-xs md:text-[13px] font-semibold text-blue-700">
-                인스타그램 · 계정 운영
-              </span>
-            </div>
-
-            <h1 className="text-2xl md:text-4xl font-black text-gray-900 leading-snug tracking-tight">
+            <h1 className="w-section-title text-gray-900">
               숫자를 늘리기 전에
               <br />
               계정부터 고칩니다
@@ -375,13 +368,6 @@ export default function InstagramServicePage() {
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <Link
-                href={CTA_HREF}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-700"
-              >
-                계정 진단 받기
-                <ArrowRight size={16} strokeWidth={2.5} />
-              </Link>
               <a
                 href={KAKAO_HREF}
                 target="_blank"
@@ -419,7 +405,7 @@ export default function InstagramServicePage() {
         {/* 순서 · 이 페이지의 뼈대 */}
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               순서가 거꾸로면 돈이 샙니다
             </h2>
             <p className="mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
@@ -446,7 +432,7 @@ export default function InstagramServicePage() {
 
               <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4 md:p-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
                     <ShieldCheck size={16} className="text-white" strokeWidth={2.5} />
                   </div>
                   <p className="text-base md:text-lg font-bold text-gray-900">저희 순서</p>
@@ -467,7 +453,7 @@ export default function InstagramServicePage() {
         {/* 네 가지 작업 */}
         <section className="py-14 md:py-20" style={{ background: "var(--h-surface)" }}>
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               하는 일은 네 가지입니다
             </h2>
             <p className="mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
@@ -482,7 +468,7 @@ export default function InstagramServicePage() {
                   className="rounded-2xl bg-white p-4 md:p-6 shadow-sm"
                   style={{ border: "1px solid var(--h-border)" }}
                 >
-                  <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center mb-4">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center mb-4">
                     <w.icon size={16} className="text-white" strokeWidth={2.5} />
                   </div>
                   <h3 className="text-base md:text-lg font-bold text-gray-900">{w.name}</h3>
@@ -497,7 +483,7 @@ export default function InstagramServicePage() {
         {/* 진단 30항목 */}
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               무엇을 재는지 먼저 보여 드립니다
             </h2>
             <p className="mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
@@ -513,7 +499,7 @@ export default function InstagramServicePage() {
                   className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6 shadow-sm"
                 >
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
                       <g.icon size={16} className="text-white" strokeWidth={2.5} />
                     </div>
                     <div className="min-w-0">
@@ -540,7 +526,7 @@ export default function InstagramServicePage() {
         {/* 하이라이트 칸 구성 */}
         <section className="py-14 md:py-20" style={{ background: "var(--h-surface)" }}>
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               하이라이트는 장식이 아니라 복도입니다
             </h2>
             <p className="mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
@@ -628,7 +614,7 @@ export default function InstagramServicePage() {
             가격은 이 페이지에 넣지 않는다 (머리 주석 참조). */}
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               하이라이트 한 벌은 이렇게 만듭니다
             </h2>
             <p className="mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
@@ -669,7 +655,7 @@ export default function InstagramServicePage() {
 
         <section className="py-14 md:py-20" style={{ background: "var(--h-surface)" }}>
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               실제로 세팅한 곳입니다
             </h2>
             <p className="mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
@@ -692,12 +678,12 @@ export default function InstagramServicePage() {
                       <p className="text-sm md:text-base font-bold text-gray-900">{w.title}</p>
                       {/* 제목이 이미 업종이라 칩이 같은 말이면 안 그린다 (카페 · 카페 로 두 번 서던 자리) */}
                       {w.industry !== w.title && (
-                        <span className="inline-flex items-center rounded-lg bg-gray-100 px-2 py-1 text-[11px] font-medium text-gray-700">
+                        <span className="inline-flex items-center rounded-lg bg-gray-100 px-2 py-1 text-xs font-medium text-gray-700">
                           {w.industry}
                         </span>
                       )}
                       <span
-                        className="inline-flex items-center rounded-lg bg-blue-50 px-2 py-1 text-[11px] font-bold tabular-nums"
+                        className="inline-flex items-center rounded-lg bg-blue-50 px-2 py-1 text-xs font-bold tabular-nums"
                         style={{ color: "var(--h-blue)" }}
                       >
                         {shots.length}장
@@ -721,11 +707,11 @@ export default function InstagramServicePage() {
                         </div>
                         {w.menu && w.menu.length > 0 && (
                           <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                            <span className="text-[11px] font-medium text-gray-500 mr-0.5">칸 이름</span>
+                            <span className="text-xs font-medium text-gray-500 mr-0.5">칸 이름</span>
                             {w.menu.map((m, k) => (
                               <span
                                 key={`${w.slug}-m${k}`}
-                                className="inline-flex items-center rounded-lg bg-gray-100 px-2 py-1 text-[11px] font-medium text-gray-700"
+                                className="inline-flex items-center rounded-lg bg-gray-100 px-2 py-1 text-xs font-medium text-gray-700"
                               >
                                 {m}
                               </span>
@@ -789,7 +775,7 @@ export default function InstagramServicePage() {
         {/* 확산의 원칙 */}
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               좋아요와 팔로워는 업체에 맞을 때만 씁니다
             </h2>
             <p className="mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
@@ -820,7 +806,7 @@ export default function InstagramServicePage() {
         {/* 무엇을 보고하는가. 사례 수치는 인스타 팀장에게 받아 이 아래에 붙인다 */}
         <section className="py-14 md:py-20" style={{ background: "var(--h-surface)" }}>
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               매달 무엇이 움직였는지 재서 드립니다
             </h2>
             <p className="mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
@@ -834,7 +820,7 @@ export default function InstagramServicePage() {
                   className="rounded-2xl bg-white p-4 md:p-6 shadow-sm"
                   style={{ border: "1px solid var(--h-border)" }}
                 >
-                  <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center mb-3">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center mb-3">
                     <m.icon size={16} className="text-white" strokeWidth={2.5} />
                   </div>
                   <p className="text-sm md:text-base font-bold text-gray-900">{m.label}</p>
@@ -848,7 +834,7 @@ export default function InstagramServicePage() {
         {/* 안 하는 일 */}
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               안 하는 일을 먼저 말씀드립니다
             </h2>
             <p className="mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
@@ -879,7 +865,7 @@ export default function InstagramServicePage() {
         {/* 진행 순서 */}
         <section className="py-14 md:py-20" style={{ background: "var(--h-surface)" }}>
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               진행은 이 순서로 갑니다
             </h2>
 
@@ -915,7 +901,7 @@ export default function InstagramServicePage() {
         {/* CTA */}
         <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
           <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-snug tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               지금 계정이 어디가 막혀 있는지부터 재 드립니다
             </h2>
             <p className="mt-4 text-sm md:text-base text-gray-700 leading-relaxed">
@@ -927,7 +913,7 @@ export default function InstagramServicePage() {
             <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href={CTA_HREF}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-700"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[var(--w-primary-strong)]"
               >
                 계정 진단 받기
                 <ArrowRight size={16} strokeWidth={2.5} />

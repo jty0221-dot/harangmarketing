@@ -33,12 +33,12 @@ export default function AnswerBlock({
           style={{ border: "1px solid var(--h-border)" }}
         >
           <div className="flex items-start gap-3 mb-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center shrink-0 ring-1 ring-blue-700/20">
+            <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0 ring-1 ring-blue-700/20">
               <Sparkles size={16} className="text-white" strokeWidth={2.5} />
             </div>
             <div className="min-w-0">
               <p
-                className="text-[11px] font-black tracking-[0.16em] uppercase mb-1"
+                className="text-xs font-black tracking-[0.16em] uppercase mb-1"
                 style={{ color: "var(--h-amber)" }}
               >
                 한눈에 보는 정답

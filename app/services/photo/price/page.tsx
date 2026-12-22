@@ -2,7 +2,7 @@ import Film14 from "@/app/components/Film14";
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Building2, Camera, Check, UtensilsCrossed } from 'lucide-react';
+import { ArrowRight, Building2, Check, UtensilsCrossed } from 'lucide-react';
 import Header from '../../../components/Header';
 import Footer from '../../../components/Footer';
 import JsonLd from '../../../components/JsonLd';
@@ -49,9 +49,8 @@ export default function PhotoPricePage() {
     <JsonLd data={faqLd(PHOTO_FAQ, 'https://www.harangmarketing.com/services/photo/price')} />
     <JsonLd data={webPageLd({ path: '/services/photo/price', name: '매장 사진촬영 가격표', description: metadata.description as string, dateModified: PAGE_UPDATED['/services/photo/price'] })} />
     <JsonLd data={breadcrumbLd([{ name: '홈', path: '/' }, { name: '서비스', path: '/services' }, { name: '매장 사진촬영', path: '/services/photo' }, { name: '가격표', path: '/services/photo/price' }])} />
-    <section className="border-b border-[var(--w-line)] bg-[var(--w-bg-alt)] py-12 md:py-20"><div className={container}>
-      <div className="mb-6 flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--w-primary)] shadow-sm"><Camera size={16} className="text-white" strokeWidth={2.5} /></span><p className="w-label1 font-semibold text-[var(--w-primary)]">매장 사진촬영 가격표</p></div>
-      <h1 className="w-display2 max-w-4xl font-bold text-[var(--w-label-strong)]">메뉴와 공간에 맞는<br />촬영 구성을 선택하세요</h1>
+    <section className="border-b border-[var(--w-line)] bg-[var(--w-bg-alt)] py-12 md:py-16"><div className={container}>
+      <h1 className="w-section-title max-w-4xl text-[var(--w-label-strong)]">메뉴와 공간에 맞는<br />촬영 구성을 선택하세요</h1>
       <p className="mt-5 max-w-2xl w-body1 text-[var(--w-label-alt)]">음식점은 메뉴와 인테리어를, 시설·숙박은 공간과 머무는 장면을 중심으로 촬영합니다. 상품별 사진과 제공 범위를 확인해 주세요.</p>
       <p className="mt-3 max-w-2xl w-body2 text-[var(--w-label-alt)]">표시 금액은 부가세 별도입니다. 원거리 출장과 장비 운반 등 추가 비용은 촬영 장소 확인 후 사전에 안내하고 별도로 협의합니다.</p>
       <nav aria-label="촬영 가격 구분" className="mt-8 flex flex-wrap gap-3"><a href="#food" className={button}><UtensilsCrossed size={16} />음식점 촬영</a><a href="#stay" className={outline}><Building2 size={16} />시설·숙박 촬영</a></nav>

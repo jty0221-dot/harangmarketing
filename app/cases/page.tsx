@@ -106,13 +106,9 @@ const CasesPage: FC = () => {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/cases" />
         {/* Hero */}
-        <section className="bg-[var(--w-blue-99)] py-20 md:py-28 relative overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-blue-50 rounded-full blur-3xl" />
-          </div>
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <p className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-4">Cases</p>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 mb-6 leading-tight">
+            <h1 className="w-section-title text-gray-900 mb-6">
               직접 잰 순위를<br /><span className="text-blue-700">그대로 옮긴 기록</span>
             </h1>
             <p className="text-lg text-gray-700 leading-relaxed max-w-xl">
@@ -140,7 +136,7 @@ const CasesPage: FC = () => {
                     <AnimatedCounter to={s.to} suffix={s.suffix} decimals={s.decimals} duration={1400} />
                   </div>
                   <div className="text-xs md:text-sm font-bold text-gray-700 mb-0.5">{s.label}</div>
-                  <div className="text-[11px] text-gray-600">{s.sub}</div>
+                  <div className="text-xs text-gray-600">{s.sub}</div>
                 </div>
               ))}
             </div>
@@ -170,7 +166,7 @@ const CasesPage: FC = () => {
               <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--w-primary)" }}>
                 Place Rank
               </p>
-              <h2 className="text-xl md:text-2xl font-black text-gray-900">키워드마다 한 장씩 실은 계측 기록</h2>
+              <h2 className="w-section-title text-gray-900">키워드마다 한 장씩 실은 계측 기록</h2>
               <p className="mt-2 text-sm text-gray-500 leading-relaxed max-w-2xl">
                 1~5위를 기록한 키워드를 한 장에 하나씩 정리했습니다.
                 카드 하나가 키워드 하나여서, 한 매장이 키워드 셋을 올렸으면 카드도 셋으로 남습니다.
@@ -213,7 +209,7 @@ const CasesPage: FC = () => {
                   onClick={() => setActive(cat)}
                   className={`inline-flex items-center px-4 py-2 min-h-11 md:min-h-0 rounded-xl text-sm font-bold whitespace-nowrap transition-all shrink-0 ${
                     active === cat
-                      ? "bg-blue-600 text-white shadow-sm"
+                      ? "bg-[var(--w-primary)] text-white shadow-sm"
                       : "bg-white text-gray-500 border border-gray-200 hover:border-blue-200 hover:text-blue-600"
                   }`}
                 >
@@ -247,7 +243,7 @@ const CasesPage: FC = () => {
                 <p className="text-sm text-gray-500 mb-4">다른 키워드나 카테고리를 선택해보세요</p>
                 <button
                   onClick={() => { setQuery(""); setActive("전체"); }}
-                  className="inline-flex items-center px-4 py-2 min-h-11 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition-colors"
+                  className="inline-flex items-center px-4 py-2 min-h-11 rounded-xl bg-[var(--w-primary)] text-white text-sm font-bold hover:bg-[var(--w-primary-strong)] transition-colors"
                 >
                   전체 기록 보기
                 </button>
@@ -310,11 +306,11 @@ const CasesPage: FC = () => {
                     <Link key={ind.name} href={`/contact?industry=${encodeURIComponent(ind.name)}`}
                       className="flex flex-col p-3 rounded-xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all group">
                       <span className="text-xs font-bold text-gray-700 group-hover:text-blue-700">{ind.name}</span>
-                      <span className="text-[11px] text-blue-600 font-black mt-0.5">{ind.result}</span>
+                      <span className="text-xs text-blue-600 font-black mt-0.5">{ind.result}</span>
                     </Link>
                   ))}
                 </div>
-                <Link href="/contact" className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors">
+                <Link href="/contact" className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] text-white font-bold text-sm transition-colors">
                   내 업종 무료 사례 문의 <ArrowRight size={14} />
                 </Link>
               </div>
@@ -330,7 +326,7 @@ const CasesPage: FC = () => {
             <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--w-primary)" }}>
               Track Record
             </p>
-            <h2 className="text-xl md:text-2xl font-black text-gray-900">순위 말고, 맡아온 매장 자체를 세어 봤습니다</h2>
+            <h2 className="w-section-title text-gray-900">순위 말고, 맡아온 매장 자체를 세어 봤습니다</h2>
             <p className="mt-2 text-sm text-gray-500 leading-relaxed max-w-2xl">
               계약 대장(구글 시트)과 견적 · 계약 서류를 맞대어 확인한 것만 옮겼습니다. 상호 · 지점명 · 지역은 밝히지 않고 업종과 맡아서 한
               일만 적습니다.
@@ -359,7 +355,7 @@ const CasesPage: FC = () => {
                 >
                   <Store size={12} className="text-gray-400" strokeWidth={2.5} />
                   <span className="text-[12px] md:text-[13px] font-semibold text-gray-700">{group.name}</span>
-                  <span className="text-[11px] font-bold tabular-nums" style={{ color: "var(--w-primary)" }}>
+                  <span className="text-xs font-bold tabular-nums" style={{ color: "var(--w-primary)" }}>
                     {group.items.length}곳
                   </span>
                 </li>
@@ -386,7 +382,7 @@ const CasesPage: FC = () => {
                 <Handshake size={15} className="text-amber-700" strokeWidth={2.5} />
                 <span className="text-gray-600 text-xs">10년 경력 누적 500건 프로젝트</span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3 leading-snug">
+              <h2 className="w-section-title text-gray-900 mb-3 leading-snug">
                 다음 성공 사례의 주인공이 되세요
               </h2>
               <p className="text-gray-600 text-sm leading-relaxed max-w-md mx-auto">
@@ -404,13 +400,13 @@ const CasesPage: FC = () => {
                 <div key={r.ind} className="bg-white border border-gray-200 rounded-xl p-4 text-center">
                   <div className="text-lg font-black text-gray-900 tabular-nums mb-0.5">{r.result}</div>
                   <div className="text-xs text-gray-600 font-medium">{r.ind}</div>
-                  <div className="text-[11px] text-gray-600 mt-1">{r.time}</div>
+                  <div className="text-xs text-gray-600 mt-1">{r.time}</div>
                 </div>
               ))}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-blue-600 text-white font-black hover:bg-blue-500 transition-colors shadow-lg shadow-blue-600/30">
+              <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[var(--w-primary)] text-white font-black hover:bg-[var(--w-primary-strong)] transition-colors shadow-lg shadow-blue-600/30">
                 무료 진단 신청하기 <ArrowRight size={15} />
               </Link>
               <a href="https://pf.kakao.com/_MuUkG/chat" target="_blank" rel="noopener noreferrer"
@@ -421,7 +417,7 @@ const CasesPage: FC = () => {
                 상담 신청 <ArrowRight size={15} />
               </Link>
             </div>
-            <p className="text-center text-[11px] text-gray-600 mt-4">상담 비용 0원 · 계약 강요 없음 · 카카오톡 24시간 접수</p>
+            <p className="text-center text-xs text-gray-600 mt-4">상담 비용 0원 · 계약 강요 없음 · 카카오톡 24시간 접수</p>
 
           </div>
         </section>

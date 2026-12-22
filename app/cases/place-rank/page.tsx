@@ -1,7 +1,7 @@
 import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Filter, LineChart } from "lucide-react";
+import { ArrowRight, Filter } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import JsonLd from "../../components/JsonLd";
@@ -123,13 +123,9 @@ export default function PlaceRankCasesPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/cases/place-rank" />
-        <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-700 mb-4">
-              <LineChart size={13} strokeWidth={2.5} />
-              Place Rank
-            </p>
-            <h1 className="text-2xl md:text-4xl font-black text-gray-900 leading-tight">
+            <h1 className="w-section-title text-gray-900">
               네이버 플레이스 순위,
               <br />
               잰 그대로 적었습니다

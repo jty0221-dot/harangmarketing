@@ -165,17 +165,10 @@ export default function ProcessPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/process" />
-        {/* Hero — 다크. 사이트 문법이 '히어로만 다크, 본문은 라이트' 라 여기까지만 어둡다.
-            orb·격자는 /process 만의 장식이 아니라 형제 페이지 7곳·14곳이 함께 쓰는
-            관용구다. 여기서만 걷어내면 고치는 게 아니라 이 페이지만 튄다.
-            불투명도만 최빈값(/8)으로 맞췄다 — 혼자 /6 이라 옅었다. */}
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-          <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-50 rounded-full blur-3xl pointer-events-none" />
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold text-blue-700 uppercase tracking-[0.2em] mb-5">Process</p>
-              <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
+              <h1 className="w-section-title text-gray-900 mb-5">
                 상담부터 성과까지<br />
                 <span className="text-blue-700">6단계, 투명하게</span>
               </h1>
@@ -195,10 +188,6 @@ export default function ProcessPage() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3">
-                <Link href="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-sm transition-colors shadow-lg shadow-blue-900/30">
-                  지금 무료 상담 신청 <ArrowRight size={15} />
-                </Link>
                 <a href="https://pf.kakao.com/_MuUkG/chat" target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-black text-sm transition-colors">
                   <MessageCircle size={15} />
@@ -253,14 +242,14 @@ export default function ProcessPage() {
                       <div className="flex items-start justify-between gap-2 mb-3">
                         <div className="min-w-0">
                           <span
-                            className="text-[11px] font-semibold uppercase tracking-widest tabular-nums"
+                            className="text-xs font-semibold uppercase tracking-widest tabular-nums"
                             style={{ color: "var(--h-blue)" }}
                           >
                             Step {step.number}
                           </span>
                           <h3 className="text-base md:text-lg font-bold text-gray-900 leading-tight">{step.title}</h3>
                         </div>
-                        <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-gray-100 bg-gray-50 text-gray-600 text-[11px] font-bold">
+                        <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-gray-100 bg-gray-50 text-gray-600 text-xs font-bold">
                           <Clock size={10} strokeWidth={2.5} />
                           {step.duration}
                         </span>
@@ -285,7 +274,7 @@ export default function ProcessPage() {
         {/* FAQ — 라이트 */}
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-2 text-center">자주 묻는 질문</h2>
+            <h2 className="w-section-title text-gray-900 mb-2 text-center">자주 묻는 질문</h2>
             <p className="text-gray-500 text-sm text-center mb-10">진행 과정에서 가장 많이 물어보시는 것들</p>
             <div className="space-y-3">
               {FAQS.map((faq, i) => (
@@ -306,9 +295,9 @@ export default function ProcessPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-14 bg-blue-600">
+        <section className="py-14 bg-[var(--w-primary)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">준비됐다면, 지금 바로 시작하세요</h2>
+            <h2 className="w-section-title text-white mb-3">준비됐다면, 지금 바로 시작하세요</h2>
             <p className="text-blue-50 text-sm mb-7">상담 비용 0원 · 계약 강요 없음 · 카카오톡 24시간 접수</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/contact"

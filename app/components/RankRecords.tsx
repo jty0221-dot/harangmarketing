@@ -48,7 +48,7 @@ export default function RankRecords({
       <section className="py-12 md:py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="text-center mb-8 md:mb-10">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">{industryLabel} 순위 계측 기록</h2>
+            <h2 className="w-section-title text-gray-900 mb-2">{industryLabel} 순위 계측 기록</h2>
             <p className="text-gray-500 text-sm">네이버 플레이스 순위 · 키워드별 측정 기록</p>
           </div>
           <PlaceRankCaseCards cases={cases} columns={cases.length >= 4 ? 4 : cases.length === 3 ? 3 : 2} />
@@ -67,7 +67,7 @@ export default function RankRecords({
     <section className="py-12 md:py-16 bg-white">
       <div className="max-w-4xl mx-auto px-4 md:px-6">
         <div className="text-center mb-8 md:mb-10">
-          <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">
+          <h2 className="w-section-title text-gray-900 mb-2">
             {records.length ? `${industryLabel} 순위 계측 기록` : "하랑마케팅 순위 계측 현황"}
           </h2>
           <p className="text-gray-500 text-sm">

@@ -23,7 +23,7 @@ export default function SiteAuditCaseCard({ c, showService = true }: { c: SiteAu
         {[c.industry, `지역 ${c.region}`, c.kind].map((t) => (
           <span
             key={t}
-            className="inline-flex items-center rounded-lg px-2 py-1 text-[11px] font-medium"
+            className="inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium"
             style={{ background: "var(--w-bg-alt)", color: "var(--w-label-alt)" }}
           >
             {t}

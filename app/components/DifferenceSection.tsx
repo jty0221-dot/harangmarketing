@@ -38,12 +38,12 @@ export default function DifferenceSection() {
         <RevealOnScroll>
           <div className="text-center mb-12">
             <div className="flex items-center gap-3 justify-center mb-4">
-              <div className="w-6 h-[2px] bg-blue-600" />
-              <span className="text-[11px] font-black uppercase tracking-[0.22em] text-blue-600">하랑이 다른 이유</span>
-              <div className="w-6 h-[2px] bg-blue-600" />
+              <div className="w-6 h-[2px] bg-[var(--w-primary)]" />
+              <span className="text-xs font-black uppercase tracking-[0.22em] text-blue-600">하랑이 다른 이유</span>
+              <div className="w-6 h-[2px] bg-[var(--w-primary)]" />
             </div>
             <h2
-              className="text-2xl md:text-3xl font-black mb-3"
+              className="w-section-title mb-3"
               style={{ color: "var(--h-dark)", letterSpacing: "-0.03em" }}
             >
               다른 대행사에서 실망하셨다면<br className="sm:hidden" /> 이 표를 먼저 보세요
@@ -66,7 +66,7 @@ export default function DifferenceSection() {
                 <span className="text-xs font-black text-red-700">일반 대행사의 현실</span>
               </div>
               <div className="rounded-xl px-4 py-3 flex items-center gap-2" style={{ background: "#EFF6FF", border: "1px solid #BFDBFE" }}>
-                <div className="w-6 h-6 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-xl bg-[var(--w-primary)] flex items-center justify-center shrink-0">
                   <Check size={12} className="text-white" strokeWidth={3} />
                 </div>
                 <span className="text-xs font-black text-blue-700">하랑마케팅</span>
@@ -93,7 +93,7 @@ export default function DifferenceSection() {
                         </div>
                         <p className="text-sm text-blue-900 font-black leading-snug">{row.harang}</p>
                       </div>
-                      <p className="text-[11px] text-blue-600 leading-relaxed pl-8">{row.detail}</p>
+                      <p className="text-xs text-blue-600 leading-relaxed pl-8">{row.detail}</p>
                     </div>
                   </div>
                 </RevealOnScroll>

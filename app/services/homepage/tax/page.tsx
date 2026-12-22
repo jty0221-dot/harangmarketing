@@ -128,11 +128,7 @@ export default function TaxHomepagePage() {
           {/* 소개 */}
           <section className="mb-14 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_420px]">
             <div className="min-w-0">
-              <span className="w-chip w-chip-blue">
-                <Calculator size={12} strokeWidth={2.5} />
-                TAX OFFICE HOMEPAGE
-              </span>
-              <h1 className="w-heading-1 mt-3" style={{ color: "var(--w-label-strong)" }}>
+              <h1 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>
                 세무사 홈페이지,
                 <br />
                 손님이 상담 전에 먼저 확인하는 곳입니다
@@ -173,7 +169,7 @@ export default function TaxHomepagePage() {
 
           {/* 손님이 보는 것 */}
           <section className="mb-14" aria-labelledby="tax-sees">
-            <h2 id="tax-sees" className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>
+            <h2 id="tax-sees" className="w-section-title" style={{ color: "var(--w-label-strong)" }}>
               손님이 홈페이지에서 확인하는 여섯 가지
             </h2>
             <p className="w-body-2 mt-3 max-w-[720px]" style={{ color: "var(--w-label-alt)" }}>
@@ -184,7 +180,7 @@ export default function TaxHomepagePage() {
 
           {/* 하랑이 해 주는 것 */}
           <section className="mb-14" aria-labelledby="tax-does">
-            <h2 id="tax-does" className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>
+            <h2 id="tax-does" className="w-section-title" style={{ color: "var(--w-label-strong)" }}>
               하랑이 해 드리는 것
             </h2>
             <Cards items={DOES} cols="md:grid-cols-2" />
@@ -199,7 +195,7 @@ export default function TaxHomepagePage() {
 
           {/* 시안 */}
           <section className="mb-14" aria-labelledby="tax-sian">
-            <h2 id="tax-sian" className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>
+            <h2 id="tax-sian" className="w-section-title" style={{ color: "var(--w-label-strong)" }}>
               세무 시안을 직접 눌러 보세요
             </h2>
             <p className="w-body-2 mt-3 max-w-[720px]" style={{ color: "var(--w-label-alt)" }}>
@@ -263,7 +259,7 @@ export default function TaxHomepagePage() {
                 <ScanSearch size={12} strokeWidth={2.5} />
                 SITE AUDIT
               </span>
-              <h2 id="tax-audit" className="w-heading-2 mt-3" style={{ color: "var(--w-label-strong)" }}>
+              <h2 id="tax-audit" className="w-section-title mt-3" style={{ color: "var(--w-label-strong)" }}>
                 지금 쓰는 세무 홈페이지를 재 보면 이렇습니다
               </h2>
               <p className="w-body-2 mt-3 mb-6 max-w-[720px]" style={{ color: "var(--w-label-alt)" }}>
@@ -275,7 +271,7 @@ export default function TaxHomepagePage() {
 
           {/* 가격 */}
           <section className="mb-14" aria-labelledby="tax-price">
-            <h2 id="tax-price" className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>제작 · 관리 가격</h2>
+            <h2 id="tax-price" className="w-section-title" style={{ color: "var(--w-label-strong)" }}>제작 · 관리 가격</h2>
             <p className="w-body-2 mt-2 max-w-[760px]" style={{ color: "var(--w-label-alt)" }}>
               홈페이지 제작과 같은 가격표이고 제작비와 월 관리비 모두 부가세 별도입니다.
               서비스 쪽은 등급에 따라 라이트 3쪽 · 스탠다드 5쪽 · 프리미엄 10쪽이 들어갑니다. 위 시안이 스탠다드 5쪽 기준입니다.
@@ -305,7 +301,7 @@ export default function TaxHomepagePage() {
 
           {/* 진행 순서 */}
           <section className="mb-14" aria-labelledby="tax-steps">
-            <h2 id="tax-steps" className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>진행 순서</h2>
+            <h2 id="tax-steps" className="w-section-title" style={{ color: "var(--w-label-strong)" }}>진행 순서</h2>
             <ol className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="w-card p-5">
@@ -319,7 +315,7 @@ export default function TaxHomepagePage() {
 
           {/* 자주 묻는 질문 */}
           <section aria-labelledby="tax-faq">
-            <h2 id="tax-faq" className="w-heading-2" style={{ color: "var(--w-label-strong)" }}>자주 묻는 질문</h2>
+            <h2 id="tax-faq" className="w-section-title" style={{ color: "var(--w-label-strong)" }}>자주 묻는 질문</h2>
             <div className="mt-6 space-y-3">
               {FAQ.map((f) => (
                 <details key={f.q} className="w-card p-5">

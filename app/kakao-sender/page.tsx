@@ -133,7 +133,7 @@ export default async function KakaoSenderPage() {
       <main className="pt-[104px] md:pt-[108px] overflow-x-hidden">
 <Film14 path="/kakao-sender" />
         {/* 첫 화면 */}
-        <section className="bg-gray-50 pt-10 pb-12 md:pt-16 md:pb-16">
+        <section className="bg-gray-50 pt-12 pb-12 md:pt-16 md:pb-16">
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
               <div className="min-w-0">
@@ -152,7 +152,7 @@ export default async function KakaoSenderPage() {
                   </p>
                 )}
 
-                <h1 className="mt-4 text-[28px] leading-[1.3] font-black tracking-tight text-gray-900 md:text-[40px] md:leading-[1.25]">
+                <h1 className="w-section-title mt-4 text-gray-900">
                   거래처 카톡방 여러 곳에
                   <br />
                   <span className="text-[var(--w-primary)]">한 번에, 원하는 시각에</span>
@@ -221,7 +221,7 @@ export default async function KakaoSenderPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-6 flex items-center gap-3">
               <IconBox icon={ListChecks} />
-              <h2 className="text-xl font-black text-gray-900 md:text-2xl">이렇게 씁니다</h2>
+              <h2 className="w-section-title text-gray-900">이렇게 씁니다</h2>
             </div>
 
             <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -269,7 +269,7 @@ export default async function KakaoSenderPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-6 flex items-center gap-3">
               <IconBox icon={Send} />
-              <h2 className="text-xl font-black text-gray-900 md:text-2xl">할 수 있는 것</h2>
+              <h2 className="w-section-title text-gray-900">할 수 있는 것</h2>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -292,7 +292,7 @@ export default async function KakaoSenderPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-2 flex items-center gap-3">
               <IconBox icon={ShieldCheck} />
-              <h2 className="text-xl font-black text-gray-900 md:text-2xl">잘못 보내지 않게 여러 번 확인합니다</h2>
+              <h2 className="w-section-title text-gray-900">잘못 보내지 않게 여러 번 확인합니다</h2>
             </div>
             <p className="mb-6 text-sm text-gray-600">
               여러 방에 보낸 글은 한 번 나가면 되돌리기 어렵습니다. 그래서 보내기 전에 점검하고 확인을 받습니다.
@@ -340,7 +340,7 @@ export default async function KakaoSenderPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-2 flex items-center gap-3">
               <IconBox icon={Megaphone} />
-              <h2 className="text-xl font-black text-gray-900 md:text-2xl">광고 글은 규칙을 지키며 보내도록 돕습니다</h2>
+              <h2 className="w-section-title text-gray-900">광고 글은 규칙을 지키며 보내도록 돕습니다</h2>
             </div>
             <p className="mb-6 text-sm text-gray-600">
               보내기 화면에 광고 글 체크가 있습니다. 체크하면 아래 세 가지가 함께 움직입니다.
@@ -376,7 +376,7 @@ export default async function KakaoSenderPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-6 flex items-center gap-3">
               <IconBox icon={Users} />
-              <h2 className="text-xl font-black text-gray-900 md:text-2xl">이럴 때 씁니다</h2>
+              <h2 className="w-section-title text-gray-900">이럴 때 씁니다</h2>
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -395,7 +395,7 @@ export default async function KakaoSenderPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-2 flex items-center gap-3">
               <IconBox icon={Star} />
-              <h2 className="text-xl font-black text-gray-900 md:text-2xl">가격</h2>
+              <h2 className="w-section-title text-gray-900">가격</h2>
             </div>
             <p className="mb-6 text-sm text-gray-600">
               부가세 별도 가격입니다. 기간 안에는 방 수와 건수 제한이 없습니다. 먼저 무료 {KS.trialCount}건
@@ -411,7 +411,7 @@ export default async function KakaoSenderPage() {
                   }`}
                 >
                   {p.best && (
-                    <span className="absolute -top-2.5 left-5 rounded-full bg-[var(--w-primary)] px-2.5 py-0.5 text-[11px] font-black text-white">
+                    <span className="absolute -top-2.5 left-5 rounded-full bg-[var(--w-primary)] px-2.5 py-0.5 text-xs font-black text-white">
                       추천
                     </span>
                   )}
@@ -424,10 +424,10 @@ export default async function KakaoSenderPage() {
                     <span className="text-sm font-bold text-gray-500">원</span>
                   </div>
                   <div className="mt-2 flex flex-wrap gap-1.5">
-                    <span className="rounded-md bg-gray-100 px-2 py-0.5 text-[11px] font-bold text-gray-600">
+                    <span className="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-600">
                       {p.days}일
                     </span>
-                    <span className="rounded-md bg-gray-100 px-2 py-0.5 text-[11px] font-bold text-gray-600">
+                    <span className="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-600">
                       PC {p.pcs}대
                     </span>
                   </div>
@@ -454,7 +454,7 @@ export default async function KakaoSenderPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-2 flex items-center gap-3">
               <IconBox icon={ShoppingCart} />
-              <h2 className="text-xl font-black text-gray-900 md:text-2xl">구매는 이렇게 합니다</h2>
+              <h2 className="w-section-title text-gray-900">구매는 이렇게 합니다</h2>
             </div>
             <p className="mb-6 text-sm text-gray-600">
               정품키는 PC 마다 다른 기기 코드에 맞춰 드립니다. 그래서 프로그램 안에서 시작합니다.
@@ -504,7 +504,7 @@ export default async function KakaoSenderPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-2 flex items-center gap-3">
               <IconBox icon={Gift} />
-              <h2 className="text-xl font-black text-gray-900 md:text-2xl">소개해 주시면 포인트가 쌓입니다</h2>
+              <h2 className="w-section-title text-gray-900">소개해 주시면 포인트가 쌓입니다</h2>
             </div>
             <p className="mb-6 text-sm text-gray-600">
               버전 1.7.0 부터 구매 · 문의 창에 내 추천 코드와 소개 문구 복사 단추가 있습니다. 소개받은 분이
@@ -566,7 +566,7 @@ export default async function KakaoSenderPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="mb-6 flex items-center gap-3">
               <IconBox icon={Info} />
-              <h2 className="text-xl font-black text-gray-900 md:text-2xl">받기 전에 확인하실 것</h2>
+              <h2 className="w-section-title text-gray-900">받기 전에 확인하실 것</h2>
             </div>
 
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -611,7 +611,7 @@ export default async function KakaoSenderPage() {
         {/* 맺음 */}
         <section className="bg-[var(--w-primary)] py-12 md:py-16">
           <div className="max-w-3xl mx-auto px-4 text-center md:px-6">
-            <h2 className="text-2xl font-black tracking-tight text-white md:text-3xl">
+            <h2 className="w-section-title tracking-tight text-white">
               먼저 {KS.trialCount}건 보내 보시고 결정하세요
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-white md:text-base">

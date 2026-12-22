@@ -14,7 +14,7 @@ import { SITE, faqLd, webPageLd, updatedAt, type FaqItem, ogImage } from "../../
 import Link from "next/link";
 import {
   CheckCircle2, ArrowRight, TrendingUp, Star, MapPin,
-  Scissors, MessageSquare, Camera,
+  MessageSquare, Camera,
 } from "lucide-react";
 
 const PAGE_TITLE = "미용·네일·피부샵 마케팅 | 플레이스 SEO · 인스타그램 · 체험단";
@@ -105,13 +105,9 @@ export default function BeautyLandingPage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/services/beauty" />
         {/* Hero */}
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 bg-pink-50 border border-pink-200 text-pink-700 text-xs font-bold px-3 py-1.5 rounded-full mb-6">
-              <Scissors size={12} strokeWidth={2.5} />
-              미용실 · 네일 · 피부샵 전문
-            </div>
-            <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-tight mb-4">
+            <h1 className="w-section-title text-gray-900 mb-4">
               뷰티샵 예약을<br />
               <span className="text-pink-600">인스타·플레이스로 받으세요</span>
             </h1>
@@ -120,12 +116,6 @@ export default function BeautyLandingPage() {
               인스타그램 · 네이버 플레이스 한 번에 관리.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-pink-700 hover:bg-pink-800 text-white font-bold px-6 py-3.5 rounded-xl transition-colors text-sm"
-              >
-                무료 상담 신청 <ArrowRight size={15} />
-              </Link>
               <Link
                 href="/free-check"
                 className="inline-flex items-center justify-center gap-2 border border-gray-200 hover:border-gray-200 text-gray-900 font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
@@ -166,7 +156,7 @@ export default function BeautyLandingPage() {
         {/* 체크리스트 */}
         <section className="py-12 md:py-16 bg-gray-50">
           <div className="max-w-3xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 text-center mb-2">
+            <h2 className="w-section-title text-gray-900 text-center mb-2">
               이 중 하나라도 해당되면 지금 바로 시작하세요
             </h2>
             <p className="text-gray-500 text-sm text-center mb-8">예쁜 시술 사진이 있어도 노출이 안 되면 소용없습니다</p>
@@ -190,7 +180,7 @@ export default function BeautyLandingPage() {
         {/* 서비스 구성 */}
         <section className="py-12 md:py-16 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 text-center mb-8">뷰티 전용 마케팅 패키지</h2>
+            <h2 className="w-section-title text-gray-900 text-center mb-8">뷰티 전용 마케팅 패키지</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {SERVICES.map((s, i) => (
                 <div key={i} className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm flex items-start gap-4">
@@ -225,7 +215,7 @@ export default function BeautyLandingPage() {
             <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-5">
               <TrendingUp size={22} className="text-white" strokeWidth={2.5} />
             </div>
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">
+            <h2 className="w-section-title text-white mb-3">
               내 샵 마케팅, 어디서부터 시작할지 모르겠다면
             </h2>
             <p className="text-pink-100 text-sm mb-7">

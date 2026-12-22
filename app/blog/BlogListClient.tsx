@@ -111,18 +111,18 @@ function NaverPostCard({ post }: { post: NaverPost }) {
           loading="lazy"
         />
       ) : (
-        <div className="w-full h-40 bg-blue-600 flex items-center justify-center">
+        <div className="w-full h-40 bg-[var(--w-primary)] flex items-center justify-center">
           <BookOpen size={32} className="text-blue-200" />
         </div>
       )}
       <div className="p-4 flex flex-col gap-2 flex-1">
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="inline-flex items-center gap-1 text-[11px] font-black px-2 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-100">
+          <span className="inline-flex items-center gap-1 text-xs font-black px-2 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-100">
             <span className="w-3 h-3 rounded bg-green-600 text-white text-[11px] font-black flex items-center justify-center leading-none">N</span>
             네이버 블로그
           </span>
           {post.category && (
-            <span className="text-[11px] text-gray-600">{post.category}</span>
+            <span className="text-xs text-gray-600">{post.category}</span>
           )}
         </div>
         <h3 className="font-black text-gray-900 text-sm leading-snug line-clamp-2 group-hover:text-blue-600 transition-colors">
@@ -132,7 +132,7 @@ function NaverPostCard({ post }: { post: NaverPost }) {
           {post.excerpt}
         </p>
         <div className="flex items-center justify-between mt-auto pt-2 border-t border-gray-50">
-          <span className="text-[11px] text-gray-600">{post.pubDate}</span>
+          <span className="text-xs text-gray-600">{post.pubDate}</span>
           <ExternalLink size={11} className="text-gray-300 group-hover:text-blue-400 transition-colors" />
         </div>
       </div>
@@ -229,12 +229,12 @@ export default function BlogListClient({ staticPosts, dynamicPosts, naverPosts }
       {/* ── 마케팅 꿀팁 배너 ── */}
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-1">
-          <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center shadow-sm">
+          <div className="w-7 h-7 rounded-lg bg-[var(--w-primary)] flex items-center justify-center shadow-sm">
             <Lightbulb size={14} className="text-white" strokeWidth={2.5} />
           </div>
           <span className="text-xs font-black text-blue-600 uppercase tracking-widest">마케팅 인사이트</span>
         </div>
-        <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-1">
+        <h2 className="w-section-subtitle text-gray-900 mb-1">
           {currentTab.label === "전체" ? "전체 인사이트" : `${currentTab.label} 마케팅`}
         </h2>
         <p className="text-sm text-gray-500">{currentTab.desc}</p>
@@ -320,7 +320,7 @@ export default function BlogListClient({ staticPosts, dynamicPosts, naverPosts }
                 </span>
                 <span className="whitespace-nowrap">{tab.label}</span>
                 {countMap[tab.key] > 0 && (
-                  <span className={`text-[11px] font-black px-1.5 py-0.5 rounded-full ml-0.5 ${
+                  <span className={`text-xs font-black px-1.5 py-0.5 rounded-full ml-0.5 ${
                     isActive ? "bg-blue-100 text-blue-700" : "bg-gray-200 text-gray-700"
                   }`}>
                     {countMap[tab.key]}
@@ -356,7 +356,7 @@ export default function BlogListClient({ staticPosts, dynamicPosts, naverPosts }
                   href={`/blog/${post.slug}`}
                   className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50/30 transition-all group"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--w-primary)] flex items-center justify-center shrink-0">
                     <FileText size={13} className="text-white" strokeWidth={2.5} />
                   </div>
                   <div className="flex-1 min-w-0">

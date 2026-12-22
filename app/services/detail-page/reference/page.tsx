@@ -111,15 +111,7 @@ export default async function DetailPageReferencePage({
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/services/detail-page/reference" />
         {/* 히어로 */}
-        <section className="relative overflow-hidden bg-[var(--w-blue-99)] py-14 md:py-20">
-          <div
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage:
-                "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
+        <section className="relative overflow-hidden bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="relative mx-auto max-w-4xl px-4 md:px-6 lg:px-8">
             <Link
               href="/services/detail-page"
@@ -128,7 +120,7 @@ export default async function DetailPageReferencePage({
               <Layers size={12} className="text-blue-700" />
               스마트스토어 상세페이지 제작
             </Link>
-            <h1 className="mb-5 text-[32px] font-black leading-tight text-gray-900 md:text-[52px]">
+            <h1 className="w-section-title mb-5 text-gray-900">
               종류별로 모아 놓고
               <br />
               <span className="text-blue-700">끝까지 펼쳐 봅니다</span>
@@ -145,7 +137,7 @@ export default async function DetailPageReferencePage({
                 { k: "잘라낸 구간", v: "0" },
               ].map((s) => (
                 <div key={s.k} className="rounded-xl border border-gray-200 px-3 py-3 md:px-4">
-                  <dt className="text-[11px] text-gray-600 md:text-xs">{s.k}</dt>
+                  <dt className="text-xs text-gray-600">{s.k}</dt>
                   <dd className="mt-1 text-lg font-black text-gray-900 md:text-xl">{s.v}</dd>
                 </div>
               ))}
@@ -157,7 +149,7 @@ export default async function DetailPageReferencePage({
         <section className="border-b border-gray-200 bg-white py-6 md:py-8">
           <div className="mx-auto max-w-4xl px-4 md:px-6 lg:px-8">
             <div className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-gray-50 p-4 md:flex-row md:items-start md:gap-5 md:p-6">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 shadow-sm">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--w-primary)] shadow-sm">
                 <ShieldCheck size={16} className="text-white" strokeWidth={2.5} />
               </div>
               <div className="min-w-0">
@@ -178,7 +170,7 @@ export default async function DetailPageReferencePage({
         {/* 무엇을 보면 되는지 */}
         <section className="border-t border-gray-200 bg-white py-12 md:py-16">
           <div className="mx-auto max-w-4xl px-4 md:px-6 lg:px-8">
-            <h2 className="mb-2 text-xl font-black text-gray-900 md:text-2xl">
+            <h2 className="mb-2 w-section-title text-gray-900">
               같은 상품도 순서를 바꾸면 결과가 달라집니다
             </h2>
             <p className="mb-8 text-sm text-gray-500">
@@ -227,7 +219,7 @@ export default async function DetailPageReferencePage({
         {/* 하단 CTA */}
         <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
           <div className="mx-auto max-w-2xl px-4 text-center md:px-6 lg:px-8">
-            <h2 className="text-xl font-black leading-snug text-gray-900 md:text-2xl">
+            <h2 className="w-section-title leading-snug text-gray-900">
               사진이 아직 없어도 시작할 수 있습니다
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-gray-600 md:text-base">
@@ -236,7 +228,7 @@ export default async function DetailPageReferencePage({
             <div className="mx-auto mt-8 flex w-full max-w-md flex-col gap-3 sm:flex-row sm:justify-center">
               <Link
                 href="/contact?service=detail-page"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-blue-500"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[var(--w-primary-strong)]"
               >
                 상세페이지 상담 신청 <ArrowRight size={15} />
               </Link>

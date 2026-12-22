@@ -282,21 +282,9 @@ export default function DetailPageServicePage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/services/detail-page" />
         {/* 히어로 */}
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage:
-                "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
-              <Layers size={12} className="text-blue-700" />
-              <span className="text-gray-600 text-xs font-medium">스마트스토어 상세페이지 제작</span>
-            </div>
-            <h1 className="text-[32px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
+            <h1 className="w-section-title text-gray-900 mb-5">
               이미지를 파는 게 아니라
               <br />
               <span className="text-blue-700">순서를 팝니다</span>
@@ -305,12 +293,6 @@ export default function DetailPageServicePage() {
               같은 상품도 어떤 불안을 몇 번째 화면에서 지우느냐로 결과가 갈립니다. 그래서 예쁘게 만들기 전에 순서부터 정합니다.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link
-                href={CTA_HREF}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-colors"
-              >
-                상세페이지 상담 신청 <ArrowRight size={15} />
-              </Link>
               <a
                 href={KAKAO_HREF}
                 target="_blank"
@@ -334,10 +316,10 @@ export default function DetailPageServicePage() {
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-6">
               <div className="min-w-0">
-                <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 shadow-sm">
+                <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--w-primary)] shadow-sm">
                   <Layers size={16} className="text-white" strokeWidth={2.5} />
                 </span>
-                <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2 leading-tight">
+                <h2 className="w-section-title text-gray-900 mb-2 leading-tight">
                   만든 상세페이지 {REF_TOTAL}건을 그대로 열어 뒀습니다
                 </h2>
                 <p className="text-xs md:text-[13px] text-gray-500 leading-relaxed max-w-xl">
@@ -388,7 +370,7 @@ export default function DetailPageServicePage() {
                       />
                     </span>
                     <span className="block px-3 py-2.5">
-                      <span className="mb-0.5 block text-[11px] font-bold text-blue-600">{w.catShort}</span>
+                      <span className="mb-0.5 block text-xs font-bold text-blue-600">{w.catShort}</span>
                       <span className="block text-xs font-bold leading-snug text-gray-900 line-clamp-2">{w.title}</span>
                     </span>
                   </Link>
@@ -403,7 +385,7 @@ export default function DetailPageServicePage() {
               {REF_TOTAL}건 전부 펼쳐 보기 <ArrowRight size={15} strokeWidth={2.5} />
             </Link>
 
-            <p className="mt-3 text-center text-[11px] text-gray-500">
+            <p className="mt-3 text-center text-xs text-gray-500">
               상호 노출 동의를 받기 전이라 제품 종류만 적습니다. 상호·브랜드는 쓰지 않습니다.
             </p>
           </div>
@@ -437,7 +419,7 @@ export default function DetailPageServicePage() {
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">
+              <h2 className="w-section-title text-gray-900 mb-2">
                 상세페이지는 아홉 칸으로 만듭니다
               </h2>
               <p className="text-gray-500 text-sm">칸마다 하는 일이 다릅니다. 순서가 곧 설득 순서입니다.</p>
@@ -448,7 +430,7 @@ export default function DetailPageServicePage() {
                   key={s.code}
                   className="flex items-start gap-3 md:gap-4 bg-white border border-gray-200 rounded-xl p-4 shadow-sm"
                 >
-                  <span className="shrink-0 w-9 h-9 rounded-lg bg-blue-600 text-white text-xs font-black flex items-center justify-center">
+                  <span className="shrink-0 w-9 h-9 rounded-lg bg-[var(--w-primary)] text-white text-xs font-black flex items-center justify-center">
                     {s.code}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -472,7 +454,7 @@ export default function DetailPageServicePage() {
         <section className="py-14 md:py-20 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">
+              <h2 className="w-section-title text-gray-900 mb-2">
                 순서를 지키게 만드는 장치 두 개
               </h2>
               <p className="text-gray-500 text-sm">이 둘만 지키면 다시 만드는 일이 거의 없습니다.</p>
@@ -495,13 +477,13 @@ export default function DetailPageServicePage() {
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">진행 순서</h2>
+              <h2 className="w-section-title text-gray-900 mb-2">진행 순서</h2>
               <p className="text-gray-500 text-sm">사진이 없는 상태에서도 2번부터 시작할 수 있습니다.</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {STEPS.map((s, i) => (
                 <div key={s.name} className="bg-gray-50 rounded-2xl p-5 border border-gray-100">
-                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-black mb-3">
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--w-primary)] text-white text-xs font-black mb-3">
                     {i + 1}
                   </span>
                   <h3 className="font-bold text-gray-900 text-sm mb-1.5">{s.name}</h3>
@@ -516,7 +498,7 @@ export default function DetailPageServicePage() {
         <section id="plans" className="py-14 md:py-20 bg-gray-50">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">등급과 금액</h2>
+              <h2 className="w-section-title text-gray-900 mb-2">등급과 금액</h2>
               <p className="text-gray-500 text-sm">상담에서는 제작형을 기본으로 안내드립니다.</p>
             </div>
 
@@ -526,12 +508,12 @@ export default function DetailPageServicePage() {
                   key={p.key}
                   className={
                     p.recommended
-                      ? "bg-white rounded-2xl p-5 md:p-6 border-2 border-blue-600 shadow-sm relative"
+                      ? "bg-white rounded-2xl p-5 md:p-6 border-2 border-[var(--w-primary)] shadow-sm relative"
                       : "bg-white rounded-2xl p-5 md:p-6 border border-gray-200 shadow-sm"
                   }
                 >
                   {p.recommended && (
-                    <span className="absolute -top-2.5 left-5 inline-flex items-center gap-1 rounded-full bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white">
+                    <span className="absolute -top-2.5 left-5 inline-flex items-center gap-1 rounded-full bg-[var(--w-primary)] px-2.5 py-1 text-xs font-bold text-white">
                       <Check size={11} strokeWidth={3} /> 기본 추천
                     </span>
                   )}
@@ -566,7 +548,7 @@ export default function DetailPageServicePage() {
                     href={`${CTA_HREF}&plan=${p.key}`}
                     className={
                       p.recommended
-                        ? "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 px-4 py-2.5 text-sm font-bold text-white transition-colors"
+                        ? "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] px-4 py-2.5 text-sm font-bold text-white transition-colors"
                         : "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-300 hover:border-gray-400 px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors"
                     }
                   >
@@ -647,13 +629,13 @@ export default function DetailPageServicePage() {
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">일하는 원칙</h2>
+              <h2 className="w-section-title text-gray-900 mb-2">일하는 원칙</h2>
               <p className="text-gray-500 text-sm">할 수 있는 것보다 안 하는 것을 먼저 적어 둡니다.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {PRINCIPLES.map((p) => (
                 <div key={p.title} className="bg-gray-50 rounded-2xl p-5 border border-gray-100">
-                  <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center mb-4 shadow-sm">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] flex items-center justify-center mb-4 shadow-sm">
                     <p.icon size={16} className="text-white" strokeWidth={2.5} />
                   </div>
                   <h3 className="font-black text-gray-900 text-sm mb-2 leading-snug">{p.title}</h3>
@@ -668,7 +650,7 @@ export default function DetailPageServicePage() {
         <section className="py-14 md:py-20 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">작업 사례</h2>
+              <h2 className="w-section-title text-gray-900 mb-2">작업 사례</h2>
               <p className="text-gray-500 text-sm">상호 노출에 동의해 주신 건만 올립니다.</p>
             </div>
 
@@ -706,24 +688,24 @@ export default function DetailPageServicePage() {
                       </p>
                       <dl className="space-y-2">
                         <div>
-                          <dt className="text-[11px] font-medium text-gray-400 mb-0.5">문제</dt>
+                          <dt className="text-xs font-medium text-gray-400 mb-0.5">문제</dt>
                           <dd className="text-xs text-gray-600 leading-relaxed">{c.problem}</dd>
                         </div>
                         <div>
-                          <dt className="text-[11px] font-medium text-gray-400 mb-0.5">푼 방법</dt>
+                          <dt className="text-xs font-medium text-gray-400 mb-0.5">푼 방법</dt>
                           <dd className="text-xs text-gray-600 leading-relaxed">{c.approach}</dd>
                         </div>
                         {/* 성과는 근거가 있는 건만 채운다. 비어 있으면 영역 자체를 그리지 않는다 */}
                         {c.result && (
                           <div>
-                            <dt className="text-[11px] font-medium text-gray-400 mb-0.5">성과</dt>
+                            <dt className="text-xs font-medium text-gray-400 mb-0.5">성과</dt>
                             <dd className="text-xs font-medium text-gray-900 leading-relaxed">{c.result}</dd>
                           </div>
                         )}
                       </dl>
                       {c.aiNote && (
                         <div className="mt-3 pt-3 border-t border-gray-100">
-                          <p className="text-[11px] text-gray-600">{c.aiNote}</p>
+                          <p className="text-xs text-gray-600">{c.aiNote}</p>
                         </div>
                       )}
                     </div>
@@ -736,7 +718,7 @@ export default function DetailPageServicePage() {
               href="/services/detail-page/reference"
               className="mt-4 flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition-colors hover:border-blue-300 md:p-6"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 shadow-sm">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--w-primary)] shadow-sm">
                 <Layers size={16} className="text-white" strokeWidth={2.5} />
               </span>
               <span className="min-w-0 flex-1">
@@ -756,7 +738,7 @@ export default function DetailPageServicePage() {
         {/* FAQ */}
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 text-center mb-8">자주 묻는 질문</h2>
+            <h2 className="w-section-title text-gray-900 text-center mb-8">자주 묻는 질문</h2>
             <div className="space-y-3">
               {FAQS.map((f) => (
                 <details key={f.q} className="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden">
@@ -778,7 +760,7 @@ export default function DetailPageServicePage() {
         {/* CTA */}
         <section className="py-14 md:py-16 bg-[var(--w-blue-99)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">상품 이야기부터 들려주세요</h2>
+            <h2 className="w-section-title text-gray-900 mb-3">상품 이야기부터 들려주세요</h2>
             <p className="text-gray-600 text-sm mb-7 leading-relaxed">
               사진이 아직 없어도 됩니다. 무엇을 파시는지, 어떤 분들이 사시는지만 알려주시면
               어떤 순서로 만들면 좋을지부터 정리해 드립니다. 상담과 견적은 0원입니다.
@@ -786,7 +768,7 @@ export default function DetailPageServicePage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href={CTA_HREF}
-                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-7 py-3.5 rounded-xl transition-colors text-sm"
+                className="inline-flex items-center justify-center gap-2 bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] text-white font-bold px-7 py-3.5 rounded-xl transition-colors text-sm"
               >
                 상담 신청 <ArrowRight size={15} />
               </Link>

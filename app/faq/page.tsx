@@ -272,11 +272,9 @@ export default function FAQPage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/faq" />
         {/* Hero */}
-        <section className="bg-[var(--w-blue-99)] py-14 md:py-20 relative overflow-hidden">
-          <div className="absolute top-0 right-1/3 w-72 h-72 bg-blue-50 rounded-full blur-3xl pointer-events-none" />
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <p className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-4">FAQ</p>
-            <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-4 leading-tight">
+            <h1 className="w-section-title text-gray-900 mb-4">
               상담 전 궁금한 것들,<br /><span className="text-blue-700">미리 확인하세요</span>
             </h1>
             <p className="text-gray-700 text-base md:text-lg leading-relaxed max-w-xl mb-6">
@@ -372,10 +370,10 @@ export default function FAQPage() {
         {/* Still have questions CTA */}
         <section className="py-14 md:py-20 bg-white border-t border-gray-100">
           <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center mx-auto mb-5 shadow-lg">
+            <div className="w-14 h-14 rounded-2xl bg-[var(--w-primary)] flex items-center justify-center mx-auto mb-5 shadow-lg">
               <HelpCircle size={24} className="text-white" strokeWidth={2} />
             </div>
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
+            <h2 className="w-section-title text-gray-900 mb-3">
               더 궁금한 것이 있으신가요?
             </h2>
             <p className="text-gray-500 text-sm leading-relaxed mb-8 max-w-md mx-auto">
@@ -401,7 +399,7 @@ export default function FAQPage() {
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] text-white font-bold text-sm transition-colors shadow-sm"
               >
                 무료 진단 신청 <ArrowRight size={14} />
               </Link>

@@ -30,7 +30,7 @@ function noticeItem(n: SiteNotice): AnnItem {
   return {
     badge: "공지",
     badgeColor: "text-blue-700",
-    dot: "bg-blue-600",
+    dot: "bg-[var(--w-primary)]",
     text: <span className="text-gray-900 font-bold">{n.text}</span>,
     mobileText: <span className="text-gray-900 font-bold">{n.mobileText}</span>,
     ctaLabel: n.ctaLabel,
@@ -42,7 +42,7 @@ const ANN_MESSAGES: AnnItem[] = [
   {
     badge: "무료 제공",
     badgeColor: "text-blue-700",
-    dot: "bg-blue-600",
+    dot: "bg-[var(--w-primary)]",
     text: <>상담 신청하시면 <span className="text-gray-900 font-bold">경쟁사 분석 리포트</span>를 드립니다 · <span className="text-blue-700 font-bold">계약 전 확인 가능</span></>,
     mobileText: <><span className="text-gray-900 font-bold">경쟁사 분석 리포트</span> 무료 제공</>,
     ctaLabel: "무료 신청",
@@ -60,7 +60,7 @@ const ANN_MESSAGES: AnnItem[] = [
   {
     badge: "신뢰",
     badgeColor: "text-blue-700",
-    dot: "bg-blue-600",
+    dot: "bg-[var(--w-primary)]",
     text: <>작업한 <span className="text-gray-900 font-bold">게시 URL 전량 공개</span> · 대표가 직접 관리 · <span className="text-blue-700 font-bold">상담 0원</span></>,
     mobileText: <><span className="text-gray-900 font-bold">게시 URL 전량 공개</span> · 대표가 직접 관리</>,
     ctaLabel: "자세히 보기",
@@ -208,7 +208,7 @@ export default function Header() {
           <div className="max-w-6xl mx-auto pl-4 pr-11 md:pr-12 py-1 flex items-center justify-center gap-2 md:gap-4">
             <div className="hidden sm:flex items-center gap-1.5 shrink-0">
               <span className={`w-1.5 h-1.5 rounded-full ${msg.dot}`} />
-              <span className={`${msg.badgeColor} font-bold text-[11px] uppercase tracking-wider`}>{msg.badge}</span>
+              <span className={`${msg.badgeColor} font-bold text-xs uppercase tracking-wider`}>{msg.badge}</span>
             </div>
             <div className="hidden sm:block w-px h-3 bg-blue-200" />
             <div className="flex items-center gap-2 text-xs min-w-0">
@@ -403,7 +403,7 @@ export default function Header() {
           <div id="mobile-navigation" className="lg:hidden max-h-[calc(100dvh-128px)] overflow-y-auto overscroll-contain bg-[var(--w-bg)] border-t border-[var(--w-line)] shadow-lg" onClick={event => { if ((event.target as HTMLElement).closest("a")) setOpen(false); }}>
             <div className="px-4 pt-4 pb-3 border-b border-gray-100">
               <div className="text-xs font-bold text-gray-900">하랑마케팅</div>
-              <div className="text-[11px] text-gray-600">10년 경력 · 소상공인 전문 · 대표가 직접 관리</div>
+              <div className="text-xs text-gray-600">10년 경력 · 소상공인 전문 · 대표가 직접 관리</div>
             </div>
             <div className="px-4 py-3 space-y-0.5">
               {NAV_ITEMS.map((item) => (
@@ -456,7 +456,7 @@ export default function Header() {
                   <Phone size={13} strokeWidth={2.5} />전화 상담
                 </a>
               </div>
-              <p className="text-center text-[11px] text-gray-400">상담 비용 0원 · 계약 강요 없음 · 카카오톡 24시간 접수</p>
+              <p className="text-center text-xs text-gray-400">상담 비용 0원 · 계약 강요 없음 · 카카오톡 24시간 접수</p>
             </div>
           </div>
         )}

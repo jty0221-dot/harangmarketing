@@ -1,7 +1,7 @@
 import Film14 from "@/app/components/Film14";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Briefcase, LineChart, Store, TrendingUp } from "lucide-react";
+import { ArrowRight, LineChart, Store, TrendingUp } from "lucide-react";
 import { RESULT_CASES, RESULT_CASES_INTRO, caseKinds, leadFigure, serviceNames } from "../lib/result-cases";
 import ResultCaseGrid from "./ResultCaseGrid";
 import Header from "../components/Header";
@@ -61,11 +61,7 @@ export default function PortfolioPage() {
         <JsonLd data={PORTFOLIO_LD} />
         <div className="mx-auto max-w-[1100px] px-5 py-12 md:py-16">
           <div className="mb-8">
-            <span className="w-chip w-chip-blue">
-              <Briefcase size={12} strokeWidth={2.5} />
-              PORTFOLIO
-            </span>
-            <h1 className="w-heading-1 mt-3" style={{ color: "var(--w-label-strong)" }}>
+            <h1 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>
               업종별 마케팅 사례
             </h1>
             <p className="w-body-1 mt-3 max-w-[640px]" style={{ color: "var(--w-label-alt)" }}>
@@ -84,7 +80,7 @@ export default function PortfolioPage() {
                   <TrendingUp size={12} strokeWidth={2.5} />
                   RESULTS
                 </span>
-                <h2 className="w-heading-2 mt-3" style={{ color: "var(--w-label-strong)" }}>
+                <h2 className="w-section-title mt-3" style={{ color: "var(--w-label-strong)" }}>
                   보고서로 남긴 성과 사례
                 </h2>
                 <div className="mt-3 max-w-[680px] space-y-2">
@@ -125,7 +121,7 @@ export default function PortfolioPage() {
                 <LineChart size={12} strokeWidth={2.5} />
                 PLACE RANK
               </span>
-              <h2 className="w-heading-2 mt-3" style={{ color: "var(--w-label-strong)" }}>
+              <h2 className="w-section-title mt-3" style={{ color: "var(--w-label-strong)" }}>
                 정해진 시각에 잰 네이버 플레이스 순위
               </h2>
               <p className="w-body-2 mt-3 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
@@ -157,7 +153,7 @@ export default function PortfolioPage() {
                 <Store size={12} strokeWidth={2.5} />
                 TRACK RECORD
               </span>
-              <h2 className="w-heading-2 mt-3" style={{ color: "var(--w-label-strong)" }}>
+              <h2 className="w-section-title mt-3" style={{ color: "var(--w-label-strong)" }}>
                 상호 없이 공개하는 관리 매장 이력
               </h2>
               <p className="w-body-2 mt-3 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>

@@ -31,7 +31,7 @@ function HarangSelfCheck() {
           <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
             <BarChart3 size={16} className="text-white" strokeWidth={2.5} />
           </div>
-          <h2 className="text-2xl md:text-3xl font-black text-gray-900">하랑 홈페이지에 같은 점검을 해 보면</h2>
+          <h2 className="w-section-title text-gray-900">하랑 홈페이지에 같은 점검을 해 보면</h2>
         </div>
         <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-6">
           하랑마케팅 홈페이지도 같은 기준으로 만들었습니다. 아래 숫자는 이 화면을 만든 날 사이트 코드에서 센 값입니다.

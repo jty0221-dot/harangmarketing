@@ -62,7 +62,7 @@ const FOOD_PAGE_LD = webPageLd({
   dateModified: PAGE_UPDATED["/services/restaurant"],
 });
 import Link from "next/link";
-import { ArrowRight, UtensilsCrossed, TrendingUp, Star, Users, CheckCircle2 } from "lucide-react";
+import { ArrowRight, TrendingUp, Star, Users, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "음식점마케팅 · 식당 마케팅 대행사 | 네이버 플레이스 정보 정비",
@@ -131,14 +131,9 @@ export default function RestaurantPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/services/restaurant" />
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
-              <UtensilsCrossed size={12} className="text-orange-600" />
-              <span className="text-gray-600 text-xs font-medium">음식점·식당 전문 마케팅</span>
-            </div>
-            <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
+            <h1 className="w-section-title text-gray-900 mb-5">
               음식점 마케팅,<br />
               <span className="text-orange-600">네이버부터</span> 제대로 합니다
             </h1>
@@ -150,16 +145,12 @@ export default function RestaurantPage() {
                 {RESULTS.map(r => (
                   <div key={r.label} className="bg-white border border-gray-200 rounded-2xl p-3 text-center">
                     <div className="text-xl font-black text-orange-600 mb-0.5">{r.value}</div>
-                    <div className="text-[11px] text-gray-600 leading-tight">{r.sub}</div>
+                    <div className="text-xs text-gray-600 leading-tight">{r.sub}</div>
                   </div>
                 ))}
               </div>
             )}
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/contact?industry=음식점"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-orange-700 hover:bg-orange-800 text-white font-bold text-sm transition-colors">
-                음식점 무료 상담 <ArrowRight size={15} />
-              </Link>
               <Link href="/free-check"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors">
                 내 가게 무료 진단
@@ -199,7 +190,7 @@ export default function RestaurantPage() {
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
               <div>
-                <h2 className="text-2xl font-black text-gray-900 mb-2">이런 문제 겪고 계신가요?</h2>
+                <h2 className="w-section-subtitle text-gray-900 mb-2">이런 문제 겪고 계신가요?</h2>
                 <p className="text-gray-500 text-sm mb-6">음식점 대표님들이 가장 많이 말씀하시는 고민들입니다</p>
                 <div className="space-y-3">
                   {CHECKLIST.map(item => (
@@ -211,7 +202,7 @@ export default function RestaurantPage() {
                 </div>
               </div>
               <div>
-                <h2 className="text-2xl font-black text-gray-900 mb-2">이렇게 해결합니다</h2>
+                <h2 className="w-section-subtitle text-gray-900 mb-2">이렇게 해결합니다</h2>
                 <p className="text-gray-500 text-sm mb-6">음식점 채널별 맞춤 전략</p>
                 <div className="space-y-4">
                   {[
@@ -249,7 +240,7 @@ export default function RestaurantPage() {
 
         <section className="py-14 bg-[var(--w-blue-99)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">음식점 무료 진단 받기</h2>
+            <h2 className="w-section-title text-gray-900 mb-3">음식점 무료 진단 받기</h2>
             <p className="text-gray-600 text-sm mb-7">현재 검색 순위 확인부터 경쟁 식당 비교까지 0원.</p>
             <Link href="/contact?industry=음식점"
               className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-bold px-7 py-3.5 rounded-xl transition-colors text-sm">

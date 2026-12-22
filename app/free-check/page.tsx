@@ -202,18 +202,12 @@ export default function FreeCheckPage() {
     {/* 다른 페이지와 같은 머리 · 바탕 (2026-12-10 대표 지시 「기존 홈페이지랑 맞춰서」) */}
     <main className="pt-[104px] md:pt-[108px] bg-[var(--w-blue-99)]">
         <Film14 path="/free-check" />
-      <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-16">
+      <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 lg:gap-12 items-start">
 
           {/* Left: Info */}
           <div>
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-3 py-1.5 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-              <span className="text-blue-700 text-sm font-bold">무료 · 부담 없음 · 1영업일 내 결과</span>
-            </div>
-
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 leading-tight mb-5">
+            <h1 className="w-section-title text-gray-900 mb-5">
               내 매장,<br /><span className="text-[var(--h-blue)]">무엇부터 바꿀지</span><br />무료로 알려드립니다
             </h1>
 
@@ -256,7 +250,7 @@ export default function FreeCheckPage() {
               <div className="space-y-2.5">
                 {STEPS.map((s) => (
                   <div key={s.n} className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-white font-black text-xs shrink-0">{s.n}</span>
+                    <span className="w-6 h-6 rounded-full bg-[var(--w-primary)] flex items-center justify-center text-white font-black text-xs shrink-0">{s.n}</span>
                     <p className="text-sm text-gray-700">{s.text}</p>
                   </div>
                 ))}
@@ -362,7 +356,7 @@ export default function FreeCheckPage() {
               </div>
             ) : sent ? (
               <div className="bg-white rounded-2xl p-8 text-center shadow-sm border border-gray-200">
-                <div className="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div className="w-16 h-16 rounded-2xl bg-[var(--w-primary)] flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <CheckCircle2 size={28} className="text-white" strokeWidth={2} />
                 </div>
                 <h2 className="text-xl font-black text-gray-900 mb-2">신청 완료!</h2>
@@ -433,7 +427,7 @@ export default function FreeCheckPage() {
                   <button
                     type="submit"
                     disabled={diagLoading}
-                    className="w-full min-h-11 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-black text-sm transition-colors shadow-sm flex items-center justify-center gap-2"
+                    className="w-full min-h-11 py-3.5 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-black text-sm transition-colors shadow-sm flex items-center justify-center gap-2"
                   >
                     {diagLoading ? <><Loader2 size={15} className="animate-spin" />재는 중</> : <>바로 진단하기 <Search size={15} /></>}
                   </button>
@@ -522,7 +516,7 @@ export default function FreeCheckPage() {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-black text-sm transition-colors shadow-sm shadow-blue-200 flex items-center justify-center gap-2"
+                    className="w-full py-3.5 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-black text-sm transition-colors shadow-sm shadow-blue-200 flex items-center justify-center gap-2"
                   >
                     {sending ? "접수하는 중" : "무료 진단 신청하기"} <ArrowRight size={15} />
                   </button>

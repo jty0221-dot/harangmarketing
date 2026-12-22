@@ -170,15 +170,9 @@ export default function AboutPage() {
         <Film14 path="/about" />
 
         {/* Hero */}
-        <section className="bg-[var(--w-blue-99)] py-20 md:py-32 relative overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-[var(--w-primary)]/7 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 right-1/4 w-[400px] h-[200px] bg-[var(--w-primary)]/7 rounded-full blur-3xl" />
-            <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-          </div>
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <p className="text-xs font-bold text-[var(--w-blue-70)] uppercase tracking-[0.2em] mb-6">About Us</p>
-            <h1 className="text-[40px] md:text-[56px] lg:text-[64px] font-black text-gray-900 mb-6 leading-[1.05] tracking-tight">
+            <h1 className="w-section-title text-gray-900 mb-6">
               결과가 없으면<br />솔직히 말씀드립니다
             </h1>
             <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-2xl mb-8">
@@ -252,14 +246,14 @@ export default function AboutPage() {
                 <div className="w-full bg-[var(--w-blue-95)] border border-[var(--w-blue-90)] rounded-2xl p-4 text-center">
                   <div className="font-black text-gray-900 text-base mb-0.5">전태영</div>
                   <div className="text-xs text-[var(--w-primary-strong)] font-bold">하랑마케팅 대표</div>
-                  <div className="text-[11px] text-gray-600 mt-1">해병대 장교 출신 · 마케팅 경력 10년 · {companyYear()}년차 대표</div>
+                  <div className="text-xs text-gray-600 mt-1">해병대 장교 출신 · 마케팅 경력 10년 · {companyYear()}년차 대표</div>
                 </div>
               </div>
 
               {/* Story */}
               <div>
                 <p className="text-xs font-bold text-[var(--w-primary-strong)] uppercase tracking-widest mb-4">대표 스토리</p>
-                <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-6 leading-snug">
+                <h2 className="w-section-title text-gray-900 mb-6 leading-snug">
                   실패해 본 마케터가<br /><span className="text-[var(--w-primary)]">성공하는 길을 가장 잘 압니다</span>
                 </h2>
                 <div className="space-y-4 text-gray-600 text-base leading-relaxed">
@@ -288,7 +282,7 @@ export default function AboutPage() {
                   ].map((s) => (
                     <div key={s.label} className="bg-gray-50 border border-gray-100 rounded-xl p-3 text-center">
                       <div className="text-lg font-black text-[var(--w-primary)]">{s.val}</div>
-                      <div className="text-[11px] text-gray-500">{s.label}</div>
+                      <div className="text-xs text-gray-500">{s.label}</div>
                     </div>
                   ))}
                 </div>
@@ -302,7 +296,7 @@ export default function AboutPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-12">
               <p className="text-xs font-bold text-[var(--w-primary-strong)] uppercase tracking-widest mb-3">하랑의 약속</p>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900">왜 하랑마케팅을 선택해야 할까요?</h2>
+              <h2 className="w-section-title text-gray-900">왜 하랑마케팅을 선택해야 할까요?</h2>
               <p className="text-gray-500 text-sm mt-2">미사여구보다, 대표님이 가장 안심할 수 있는 5가지 약속을 드립니다</p>
             </div>
             <div className="space-y-4">
@@ -321,7 +315,7 @@ export default function AboutPage() {
                         <div className="flex flex-wrap items-center gap-2 mb-2">
                           <span className="text-lg font-black hidden sm:block" style={{ color: "var(--w-label-alt)" }}>{p.num}</span>
                           <h3 className="font-black text-gray-900 text-base">{p.title}</h3>
-                          <span className="px-2 py-0.5 rounded-full bg-[var(--w-blue-95)] border border-[var(--w-blue-90)] text-[var(--w-primary-strong)] text-[11px] font-black">{p.badge}</span>
+                          <span className="px-2 py-0.5 rounded-full bg-[var(--w-blue-95)] border border-[var(--w-blue-90)] text-[var(--w-primary-strong)] text-xs font-black">{p.badge}</span>
                         </div>
                         <p className="text-sm text-gray-500 leading-relaxed">{p.desc}</p>
                       </div>
@@ -338,7 +332,7 @@ export default function AboutPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
               <p className="text-xs font-bold text-[var(--w-primary-strong)] uppercase tracking-widest mb-3">All-in-One 서비스</p>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900">하랑을 통하면 원스텝으로 해결됩니다</h2>
+              <h2 className="w-section-title text-gray-900">하랑을 통하면 원스텝으로 해결됩니다</h2>
               <p className="text-gray-500 text-sm mt-2">복잡한 마케팅 채널, 필요한 것만 골라 내 업체에 맞게 설계합니다</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -386,7 +380,7 @@ export default function AboutPage() {
               <Quote size={17} className="text-white" />
             </div>
             <p className="text-xs font-bold text-white uppercase tracking-widest mb-5">대표의 편지</p>
-            <h2 className="text-xl md:text-2xl font-black text-white mb-6 leading-relaxed">
+            <h2 className="w-section-title text-white mb-6 leading-relaxed">
               광고비는 나가는데 전화는 울리지 않던 달, 저도 겪었습니다
             </h2>
             <div className="space-y-4 text-white text-base leading-relaxed mb-8">
@@ -426,7 +420,7 @@ export default function AboutPage() {
                 <div key={s.label} className="bg-white rounded-2xl p-4 md:p-5 text-center border border-gray-100 shadow-sm">
                   <div className="text-2xl md:text-3xl font-black text-[var(--w-primary)] mb-0.5">{s.value}</div>
                   <div className="text-xs font-black text-gray-800">{s.label}</div>
-                  <div className="text-[11px] text-gray-500 mt-0.5">{s.sub}</div>
+                  <div className="text-xs text-gray-500 mt-0.5">{s.sub}</div>
                 </div>
               ))}
             </div>
@@ -438,7 +432,7 @@ export default function AboutPage() {
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
               <p className="text-xs font-bold text-[var(--w-primary-strong)] uppercase tracking-widest mb-3">Why Harang</p>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
+              <h2 className="w-section-title text-gray-900 mb-3">
                 대행사, 어디를 골라야 할까요?
               </h2>
               <p className="text-gray-500 text-sm">실제 소상공인 대표님들이 대행사 선택에서 가장 많이 겪는 문제와 하랑의 차이를 정직하게 비교했습니다.</p>
@@ -494,7 +488,7 @@ export default function AboutPage() {
           <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
             <div className="text-center mb-10">
               <p className="text-xs font-bold text-[var(--w-primary-strong)] uppercase tracking-widest mb-3">자주 묻는 질문</p>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900">상담 전 미리 확인하세요</h2>
+              <h2 className="w-section-title text-gray-900">상담 전 미리 확인하세요</h2>
             </div>
             <div className="space-y-3">
               {FAQS.map((faq, i) => (
@@ -529,10 +523,10 @@ export default function AboutPage() {
                   ].map((item) => (
                     <div key={item.year} className="flex gap-5 relative pl-10">
                       <div className="absolute left-0 top-1 w-10 h-10 rounded-full bg-white border-2 border-[var(--w-blue-60)] flex items-center justify-center shrink-0 z-10">
-                        <span className="text-[11px] font-black text-[var(--w-primary-strong)]">{item.year.slice(2)}</span>
+                        <span className="text-xs font-black text-[var(--w-primary-strong)]">{item.year.slice(2)}</span>
                       </div>
                       <div className="flex-1 bg-gray-50 border border-gray-100 rounded-2xl p-4">
-                        <div className="text-[11px] font-bold text-[var(--w-primary-strong)] mb-1">{item.year}</div>
+                        <div className="text-xs font-bold text-[var(--w-primary-strong)] mb-1">{item.year}</div>
                         <div className="font-black text-gray-900 text-sm mb-1">{item.event}</div>
                         <div className="text-xs text-gray-500">{item.note}</div>
                       </div>
@@ -568,10 +562,10 @@ export default function AboutPage() {
             <div className="mb-14">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-6 h-[2px] bg-[var(--w-primary)]" />
-                <span className="text-[11px] font-black uppercase tracking-[0.22em] text-[var(--w-primary-strong)]">Corporate Identity</span>
+                <span className="text-xs font-black uppercase tracking-[0.22em] text-[var(--w-primary-strong)]">Corporate Identity</span>
                 <div className="w-6 h-[2px] bg-[var(--w-primary)]" />
               </div>
-              <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3" style={{ letterSpacing: "-0.03em" }}>CI 소개</h2>
+              <h2 className="w-section-title text-gray-900 mb-3" style={{ letterSpacing: "-0.03em" }}>CI 소개</h2>
               <p className="text-sm md:text-base text-gray-500 leading-relaxed max-w-2xl">
                 하랑마케팅의 CI는 <strong className="text-gray-700">하늘 아래 높은 뜻을 가진 사람들의 모임</strong>이라는 이름의 뜻을 담아,
                 두 사람이 서로를 이어주는 모습을 형상화했습니다.
@@ -592,7 +586,7 @@ export default function AboutPage() {
                   </div>
                   <div className="px-4 py-3 border-t border-gray-100">
                     <p className="text-xs font-bold text-gray-700">컬러</p>
-                    <p className="text-[11px] text-gray-500 mt-0.5">기본 사용 버전</p>
+                    <p className="text-xs text-gray-500 mt-0.5">기본 사용 버전</p>
                   </div>
                 </div>
                 {/* 블루 배경 */}
@@ -602,7 +596,7 @@ export default function AboutPage() {
                   </div>
                   <div className="px-4 py-3 border-t border-gray-100">
                     <p className="text-xs font-bold text-gray-700">블루 배경</p>
-                    <p className="text-[11px] text-gray-500 mt-0.5">컬러 배경 사용 시</p>
+                    <p className="text-xs text-gray-500 mt-0.5">컬러 배경 사용 시</p>
                   </div>
                 </div>
                 {/* 흑백 */}
@@ -612,7 +606,7 @@ export default function AboutPage() {
                   </div>
                   <div className="px-4 py-3 border-t border-gray-100">
                     <p className="text-xs font-bold text-gray-700">흑백</p>
-                    <p className="text-[11px] text-gray-500 mt-0.5">흑백 인쇄 시</p>
+                    <p className="text-xs text-gray-500 mt-0.5">흑백 인쇄 시</p>
                   </div>
                 </div>
               </div>
@@ -630,7 +624,7 @@ export default function AboutPage() {
                   </div>
                   <div className="px-4 py-3 border-t border-gray-100">
                     <p className="text-xs font-bold text-gray-700">영문형</p>
-                    <p className="text-[11px] text-gray-500 mt-0.5">Harang 영문 로고타입</p>
+                    <p className="text-xs text-gray-500 mt-0.5">Harang 영문 로고타입</p>
                   </div>
                 </div>
                 <div className="rounded-2xl border border-gray-100 overflow-hidden">
@@ -639,7 +633,7 @@ export default function AboutPage() {
                   </div>
                   <div className="px-4 py-3 border-t border-gray-100">
                     <p className="text-xs font-bold text-gray-700">국문형</p>
-                    <p className="text-[11px] text-gray-500 mt-0.5">하랑 국문 로고타입</p>
+                    <p className="text-xs text-gray-500 mt-0.5">하랑 국문 로고타입</p>
                   </div>
                 </div>
               </div>
@@ -696,9 +690,9 @@ export default function AboutPage() {
                     </div>
                     <div className="p-4">
                       <p className="font-black text-sm text-gray-900 mb-1">{c.name}</p>
-                      <p className="text-[11px] text-gray-500 mb-0.5">{c.rgb}</p>
-                      <p className="text-[11px] text-gray-500 mb-2">{c.cmyk}</p>
-                      <p className="text-[11px] text-gray-500 leading-relaxed">{c.desc}</p>
+                      <p className="text-xs text-gray-500 mb-0.5">{c.rgb}</p>
+                      <p className="text-xs text-gray-500 mb-2">{c.cmyk}</p>
+                      <p className="text-xs text-gray-500 leading-relaxed">{c.desc}</p>
                     </div>
                   </div>
                 ))}

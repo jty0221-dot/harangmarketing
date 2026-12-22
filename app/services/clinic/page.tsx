@@ -210,13 +210,13 @@ export default function ClinicLandingPage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/services/clinic" />
         {/* Hero */}
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
             <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold px-3 py-1.5 rounded-full mb-6">
               <Stethoscope size={12} strokeWidth={2.5} />
               의원 · 한의원 마케팅
             </div>
-            <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-tight mb-4">
+            <h1 className="w-section-title text-gray-900 mb-4">
               병원 검색 마케팅은<br />
               <span className="text-blue-700">잰 숫자로 말합니다</span>
             </h1>
@@ -227,7 +227,7 @@ export default function ClinicLandingPage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-xl transition-colors text-sm"
+                className="inline-flex items-center justify-center gap-2 bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] text-white font-bold px-6 py-3.5 rounded-xl transition-colors text-sm"
               >
                 무료 상담 신청 <ArrowRight size={15} />
               </Link>
@@ -266,7 +266,7 @@ export default function ClinicLandingPage() {
         {/* 체크리스트 */}
         <section className="py-12 md:py-16 bg-gray-50">
           <div className="max-w-3xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 text-center mb-2">
+            <h2 className="w-section-title text-gray-900 text-center mb-2">
               이 중 하나라도 해당되면 플레이스 정보부터 점검해 보세요
             </h2>
             <p className="text-gray-500 text-sm text-center mb-8">플레이스에 비어 있는 칸부터 무료로 확인해 드립니다</p>
@@ -302,7 +302,7 @@ export default function ClinicLandingPage() {
                   <Stethoscope size={13} strokeWidth={2.5} />
                   <span className="text-xs font-bold">병·의원</span>
                 </div>
-                <h2 className="text-xl md:text-2xl font-black text-gray-900">플레이스 순위 기록</h2>
+                <h2 className="w-section-title text-gray-900">플레이스 순위 기록</h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-4 md:gap-6 items-start">
@@ -356,7 +356,7 @@ export default function ClinicLandingPage() {
         {/* 서비스 구성 */}
         <section className="py-12 md:py-16 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 text-center mb-8">의원 전용 마케팅 패키지</h2>
+            <h2 className="w-section-title text-gray-900 text-center mb-8">의원 전용 마케팅 패키지</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {SERVICES.map((s, i) => {
                 const body = (
@@ -394,7 +394,7 @@ export default function ClinicLandingPage() {
                 <ShieldCheck size={13} strokeWidth={2.5} />
                 <span className="text-xs font-bold">의료광고 검수 공정</span>
               </div>
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">
+              <h2 className="w-section-title text-gray-900 mb-2">
                 병원 · 의원은 한 단계를 더 거칩니다
               </h2>
               <p className="text-sm text-gray-600 leading-relaxed max-w-2xl mx-auto">
@@ -509,12 +509,12 @@ export default function ClinicLandingPage() {
         />
 
         {/* CTA */}
-        <section className="py-14 md:py-20 bg-blue-600">
+        <section className="py-14 md:py-20 bg-[var(--w-primary)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
             <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-5">
               <TrendingUp size={22} className="text-white" strokeWidth={2.5} />
             </div>
-            <h2 className="text-2xl md:text-3xl font-black text-white mb-3">
+            <h2 className="w-section-title text-white mb-3">
               우리 의원에 맞는 전략이 궁금하신가요?
             </h2>
             <p className="text-blue-50 text-sm mb-7">

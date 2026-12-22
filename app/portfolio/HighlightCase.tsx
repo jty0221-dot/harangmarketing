@@ -54,7 +54,7 @@ export default function HighlightCase() {
           <Images size={12} strokeWidth={2.5} />
           INSTAGRAM HIGHLIGHT
         </span>
-        <h2 className="w-heading-2 mt-3" style={{ color: "var(--w-label-strong)" }}>
+        <h2 className="w-section-title mt-3" style={{ color: "var(--w-label-strong)" }}>
           인스타그램 하이라이트 세팅 사례
         </h2>
         <p className="w-body-2 mt-3 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
@@ -70,13 +70,13 @@ export default function HighlightCase() {
             {work.title}
           </h3>
           <span
-            className="inline-flex items-center rounded-lg px-2 py-1 text-[11px] font-medium"
+            className="inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium"
             style={{ background: "var(--w-bg-alt)", color: "var(--w-label-alt)" }}
           >
             {work.industry}
           </span>
           <span
-            className="inline-flex items-center rounded-lg px-2 py-1 text-[11px] font-bold tabular-nums"
+            className="inline-flex items-center rounded-lg px-2 py-1 text-xs font-bold tabular-nums"
             style={{ background: "var(--w-bg-alt)", color: "var(--w-primary)" }}
           >
             하이라이트 {GROUPS.length}칸 · 스토리 {work.stories.length}장

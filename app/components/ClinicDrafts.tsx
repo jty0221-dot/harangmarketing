@@ -16,7 +16,7 @@ export default function ClinicDrafts({ title, prefixes, limit = 9 }: { title: st
           <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
             <LayoutTemplate size={16} className="text-white" strokeWidth={2.5} />
           </div>
-          <h2 className="text-2xl md:text-3xl font-black text-gray-900">{title}</h2>
+          <h2 className="w-section-title text-gray-900">{title}</h2>
         </div>
         <p className="mb-6 inline-flex rounded-lg bg-gray-100 px-3 py-1.5 text-xs md:text-[13px] font-semibold text-gray-600">시안 화면 · 업체명과 사진은 가상</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

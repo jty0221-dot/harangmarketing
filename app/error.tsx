@@ -37,7 +37,7 @@ export default function Error({
       <main className="pt-[104px] md:pt-[108px] min-h-screen bg-gray-50 flex flex-col">
         <div className="flex-1 flex items-center justify-center py-20 px-4">
           <div className="max-w-2xl w-full text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-600 shadow-xl shadow-blue-200 mb-8">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[var(--w-primary)] shadow-xl shadow-blue-200 mb-8">
               <AlertTriangle size={28} className="text-white" strokeWidth={2} />
             </div>
 
@@ -53,7 +53,7 @@ export default function Error({
               <button
                 type="button"
                 onClick={() => retry()}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white font-black text-sm hover:bg-blue-700 transition-colors shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--w-primary)] text-white font-black text-sm hover:bg-[var(--w-primary-strong)] transition-colors shadow-sm"
               >
                 <RotateCcw size={15} />
                 다시 시도
@@ -85,7 +85,7 @@ export default function Error({
             </div>
 
             {error.digest && (
-              <p className="mt-6 text-[11px] text-gray-300">
+              <p className="mt-6 text-xs text-gray-300">
                 오류 번호 {error.digest}
               </p>
             )}

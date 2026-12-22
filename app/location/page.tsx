@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 import AnswerBlock from "../components/AnswerBlock";
 import { SketchCard, SearchSketch } from "../components/PlainBlock";
 import { PLAIN_TERMS } from "../lib/plain-terms";
-import { MapPin, ArrowRight, Building2, Train, Store } from "lucide-react";
+import { ArrowRight, Building2, Train, Store } from "lucide-react";
 import { SITE, ogImage } from "../lib/seo";
 
 const BASE = SITE.base;
@@ -95,21 +95,9 @@ export default function LocationHubPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/location" />
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage:
-                "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
-              <MapPin size={12} className="text-blue-700" />
-              <span className="text-gray-600 text-xs font-medium">전국 어디든</span>
-            </div>
-            <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
+            <h1 className="w-section-title text-gray-900 mb-5">
               지역마다 검색하는 말이<br />
               <span className="text-blue-700">다릅니다</span>
             </h1>
@@ -118,12 +106,6 @@ export default function LocationHubPage() {
               지역 상권을 먼저 보고 키워드를 잡습니다. 경기 북서부는 방문 상담도 가능합니다.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-colors"
-              >
-                무료 상담 신청 <ArrowRight size={15} />
-              </Link>
               <Link
                 href="/free-check"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors"
@@ -156,7 +138,7 @@ export default function LocationHubPage() {
 
         <section className="py-14 md:py-16 bg-gray-50">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2 text-center">지역별 전략 보기</h2>
+            <h2 className="w-section-title text-gray-900 mb-2 text-center">지역별 전략 보기</h2>
             <p className="text-sm text-gray-500 text-center mb-8">
               지역을 고르면 그 지역 상권에서 실제로 만든 성과를 볼 수 있습니다
             </p>
@@ -169,12 +151,12 @@ export default function LocationHubPage() {
                     href={a.href}
                     className="group rounded-2xl border border-gray-200 bg-white p-4 md:p-6 shadow-sm hover:border-blue-300 hover:shadow-md transition-all"
                   >
-                    <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center mb-4">
+                    <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] flex items-center justify-center mb-4">
                       <Icon size={16} className="text-white" strokeWidth={2.5} />
                     </div>
                     <div className="flex items-center gap-2 mb-1">
                       <h3 className="text-base md:text-lg font-bold text-gray-900">{a.name}</h3>
-                      <span className="text-[11px] text-blue-700 bg-blue-50 rounded-md px-2 py-0.5 font-medium">
+                      <span className="text-xs text-blue-700 bg-blue-50 rounded-md px-2 py-0.5 font-medium">
                         {a.head}
                       </span>
                     </div>
@@ -194,7 +176,7 @@ export default function LocationHubPage() {
 
         <section className="py-14 md:py-16 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-3">
+            <h2 className="w-section-title text-gray-900 mb-3">
               찾으시는 지역이 목록에 없나요
             </h2>
             <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-7">

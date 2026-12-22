@@ -13,7 +13,7 @@ import JsonLd from "../../components/JsonLd";
 import { SITE, faqLd, webPageLd, updatedAt, type FaqItem, ogImage } from "../../lib/seo";
 import { TRACK_TOTALS } from "../../lib/track-record";
 import Link from "next/link";
-import { ArrowRight, ShoppingBag, TrendingUp, Star, Package, CheckCircle2 } from "lucide-react";
+import { ArrowRight, TrendingUp, Star, Package, CheckCircle2 } from "lucide-react";
 
 const PAGE_TITLE = "쇼핑몰·소매점 마케팅 대행사 | 스마트스토어 · 인스타 · 플레이스";
 const PAGE_DESCRIPTION = "쇼핑몰·소매점 마케팅. 네이버 스마트스토어, 인스타그램 쇼핑, 플레이스 SEO로 온라인 스토어와 오프라인 매장을 한 흐름으로 묶어 설계합니다.";
@@ -76,14 +76,9 @@ export default function ShoppingPage() {
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/services/shopping" />
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
-              <ShoppingBag size={12} className="text-purple-600" />
-              <span className="text-gray-600 text-xs font-medium">쇼핑몰·소매점 전문 마케팅</span>
-            </div>
-            <h1 className="text-[36px] md:text-[52px] font-black text-gray-900 leading-tight mb-5">
+            <h1 className="w-section-title text-gray-900 mb-5">
               쇼핑몰 매출,<br />
               <span className="text-purple-600">온·오프라인 동시에</span>
             </h1>
@@ -94,15 +89,11 @@ export default function ShoppingPage() {
               {RESULTS.map(r => (
                 <div key={r.label} className="bg-white border border-gray-200 rounded-2xl p-3 text-center">
                   <div className="text-xl font-black text-purple-600 mb-0.5">{r.value}</div>
-                  <div className="text-[11px] text-gray-600 leading-tight">{r.sub}</div>
+                  <div className="text-xs text-gray-600 leading-tight">{r.sub}</div>
                 </div>
               ))}
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/contact?industry=쇼핑몰"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm transition-colors">
-                쇼핑몰 무료 상담 <ArrowRight size={15} />
-              </Link>
               <Link href="/free-check"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-200 text-gray-900 font-medium text-sm transition-colors">
                 내 매장 무료 진단
@@ -144,7 +135,7 @@ export default function ShoppingPage() {
         {/* 체크리스트 */}
         <section className="py-12 md:py-16 bg-gray-50">
           <div className="max-w-3xl mx-auto px-4 md:px-6">
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 text-center mb-2">
+            <h2 className="w-section-title text-gray-900 text-center mb-2">
               이 중 하나라도 해당되면 지금 바로 시작하세요
             </h2>
             <p className="text-gray-500 text-sm text-center mb-8">유입이 없으면 좋은 상품도 팔리지 않습니다</p>
@@ -167,7 +158,7 @@ export default function ShoppingPage() {
 
         <section className="py-14 md:py-20 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <h2 className="text-2xl font-black text-gray-900 mb-2 text-center">쇼핑몰 마케팅 핵심 전략</h2>
+            <h2 className="w-section-title text-gray-900 mb-2 text-center">쇼핑몰 마케팅 핵심 전략</h2>
             <p className="text-gray-500 text-sm text-center mb-10">온라인과 오프라인을 연결하는 통합 마케팅</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
@@ -201,7 +192,7 @@ export default function ShoppingPage() {
 
         <section className="py-14 bg-[var(--w-blue-99)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">쇼핑몰 무료 진단 받기</h2>
+            <h2 className="w-section-title text-gray-900 mb-3">쇼핑몰 무료 진단 받기</h2>
             <p className="text-gray-600 text-sm mb-7">온·오프라인 채널 분석부터 판매 동선 전략까지 0원.</p>
             <Link href="/contact?industry=쇼핑몰"
               className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-500 text-white font-bold px-7 py-3.5 rounded-xl transition-colors text-sm">

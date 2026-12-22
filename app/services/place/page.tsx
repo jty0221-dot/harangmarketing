@@ -226,16 +226,9 @@ export default function PlaceServicePage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/services/place" />
         {/* 히어로 */}
-        <section className="bg-[var(--w-blue-99)] py-16 md:py-24">
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-200 px-3 py-1.5 mb-6">
-              <MapPin size={14} className="text-blue-700" strokeWidth={2.5} />
-              <span className="text-xs md:text-[13px] font-semibold text-blue-700">
-                네이버 플레이스 · 지도 검색
-              </span>
-            </div>
-
-            <h1 className="text-2xl md:text-4xl font-black text-gray-900 leading-snug tracking-tight">
+            <h1 className="w-section-title text-gray-900">
               지도에 뜨는 것과 위에 뜨는 것은
               <br />
               다른 일입니다
@@ -248,7 +241,7 @@ export default function PlaceServicePage() {
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Link
                 href={CTA_HREF}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-[15px] font-bold text-white shadow-sm hover:bg-blue-700 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-[15px] font-bold text-white shadow-sm hover:bg-[var(--w-primary-strong)] transition-colors"
               >
                 지금 순위 무료로 재보기
                 <ArrowRight size={16} strokeWidth={2.5} />
@@ -288,10 +281,10 @@ export default function PlaceServicePage() {
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
             <div className="flex items-start gap-3 mb-3">
-              <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
                 <Eye size={16} className="text-white" strokeWidth={2.5} />
               </div>
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight pt-1">
+              <h2 className="w-section-title text-gray-900 tracking-tight pt-1">
                 1페이지에 있는 자리는 두 종류입니다
               </h2>
             </div>
@@ -307,7 +300,7 @@ export default function PlaceServicePage() {
                   className="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm"
                 >
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
                       <s.icon size={16} className="text-white" strokeWidth={2.5} />
                     </div>
                     <h3 className="text-base md:text-lg font-bold text-gray-900">{s.label}</h3>
@@ -330,7 +323,7 @@ export default function PlaceServicePage() {
               <div className="w-9 h-9 rounded-xl bg-gray-900 shadow-sm flex items-center justify-center shrink-0">
                 <Route size={16} className="text-white" strokeWidth={2.5} />
               </div>
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight pt-1">
+              <h2 className="w-section-title text-gray-900 tracking-tight pt-1">
                 등록은 직접 하셔도 됩니다
               </h2>
             </div>
@@ -379,10 +372,10 @@ export default function PlaceServicePage() {
         <section className="py-14 md:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
             <div className="flex items-start gap-3 mb-3">
-              <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
                 <MapPin size={16} className="text-white" strokeWidth={2.5} />
               </div>
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight pt-1">
+              <h2 className="w-section-title text-gray-900 tracking-tight pt-1">
                 등록 다음에 하는 일
               </h2>
             </div>
@@ -398,7 +391,7 @@ export default function PlaceServicePage() {
                   className="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm"
                 >
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-blue-600 shadow-sm flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
                       <w.icon size={16} className="text-white" strokeWidth={2.5} />
                     </div>
                     <h3 className="text-base md:text-lg font-bold text-gray-900">{w.title}</h3>
@@ -431,7 +424,7 @@ export default function PlaceServicePage() {
               <div className="w-9 h-9 rounded-xl bg-gray-900 shadow-sm flex items-center justify-center shrink-0">
                 <TrendingUp size={16} className="text-white" strokeWidth={2.5} />
               </div>
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight pt-1">
+              <h2 className="w-section-title text-gray-900 tracking-tight pt-1">
                 정해진 시각에 재서 남긴 기록
               </h2>
             </div>
@@ -532,7 +525,8 @@ export default function PlaceServicePage() {
             숫자는 app/lib/place-rank-cases.ts 한 곳에서만 온다 */}
         <PlaceRankCasesSection
           cases={byVolume()}
-          eyebrow="Place Rank"
+          eyebrow="네이버 플레이스"
+          fold={12}
           title="키워드 하나하나를 따로 잰 기록"
           description={`정해진 시각에 잰 순위를 그대로 옮겼습니다. 카드 하나가 키워드 하나여서, 한 매장이 키워드 셋을 올렸으면 기록도 셋으로 남습니다.`}
           cta={{ href: "/cases/place-rank", label: "계측 사례 전체 보기" }}
@@ -549,7 +543,7 @@ export default function PlaceServicePage() {
               <div className="w-9 h-9 rounded-xl bg-white border border-gray-200 shadow-sm flex items-center justify-center shrink-0">
                 <ShieldCheck size={16} className="text-blue-600" strokeWidth={2.5} />
               </div>
-              <h2 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight pt-1">
+              <h2 className="w-section-title text-gray-900 tracking-tight pt-1">
                 하지 않는 것
               </h2>
             </div>
@@ -584,7 +578,7 @@ export default function PlaceServicePage() {
         {/* CTA */}
         <section className="bg-[var(--w-blue-99)] py-14 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
-            <h2 className="text-xl md:text-3xl font-black text-gray-900 tracking-tight">
+            <h2 className="w-section-title text-gray-900">
               지금 몇 위인지부터 재보고 시작합니다
             </h2>
             <p className="mt-4 text-sm md:text-base leading-relaxed text-gray-700 max-w-2xl mx-auto">
@@ -596,7 +590,7 @@ export default function PlaceServicePage() {
             <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href={CTA_HREF}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm md:text-[15px] font-bold text-white shadow-sm hover:bg-blue-700 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-6 py-3.5 text-sm md:text-[15px] font-bold text-white shadow-sm hover:bg-[var(--w-primary-strong)] transition-colors"
               >
                 순위 무료로 재보기
                 <ArrowRight size={16} strokeWidth={2.5} />

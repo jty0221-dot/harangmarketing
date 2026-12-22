@@ -795,7 +795,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border mb-4 bg-blue-50 text-blue-700 border-blue-200">
                 <BookOpen size={10} strokeWidth={2.5} /> 마케팅 인사이트
               </span>
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-gray-900 leading-tight mb-5">
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-5">
                 {dynamicPost.title}
               </h1>
               <div className="flex items-center gap-4 text-xs text-gray-600 mb-6">
@@ -815,7 +815,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 dangerouslySetInnerHTML={{ __html: dynamicPost.body }}
               />
               <div className="mt-12 bg-gray-50 border border-gray-100 rounded-2xl p-6 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-[var(--w-primary)] flex items-center justify-center shrink-0 shadow-sm">
                   <span className="text-white font-black text-xl">하</span>
                 </div>
                 <div>
@@ -829,7 +829,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </article>
           <section className="py-12 bg-[var(--w-primary)]">
             <div className="max-w-2xl mx-auto px-4 text-center">
-              <h2 className="text-xl md:text-2xl font-black text-white mb-3">글을 읽고 직접 적용이 어려우신가요?</h2>
+              <h2 className="w-section-title text-white mb-3">글을 읽고 직접 적용이 어려우신가요?</h2>
               <p className="text-blue-100 text-sm mb-7">상담 비용 0원 · 업종 분석 무료 · 카카오톡 24시간 접수</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link
@@ -875,7 +875,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border mb-4 ${post.tagColor}`}>
               <BookOpen size={10} strokeWidth={2.5} /> {post.tag}
             </span>
-            <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-gray-900 leading-tight mb-5">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-5">
               {post.title}
             </h1>
             <div className="flex flex-wrap items-center gap-4 text-xs text-gray-600 mb-6">
@@ -897,7 +897,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               {post.sections.map((section, i) => (
                 <section key={i}>
                   <h2 className="text-lg md:text-xl font-black text-gray-900 mb-4 flex items-start gap-2">
-                    <span className="shrink-0 w-6 h-6 rounded-lg bg-blue-600 flex items-center justify-center text-white text-[11px] font-black mt-0.5">
+                    <span className="shrink-0 w-6 h-6 rounded-lg bg-[var(--w-primary)] flex items-center justify-center text-white text-[11px] font-black mt-0.5">
                       {i + 1}
                     </span>
                     {section.heading}
@@ -919,7 +919,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             {/* Author box */}
             <div className="mt-12 bg-gray-50 border border-gray-100 rounded-2xl p-6 flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-12 h-12 rounded-xl bg-[var(--w-primary)] flex items-center justify-center shrink-0 shadow-sm">
                 <span className="text-white font-black text-xl">하</span>
               </div>
               <div>
@@ -935,7 +935,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         {/* CTA */}
         <section className="py-12 bg-[var(--w-primary)]">
           <div className="max-w-2xl mx-auto px-4 text-center">
-            <h2 className="text-xl md:text-2xl font-black text-white mb-3">{post.cta}</h2>
+            <h2 className="w-section-title text-white mb-3">{post.cta}</h2>
             <p className="text-blue-100 text-sm mb-7">상담 비용 0원 · 업종 분석 무료 · 카카오톡 24시간 접수</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
@@ -972,13 +972,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 .map(([s, p]) => (
                   <Link key={s} href={`/blog/${s}`}
                     className="flex items-start gap-3 bg-white border border-gray-100 rounded-xl p-4 hover:border-blue-200 hover:shadow-sm transition-all group">
-                    <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shrink-0 shadow-sm">
+                    <div className="w-8 h-8 rounded-lg bg-[var(--w-primary)] flex items-center justify-center shrink-0 shadow-sm">
                       <BookOpen size={13} className="text-white" strokeWidth={2.5} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className={`inline-block text-[11px] font-bold px-2 py-0.5 rounded-full border mb-1 ${p.tagColor}`}>{p.tag}</span>
+                      <span className={`inline-block text-xs font-bold px-2 py-0.5 rounded-full border mb-1 ${p.tagColor}`}>{p.tag}</span>
                       <p className="text-sm font-black text-gray-900 group-hover:text-blue-600 transition-colors leading-snug line-clamp-2">{p.title}</p>
-                      <p className="text-[11px] text-blue-500 font-semibold mt-1">{p.result}</p>
+                      <p className="text-xs text-blue-500 font-semibold mt-1">{p.result}</p>
                     </div>
                     <ArrowRight size={13} className="text-gray-300 group-hover:text-blue-500 transition-colors shrink-0 mt-1" />
                   </Link>

@@ -57,11 +57,11 @@ export default function PhotoPlaceholder({
           {label}
         </p>
         {hint && (
-          <p className={`text-[11px] leading-relaxed max-w-[180px] ${dark ? "text-white/35" : "text-gray-300"}`}>
+          <p className={`text-xs leading-relaxed max-w-[180px] ${dark ? "text-white/35" : "text-gray-300"}`}>
             {hint}
           </p>
         )}
-        <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${dark ? "bg-white/10 text-white/40" : "bg-blue-50 text-blue-600 border border-blue-100"}`}>
+        <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${dark ? "bg-white/10 text-white/40" : "bg-blue-50 text-blue-600 border border-blue-100"}`}>
           사진 교체 예정
         </span>
       </div>

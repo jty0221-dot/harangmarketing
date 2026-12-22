@@ -113,8 +113,8 @@ export default async function ReferencePage({
               </p>
 
               <h1
-                className="cd-display text-[52px] leading-[.98] text-white md:text-[88px]"
-                style={{ letterSpacing: "-4px", textShadow: "0 8px 0 rgba(0,0,0,.18)" }}
+                className="cd-display text-[clamp(26px,2.75vw,38px)] leading-[1.36] text-white"
+                style={{ letterSpacing: "-.055em", textShadow: "0 3px 0 rgba(0,0,0,.18)" }}
               >
                 카페배포
                 <br />

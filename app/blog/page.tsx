@@ -45,11 +45,9 @@ export default async function BlogPage() {
       <main className="pt-[104px] md:pt-[108px]">
         <Film14 path="/blog" />
         {/* Hero */}
-        <section className="bg-[var(--w-blue-99)] py-14 md:py-20 relative overflow-hidden">
-          <div className="absolute top-0 right-1/3 w-72 h-72 bg-blue-50 rounded-full blur-3xl pointer-events-none" />
+        <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-            <p className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-4">Blog</p>
-            <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-4 leading-tight">
+            <h1 className="w-section-title text-gray-900 mb-4">
               마케팅 인사이트,<br /><span className="text-blue-700">무료로 공유합니다</span>
             </h1>
             <p className="text-gray-700 text-base md:text-lg leading-relaxed max-w-xl mb-6">
@@ -67,12 +65,6 @@ export default async function BlogPage() {
                 네이버 블로그 전체 보기
                 <ExternalLink size={13} />
               </a>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-900 font-semibold text-sm hover:bg-gray-100 transition-colors"
-              >
-                맞춤 전략 무료 상담 <ArrowRight size={13} />
-              </Link>
               {BLOG_EXPOSURE_LINK && (
                 <Link
                   href={BLOG_EXPOSURE_LINK.href}
@@ -149,7 +141,7 @@ export default async function BlogPage() {
         {/* CTA */}
         <section className="py-14 md:py-20 bg-white border-t border-gray-100">
           <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
+            <h2 className="w-section-title text-gray-900 mb-3">
               글을 읽었는데 직접 적용이 어려우신가요?
             </h2>
             <p className="text-gray-500 text-sm leading-relaxed mb-8 max-w-md mx-auto">
@@ -159,7 +151,7 @@ export default async function BlogPage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 text-white font-black text-sm hover:bg-blue-700 transition-colors shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--w-primary)] text-white font-black text-sm hover:bg-[var(--w-primary-strong)] transition-colors shadow-sm"
               >
                 무료 전략 진단 신청 <ArrowRight size={14} />
               </Link>

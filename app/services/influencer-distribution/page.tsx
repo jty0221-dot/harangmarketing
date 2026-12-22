@@ -31,10 +31,10 @@ export default function Page() {
     >
       <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
         <div className="mx-auto max-w-5xl px-4 md:px-6 lg:px-8">
-          <h2 className="text-2xl font-black text-gray-900 md:text-3xl">블로그 · 카페 · 인플루언서 비교</h2>
+          <h2 className="w-section-title text-gray-900">블로그 · 카페 · 인플루언서 비교</h2>
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
             {INFLUENCER_COMPARE.map((c) => (
-              <div key={c.name} className={`rounded-2xl bg-white p-5 shadow-sm md:p-6 ${"current" in c ? "border-2 border-blue-600" : "border border-gray-200"}`}>
+              <div key={c.name} className={`rounded-2xl bg-white p-5 shadow-sm md:p-6 ${"current" in c ? "border-2 border-[var(--w-primary)]" : "border border-gray-200"}`}>
                 <h3 className="text-lg font-bold text-gray-900">{c.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-blue-700">{c.where}</p>
                 <p className="mt-3 text-sm leading-relaxed text-gray-700">{c.desc}</p>
@@ -68,7 +68,7 @@ export default function Page() {
               </ul>
               <p className="mt-3 text-sm leading-relaxed text-gray-700">{INFLUENCER_OFFER.tierNote}</p>
               <p className="mt-1 text-sm leading-relaxed text-gray-600">{INFLUENCER_OFFER.priceNote}</p>
-              <Link href={INFLUENCER_CTA_HREF} className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-blue-600 px-5 font-bold text-white transition-colors hover:bg-blue-700">
+              <Link href={INFLUENCER_CTA_HREF} className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--w-primary)] px-5 font-bold text-white transition-colors hover:bg-[var(--w-primary-strong)]">
                 {INFLUENCER_OFFER.cta}
               </Link>
             </div>
