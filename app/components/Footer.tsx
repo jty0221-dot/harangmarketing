@@ -311,6 +311,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
             <p>같은 이름을 쓰는 콜백문자 서비스 회사와는 별개 회사입니다. 하랑마케팅 공식 연락처는 010-7905-3788 한 곳입니다.</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
+            <Link href="/bubi" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-gray-900 transition-colors">부비 운영 안내</Link>
             <Link href="/terms" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-gray-900 transition-colors">이용약관</Link>
             <Link href="/privacy" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-gray-900 transition-colors font-semibold text-gray-800">개인정보처리방침</Link>
             <Link href="/refund" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-gray-900 transition-colors">환불/취소 정책</Link>
