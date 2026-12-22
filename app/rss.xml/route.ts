@@ -1,9 +1,17 @@
 import { getBlogIndex } from "../lib/blog-index";
 import { PLACE_RANK_GENERATED } from "../lib/place-rank-cases";
 import { CLINIC_LINE_PAGES } from "../lib/clinic-homepage";
+import { BLOG_EXPOSURE, BLOG_EXPOSURE_DESC, BLOG_EXPOSURE_TITLE, INFLUENCER_DESC, INFLUENCER_PAGE, INFLUENCER_TITLE } from "../lib/exposure-pages";
 import { PAGE_UPDATED } from "../lib/seo";
 
 export const revalidate = 86400;
+
+/** 사이트맵과 별도로 발견 경로를 하나 더 두는 서비스 안내 쪽 */
+const GUIDE_PAGES = [
+  ...CLINIC_LINE_PAGES.map((p) => ({ path: p.path, title: p.title, desc: p.desc })),
+  { path: INFLUENCER_PAGE.path, title: INFLUENCER_TITLE, desc: INFLUENCER_DESC },
+  { path: BLOG_EXPOSURE.path, title: BLOG_EXPOSURE_TITLE, desc: BLOG_EXPOSURE_DESC },
+];
 
 const BASE = "https://www.harangmarketing.com";
 
@@ -52,7 +60,7 @@ export async function GET() {
     .join("\n");
 
   // 병원 홈페이지 라인 여섯 쪽 (TR-0080) · RSS 를 서치어드바이저에 내면 사이트맵과 별도로 발견 경로가 하나 더 생긴다
-  const clinicItems = CLINIC_LINE_PAGES.map((p) => `    <item>
+  const guideItems = GUIDE_PAGES.map((p) => `    <item>
       <title>${escapeXml(p.title)}</title>
       <link>${BASE}${p.path}</link>
       <description>${escapeXml(p.desc)}</description>
@@ -61,10 +69,10 @@ export async function GET() {
       <category>서비스 안내</category>
     </item>`).join("\n");
 
-  const items = [rankItem, clinicItems, postItems].filter(Boolean).join("\n");
+  const items = [rankItem, guideItems, postItems].filter(Boolean).join("\n");
 
   // 피드에 포함된 글·계측·서비스 안내의 실제 수정일을 모두 반영한다.
-  const newest = [PLACE_RANK_GENERATED, ...sorted.map(post => post.date), ...CLINIC_LINE_PAGES.map(page => PAGE_UPDATED[page.path])]
+  const newest = [PLACE_RANK_GENERATED, ...sorted.map(post => post.date), ...GUIDE_PAGES.map(page => PAGE_UPDATED[page.path])]
     .filter((d): d is string => Boolean(d))
     .sort()
     .pop();

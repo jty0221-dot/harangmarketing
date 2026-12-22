@@ -11,6 +11,7 @@ import { getAllPosts } from "../lib/blog-posts";
 import { BLOG_META } from "../lib/blog-meta";
 import { getNaverBlogPosts } from "../lib/naver-blog";
 import { ogImage } from "../lib/seo";
+import { BLOG_EXPOSURE_LINK } from "../lib/exposure-pages";
 
 export const metadata: Metadata = {
   title: "마케팅 블로그 | 소상공인 실전 마케팅 노하우",
@@ -72,6 +73,14 @@ export default async function BlogPage() {
               >
                 맞춤 전략 무료 상담 <ArrowRight size={13} />
               </Link>
+              {BLOG_EXPOSURE_LINK && (
+                <Link
+                  href={BLOG_EXPOSURE_LINK.href}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-900 font-semibold text-sm hover:bg-gray-100 transition-colors"
+                >
+                  {BLOG_EXPOSURE_LINK.label} <ArrowRight size={13} />
+                </Link>
+              )}
             </div>
           </div>
         </section>

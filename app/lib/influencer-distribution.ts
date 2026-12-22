@@ -6,6 +6,7 @@
  *
  * 문구 기준 (search-care-offer.ts 와 같다)
  *   · 10/13 네이버 광고 제한 뒤라 「상위노출 · 노출 보장 · 압도적 노출 · 선점」 은 쓰지 않는다.
+ *     (2026-12-22 대표 지시로 「블로그 상위노출」 만 손님이 찾는 말로 다시 쓴다. 기준은 exposure-pages.ts)
  *     무엇을 하고 어디에 올라가는지만 적고, 어디에 얼마나 오래 보이는지는 네이버가 정한다고 밝힌다.
  *   · 금액은 건당 준최적화 40,000원 · 최적화 60,000원 · 부가세 별도 (2026-11-20 대표 결정). 공급가는 화면에 적지 않는다.
  *     두 등급의 차이가 크지 않아 준최적화 발행을 추천한다는 문장을 같이 둔다 (같은 날 대표 지시).
@@ -20,7 +21,7 @@ import { REF_CATEGORIES, type RefCategory } from "./cafe-distribution";
 import { todayKst } from "./search-care-offer";
 
 export const INFLUENCER_CTA_HREF = "/contact?service=influencer-distribution";
-export const INFLUENCER_REF_HREF = "/services/cafe-distribution/reference?type=influencer";
+export const INFLUENCER_REF_HREF = "/services/influencer-distribution/reference";
 
 /** 이 팝업을 띄우는 경로. 통합검색 월 관리 안내(search-care-offer.ts)와 같은 두 곳이다 */
 export const INFLUENCER_PATHS = ["/services/blog-marketing", "/services/cafe-distribution"];

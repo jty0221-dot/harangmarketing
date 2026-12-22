@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/estimate", destination: "/contact", permanent: true },
+      /* 인플루언서 캡처를 따로 색인되는 주소로 옮겼다 (2026-12-22). 이미 보낸 옛 링크를 넘긴다 */
+      { source: "/services/cafe-distribution/reference", has: [{ type: "query", key: "type", value: "influencer" }], destination: "/services/influencer-distribution/reference", permanent: true },
       /* 지어낸 사례 심층 리포트 3편을 내렸다 (2026-09-04 · D-0181).
          방문객 +167% · 배달 매출 +113% · 신규 예약 +300% 는 어느 계측에서 나온 값인지 댈 수가 없었고
          피부과 편은 예약 건수를 적은 것만으로 D-0177 에 걸렸다.

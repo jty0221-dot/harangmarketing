@@ -1,3 +1,4 @@
+import { BLOG_EXPOSURE_LINK, INFLUENCER_PATH } from "../lib/exposure-pages";
 import { googleProfilePlans, profileWon } from "../lib/google-profile-prices";
 import Film14 from "@/app/components/Film14";
 import ServiceFinder from "../components/ServiceFinder";
@@ -296,7 +297,7 @@ const SERVICES = [
     desc: "네이버 블로그 지역 키워드에 맞춰 원고를 작성하고 게시 주소를 보고하는 콘텐츠 마케팅입니다.",
     timeline: "첫 발행 1주 이내 · 이후 계약 물량대로 정기 발행",
     deliverables: [
-      { label: "월 콘텐츠", value: "4~8건", note: "키워드 분석 기반" },
+      { label: "월 콘텐츠", value: "4~60건", note: "주 1편부터 매일 발행까지" },
       { label: "SEO 최적화", value: "매 포스팅", note: "제목·본문·태그" },
       { label: "성과 리포트", value: "월 1회", note: "순위·조회수 포함" },
     ],
@@ -953,6 +954,7 @@ export default function ServicesPage() {
                     </div>
 
                     {s.id === 'photo' && <nav aria-label="사진촬영 상세 안내" className="mt-6 flex flex-wrap gap-3">{[['가격표', '/services/photo/price'], ['음식점 촬영 사례', '/services/photo/food'], ['시설·숙박 촬영 사례', '/services/photo/stay']].map(([label, href]) => <Link key={href} href={href} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--w-line)] px-4 py-2 text-sm font-semibold text-[var(--w-primary)]">{label}<ArrowRight size={14} /></Link>)}</nav>}
+                    {(s.id === 'blog' || s.id === 'cafe-distribution') && <nav aria-label="블로그 · 배포 상세 안내" className="mt-6 flex flex-wrap gap-3">{[...(BLOG_EXPOSURE_LINK ? [BLOG_EXPOSURE_LINK] : []), { label: '인플루언서 배포로 준비하는 N사 블로그 상위노출', href: INFLUENCER_PATH }].map(({ label, href }) => <Link key={href} href={href} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--w-line)] px-4 py-2 text-sm font-semibold text-[var(--w-primary)]">{label}<ArrowRight size={14} /></Link>)}</nav>}
                     {/* 별도 상세페이지가 있는 서비스만 노출 */}
                     {"href" in s && s.href && (
                       <Link

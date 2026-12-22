@@ -4,6 +4,7 @@ import { CLINIC_LINE_PAGES } from "../lib/clinic-homepage";
 import { PHOTO_PORTFOLIOS, portfoliosFor } from '../lib/photo-portfolios';
 import { SITE, ANSWER_SENTENCES, DEFINITIONS, CORE_FAQ, companyYear } from "../lib/seo";
 import { getBlogIndex } from "../lib/blog-index";
+import { INFLUENCER_REF_TOTAL, INFLUENCER_REF_CATEGORIES } from "../lib/influencer-distribution";
 import { REF_TOTAL, REF_CATEGORIES, PRICE_MIN, PRICE_MAX, CAFE_TIER_MIN, MONTHLY_MIN, BLOG_UNIT_WITH_COPY, BLOG_UNIT_WITHOUT_COPY, won } from "../lib/cafe-distribution";
 import { REF_TOTAL as DP_REF_TOTAL, REF_CATEGORIES as DP_REF_CATEGORIES } from "../lib/detail-page-reference";
 import { best, fmt, BIGGEST_GAIN, CLINIC_LINES, type RankRecord } from "../lib/rank-records";
@@ -304,6 +305,9 @@ ${faq}
 - [서비스 전체](${B}/services): 서비스 상세와 패키지 구성
 - [블로그 원고 · 카페 게시 대행](${B}/services/cafe-distribution): 블로그 원고 · 카페 게시 대행 상품 구성·가격·프로세스 · 카페 등급별 단가와 대표 카페 · 통합검색 월 관리(25일 기록 기준) 안내
 - [카페 배포 레퍼런스](${B}/services/cafe-distribution/reference): ${REF_CATEGORIES.length}개 업종 실사 노출 캡처 · 협력 배포망의 게시 실적
+- [인플루언서 배포](${B}/services/influencer-distribution): N사 블로그 상위노출을 준비하는 네이버 인플루언서 계정 원고 게시 · 등급별 건당 금액 · 진행 순서 · 순위는 약속하지 않음
+- [인플루언서 배포 레퍼런스](${B}/services/influencer-distribution/reference): ${INFLUENCER_REF_CATEGORIES.length}개 업종 ${INFLUENCER_REF_TOTAL}건 검색 화면 캡처 · 협력 배포망의 게시 실적
+- [블로그 상위노출 안내](${B}/services/blog-exposure): 인플루언서 배포 · 월 4~60건 원고 구성 · 순위를 정하는 것 · 키워드 고르는 순서 · 글과 사진에서 챙길 것 · 업체에 물어볼 것 · 순위는 약속하지 않음
 - [홈페이지 제작](${B}/services/homepage): 업종별 시안 ${HP_STATS.drafts}개 (판매용으로 미리 만든 시안 · 업체명과 사진은 예시) · 3단 가격 · 월 관리 · 15영업일 제작 순서 · 대표님 명의 도메인
 - [세무사 홈페이지 제작](${B}/services/homepage/tax): 세무 · 회계 사무소용 홈페이지 틀 · 서비스 쪽 라이트 3 · 스탠다드 5 · 프리미엄 10 · 자주 묻는 질문 · 가상 시안 미리보기 · 동의 받은 세무법인 홈페이지 분석 · 개선안 사례 (상호 · 지역 비공개)
 - [병원 홈페이지 제작](${B}/services/homepage/clinic): 진료과목별 시안 · 의료법 검수 · 진료 정보를 글자와 구조화 데이터로 정리 · 계약금 입금일부터 15영업일 · 원장님 명의 도메인
@@ -321,7 +325,7 @@ ${CLINIC_LINE_PAGES.slice(2).map((p) => `- [${p.title}](${B}${p.path}): 의료�
 - [인스타그램 계정 관리](${B}/services/instagram): 계정 진단 30개 항목 점검표(업체에 맞춰 골라 적용) · 업종에 맞춘 하이라이트 세팅 · 피드와 스토리와 릴스 정기 발행 · 콘텐츠 반응 분석과 후속 원고 기획 · 좋아요와 팔로워는 업체에 맞을 때 세팅 뒤 보조로만 쓰고 몇 번째로 올려 준다는 말을 하지 않음
 - [네이버 플레이스 정보 정비 · 지도 등록 대행](${B}/services/place): 정보 완성도 · 키워드 · 경쟁 매장 분석 · 사진 구성 · 순위 계측 다섯 단계 · 몇 위까지 올려 드린다는 말을 하지 않음
 - [블로그 체험단 · 인플루언서 체험단 모집 대행](${B}/services/review): 블로그 체험단 · 인플루언서 체험단 · 방문한 사람만 쓰고 대가를 숨기지 않는 원칙
-- [블로그마케팅 대행](${B}/services/blog-marketing): 지역 키워드 원고 월 4~8건 · 첫 발행 1주 이내 · 게시 URL 공개 · 월 1회 순위 리포트 · 순위는 약속하지 않음
+- [블로그마케팅 대행](${B}/services/blog-marketing): 지역 키워드 원고 월 4~60건 (주 1편 · 주 2편 · 3일에 1편 · 매일 1편 등) · 첫 발행 1주 이내 · 게시 URL 공개 · 월 1회 순위 리포트 · 순위는 약속하지 않음
 - [파워컨텐츠 원고 대행](${B}/services/powercontents): 네이버 검색광고 파워컨텐츠 원고 설계 · 검수 대응 · 1편 단위 · 광고 집행비는 별도 협의
 - [하랑 스튜디오](${B}/studio): 동영상 GIF 변환 · 사진 세탁 윈도우 프로그램 · 파일을 외부 서버에 올리지 않고 내 컴퓨터에서 처리
 - [진행 과정](${B}/process): 상담부터 성과 리포트까지 6단계

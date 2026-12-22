@@ -7,6 +7,7 @@ import { SNS_STORE_ENABLED } from "./lib/feature-flags";
 import { PHOTO_UPDATED } from './lib/photo-seo';
 import { PHOTO_PORTFOLIOS } from "./lib/photo-portfolios";
 import { RESULT_CASES } from "./lib/result-cases";
+import { INFLUENCER_REFS } from "./lib/influencer-distribution";
 import { CLINIC_LINE_PAGES } from "./lib/clinic-homepage";
 
 const BASE = SITE.base;
@@ -51,6 +52,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/services/detail-page/reference`,       lastModified: lm("/services/detail-page/reference"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/services/cafe-distribution`,           lastModified: lm("/services/cafe-distribution"), changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/services/cafe-distribution/reference`, lastModified: lm("/services/cafe-distribution/reference"), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/services/influencer-distribution`, lastModified: lm("/services/influencer-distribution"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/services/influencer-distribution/reference`, lastModified: lm("/services/influencer-distribution/reference"), changeFrequency: "weekly", priority: 0.8, images: INFLUENCER_REFS.map((r) => BASE + r.image) },
+    { url: `${BASE}/services/blog-exposure`, lastModified: lm("/services/blog-exposure"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/studio`,                  lastModified: lm("/studio"), changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/kakao-sender`,            lastModified: lm("/kakao-sender"), changeFrequency: "weekly",  priority: 0.8 },
     { url: `${BASE}/sns`,                     lastModified: lm("/sns"), changeFrequency: "weekly",  priority: 0.9 },

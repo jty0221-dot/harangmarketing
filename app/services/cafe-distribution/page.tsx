@@ -22,6 +22,7 @@ import {
   INFLUENCER_REF_HREF,
   shortDate,
 } from "../../lib/influencer-distribution";
+import { BLOG_EXPOSURE_LINK, INFLUENCER_PATH } from "../../lib/exposure-pages";
 import {
   PACKAGES,
   PACKAGE_SIZES,
@@ -858,6 +859,10 @@ export default function CafeDistributionPage() {
                 >
                   {INFLUENCER_OFFER.refCta}
                 </Link>
+                <p className="mt-4 flex flex-wrap gap-x-5 text-[15px] font-bold" style={{ color: "var(--cd-primary)" }}>
+                  <Link href={INFLUENCER_PATH} className="inline-flex min-h-[44px] items-center underline underline-offset-4">인플루언서 배포 자세히 보기</Link>
+                  {BLOG_EXPOSURE_LINK && <Link href={BLOG_EXPOSURE_LINK.href} className="inline-flex min-h-[44px] items-center underline underline-offset-4">{BLOG_EXPOSURE_LINK.label}</Link>}
+                </p>
               </>
             )}
           </div>

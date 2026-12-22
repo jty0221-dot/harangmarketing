@@ -1,4 +1,5 @@
 import type { KeywordServiceData } from "../components/KeywordServicePage";
+import { BLOG_EXPOSURE_LINK, INFLUENCER_PATH } from "./exposure-pages";
 
 /**
  * 키워드 하나 = 페이지 하나 · 서비스 전용 페이지 데이터 (2026-10-08 · 민수)
@@ -10,7 +11,7 @@ import type { KeywordServiceData } from "../components/KeywordServicePage";
 
 export const BLOG_MARKETING_TITLE = "블로그마케팅 대행 · 지역 키워드 원고와 월간 순위 리포트";
 export const BLOG_MARKETING_DESC =
-  "블로그마케팅 대행. 지역 키워드에 맞춰 월 4~8건 원고를 쌓고 게시 URL을 공개하며, 월 1회 순위 리포트를 드립니다.";
+  "블로그마케팅 대행. 지역 키워드에 맞춰 월 4~60건 원고를 쌓고 게시 URL을 공개하며, 월 1회 순위 리포트를 드립니다.";
 
 export const BLOG_MARKETING: KeywordServiceData = {
   path: "/services/blog-marketing",
@@ -21,10 +22,10 @@ export const BLOG_MARKETING: KeywordServiceData = {
   answer: {
     question: "블로그마케팅 대행은 무엇을 해 주나요?",
     answer:
-      "업종과 지역 키워드를 분석해 월 4~8건의 원고를 키워드 기준으로 쓰고, 포스팅마다 제목과 본문, 태그를 검색에 맞게 다듬습니다. 첫 글은 계약 뒤 1주 이내에 올리고, 올린 글의 게시 URL을 전부 공개하며 한 달에 한 번 순위와 조회수를 리포트로 드립니다.",
+      "업종과 지역 키워드를 분석해 월 4~60건의 원고를 키워드 기준으로 쓰고, 포스팅마다 제목과 본문, 태그를 검색에 맞게 다듬습니다. 첫 글은 계약 뒤 1주 이내에 올리고, 올린 글의 게시 URL을 전부 공개하며 한 달에 한 번 순위와 조회수를 리포트로 드립니다.",
   },
   facts: [
-    { label: "월 콘텐츠", value: "4~8건" },
+    { label: "월 콘텐츠", value: "4~60건" },
     { label: "첫 발행", value: "1주 이내" },
     { label: "성과 리포트", value: "월 1회" },
     { label: "상담 · 진단", value: "0원" },
@@ -32,7 +33,7 @@ export const BLOG_MARKETING: KeywordServiceData = {
   serviceName: "블로그마케팅 대행",
   serviceDesc: "네이버 블로그 검색 현황 점검을 목표로 지역 키워드에 맞춰 원고를 쓰고 발행하며, 게시 URL과 월간 순위 리포트를 공개하는 블로그마케팅 대행.",
   includes: [
-    { title: "키워드 분석과 전략", body: "업종과 지역 키워드를 분석해 전략을 세우고, 월 4~8건의 원고를 키워드 기준으로 씁니다." },
+    { title: "키워드 분석과 전략", body: "업종과 지역 키워드를 분석해 전략을 세우고, 월 4~60건의 원고를 키워드 기준으로 씁니다." },
     { title: "검색에 맞춘 포스팅", body: "포스팅마다 제목과 본문, 태그를 검색에 맞게 다듬고 사진과 영상을 붙여 글의 근거를 채웁니다." },
     { title: "경쟁 블로그 분석", body: "같은 키워드를 쓰는 경쟁 블로그도 함께 살펴 겹치지 않는 각도를 찾습니다." },
     { title: "게시 URL 공개", body: "올린 글의 게시 URL을 전부 공개합니다. 어떤 글이 언제 올라갔는지 대표님이 직접 확인하실 수 있습니다." },
@@ -58,9 +59,10 @@ export const BLOG_MARKETING: KeywordServiceData = {
   report:
     "올린 글의 게시 URL을 전부 공개합니다. 한 달에 한 번 순위와 조회수를 담은 리포트를 드리고, 목표에 못 미치면 다음 달 전략을 바로 고칩니다. 상담한 하랑 대표가 리포트 검토까지 그대로 맡습니다.",
   faqs: [
-    { q: "블로그마케팅은 한 달에 몇 편 올리나요?", a: "월 4~8건이 기본이고 키워드 분석을 바탕으로 정합니다. 경쟁이 촘촘한 상권이면 편수가 늘 수 있어 진단 뒤에 확정합니다." },
+    { q: "블로그마케팅은 한 달에 몇 편 올리나요?", a: "월 4건부터 60건까지 있습니다. 1주일에 1편이면 4건, 1주일에 2편이면 8건, 3일에 1편이면 10건, 매일 1편이면 30건입니다. 키워드 분석과 예산을 보고 진단 뒤에 확정합니다." },
     { q: "계약하면 언제부터 글이 올라가나요?", a: "첫 글은 계약 뒤 1주 이내에 올립니다. 그 뒤로는 계약한 물량대로 정기 발행합니다." },
     { q: "검색 현황 점검을 약속해 주시나요?", a: "검색 노출이나 순위를 약속하지 않습니다. 고객 질문에 맞춰 원고를 작성하고 게시 주소와 관측 결과를 전달합니다." },
+    { q: "블로그 상위노출은 어떻게 준비하나요?", a: "손님이 실제로 쓰는 구체적인 말부터 고르고, 그 질문에 답하는 글을 직접 찍은 사진과 함께 꾸준히 올립니다. 자리는 네이버가 정하기 때문에 순위를 약속하지는 않습니다." },
     { q: "계약 기간이 정해져 있나요?", a: "월 단위 계약이 기본이고 중도 해지 위약금이 없습니다. 다만 처음 시작하는 매장은 기본 세팅을 잡는 데 시간이 걸려 2~3개월 이상 진행을 권합니다." },
     { q: "사진은 어떻게 준비하나요?", a: "글에는 사진과 영상을 함께 붙입니다. 현장 촬영이 필요한 경우에는 미리 안내드리고 별도로 협의합니다." },
     { q: "지방 매장도 진행할 수 있나요?", a: "전국 어디서나 비대면으로 진행합니다. 상담부터 리포트 검토까지 하랑 대표가 직접 맡습니다." },
@@ -71,6 +73,8 @@ export const BLOG_MARKETING: KeywordServiceData = {
   ctaHref: "/contact?service=blog",
   related: [
     { label: "최적화 블로그 · 카페 배포", href: "/services/cafe-distribution" },
+    ...(BLOG_EXPOSURE_LINK ? [BLOG_EXPOSURE_LINK] : []),
+    { label: "인플루언서 배포", href: INFLUENCER_PATH },
     { label: "체험단 · 리뷰 마케팅", href: "/services/review" },
     { label: "플레이스마케팅", href: "/services/place" },
     { label: "마케팅 인사이트", href: "/blog" },
