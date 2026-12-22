@@ -2,7 +2,7 @@
  * 하랑 이웃 매니저 · 내려받기 페이지 데이터 (/neighbor)
  *
  * 버전은 여기 박지 않는다. 프로그램 공개 저장소의 최신 배포에 붙은 version.json 을 읽는다
- * (/kakao-sender 와 같은 방식). 새 버전을 공개하면 이 페이지는 한 시간 안에 따라 바뀐다.
+ * (/kakao-sender 와 같은 방식). 새 버전을 공개하면 이 페이지는 몇 분 안에 따라 바뀐다.
  */
 import type { FaqItem } from "./seo";
 
@@ -18,7 +18,7 @@ export async function getNeighborRelease(): Promise<NeighborRelease> {
   const fallback: NeighborRelease = { version: null, date: null, size: null, downloadUrl: `${REPO}/latest` };
   try {
     const res = await fetch(`${REPO}/latest/download/version.json`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 300 },
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return fallback;
