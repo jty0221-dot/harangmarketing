@@ -1,4 +1,5 @@
 import Film14 from "@/app/components/Film14";
+import RankSetsFilm from "@/app/components/RankSetsFilm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Filter } from "lucide-react";
@@ -164,6 +165,17 @@ export default function PlaceRankCasesPage() {
 
         {/* 올린 뒤에도 계속 재고 있다는 것 — 세는 값 없이 재는 방식만 보여준다 (2026-09-07 (월) 대표 지시) */}
         <PlaceRankMonitoring background="bg-white" />
+
+        {/* 순위 추적 화면을 세트째 잘라 만든 영상 (2026-12-23 (수) 대표 지시 · 날짜 · 업종 · 주소 줄이 보이게) */}
+        <section className="py-12 md:py-16 bg-white border-t border-gray-100">
+          <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+            <h2 className="w-section-title text-gray-900">순위 추적 화면을 그대로 보여 드립니다</h2>
+            <p className="mt-2 mb-6 md:mb-8 text-sm text-gray-500 leading-relaxed max-w-2xl">
+              업종마다 한 세트씩, 처음 잰 날과 마지막으로 잰 날의 순위를 나란히 놓았습니다.
+            </p>
+            <RankSetsFilm />
+          </div>
+        </section>
 
         <section className="py-12 md:py-16 bg-gray-50">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">

@@ -17,6 +17,7 @@ import {
   faqLd, webPageLd, breadcrumbLd, definitionsLd,
 } from "./lib/seo";
 import PlaceRankCasesSection from "./components/PlaceRankCases";
+import RankSetsFilm from "./components/RankSetsFilm";
 import {
   byVolume, heroRankCases, heroLabel, heroStore, heroLink, fromText,
 } from "./lib/place-rank-cases";
@@ -103,6 +104,7 @@ export default function HomePage() {
           cta={{ href: '/cases/place-rank', label: '순위 기록 전체 보기' }}
           compact
           fold={12}
+          media={<RankSetsFilm />}
         />
         <ClientLogosSection />
         <section className={styles.story} aria-labelledby="belief-heading">

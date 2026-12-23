@@ -141,8 +141,11 @@ export default function PlaceRankCasesSection({
   compact = false,
   background = "bg-white",
   fold,
+  media,
 }: {
   cases: PlaceRankCase[];
+  /** 제목과 카드 사이에 놓는 것 (홈의 순위 추적 화면 영상) */
+  media?: ReactNode;
   eyebrow?: string;
   title: string;
   description?: ReactNode;
@@ -178,6 +181,8 @@ export default function PlaceRankCasesSection({
             </Link>
           )}
         </div>
+
+        {media && <div className="mb-6 md:mb-8">{media}</div>}
 
         <PlaceRankCaseCards cases={cases} columns={columns} fold={fold} />
 
