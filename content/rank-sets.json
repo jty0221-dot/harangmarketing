@@ -1,0 +1,459 @@
+{
+ "period": "2026년 12월 14일 ~ 22일 측정",
+ "days": [
+  "12-14 (월)",
+  "12-22 (화)"
+ ],
+ "sets": [
+  {
+   "id": 1,
+   "kind": "치과",
+   "medical": true,
+   "src": "/rank-sets/set-01.webp",
+   "w": 1782,
+   "h": 202,
+   "rank": [
+    21,
+    1
+   ]
+  },
+  {
+   "id": 2,
+   "kind": "치과",
+   "medical": true,
+   "src": "/rank-sets/set-02.webp",
+   "w": 1782,
+   "h": 204,
+   "rank": null
+  },
+  {
+   "id": 3,
+   "kind": "치과",
+   "medical": true,
+   "src": "/rank-sets/set-03.webp",
+   "w": 1782,
+   "h": 204,
+   "rank": null
+  },
+  {
+   "id": 4,
+   "kind": "피부과",
+   "medical": true,
+   "src": "/rank-sets/set-04.webp",
+   "w": 1782,
+   "h": 180,
+   "rank": null
+  },
+  {
+   "id": 5,
+   "kind": "피부과",
+   "medical": true,
+   "src": "/rank-sets/set-05.webp",
+   "w": 1782,
+   "h": 204,
+   "rank": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": 6,
+   "kind": "미용실",
+   "medical": false,
+   "src": "/rank-sets/set-06.webp",
+   "w": 1782,
+   "h": 282,
+   "rank": null
+  },
+  {
+   "id": 7,
+   "kind": "미용실",
+   "medical": false,
+   "src": "/rank-sets/set-07.webp",
+   "w": 1782,
+   "h": 282,
+   "rank": null
+  },
+  {
+   "id": 8,
+   "kind": "미용실",
+   "medical": false,
+   "src": "/rank-sets/set-08.webp",
+   "w": 1782,
+   "h": 286,
+   "rank": [
+    15,
+    4
+   ]
+  },
+  {
+   "id": 9,
+   "kind": "변호사",
+   "medical": false,
+   "src": "/rank-sets/set-09.webp",
+   "w": 1782,
+   "h": 286,
+   "rank": null
+  },
+  {
+   "id": 10,
+   "kind": "변호사",
+   "medical": false,
+   "src": "/rank-sets/set-10.webp",
+   "w": 1782,
+   "h": 286,
+   "rank": [
+    11,
+    4
+   ]
+  },
+  {
+   "id": 11,
+   "kind": "누수탐지",
+   "medical": false,
+   "src": "/rank-sets/set-11.webp",
+   "w": 1782,
+   "h": 288,
+   "rank": [
+    10,
+    1
+   ]
+  },
+  {
+   "id": 12,
+   "kind": "헬스장",
+   "medical": false,
+   "src": "/rank-sets/set-12.webp",
+   "w": 1782,
+   "h": 290,
+   "rank": null
+  },
+  {
+   "id": 13,
+   "kind": "헬스장",
+   "medical": false,
+   "src": "/rank-sets/set-13.webp",
+   "w": 1782,
+   "h": 284,
+   "rank": null
+  },
+  {
+   "id": 14,
+   "kind": "네일",
+   "medical": false,
+   "src": "/rank-sets/set-14.webp",
+   "w": 1782,
+   "h": 294,
+   "rank": [
+    10,
+    3
+   ]
+  },
+  {
+   "id": 15,
+   "kind": "치과",
+   "medical": true,
+   "src": "/rank-sets/set-15.webp",
+   "w": 1796,
+   "h": 202,
+   "rank": null
+  },
+  {
+   "id": 16,
+   "kind": "치과",
+   "medical": true,
+   "src": "/rank-sets/set-16.webp",
+   "w": 1796,
+   "h": 180,
+   "rank": null
+  },
+  {
+   "id": 17,
+   "kind": "피부과",
+   "medical": true,
+   "src": "/rank-sets/set-17.webp",
+   "w": 1796,
+   "h": 204,
+   "rank": null
+  },
+  {
+   "id": 18,
+   "kind": "피부과",
+   "medical": true,
+   "src": "/rank-sets/set-18.webp",
+   "w": 1796,
+   "h": 202,
+   "rank": null
+  },
+  {
+   "id": 19,
+   "kind": "정형외과",
+   "medical": true,
+   "src": "/rank-sets/set-19.webp",
+   "w": 1796,
+   "h": 204,
+   "rank": null
+  },
+  {
+   "id": 20,
+   "kind": "정형외과",
+   "medical": true,
+   "src": "/rank-sets/set-20.webp",
+   "w": 1796,
+   "h": 172,
+   "rank": [
+    56,
+    7
+   ]
+  },
+  {
+   "id": 21,
+   "kind": "미용실",
+   "medical": false,
+   "src": "/rank-sets/set-21.webp",
+   "w": 1796,
+   "h": 294,
+   "rank": null
+  },
+  {
+   "id": 22,
+   "kind": "미용실",
+   "medical": false,
+   "src": "/rank-sets/set-22.webp",
+   "w": 1796,
+   "h": 282,
+   "rank": null
+  },
+  {
+   "id": 23,
+   "kind": "변호사",
+   "medical": false,
+   "src": "/rank-sets/set-23.webp",
+   "w": 1796,
+   "h": 292,
+   "rank": null
+  },
+  {
+   "id": 24,
+   "kind": "누수탐지",
+   "medical": false,
+   "src": "/rank-sets/set-24.webp",
+   "w": 1796,
+   "h": 284,
+   "rank": null
+  },
+  {
+   "id": 25,
+   "kind": "하수구막힘",
+   "medical": false,
+   "src": "/rank-sets/set-25.webp",
+   "w": 1796,
+   "h": 290,
+   "rank": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": 26,
+   "kind": "헬스장",
+   "medical": false,
+   "src": "/rank-sets/set-26.webp",
+   "w": 1796,
+   "h": 290,
+   "rank": [
+    15,
+    1
+   ]
+  },
+  {
+   "id": 27,
+   "kind": "헬스장",
+   "medical": false,
+   "src": "/rank-sets/set-27.webp",
+   "w": 1796,
+   "h": 284,
+   "rank": null
+  },
+  {
+   "id": 28,
+   "kind": "필라테스",
+   "medical": false,
+   "src": "/rank-sets/set-28.webp",
+   "w": 1796,
+   "h": 294,
+   "rank": [
+    8,
+    2
+   ]
+  },
+  {
+   "id": 29,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-29.webp",
+   "w": 1982,
+   "h": 344,
+   "rank": null
+  },
+  {
+   "id": 30,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-30.webp",
+   "w": 1982,
+   "h": 344,
+   "rank": null
+  },
+  {
+   "id": 31,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-31.webp",
+   "w": 1982,
+   "h": 346,
+   "rank": null
+  },
+  {
+   "id": 32,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-32.webp",
+   "w": 1982,
+   "h": 320,
+   "rank": null
+  },
+  {
+   "id": 33,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-33.webp",
+   "w": 1982,
+   "h": 340,
+   "rank": null
+  },
+  {
+   "id": 34,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-34.webp",
+   "w": 1982,
+   "h": 344,
+   "rank": null
+  },
+  {
+   "id": 35,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-35.webp",
+   "w": 1982,
+   "h": 340,
+   "rank": null
+  },
+  {
+   "id": 36,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-36.webp",
+   "w": 1982,
+   "h": 342,
+   "rank": null
+  },
+  {
+   "id": 37,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-37.webp",
+   "w": 1982,
+   "h": 350,
+   "rank": null
+  },
+  {
+   "id": 38,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-38.webp",
+   "w": 1986,
+   "h": 358,
+   "rank": null
+  },
+  {
+   "id": 39,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-39.webp",
+   "w": 1986,
+   "h": 336,
+   "rank": null
+  },
+  {
+   "id": 40,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-40.webp",
+   "w": 1986,
+   "h": 344,
+   "rank": null
+  },
+  {
+   "id": 41,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-41.webp",
+   "w": 1986,
+   "h": 280,
+   "rank": [
+    37,
+    1
+   ]
+  },
+  {
+   "id": 42,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-42.webp",
+   "w": 1986,
+   "h": 362,
+   "rank": null
+  },
+  {
+   "id": 43,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-43.webp",
+   "w": 1986,
+   "h": 324,
+   "rank": null
+  },
+  {
+   "id": 44,
+   "kind": "맛집",
+   "medical": false,
+   "src": "/rank-sets/set-44.webp",
+   "w": 1986,
+   "h": 374,
+   "rank": null
+  },
+  {
+   "id": 45,
+   "kind": "카페",
+   "medical": false,
+   "src": "/rank-sets/set-45.webp",
+   "w": 1986,
+   "h": 342,
+   "rank": null
+  },
+  {
+   "id": 46,
+   "kind": "카페",
+   "medical": false,
+   "src": "/rank-sets/set-46.webp",
+   "w": 1986,
+   "h": 350,
+   "rank": [
+    23,
+    2
+   ]
+  }
+ ]
+}

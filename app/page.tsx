@@ -17,7 +17,7 @@ import {
   faqLd, webPageLd, breadcrumbLd, definitionsLd,
 } from "./lib/seo";
 import PlaceRankCasesSection from "./components/PlaceRankCases";
-import RankSetsFilm from "./components/RankSetsFilm";
+import RankSetsGallery from "./components/RankSetsGallery";
 import {
   byVolume, heroRankCases, heroLabel, heroStore, heroLink, fromText,
 } from "./lib/place-rank-cases";
@@ -49,6 +49,14 @@ const industries = [
   ['온라인 쇼핑몰', '상품을 고르기 전에 배송일과 교환 조건을 알 수 있나요?'],
   ['기타 업종', '손님이 전화로 가장 자주 묻는 내용이 첫 화면에 있나요?'],
 ];
+
+// 올리기 어려운 검색어를 앞에 둔다 (2026-12-23 대표 지시 '어렵게 띄는것들 맛집, 치과, 피부과, 카페 이런것들 전부 앞쪽으로 땡겨줘').
+// 같은 묶음 안에서는 byVolume 의 검색량 순서를 그대로 지킨다. RankSetsGallery 의 FRONT 와 같은 순서다
+const RANK_FRONT = ['맛집', '치과', '피부과', '카페'];
+const frontOrder = (type: string) => {
+  const i = RANK_FRONT.findIndex(word => type.includes(word));
+  return i < 0 ? RANK_FRONT.length : i;
+};
 
 export default function HomePage() {
   // 첫 화면에 돌릴 순위 기록. 고르는 기준은 lib 에 있고 여기서는 화면에 쓸 값만 그대로 옮긴다
@@ -97,14 +105,14 @@ export default function HomePage() {
           </div>
         </section>
         <PlaceRankCasesSection
-          cases={byVolume()}
+          cases={[...byVolume()].sort((a, b) => frontOrder(a.keywordType) - frontOrder(b.keywordType))}
           eyebrow="네이버 플레이스"
           title="검색 순위가 어떻게 달라졌을까요?"
           description="같은 검색어로 측정한 순위를 비교해 보세요. 매장 이름과 지역은 공개하지 않습니다."
           cta={{ href: '/cases/place-rank', label: '순위 기록 전체 보기' }}
           compact
           fold={12}
-          media={<RankSetsFilm />}
+          media={<RankSetsGallery />}
         />
         <ClientLogosSection />
         <section className={styles.story} aria-labelledby="belief-heading">

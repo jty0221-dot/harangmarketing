@@ -71,7 +71,7 @@ export default function RankRecords({
             {records.length ? `${industryLabel} 순위 계측 기록` : "하랑마케팅 순위 계측 현황"}
           </h2>
           <p className="text-gray-500 text-sm">
-            네이버 플레이스 순위 · 애드랭크 측정 기록
+            네이버 플레이스 순위 · 순위 측정 기록
           </p>
         </div>
 

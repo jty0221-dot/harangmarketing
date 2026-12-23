@@ -5,7 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Pause } from 'lucide-react';
 import styles from '../home.module.css';
-import { RankCard, RankProof, useRankCycle, type RankMotionCase } from './HeroRankMotion';
+import { RankProof, useRankCycle, type RankMotionCase } from './HeroRankMotion';
+import { RANK_LINES } from '../lib/rank-sets';
 
 const work = [
   { image:'/photo-partner/restaurant/chunnam-gangnam/menu-15.jpg', alt:'장갑을 낀 손으로 들어 올린 양념 게 요리', caption:'음식 촬영 · 게 요리', href:'/services/photo/food/chunnam-gangnam' },
@@ -28,12 +29,16 @@ const shots = [
   // (685 = 602 + rank_film.py 의 t_keep 83). 유지 자막은 둘째 판에만 건다. 첫째 판에는 그 뒤 내려간 기록이 섞여 있다
   [602, '검색 순위가 이렇게 달라졌습니다'],
   [685, '순위는 한 번 오르는 것보다 유지가 중요합니다'],
-  [761, '카카오톡으로 고민을 들려주세요'],
+  // 750부터 1337까지는 순위 추적 화면 세트 영상(588프레임)을 이어 붙인 구간이다 (2026-12-23 대표 지시 '아래 순위 관련된 만든것 히어로 섹션에 합쳐서').
+  // 만드는 곳은 홈페이지공장\시네틱\harang-rank-wall (wall_film.py · work/merge_hero.sh). 그 영상의 장면 시작 108 · 432 · 510 에 750 을 더한 값이다.
+  // 세트 영상 길이가 바뀌면 아래 넷과 카카오 장면(761 + 세트 영상 길이)을 같이 고친다
+  [750, RANK_LINES.lead],
+  [858, RANK_LINES.screen],
+  [1182, '오른 기록은 더 있습니다'],
+  [1260, RANK_LINES.close],
+  [1349, '카카오톡으로 고민을 들려주세요'],
 
 ] as const;
-
-// 순위 카드가 숨는 장면. 영상이 같은 기록(횟집)과 카카오 단추를 직접 보여 주는 구간이라 카드가 그 위를 덮지 않게 한다
-const RANK_CARD_OFF_FROM = 6;
 
 export default function HeroSection({ rankCases = [] }: { rankCases?: RankMotionCase[] }) {
   const [index, setIndex] = useState(0);
@@ -102,24 +107,23 @@ export default function HeroSection({ rankCases = [] }: { rankCases?: RankMotion
         {showFilm ? <figure className={styles.cinema}>
           <div className={styles.movie}>
           <video ref={video} muted loop playsInline preload="none" poster="/harang-hero-dec.jpg"
-            aria-label="주문과 홍보를 함께 챙기는 사장님, 하랑 마케팅팀의 업무와 음식·숙소 촬영, 고객 질문 예시와 플레이스 측정 사례 및 카카오 상담 안내"
+            aria-label="주문과 홍보를 함께 챙기는 사장님, 하랑 마케팅팀의 업무와 음식·숙소 촬영, 고객 질문 예시와 플레이스 측정 사례, 업종별 순위 추적 화면 및 카카오 상담 안내"
             onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
             onTimeUpdate={e => {
               const frame = e.currentTarget.currentTime * 30;
               setShot(shots.filter(([start]) => frame >= start).length - 1);
             }}>
-            <source media="(max-width: 650px)" src="/harang-hero-rank-m.mp4" type="video/mp4" />
-            <source media="(min-width: 901px)" src="/harang-hero-rank-4k.mp4" type="video/mp4" />
-            <source src="/harang-hero-rank.mp4" type="video/mp4" />
+            <source media="(max-width: 650px)" src="/harang-hero-sets-m.mp4" type="video/mp4" />
+            <source media="(min-width: 901px)" src="/harang-hero-sets-4k.mp4" type="video/mp4" />
+            <source src="/harang-hero-sets.mp4" type="video/mp4" />
           </video>
-          {rankCases.length > 0 && <RankCard item={rankCases[rankCycle.i]} cycle={rankCycle} hidden={shot >= RANK_CARD_OFF_FROM} />}
           {shot === shots.length - 1 && (
             <a className={styles.chatTarget} href="https://pf.kakao.com/_MuUkG/chat"
               target="_blank" rel="noopener noreferrer" aria-label="하랑마케팅 카카오톡 상담하기 (새 창)" />
           )}
           </div>
           <figcaption>
-            <span>0{shot + 1}</span>{shots[shot][1]}
+            <span>{String(shot + 1).padStart(2, '0')}</span>{shots[shot][1]}
             <button type="button" onClick={togglePlayback} aria-label={playing ? '영상 일시정지' : '영상 재생'}>
               {playing ? <Pause size={17}/> : <Play size={17}/>}
             </button>

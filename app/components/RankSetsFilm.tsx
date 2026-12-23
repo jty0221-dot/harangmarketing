@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { RANK_LINES } from '../lib/rank-sets';
 
 /**
- * 순위 추적 화면 세트 영상 (홈 · 순위 기록 쪽).
+ * 순위 추적 화면 세트 영상 (순위 사례 쪽). 홈에서는 첫 화면 영상에 합쳤다 (2026-12-23 대표 지시).
  *
  * 가로판은 추적 화면 캡처를 세트째 잘라 만들어 숫자와 날짜가 캡처의 화소 그대로다. 이 파일에 숫자를 적지 않는다.
- * 세로판은 표의 숫자를 캡처에서 옮겨 적어 다시 그렸고 병 · 의원을 포함한다. 병 · 의원은 날짜와 순위만 싣는다 (진우 TR-0512).
+ * 세로판은 표의 숫자를 캡처에서 옮겨 적어 다시 그렸다. 두 판 모두 병 · 의원을 포함하고, 병 · 의원은 날짜와 순위만 싣는다 (진우 TR-0512).
  * 만드는 곳은 홈페이지공장\시네틱\harang-rank-wall (wall_film.py) 이다. 영상을 바꾸면 public 의 rank-sets* 파일 다섯을 같이 바꾼다.
  * 화면에 들어왔을 때만 받고 돈다. 움직임 줄이기 · 데이터 절약 설정이면 돌지 않고 첫 그림만 보인다 (HeroSection 과 같은 방식).
  * 좁은 화면(650px 이하)은 세로판을 쓴다. 가로판은 글자가 너무 작아진다.
@@ -61,7 +62,7 @@ export default function RankSetsFilm({ className = '' }: { className?: string })
       </div>
       <figcaption className="mt-3 text-xs text-gray-500 leading-relaxed">
         <span className="max-[650px]:hidden">
-          네이버 플레이스 순위 추적 화면을 세트째 잘라 만든 영상입니다. 날짜와 순위는 화면 그대로이고 지역 · 주소 · 업체 이름만 가렸습니다.
+          네이버 플레이스 순위 추적 화면을 세트째 잘라 만든 영상입니다. 날짜와 순위는 화면 그대로이고 {RANK_LINES.hidden}.
           아래 큰 숫자는 그 화면의 첫날과 마지막 날 순위를 옮겨 적은 것입니다.
         </span>
         <span className="min-[651px]:hidden">

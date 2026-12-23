@@ -9,7 +9,7 @@ import {
   type PlaceRankCase,
 } from "../lib/place-rank-cases";
 
-export const RANK_CASE_NOTE = "애드랭크로 측정한 네이버 플레이스 순위 사례입니다. 일수는 첫 측정부터 표시된 순위를 확인하기까지 걸린 기간입니다. 현재 순위는 다를 수 있으며 업종과 지역에 따라 결과가 달라집니다.";
+export const RANK_CASE_NOTE = "네이버 플레이스 순위를 측정한 사례입니다. 일수는 첫 측정부터 표시된 순위를 확인하기까지 걸린 기간입니다. 현재 순위는 다를 수 있으며 업종과 지역에 따라 결과가 달라집니다.";
 
 /**
  * 순위 계측 카드 — 카드 하나가 작품 하나다.
@@ -31,8 +31,11 @@ export function PlaceRankCaseCards({
   cases,
   columns = 4,
   fold,
+  lead,
 }: {
   cases: PlaceRankCase[];
+  /** 「순위 측정 기록」 글자 바로 아래, 카드 앞에 놓는 것 (홈의 순위 추적 화면 모음) */
+  lead?: ReactNode;
   columns?: 2 | 3 | 4;
   /**
    * 홈처럼 카드가 많은 자리에서만 준다. 앞에서 이 수만큼만 펴 두고 나머지는 단추로 편다 (651px 이상).
@@ -110,7 +113,8 @@ export function PlaceRankCaseCards({
     const cells = `max-[650px]:contents grid ${grid} gap-3 md:gap-4`;
     return (
       <div>
-        <p className="mb-3 md:mb-4 text-sm font-semibold text-gray-600">애드랭크 측정 기록</p>
+        <p className="mb-3 md:mb-4 text-sm font-semibold text-gray-600">순위 측정 기록</p>
+        {lead && <div className="mb-5 md:mb-6">{lead}</div>}
         <div className="max-[650px]:grid max-[650px]:grid-flow-col max-[650px]:grid-rows-2 max-[650px]:auto-cols-[78%] max-[650px]:gap-3 max-[650px]:overflow-x-auto max-[650px]:snap-x max-[650px]:snap-mandatory max-[650px]:-mx-[5vw] max-[650px]:px-[5vw] max-[650px]:scroll-px-[5vw] max-[650px]:pb-1 scrollbar-hide">
           <div className={cells}>{cases.slice(0, fold).map(card)}</div>
           {cases.length > fold && (
@@ -125,7 +129,8 @@ export function PlaceRankCaseCards({
 
   return (
     <div className={`grid ${grid} gap-3 md:gap-4`}>
-      <p className="col-span-full text-sm font-semibold text-gray-600">애드랭크 측정 기록</p>
+      <p className="col-span-full text-sm font-semibold text-gray-600">순위 측정 기록</p>
+      {lead && <div className="col-span-full">{lead}</div>}
       {cases.map(card)}
     </div>
   );
@@ -144,7 +149,7 @@ export default function PlaceRankCasesSection({
   media,
 }: {
   cases: PlaceRankCase[];
-  /** 제목과 카드 사이에 놓는 것 (홈의 순위 추적 화면 영상) */
+  /** 「순위 측정 기록」 아래 카드 앞에 놓는 것 (홈의 순위 추적 화면 모음). 영상은 첫 화면 영상에 합쳤다 (2026-12-23 대표 지시) */
   media?: ReactNode;
   eyebrow?: string;
   title: string;
@@ -182,9 +187,7 @@ export default function PlaceRankCasesSection({
           )}
         </div>
 
-        {media && <div className="mb-6 md:mb-8">{media}</div>}
-
-        <PlaceRankCaseCards cases={cases} columns={columns} fold={fold} />
+        <PlaceRankCaseCards cases={cases} columns={columns} fold={fold} lead={media} />
 
         <p className="mt-5 text-xs text-gray-500 leading-relaxed">
           {RANK_CASE_NOTE}
