@@ -101,6 +101,9 @@ interface RawCase {
   volumeLabel?: string;
   kept?: boolean;
   keywordType: string;
+  /** 첫 화면 둘째 판에 적는 순위와 잰 날 (2026-12-21 측정값으로 묶어 둔다). 게시 순위(to)와 다를 수 있다 (2026-12-23 · TR-0509) */
+  recent?: number;
+  recentAsOf?: string;
 }
 
 interface PlaceRankFile {
@@ -138,8 +141,7 @@ export const PLACE_RANK_AS_OF = FILE.monitoring.asOf;
  */
 const SHOW_WITHIN = 5;
 
-/** 화면에 올릴 수 있는 사례. 한 카드가 한 작품이다 */
-export const PLACE_RANK_CASES: PlaceRankCase[] = (FILE.cases ?? []).map((c) => {
+const toCase = (c: RawCase): PlaceRankCase => {
   const kw: PlaceRankKeyword = {
     detail: c.keywordLabel,
     from: c.from,
@@ -163,7 +165,10 @@ export const PLACE_RANK_CASES: PlaceRankCase[] = (FILE.cases ?? []).map((c) => {
     kept: c.kept ?? false,
     keywordType: c.keywordType,
   };
-})
+};
+
+/** 화면에 올릴 수 있는 사례. 한 카드가 한 작품이다 */
+export const PLACE_RANK_CASES: PlaceRankCase[] = (FILE.cases ?? []).map(toCase)
   // 카드마다 계측일을 적으므로 최근 계측일이 아닌 카드도 올린다 (2026-11-12 (목) 대표 지시 · 규칙 5).
   .filter((c) => c.best.to <= SHOW_WITHIN);
 
@@ -275,26 +280,73 @@ export function byVolume(limit?: number, skip = 0): PlaceRankCase[] {
 }
 
 /**
- * 홈 첫 화면 순위 모션에 돌릴 기록을 고른다. byVolume 순서 그대로이고 값은 손대지 않는다.
+ * 홈 첫 화면 순위 모션에 돌릴 기록을 고른다. 값은 손대지 않는다.
  *
- * 올라간 기록만 (유지 · 게시 순위를 그대로 둔 카드는 뺀다), 업종이 겹치지 않게 앞에서부터 담는다.
+ * 2026-12-23 (수) 대표 지시 「최고 상승한 키워드들 위치로 날짜빼고 그대로 상승했다라는걸 보여주라」
+ * 「아시바 안전발판 이런건 좀 빼주고 검색량이 그래도 1000이넘는 키워드들 위주로 … 앞에 지명만 빼서」.
+ * 월 검색수 1,000 이상이고 5위 안까지 오른 기록에서 업종마다 가장 많이 오른 한 건을 뽑아, 많이 오른 limit 건을 담는다.
+ * 내려가기 전 게시 순위를 그대로 둔 카드(kept)도 쓴다. 화면 순서는 byVolume 그대로다.
+ * 그 뒤에 둘째 판 기록(HERO_KEPT)을 붙인다 (같은 날 대표 「아니 둘다 넣어」 · 둘째 판은 5위 안까지 오른 기록). 두 묶음은 겹치지 않는다.
  * 병 · 의원으로 읽힐 글자가 업종 · 키워드 · 표기 어디에든 있으면 뺀다 (의료광고 문구는 따로 검수받는다).
  */
-const HERO_RANK_EXCLUDE = /병원|의원|치과|한의|피부|성형|약국/;
+const HERO_RANK_EXCLUDE = /병원|의원|치과|한의|피부|성형|약국|가설재/;
+const HERO_MIN_VOLUME = 1000;
+/**
+ * 첫 화면 둘째 판 「5위 안까지 오른 기록」 에 싣는 기록. 성과대장 ID 로 적고 실제 검색어는 적지 않는다.
+ * 첫 화면 영상(rank_film.py 의 KEPT)과 같아야 한다.
+ */
+const HERO_KEPT = ["W-0035", "W-0025", "W-0026", "W-0055", "W-0050", "W-0049", "W-0056", "W-0069"];
+/** 첫 화면에서 업종 이름 대신 적는 표기. 지역명을 뺀 검색어 종류다 (맛집 · 카페) */
+export const heroLabel = (c: PlaceRankCase) => c.keywordType || c.industry;
+/** 첫 화면 카드 줄에 적는 가린 매장 이름. 이름 속 업종 말도 같은 표기로 바꾼다 (00횟집 → 00맛집) */
+export const heroStore = (c: PlaceRankCase) => c.label.replace(c.industry, heroLabel(c));
+/** 첫 화면 기록이 가리키는 곳. 순위 사례 쪽에 같은 숫자의 카드가 있을 때만 그 카드로 가고, 아니면 목록으로 간다 */
+export const heroLink = (c: PlaceRankCase) =>
+  PLACE_RANK_CASES.some((x) => x.code === c.code && x.best.to === c.best.to)
+    ? `/cases/place-rank#case-${c.code.toLowerCase()}`
+    : `/cases/place-rank`;
+
+const hasRecent = (c: RawCase): c is RawCase & { recent: number; recentAsOf: string } =>
+  typeof c.recent === "number" && typeof c.recentAsOf === "string";
+
+/**
+ * 둘째 판 기록. 숫자는 게시 순위(to)가 아니라 자료 파일의 recent 다 (2026-12-21 측정값으로 묶어 둔다). 순서는 그 순위, 그다음 검색량이다.
+ * 그 뒤 오르내린 것은 따지지 않는다 (2026-12-23 대표 결정 · 민수 세션). 그래서 화면에 최근 · 지금 · 유지라고 적지 않는다.
+ * 자료 파일을 새 측정으로 바꾸면 이 판이 달라진다. 그때는 영상(rank_film.py)과 같이 다시 본다.
+ * recent 가 없거나 5위 밖이거나 시작보다 오르지 않은 기록은 싣지 않는다.
+ * 영상은 그런 기록이 하나라도 있으면 만들어지지 않는다(rank_film.py 의 load_kept). 자료가 바뀌면 영상도 다시 만든다.
+ */
+function heroKeptCases(): PlaceRankCase[] {
+  return (FILE.cases ?? [])
+    .filter(hasRecent)
+    .filter((c) => HERO_KEPT.includes(c.id) && c.recent <= SHOW_WITHIN && c.volume >= HERO_MIN_VOLUME)
+    .filter((c) => c.from > c.recent || c.fromLabel === "미노출")
+    .filter((c) => !HERO_RANK_EXCLUDE.test(c.industry + c.keywordLabel + c.storeLabel))
+    .map((c) =>
+      toCase({
+        ...c,
+        to: c.recent,
+        asOf: c.recentAsOf,
+        days: Math.round((Date.parse(c.recentAsOf) - Date.parse(c.startDate)) / 86400000),
+        page1: true,
+        kept: false,
+      }),
+    )
+    .sort((a, b) => a.best.to - b.best.to || b.volume - a.volume);
+}
+
 export function heroRankCases(limit = 8): PlaceRankCase[] {
-  const picked: PlaceRankCase[] = [];
-  const industries = new Set<string>();
-  for (const c of byVolume()) {
+  const best = new Map<string, PlaceRankCase>();
+  for (const c of PLACE_RANK_CASES) {
     const k = c.keywords[0];
-    if (!k || c.trend !== "상승" || c.kept || k.to > 5) continue;
+    if (!k || HERO_KEPT.includes(c.code) || c.trend !== "상승" || k.to > 5 || c.volume < HERO_MIN_VOLUME) continue;
     if (!(k.from > k.to || k.fromLabel === "미노출")) continue;
     if (HERO_RANK_EXCLUDE.test(c.industry + k.detail + c.label)) continue;
-    if (industries.has(c.industry)) continue;
-    industries.add(c.industry);
-    picked.push(c);
-    if (picked.length === limit) break;
+    const b = best.get(c.industry);
+    if (!b || caseGap(c) > caseGap(b)) best.set(c.industry, c);
   }
-  return picked;
+  const top = [...best.values()].sort((a, b) => caseGap(b) - caseGap(a)).slice(0, limit);
+  return [...byVolume().filter((c) => top.includes(c)), ...heroKeptCases()];
 }
 
 /**

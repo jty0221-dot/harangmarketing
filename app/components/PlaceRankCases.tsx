@@ -31,7 +31,6 @@ export function PlaceRankCaseCards({
   cases,
   columns = 4,
   fold,
-  showDate = false,
 }: {
   cases: PlaceRankCase[];
   columns?: 2 | 3 | 4;
@@ -40,8 +39,6 @@ export function PlaceRankCaseCards({
    * 650px 이하에서는 전부 가로로 넘기는 두 줄짜리 줄이 된다. 어느 쪽이든 카드는 전부 문서에 남는다.
    */
   fold?: number;
-  /** 카드마다 측정일을 작게 적는다 */
-  showDate?: boolean;
 }) {
   if (cases.length === 0) return null;
 
@@ -103,7 +100,6 @@ export function PlaceRankCaseCards({
             </p>
             <p className="mt-1 text-xs text-gray-500">
               {c.industry}
-              {showDate && <span className="tabular-nums whitespace-nowrap"> · {c.asOf} 측정</span>}
             </p>
           </article>
         );
@@ -150,7 +146,7 @@ export default function PlaceRankCasesSection({
   eyebrow?: string;
   title: string;
   description?: ReactNode;
-  /** 홈 전용. 카드 접기 · 모바일 가로 줄 · 카드 측정일을 같이 켠다 */
+  /** 홈 전용. 카드 접기 · 모바일 가로 줄을 같이 켠다 */
   fold?: number;
   cta?: { href: string; label: string };
   columns?: 2 | 3 | 4;
@@ -183,7 +179,7 @@ export default function PlaceRankCasesSection({
           )}
         </div>
 
-        <PlaceRankCaseCards cases={cases} columns={columns} fold={fold} showDate={typeof fold === "number"} />
+        <PlaceRankCaseCards cases={cases} columns={columns} fold={fold} />
 
         <p className="mt-5 text-xs text-gray-500 leading-relaxed">
           {RANK_CASE_NOTE}

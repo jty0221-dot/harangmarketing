@@ -79,6 +79,9 @@
  .steps .control,.steps .control:hover{position:absolute;right:8px;bottom:calc(100% + 16px);width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;color:#fff;background:color-mix(in srgb,var(--h-dark) 72%,transparent)}
  .steps .control:nth-last-child(2),.steps .control:first-child:nth-last-child(5){right:58px}
  .steps .control:first-child:nth-last-child(6){right:108px}
+ /* 순위 사례 영상은 오른쪽 아래에 「최근 순위」 글자가 있다. 단추를 그 왼쪽 빈 자리로 옮긴다 */
+ .shell[data-film=place-rank] .steps .control{right:56px}
+ .shell[data-film=place-rank] .steps .control:nth-last-child(2),.shell[data-film=place-rank] .steps .control:first-child:nth-last-child(5){right:106px}
  .shell .title{font-size:clamp(23px,6.65vw,34px);line-height:1.34}
  .stage .note{text-align:left}
 }

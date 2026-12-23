@@ -12,13 +12,10 @@ export type RankMotionCase = {
   industry: string;
   store: string;
   keyword: string;
-  volume: string;
   /** 시작 표기. `미노출` 또는 `12위` */
   start: string;
   from: number;
   to: number;
-  days: number;
-  asOf: string;
 };
 
 // 기록 하나의 박자(ms). 0 바뀜 · 500 오름 · 1700 도착 테두리 · 4600 사라짐 · 5000 다음 기록
@@ -91,7 +88,7 @@ function Roll({ from, to, go, ms = 900 }: { from: number; to: number; go: boolea
 }
 
 /**
- * 첫 화면 왼쪽 순위 기록 줄. 여덟 건을 같은 칸에 겹쳐 두고 지금 것만 보이게 해서
+ * 첫 화면 왼쪽 순위 기록 줄. 기록을 전부 같은 칸에 겹쳐 두고 지금 것만 보이게 해서
  * 기록이 바뀌어도 아래 단추가 밀리지 않는다. 바뀌는 글이라 aria-live 는 달지 않는다.
  */
 export function RankProof({ cases, cycle }: { cases: RankMotionCase[]; cycle: RankCycle }) {
@@ -109,10 +106,10 @@ export function RankProof({ cases, cycle }: { cases: RankMotionCase[]; cycle: Ra
             <span>네이버 플레이스 순위 사례 · {c.industry} (지역 비공개)</span>
             <strong>
               {/* strong 이 flex 라서 글자를 한 덩어리로 묶는다. 안 묶으면 숫자 앞뒤로 틈이 벌어진다 */}
-              <span>{c.start}에서 <span className="w-num">{on && !still && rolls(c) ? <Roll from={c.from} to={c.to} go={step >= 1} /> : c.to}</span>위 ({c.days}일)</span>
+              <span>{c.start}에서 <span className="w-num">{on && !still && rolls(c) ? <Roll from={c.from} to={c.to} go={step >= 1} /> : c.to}</span>위</span>
               <ArrowUpRight size={21} />
             </strong>
-            <small>{c.asOf} 측정 · 개별 사례로 결과는 매장마다 다릅니다.</small>
+            <small>개별 사례로 결과는 매장마다 다릅니다.</small>
           </span>
         );
       })}
@@ -135,7 +132,6 @@ export function RankCard({ item, cycle, hidden }: { item: RankMotionCase; cycle:
         <p className={styles.rankQuery}>
           <Search size={15} />
           <b>{item.keyword}</b>
-          {item.volume && <span>{item.volume} 검색</span>}
         </p>
         <div className={styles.rankList}>
           {BARS.map((width, r) => {
@@ -154,7 +150,6 @@ export function RankCard({ item, cycle, hidden }: { item: RankMotionCase; cycle:
             {item.store}
           </span>
         </div>
-        <p className={styles.rankFoot}>{item.days}일 · {item.asOf} 측정</p>
       </div>
     </div>
   );

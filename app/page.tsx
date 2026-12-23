@@ -18,7 +18,7 @@ import {
 } from "./lib/seo";
 import PlaceRankCasesSection from "./components/PlaceRankCases";
 import {
-  byVolume, heroRankCases, fromText, PLACE_RANK_AS_OF,
+  byVolume, heroRankCases, heroLabel, heroStore, heroLink, fromText,
 } from "./lib/place-rank-cases";
 
 /* ─── AEO/GEO 구조화 데이터 (홈) ───────────────────
@@ -51,20 +51,17 @@ const industries = [
 
 export default function HomePage() {
   // 첫 화면에 돌릴 순위 기록. 고르는 기준은 lib 에 있고 여기서는 화면에 쓸 값만 그대로 옮긴다
-  const rankCases = heroRankCases(8).map(c => {
+  const rankCases = heroRankCases().map(c => {
     const k = c.keywords[0];
     return {
       id: c.code,
-      link: '/cases/place-rank#case-' + c.code.toLowerCase(),
-      industry: c.industry,
-      store: c.label,
+      link: heroLink(c),
+      industry: heroLabel(c),
+      store: heroStore(c),
       keyword: k.detail,
-      volume: c.volumeLabel,
       start: fromText(k),
       from: k.from,
       to: k.to,
-      days: k.days,
-      asOf: c.asOf,
     };
   });
   return (
@@ -102,7 +99,7 @@ export default function HomePage() {
           cases={byVolume()}
           eyebrow="네이버 플레이스"
           title="검색 순위가 어떻게 달라졌을까요?"
-          description={<>같은 검색어로 측정한 순위를 날짜별로 비교해 보세요. 매장 이름과 지역은 공개하지 않습니다. 최근 측정일은 <span className="whitespace-nowrap">{PLACE_RANK_AS_OF}</span>입니다.</>}
+          description="같은 검색어로 측정한 순위를 비교해 보세요. 매장 이름과 지역은 공개하지 않습니다."
           cta={{ href: '/cases/place-rank', label: '순위 기록 전체 보기' }}
           compact
           fold={12}

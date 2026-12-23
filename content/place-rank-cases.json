@@ -100,7 +100,9 @@
       "startDate": "2026-09-07",
       "asOf": "2026-11-05",
       "page1": true,
-      "grade": "A"
+      "grade": "A",
+      "recent": 2,
+      "recentAsOf": "2026-12-21"
     },
     {
       "id": "P-0120",
@@ -136,7 +138,9 @@
       "startDate": "2026-08-05",
       "asOf": "2026-11-12",
       "page1": false,
-      "grade": "B"
+      "grade": "B",
+      "recent": 4,
+      "recentAsOf": "2026-12-21"
     },
     {
       "id": "W-0030",
@@ -208,7 +212,9 @@
       "startDate": "2026-08-14",
       "asOf": "2026-11-23",
       "page1": true,
-      "grade": "A"
+      "grade": "A",
+      "recent": 1,
+      "recentAsOf": "2026-12-21"
     },
     {
       "id": "P-0001",
@@ -262,7 +268,9 @@
       "startDate": "2026-07-30",
       "asOf": "2026-11-23",
       "page1": false,
-      "grade": "A"
+      "grade": "A",
+      "recent": 5,
+      "recentAsOf": "2026-12-21"
     },
     {
       "id": "P-0080",
@@ -352,7 +360,9 @@
       "startDate": "2026-08-23",
       "asOf": "2026-11-23",
       "page1": true,
-      "grade": "A"
+      "grade": "A",
+      "recent": 1,
+      "recentAsOf": "2026-12-21"
     },
     {
       "id": "W-0077",
@@ -409,6 +419,26 @@
       "grade": ""
     },
     {
+      "id": "W-0073",
+      "industry": "고깃집",
+      "storeLabel": "00고깃집",
+      "keywordLabel": "00맛집",
+      "from": 28,
+      "to": 1,
+      "trend": "상승",
+      "volume": 2590,
+      "volumeLabel": "월 2,590회",
+      "kept": false,
+      "keywordType": "맛집",
+      "days": 62,
+      "startDate": "2026-09-17",
+      "asOf": "2026-11-18",
+      "page1": true,
+      "grade": "A",
+      "recent": 16,
+      "recentAsOf": "2026-12-21"
+    },
+    {
       "id": "W-0050",
       "industry": "입주청소업체",
       "storeLabel": "00입주청소업체",
@@ -424,7 +454,9 @@
       "startDate": "2026-08-20",
       "asOf": "2026-11-23",
       "page1": true,
-      "grade": "B"
+      "grade": "B",
+      "recent": 3,
+      "recentAsOf": "2026-12-21"
     },
     {
       "id": "W-0060",
@@ -640,7 +672,9 @@
       "startDate": "2026-09-09",
       "asOf": "2026-11-23",
       "page1": true,
-      "grade": "A"
+      "grade": "A",
+      "recent": 5,
+      "recentAsOf": "2026-12-21"
     },
     {
       "id": "P-0134",
@@ -730,7 +764,9 @@
       "startDate": "2026-08-20",
       "asOf": "2026-11-23",
       "page1": true,
-      "grade": "A"
+      "grade": "A",
+      "recent": 1,
+      "recentAsOf": "2026-12-21"
     },
     {
       "id": "W-0065",

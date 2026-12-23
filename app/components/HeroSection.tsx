@@ -22,7 +22,12 @@ const shots = [
   [206, '촬영팀은 메뉴의 매력을 담습니다'],
   [329, '숙소는 전경부터 객실까지 담습니다'],
   [389, '손님이 매장을 고를 때 묻는 질문들'],
-  [602, '횟집 한 곳의 플레이스 순위 측정 기록'],
+  // 602부터 749까지가 시네틱으로 다시 만든 순위 장면이다 (원본과 같은 148프레임). 길이가 바뀌면 아래 761도 같이 바뀐다
+  // (홈페이지공장\시네틱\harang-rank-film\out\splice_report.json 의 kakao_caption_frame)
+  // 602부터 684까지는 맛집 한 건이 오르는 장면과 첫째 판(순위 상승 기록), 685부터는 둘째 판(5위 안까지 오른 기록)이다
+  // (685 = 602 + rank_film.py 의 t_keep 83). 유지 자막은 둘째 판에만 건다. 첫째 판에는 그 뒤 내려간 기록이 섞여 있다
+  [602, '검색 순위가 이렇게 달라졌습니다'],
+  [685, '순위는 한 번 오르는 것보다 유지가 중요합니다'],
   [761, '카카오톡으로 고민을 들려주세요'],
 
 ] as const;
@@ -103,9 +108,9 @@ export default function HeroSection({ rankCases = [] }: { rankCases?: RankMotion
               const frame = e.currentTarget.currentTime * 30;
               setShot(shots.filter(([start]) => frame >= start).length - 1);
             }}>
-            <source media="(max-width: 650px)" src="/harang-hero-dec-m.mp4?v=2" type="video/mp4" />
-            <source media="(min-width: 901px)" src="/harang-hero-dec-4k.mp4?v=2" type="video/mp4" />
-            <source src="/harang-hero-dec.mp4" type="video/mp4" />
+            <source media="(max-width: 650px)" src="/harang-hero-rank-m.mp4" type="video/mp4" />
+            <source media="(min-width: 901px)" src="/harang-hero-rank-4k.mp4" type="video/mp4" />
+            <source src="/harang-hero-rank.mp4" type="video/mp4" />
           </video>
           {rankCases.length > 0 && <RankCard item={rankCases[rankCycle.i]} cycle={rankCycle} hidden={shot >= RANK_CARD_OFF_FROM} />}
           {shot === shots.length - 1 && (

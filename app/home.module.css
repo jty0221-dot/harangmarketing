@@ -166,7 +166,6 @@
 .rankQuery{display:flex;align-items:center;gap:7px;height:34px;padding:0 11px;border:1px solid var(--w-line-strong);border-radius:10px;font-size:14px;letter-spacing:-.03em;white-space:nowrap}
 .rankQuery svg{flex:none;color:var(--w-primary)}
 .rankQuery b{font-weight:700;overflow:hidden;text-overflow:ellipsis}
-.rankQuery span{margin-left:auto;font-size:12px;color:var(--w-label-alt);font-variant-numeric:tabular-nums}
 /* 높이 = 다섯 줄(28px 간격) + 목록 아래 대기 자리 한 줄. HeroRankMotion 의 PITCH 와 같이 움직인다 */
 .rankList{position:relative;height:174px;margin-top:10px}
 .rankList i{position:absolute;left:30px;top:7px;height:10px;max-width:calc(100% - 30px);border-radius:5px;background:var(--w-line)}
@@ -177,7 +176,6 @@
 .rankLit::after{animation:rankRing .7s cubic-bezier(.23,1,.32,1)}
 @keyframes rankRing{35%{opacity:1}}
 .rankList i,.rankOurs{transition:transform 1.2s cubic-bezier(.23,1,.32,1),opacity .6s cubic-bezier(.23,1,.32,1)}
-.rankFoot{margin-top:8px;font-size:12px;color:var(--w-label-alt);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .rankStill .rankBody,.rankStill .rankList i,.rankStill .rankOurs,.rankStill .rankOurs::after{animation:none;transition:none}
 /* 1100px 아래에서는 카드가 영상의 3분의 1 넘게 가려서 띄우지 않는다 */
 @media(min-width:1100px){.rankCard{display:block}}
