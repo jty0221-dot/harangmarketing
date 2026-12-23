@@ -93,7 +93,7 @@ export const metadata: Metadata = {
       `검색 마케팅부터 매장 사진촬영, 상세페이지와 홈페이지형 블로그 제작까지. 품목별 구성과 실제 사례를 확인하세요. 2020년 개업 ${companyYear()}년차.`,
     images: [
       {
-        url: "https://www.harangmarketing.com/og-image.png?v=20261001",
+        url: "https://www.harangmarketing.com/og-image.png?v=20261223",
         width: 1200,
         height: 630,
         type: "image/png",

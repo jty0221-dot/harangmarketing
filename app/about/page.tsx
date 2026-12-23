@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     title: "10년 경력 대표가 직접 맡는 마케팅 회사소개 · 하랑마케팅",
     description: "해병대 장교 출신, 카페 창업 실패 경험. 대표님의 돈이 어디에 쓰이는지 직접 챙기고 설명합니다.",
     url: `${BASE}/about`,
-    images: [{ url: "/og-image.png?v=20261001", width: 1200, height: 630, alt: "하랑마케팅 소개" }],
+    images: [{ url: "/og-image.png?v=20261223", width: 1200, height: 630, alt: "하랑마케팅 소개" }],
   },
 };
 
