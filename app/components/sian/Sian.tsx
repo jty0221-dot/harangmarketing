@@ -191,7 +191,7 @@ export function RankSection({ industries, label, soft, title, desc, more }: {
         })}
       </div>
       <p className={s.note}>
-        순위는 애드랭크로 측정한 과거 기록이며 검색수는 네이버 월간 검색수입니다. 특정 순위와 매출은 미리 약속하지 않습니다.
+        순위는 과거에 측정한 기록이며 검색수는 네이버 월간 검색수입니다. 특정 순위와 매출은 미리 약속하지 않습니다.
       </p>
     </Section>
   );

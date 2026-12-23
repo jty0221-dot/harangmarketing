@@ -74,7 +74,7 @@ export default function PlaceRankMonitoring({
         </div>
 
         <p className="mt-5 text-xs text-gray-500 leading-relaxed max-w-3xl">
-          애드랭크로 측정한 네이버 플레이스 순위 기록을 바탕으로 관리합니다. 순위는 업종과 지역의 경쟁 상황에 따라 달라집니다.
+          네이버 플레이스 순위 측정 기록을 바탕으로 관리합니다. 순위는 업종과 지역의 경쟁 상황에 따라 달라집니다.
         </p>
       </div>
     </section>

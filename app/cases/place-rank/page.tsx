@@ -149,7 +149,7 @@ export default function PlaceRankCasesPage() {
           facts={[
             { label: "순위 계측", value: "정해진 시각" },
             { label: "최대 상승", value: PLACE_RANK_BIGGEST_GAIN ? fmtArrow(PLACE_RANK_BIGGEST_GAIN.best) : "계측 중" },
-            { label: "측정 도구", value: "애드랭크" },
+            { label: "측정 방식", value: "순위 추적 도구" },
           ]}
         />
 

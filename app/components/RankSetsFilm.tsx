@@ -66,7 +66,7 @@ export default function RankSetsFilm({ className = '' }: { className?: string })
           아래 큰 숫자는 그 화면의 첫날과 마지막 날 순위를 옮겨 적은 것입니다.
         </span>
         <span className="min-[651px]:hidden">
-          네이버 플레이스 순위 추적 화면의 숫자를 그대로 옮겨 적어 크게 다시 그린 영상입니다. 지역 · 주소 · 업체 이름은 가렸고, 병 · 의원은 날짜와 순위만 실었습니다.
+          업종별 네이버 플레이스 순위 기록을 담은 영상입니다. 지역 · 주소 · 업체 이름은 가렸고, 병 · 의원은 날짜와 순위만 실었습니다.
         </span>{' '}
         개별 매장의 측정 사례이며 결과는 매장마다 다릅니다.
       </figcaption>

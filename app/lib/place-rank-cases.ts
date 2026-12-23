@@ -376,7 +376,7 @@ export const PLACE_RANK_MEASURE_TIME = `네이버 순위가 바뀌는 자정 이
 
 /** 화면 · JSON-LD · llms.txt 가 같은 문장을 쓰도록 한 곳에서 만든다 */
 export const PLACE_RANK_NOTE =
-  `애드랭크 순위 계측 데이터를 기준으로 한 네이버 플레이스 실측값입니다. ` +
+  `순위 측정 기록을 기준으로 한 네이버 플레이스 실측값입니다. ` +
   `${PLACE_RANK_MEASURE_TIME}에 재서 그날 값으로 남기고, 재지 못한 날은 빈칸으로 둡니다. ` +
   `카드마다 그 순위를 잰 날짜를 적었고(가장 최근 계측 ${PLACE_RANK_AS_OF}), 그 뒤 순위가 내려간 건은 내려가기 전 계측 순위와 날짜를 그대로 둡니다. ` +
   `검색량은 그 키워드의 네이버 월 검색수를 ${FILE.volumeAsOf}에 잰 값을 내림해 적었고, ` +

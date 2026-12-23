@@ -40,6 +40,10 @@ const shots = [
 
 ] as const;
 
+// 휴대폰용 영상(harang-hero-sets-m.mp4)은 업종 하나를 1.5초씩 보여 줘서 세트 구간이 804프레임이다 (PC 두 크기는 588 그대로).
+// 세트 영상의 장면 시작이 108 · 648 · 726 이라, 858 뒤의 자막 셋(오른 기록 · 끝 장면 · 카카오)은 휴대폰 영상에서 216프레임 늦게 나온다.
+const PHONE_LATE = 216;
+
 export default function HeroSection({ rankCases = [] }: { rankCases?: RankMotionCase[] }) {
   const [index, setIndex] = useState(0);
   const [showFilm, setShowFilm] = useState(true);
@@ -110,8 +114,9 @@ export default function HeroSection({ rankCases = [] }: { rankCases?: RankMotion
             aria-label="주문과 홍보를 함께 챙기는 사장님, 하랑 마케팅팀의 업무와 음식·숙소 촬영, 고객 질문 예시와 플레이스 측정 사례, 업종별 순위 추적 화면 및 카카오 상담 안내"
             onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
             onTimeUpdate={e => {
+              const late = e.currentTarget.currentSrc.includes('hero-sets-m') ? PHONE_LATE : 0;
               const frame = e.currentTarget.currentTime * 30;
-              setShot(shots.filter(([start]) => frame >= start).length - 1);
+              setShot(shots.filter(([start]) => frame >= start + (start > 858 ? late : 0)).length - 1);
             }}>
             <source media="(max-width: 650px)" src="/harang-hero-sets-m.mp4" type="video/mp4" />
             <source media="(min-width: 901px)" src="/harang-hero-sets-4k.mp4" type="video/mp4" />

@@ -429,7 +429,7 @@ export default function PlaceServicePage() {
               </h2>
             </div>
             <p className="text-sm md:text-[15px] leading-relaxed text-gray-600 mb-8">
-              애드랭크로 측정한 과거 순위입니다. 업체명과 지역은 밝히지 않고
+              순위 추적 도구로 측정한 과거 순위입니다. 업체명과 지역은 밝히지 않고
               업종과 키워드 유형까지만 적습니다. 퍼센트로 말하지 않고 순위와 일수로만 말합니다.
             </p>
 
