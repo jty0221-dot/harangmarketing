@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://www.harangmarketing.com/bucheon-map/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
+<script>if(location.hostname==="www.harangmarketing.com"){window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-L1NX7TPP9Z');const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-L1NX7TPP9Z';document.head.append(s)}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
@@ -50,6 +51,10 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
   const near = (p, list, max, n) => list.filter(o => o !== p && o.x != null).map(o => [o, far(o, p)]).filter(a => a[1] < max).sort((a, b) => a[1] - b[1]).slice(0, n);
   const shown = () => (tab === 'shop' ? shops : marks).filter(p => !grp || (p.group || p.kind) === grp);
 
+  // 방문 집계(build_site.py --ga). 업체 이름과 누른 곳만 보낸다. '내 가게' 에 적은 글은 보내지 않는다
+  const track = (name, data) => self.gtag?.('event', name, data);
+  const seen = (p, from) => !p.mark && track('select_content', { content_type: 'map_view', content_id: p.name, source: from });
+
   const map = await openMap($('map'), base, {
     vivid: true,
     marks: () => [...marks.filter(p => p.kind !== 'park' && p.kind !== 'move'), ...shops].filter(p => p.x != null),
@@ -59,7 +64,7 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
     pins: () => tab === 'mine' && my.x != null ? [{ id: 'my', x: my.x, y: my.y, name: my.name || '내 가게', icon: my.job, on: true }] : [],
     ring: () => tab === 'mine' && my.x != null ? { x: my.x, y: my.y, r: 500 } : null,
     draw: label, hit: (x, y) => boxes.findLast(b => x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h),
-    onPick: id => id !== 'my' && pick(id), onTap: (x, y) => { if (tab === 'mine') { my.x = x; my.y = y; mine(); map.paint(); } },
+    onPick: id => { if (id !== 'my') { pick(id); seen(byId[id], 'pin'); } }, onTap: (x, y) => { if (tab === 'mine') { my.x = x; my.y = y; mine(); map.paint(); } },
     onGrab: () => tour && play(false),
   });
   const tag = p => KIND[p.kind][0];
@@ -110,15 +115,17 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
     const s = shown();
     if (tab === 'mark') $('body').innerHTML = `<div class="use">${[1, 2, 3, 4, 5, 6, 7, 0].map(i => `<span><i style="background:var(--u${i})"></i>${USE[i]}</span>`).join('')}</div>${map.unknown ? `<p class="sub">건물 ${map.unknown}%는 용도 자료가 없어 모래색입니다. 나무는 녹지에 심은 장식입니다.</p>` : ''}<ul>${s.map(p => row(p)).join('')}</ul>`;
     else { const on = s.filter(p => p.x != null), off = s.filter(p => p.x == null); $('body').innerHTML = `<ul>${on.map(p => row(p)).join('')}</ul>${off.length ? `<h2>${esc(cfg.offTitle)}</h2><p class="sub">${esc(cfg.offNote)}</p><ul>${off.map(p => row(p)).join('')}</ul>` : ''}`; }
+    if (cfg.links) $('body').insertAdjacentHTML('beforeend', `<p class="sub links">${cfg.links.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</p>`);
     $('body').scrollTop = 0;
   }
   function card(p) {
     const n = p.x == null ? [] : near(p, shops, 1000, 5), url = p.place ? `https://map.naver.com/p/entry/place/${p.place}` : p.url;
     $('body').innerHTML = `<button class="back" id="back">전체 목록으로</button><div class="card"><p class="sub">${esc(p.mark ? tag(p) : p.cat)}</p><h2>${esc(p.name)}</h2>${p.mark ? (p.fact ? `<p>${esc(p.fact)}</p>` : '') : `<p>${esc(p.line)}</p>`}
       ${p.perk ? `<div class="perk"><span>${esc(cfg.perkLabel)}</span><b>${esc(p.perk)}</b></div>` : ''}${p.addr ? `<p class="sub">${esc(p.addr)}</p>` : ''}${p.note ? `<p class="sub">${esc(p.note)}</p>` : ''}
-      <div class="acts">${url ? `<a class="btn main" href="${esc(url)}" target="_blank" rel="noopener">${p.place ? '네이버 플레이스에서 보기' : '업체 페이지 보기'}</a>` : ''}${p.mark ? '<button id="put" class="main">이 근처에 내 가게 올려 보기</button>' : ''}</div></div>
+      <div class="acts">${url ? `<a class="btn main" id="visit" href="${esc(url)}" target="_blank" rel="noopener">${p.place ? '네이버 플레이스에서 보기' : '업체 페이지 보기'}</a>` : ''}${p.mark ? '<button id="put" class="main">이 근처에 내 가게 올려 보기</button>' : ''}</div></div>
       ${p.mark || p.x == null ? '' : `<h2>찾아오는 길잡이</h2><p class="sub">가까운 주요 건물입니다. 지도 위 직선거리입니다.</p><ul>${near(p, marks, 3000, 3).map(([o, d]) => row(o, d)).join('')}</ul>`}${n.length ? `<h2>${p.mark ? '1km 안의 업체' : '이어서 들르기 좋은 업체'}</h2><p class="sub">지도 위 직선거리입니다.</p><ul>${n.map(([o, d]) => row(o, d)).join('')}</ul>` : ''}`;
     $('back').onclick = () => { sel = null; list(); map.paint(); };
+    if (url) $('visit').onclick = () => track('select_content', { content_type: 'map_visit', content_id: p.name });
     if (p.mark) $('put').onclick = () => { open('mine'); map.fly(p.x, p.y, Math.max(map.k, .7)); };
     $('body').scrollTop = 0;
   }
@@ -150,8 +157,11 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
     if (my.x == null) { $('spot').innerHTML = '<div class="step"><b>지도에서 가게 자리를 눌러 주세요</b><p class="sub">누른 자리에 내 가게 핀이 섭니다.</p></div>'; return; }
     const t = told();
     $('spot').innerHTML = `<div class="step"><b>이 자리에서 가까운 곳</b><ul>${t.m.map(([o, d]) => `<li><span>${esc(o.name)}</span><span>${dist(d)}</span></li>`).join('') || '<li>1.5km 안에 주요 건물이 없습니다.</li>'}<li><span>500m 안의 소개 업체</span><span>${t.n}곳</span></li></ul><p class="sub">지도 위 직선거리입니다.</p></div>
-      <div class="acts"><a class="btn main" href="${esc(cfg.cta.kakao + '?text=' + encodeURIComponent(t.text))}" target="_blank" rel="noopener">카카오톡으로 등록 문의</a><button id="copy">문의 글 복사</button><a class="btn" href="${esc(cfg.cta.check)}" target="_blank" rel="noopener">무료 진단 받기</a></div>
+      <div class="acts"><button id="ask" class="main">카카오톡으로 등록 문의</button><button id="copy">문의 글 복사</button><a class="btn" id="check" href="${esc(cfg.cta.check)}" target="_blank" rel="noopener">무료 진단 받기</a></div>
       <p class="sub" style="margin-top:12px">${esc(cfg.cta.note)}</p>`;
+    // 링크로 두면 집계 도구가 주소에 담긴 가게 이름까지 가져가므로 단추로 연다
+    $('ask').onclick = () => { track('kakao_click', { source: 'bucheon_map' }); self.open(cfg.cta.kakao + '?text=' + encodeURIComponent(told().text), '_blank', 'noopener'); };
+    $('check').onclick = () => track('free_check_click', { source: 'bucheon_map' });
     $('copy').onclick = e => copyText(e.currentTarget, told().text);
   }
 
@@ -175,15 +185,15 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
     $('chips').innerHTML = `<button id="tour" class="main">${tour ? '멈추기' : '둘러보기'}</button>` + [['', '전체'], ...g].map(([k, n]) => [k, n, all.filter(p => !k || (p.group || p.kind) === k).length]).filter(a => a[2]).map(([k, n, c]) => `<button data-g="${k}" aria-pressed="${k === grp}">${esc(n)} ${c}</button>`).join('');
   }
   function open(t) { if (tour) play(false); tab = t; grp = ''; sel = null; bar(); if (t === 'mine') { $('body').innerHTML = ''; mine(); } else list(); map.paint(); }
-  $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { open(b.dataset.t); if (b.dataset.t === 'shop') home(); } };
+  $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { open(b.dataset.t); if (b.dataset.t === 'shop') home(); if (b.dataset.t === 'mine') track('map_mine_open'); } };
   $('chips').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'tour') return play(!tour);
+    if (b.id === 'tour') { if (!tour) track('map_tour_start'); return play(!tour); }
     if (tour) play(false);
     grp = b.dataset.g; sel = null; bar(); list();
     const s = shown().filter(p => p.x != null); whole() ? map.fit(whole()) : s[0] ? map.fly(s[0].x, s[0].y, .7) : map.paint();
   };
-  $('body').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) { if (tour) play(false); pick(b.dataset.id); } });
+  $('body').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) { if (tour) play(false); pick(b.dataset.id); seen(byId[b.dataset.id], 'list'); } });
   $('in').onclick = () => map.zoomAt(1.5); $('out').onclick = () => map.zoomAt(1 / 1.5);
   $('all').onclick = () => map.fit(base.box, 20);
   $('tilt').onclick = () => { const on = !map.tilted; map.tilt(on); $('tilt').textContent = on ? '평면' : '입체'; }; $('turn').onclick = () => map.turn(Math.PI / 4);
@@ -194,7 +204,7 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
   bar(); list();
   map.start(first, 10);
   // 주소 뒤에 #업체id 를 붙이면 그 업체가 바로 열린다
-  const go = () => { const id = decodeURIComponent(self.location.hash.slice(1)); if (byId[id]) { if (tour) play(false); pick(id); } };
+  const go = () => { const id = decodeURIComponent(self.location.hash.slice(1)); if (byId[id]) { if (tour) play(false); pick(id); seen(byId[id], 'link'); } };
   addEventListener('hashchange', go); if (self.location.hash) setTimeout(go, still.matches ? 0 : 1700);
 })().catch(e => { $('body').textContent = '지도 자료를 불러오지 못했습니다. 새로고침해 주세요. (' + e.message + ')'; });
 }

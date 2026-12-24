@@ -100,6 +100,8 @@ export default function HomePage() {
               <Link href="/services">전체 서비스 안내</Link>
               <Link href="/services/photo/price">촬영 견적 보기</Link>
               <Link href="/portfolio">포트폴리오</Link>
+              {/* 정적 페이지라 Link 가 아니라 a 로 연다 */}
+              <a href="/bucheon-map">부천 3D 업체 지도</a>
               {SNS_STORE_ENABLED && <><Link href="/sns">SNS 스토어</Link><Link href="/sns/track">주문 조회</Link></>}
             </div>
           </div>

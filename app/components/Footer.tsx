@@ -184,6 +184,12 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                   </li>
                 ))}
                 <li>
+                  {/* 정적 페이지라 Link 가 아니라 a 로 연다 */}
+                  <a href="/bucheon-map" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-gray-900 transition-colors text-gray-700">
+                    부천 3D 업체 지도
+                  </a>
+                </li>
+                <li>
                   <a
                     href="https://blog.naver.com/harangmarketing"
                     target="_blank"
