@@ -1,4 +1,5 @@
 import Film14 from "@/app/components/Film14";
+import ServiceFilm from "@/app/components/ServiceFilm";
 import Link from "next/link";
 import PersuasionSians from "../../components/PersuasionSians";
 import { PersuasionSection } from "../../components/PlainBlock";
@@ -280,7 +281,7 @@ export default function DetailPageServicePage() {
       <JsonLd data={LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
-        <Film14 path="/services/detail-page" />
+        <Film14 path="/services/detail-page" media={<ServiceFilm name="detail-page" />} />
         {/* 히어로 */}
         <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">

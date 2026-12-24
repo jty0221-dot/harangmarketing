@@ -1,4 +1,6 @@
 import Film14 from "@/app/components/Film14";
+import ServiceFilm from "@/app/components/ServiceFilm";
+import InstagramWorks from "./InstagramWorks";
 import Link from "next/link";
 import { Plain } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
@@ -353,7 +355,7 @@ export default function InstagramServicePage() {
       <Header />
 
       <main className="pt-[104px] md:pt-[108px]">
-        <Film14 path="/services/instagram" />
+        <Film14 path="/services/instagram" media={<ServiceFilm name="instagram" />} />
         {/* 히어로 */}
         <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
@@ -594,6 +596,8 @@ export default function InstagramServicePage() {
             </div>
           </div>
         </section>
+
+        <InstagramWorks />
 
         {/* 하이라이트 세팅 포트폴리오 · 3층
             대표 지시 2026-09-07 (월) 세 줄로 이 구조가 정해졌다.

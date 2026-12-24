@@ -1,0 +1,96 @@
+import { SITE } from './seo';
+
+/**
+ * 서비스 쪽 영상 목록. 화면(ServiceFilm)과 검색용 정보(VideoObject · 사이트맵)가 같이 읽는다.
+ * page 는 그 영상을 대표하는 주소 하나다. 같은 영상이 다른 쪽에도 나오지만 검색용 정보는 이 주소에만 둔다.
+ */
+export const FILMS = {
+  homepage: {
+    page: '/services/homepage',
+    title: '병원 홈페이지 제작 시안과 실제로 열린 홈페이지',
+    label: '빈 화면이 병원 홈페이지로 채워지고, 진료과별 시안과 휴대폰 화면, 실제로 열린 홈페이지들이 이어지는 영상',
+    note: '병원 화면은 디자인 시안이며 병원명과 사진은 가상입니다. 실제로 열린 홈페이지는 협력 제작 사례이고 업체 이름은 가렸습니다.',
+  },
+  'blog-marketing': {
+    page: '/services/blog-marketing',
+    title: '네이버 블로그 마케팅 업종별 검색 화면',
+    label: '손님의 질문이 검색어가 되고, 업종별 네이버 블로그 검색 결과 화면으로 이어지는 영상',
+    note: '협력 배포망이 올린 글의 실제 검색 화면입니다. 글쓴이와 본문은 가렸습니다.',
+  },
+  photo: {
+    page: '/services/photo',
+    title: '음식 사진과 숙소 사진촬영 포트폴리오',
+    label: '음식 사진과 숙소 사진이 이어지고, 실제로 찍은 매장 사진들이 벽처럼 펼쳐지는 영상',
+    note: '촬영 협력사와 함께 작업한 실제 매장 사진입니다.',
+  },
+  'detail-page': {
+    page: '/services/detail-page',
+    title: '스마트스토어 상세페이지 제작 사례',
+    label: '실제로 만든 상세페이지가 첫 화면부터 구매 이유까지 차례로 넘어가는 영상',
+    note: '실제로 만든 상세페이지입니다.',
+  },
+  instagram: {
+    page: '/services/instagram',
+    title: '인스타그램 릴스와 하이라이트, 카드뉴스 제작 사례',
+    label: '직접 만든 릴스와 업종별 하이라이트, 카드뉴스가 이어지는 영상',
+    note: '릴스와 카드뉴스는 하랑이 만든 것이고, 하이라이트는 실제 계정에 올린 화면입니다. 업체명은 가렸습니다.',
+  },
+  'cafe-distribution': {
+    page: '/services/cafe-distribution',
+    title: '네이버 카페 배포 업종별 검색 화면',
+    label: '검색어를 치면 네이버 카페 글이 검색 결과에 나오는 화면이 업종별로 이어지는 영상',
+    note: '협력 배포망이 올린 글의 실제 검색 화면입니다. 카페 이름과 본문은 가렸습니다.',
+  },
+  'blog-design': {
+    page: '/services',
+    title: '홈페이지형 블로그 디자인 포트폴리오',
+    label: '네이버 블로그를 홈페이지처럼 꾸민 디자인이 업종별로 이어지는 영상',
+    note: '협력 디자이너와 실제로 만든 화면입니다. 업체명은 가렸습니다.',
+  },
+  google: {
+    page: '/services/google-business-profile',
+    title: '구글 비즈니스 프로필 직접 설정하는 화면',
+    label: '구글 비즈니스 프로필에서 업종과 소개 글, 지도 위치, 사진을 차례로 채우는 실제 설정 화면 영상',
+    note: '하랑마케팅 프로필을 직접 설정하는 실제 화면입니다. 다른 업체 이름과 전화번호는 가렸습니다.',
+  },
+  'kakao-sender': {
+    page: '/kakao-sender',
+    title: '카톡 예약 발송 프로그램 사용 화면',
+    label: '보낼 방을 고르고 글과 시각을 정한 뒤 승인하면 예약대로 보내는 카톡 예약 발송 프로그램 화면 영상',
+    note: '실제 프로그램 화면입니다. 방 이름은 가상이며, 예약은 승인해야 나가고 발송 시각에 PC와 카카오톡이 켜져 있어야 합니다.',
+  },
+} as const;
+
+export type FilmName = keyof typeof FILMS;
+/** 영상을 갈아 끼우면 같이 고친다 */
+const PUBLISHED = '2026-12-25T00:00:00+09:00';
+
+export function filmLd(name: FilmName) {
+  const { page, title, label } = FILMS[name];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    '@id': `${SITE.base}${page}#film-${name}`,
+    name: title,
+    description: label,
+    thumbnailUrl: [`${SITE.base}/film-${name}.jpg`],
+    contentUrl: `${SITE.base}/film-${name}.mp4`,
+    uploadDate: PUBLISHED,
+    duration: 'PT15S',
+    inLanguage: 'ko',
+  };
+}
+
+/** 사이트맵에 붙이는 영상 정보. 해당 주소에 대표 영상이 없으면 undefined */
+export function sitemapVideos(url: string) {
+  const names = (Object.keys(FILMS) as FilmName[]).filter((name) => SITE.base + FILMS[name].page === url);
+  if (!names.length) return undefined;
+  return names.map((name) => ({
+    title: FILMS[name].title,
+    description: FILMS[name].label,
+    thumbnail_loc: `${SITE.base}/film-${name}.jpg`,
+    content_loc: `${SITE.base}/film-${name}.mp4`,
+    duration: 15,
+    publication_date: PUBLISHED,
+  }));
+}

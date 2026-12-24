@@ -2,7 +2,7 @@ import { googleProfilePlans, profileWon, profileFeeSummary } from "../../lib/goo
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { SITE, ORG_ID } from "../../lib/seo";
-import MapCover from "./MapCover";
+import ServiceFilm from "../../components/ServiceFilm";
 import s from "./profile.module.css";
 
 const title = "구글 마케팅 · 비즈니스 프로필 대행과 홈페이지 SEO 최적화";
@@ -27,7 +27,7 @@ export default function Profile(){
       <h1>구글 검색부터<br/>매장 예약까지</h1>
       <p>구글 지도에는 영업 중인데 홈페이지엔 휴무라고 뜨면 손님은 어디로 갈까요? 두 곳의 정보를 맞추고 검색부터 전화와 예약까지 직접 확인합니다.</p>
       <a href="#scope">대행 가격과 작업 범위 보기 ↓</a></div>
-      <MapCover/>
+      <ServiceFilm name="google"/>
     </section>
     <section className={s.scope} id="scope">
       <h2>구글 비즈니스 프로필 대행 가격</h2>

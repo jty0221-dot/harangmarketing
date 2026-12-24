@@ -9,6 +9,7 @@ import { PHOTO_PORTFOLIOS } from "./lib/photo-portfolios";
 import { RESULT_CASES } from "./lib/result-cases";
 import { INFLUENCER_REFS } from "./lib/influencer-distribution";
 import { CLINIC_LINE_PAGES } from "./lib/clinic-homepage";
+import { sitemapVideos } from "./lib/service-films";
 
 const BASE = SITE.base;
 
@@ -100,5 +101,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.7,
   }));
-  return [...staticPages, ...blogPages, ...photoPages, ...resultCasePages];
+  return [...staticPages.map((page) => ({ ...page, videos: sitemapVideos(page.url) })), ...blogPages, ...photoPages, ...resultCasePages];
 }

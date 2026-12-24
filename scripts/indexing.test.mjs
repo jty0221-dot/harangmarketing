@@ -29,6 +29,8 @@ const dependencies = {
   './lib/photo-portfolios': {PHOTO_PORTFOLIOS:[{type:'food',id:'fixture',images:[{src:'/photo.jpg'}]}]},
   './lib/clinic-homepage': {CLINIC_LINE_PAGES:[{path:'/services/homepage/clinic'},{path:'/services/homepage/clinic/geo'}]},
   './lib/result-cases': {RESULT_CASES:[]},
+  './lib/influencer-distribution': {INFLUENCER_REFS:[{image:'/influencer-ref/fixture.webp'}]},
+  './lib/service-films': {sitemapVideos: (url) => url === base + '/kakao-sender' ? [{title:'Film', content_loc: base + '/film-kakao-sender.mp4'}] : undefined},
 };
 // Different build clocks must not pretend that untouched content changed.
 class FutureDate extends Date { constructor(...args) { super(...(args.length ? args : ['2030-01-01'])); }}
@@ -36,6 +38,8 @@ const sitemap = load('app/sitemap.ts', dependencies)();
 const future = load('app/sitemap.ts', dependencies, FutureDate)();
 assert.equal(JSON.stringify(sitemap), JSON.stringify(future));
 assert.equal(sitemap.find(p => p.url === base + '/about').lastModified, undefined);
+assert.equal(sitemap.find(p => p.url === base + '/kakao-sender').videos.length, 1);
+assert.equal(sitemap.find(p => p.url === base + '/about').videos, undefined);
 assert.equal(sitemap.find(p => p.url === base).lastModified.toISOString(), '2026-10-28T00:00:00.000Z');
 assert.equal(sitemap.find(p => p.url.endsWith('/published-cms-post')).lastModified.toISOString(), '2026-10-20T00:00:00.000Z');
 assert.equal(sitemap.find(p => p.url === base + '/blog').lastModified.toISOString(), '2026-10-20T00:00:00.000Z');
@@ -68,6 +72,7 @@ const rss = load('app/rss.xml/route.ts', {
     {path:'/services/homepage/clinic/geo', title:'Undated service', desc:'Details'},
   ]},
   '../lib/seo': {PAGE_UPDATED:{'/services/homepage/clinic':'2026-10-30'}},
+  '../lib/exposure-pages': {BLOG_EXPOSURE:{path:'/blog_exposure'}, BLOG_EXPOSURE_DESC:'/services/fixture', BLOG_EXPOSURE_TITLE:'/services/fixture', INFLUENCER_DESC:'/services/fixture', INFLUENCER_PAGE:{path:'/influencer_page', title:'Fixture', desc:'Fixture'}, INFLUENCER_TITLE:'/services/fixture'},
 });
 const feed = await (await rss.GET()).text();
 assert.ok(feed.includes(`<lastBuildDate>${new Date('2026-10-30').toUTCString()}</lastBuildDate>`));

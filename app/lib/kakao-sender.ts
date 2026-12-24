@@ -360,17 +360,17 @@ export const KS_FAQ: FaqItem[] = [
 export type KsShot = { src: string; alt: string; caption: string; width: number; height: number };
 
 /**
- * 프로그램 화면 캡처 (1.8.0 화면 · 예시 이름 · 실제 고객 이름 없음 · 왼쪽 요금 칸 잘라냄).
- * 원본은 harang-content\clients\harang\posts\2610_01_사진\ 이다. 그 뒤 판의 보내기 화면에는 광고 글 체크 줄 · 큐 담기 단추가 더해졌지만 이 캡처는 1.8.0 이다 (새 캡처는 연진 소관).
+ * 프로그램 화면 캡처 (가상 이름 · 왼쪽 요금 칸 잘라냄). send · schedule · clients 는 2026-12-24 새 화면(본부장\카톡예약\화면자료_20261224), 나머지는 1.8.0 화면이다.
+ * 원본은 harang-content\clients\harang\posts\2610_01_사진\ 이다.
  * 순서가 자리다 : 0 첫 화면 · 1~4 쓰는 순서 아래 · 5 확인 창(실수 방지 칸).
  */
 export const KS_SHOTS: KsShot[] = [
   {
     src: "/kakao-sender/shot-send.png",
-    alt: "카톡 예약 발송 보내기 화면. 왼쪽에서 보낼 방을 고르고 오른쪽 글 칸에 이름 자리를 넣은 인사 글과 예약 시각, 방 사이 간격을 넣습니다",
-    caption: "보내기 화면 · 글에 이름 자리를 넣으면 방마다 이름이 바뀌어 나갑니다",
-    width: 1123,
-    height: 900,
+    alt: "카톡 예약 발송 보내기 화면. 왼쪽에서 보낼 방 세 곳을 고르고 오른쪽 글 칸에 새해 인사 글을 적었습니다",
+    caption: "보내기 화면 · 방을 여러 개 고르고 글은 한 번만 씁니다",
+    width: 1568,
+    height: 1026,
   },
   {
     src: "/kakao-sender/shot-status.png",
@@ -383,15 +383,15 @@ export const KS_SHOTS: KsShot[] = [
     src: "/kakao-sender/shot-schedule.png",
     alt: "카톡 예약 발송 예약 목록 화면. 예약마다 보낼 시각, 반복, 방 수, 승인 상태가 보이고 승인 · 수정 · 취소 단추가 있습니다",
     caption: "예약 목록 · 승인한 예약만 그 시각에 나갑니다",
-    width: 1123,
-    height: 900,
+    width: 1568,
+    height: 1026,
   },
   {
     src: "/kakao-sender/shot-clients.png",
     alt: "카톡 예약 발송 클라이언트 화면. 업체명과 방 이름, 그룹을 목록으로 저장하고 찾기 칸과 그룹 고르기로 걸러 봅니다",
     caption: "클라이언트 · 찾기와 그룹별 보기",
-    width: 1123,
-    height: 900,
+    width: 1568,
+    height: 1026,
   },
   {
     src: "/kakao-sender/shot-templates.png",

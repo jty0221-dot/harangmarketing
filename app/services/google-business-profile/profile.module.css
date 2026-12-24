@@ -10,24 +10,11 @@
 .hero p{max-width:28em}
 .hero a,.end a,.scope a{background:#07594d;color:white;display:inline-flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;padding:13px 22px;margin-top:28px;font-weight:700}
 .page a:hover{filter:brightness(.84);text-decoration:underline}
-.map{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;background:#e5efe9;color:#103f3a;overflow:hidden;letter-spacing:-.035em;word-break:keep-all}
-.map>svg{width:100%;height:auto;display:block}
-.hero .map{display:block;width:100%;min-width:0;border-radius:24px;background:#f1f6f3;border:1px solid #d7e6de}
-.sheet{padding:20px;min-width:0}
-.options{display:flex;gap:5px;padding:4px;background:white;border-radius:14px;margin-bottom:16px}
-.options button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:15px;font-weight:700;border-radius:10px;cursor:pointer}
-.options button[aria-pressed=true]{background:#07594d;color:white}
-.options button:focus-visible{outline:3px solid #2791f2}
-.sheet b,.sheet small{display:block;line-height:1.55}
-.sheet b{font-size:18px}
-.sheet small{color:#475b57;font-size:15px;margin-top:4px}
 .guide{margin-top:70px}
 .guide div{display:grid;grid-template-columns:1fr 2fr;gap:32px;border-top:1px solid #d5dfda;padding:24px 0}
 .guide h3{margin:0}
 .guide a{display:inline-block;font-weight:700;color:#07594d;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
-@media(max-width:800px){.map{display:block}.guide div{grid-template-columns:1fr;gap:10px}}
-@media(max-width:480px){.sheet{padding:14px}.options button{font-size:14px;gap:4px}.sheet b{font-size:17px}.sheet small{font-size:14px}}
-@media(max-width:365px){.options button{flex-direction:column;gap:1px;font-size:13px}}
+@media(max-width:800px){.guide div{grid-template-columns:1fr;gap:10px}}
 .scope,.faq{margin:clamp(54px,8vw,102px) 0}
 .scope>div,.record dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .scope article{display:flex;flex-direction:column;border-top:2px solid #07594d;padding:22px 12px 0 0}

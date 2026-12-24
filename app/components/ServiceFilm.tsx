@@ -1,40 +1,42 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
+import { FILMS, filmLd, type FilmName } from '../lib/service-films';
 import { useVisibleLoop } from './useVisibleLoop';
+import JsonLd from './JsonLd';
 
 /**
  * 서비스 쪽 맨 위 영상. 실제 자료로 만든 15초 반복 영상이다 (2026-12-24 대표 지시).
- * 만드는 곳은 본부장\홈페이지\서비스영상_시네틱_20261224 (svcfilm.py) 이다. 바꾸면 public 의 film-{name} 파일 셋을 같이 바꾼다.
+ * 만드는 곳은 본부장\홈페이지\서비스영상_시네틱_20261224 (svcfilm.py · svcfilm2.py · svcfilm3.py) 이다.
+ * 휴대폰에는 같은 장면을 크게 다시 놓은 세로판(-v)을 준다. 바꾸면 public 의 film-{name} 파일 다섯(mp4 · -m.mp4 · -v.mp4 · jpg · -v.jpg)을 같이 바꾼다.
  */
-const FILMS = {
-  homepage: {
-    label: '빈 화면이 홈페이지로 채워지고, 업종별 시안과 휴대폰 화면, 실제로 열린 홈페이지들이 이어지는 영상',
-    note: '업종별 화면은 시안이며 업체명과 사진은 가상입니다. 실제로 열린 홈페이지는 협력 제작 사례이고 업체 이름은 가렸습니다.',
-  },
-  'blog-marketing': {
-    label: '손님의 질문이 검색어가 되고, 업종별 네이버 블로그 검색 결과 화면으로 이어지는 영상',
-    note: '협력 배포망이 올린 글의 실제 검색 화면입니다. 글쓴이와 본문은 가렸습니다.',
-  },
-} as const;
 
-export default function ServiceFilm({ name }: { name: keyof typeof FILMS }) {
+export default function ServiceFilm({ name, lazy }: { name: FilmName; lazy?: boolean }) {
   const video = useVisibleLoop();
-  const { label, note } = FILMS[name];
+  const { label, note, page } = FILMS[name];
+  const pathname = usePathname();
   return (
     <figure className="m-0">
+      {pathname === page && <JsonLd data={filmLd(name)} />}
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[var(--w-primary)] shadow-sm sm:aspect-video">
+      <picture>
+        <source media="(max-width: 639px)" srcSet={`/film-${name}-v.jpg`} />
+        <img src={`/film-${name}.jpg`} alt="" loading={lazy ? 'lazy' : 'eager'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      </picture>
       <video
         ref={video}
         muted
         loop
         playsInline
         preload="none"
-        poster={`/film-${name}.jpg`}
         aria-label={label}
-        className="block aspect-video w-full rounded-2xl bg-[var(--w-primary)] object-cover shadow-sm"
+        className="absolute inset-0 h-full w-full object-cover"
       >
+        <source media="(max-width: 639px)" src={`/film-${name}-v.mp4`} type="video/mp4" />
         <source media="(max-width: 1100px)" src={`/film-${name}-m.mp4`} type="video/mp4" />
         <source src={`/film-${name}.mp4`} type="video/mp4" />
       </video>
+      </div>
       <figcaption className="mt-3 text-xs text-gray-500 leading-relaxed">{note}</figcaption>
     </figure>
   );

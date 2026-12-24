@@ -18,7 +18,7 @@ export function useVisibleLoop() {
         el.pause();
         return;
       }
-      if (el.paused) void el.play().catch(() => { el.controls = true; });
+      if (el.paused) void el.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError') el.controls = true; });
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;

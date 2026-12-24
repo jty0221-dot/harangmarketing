@@ -224,7 +224,7 @@ export default function Header() {
               target={/^https?:\/\//.test(msg.ctaHref) ? "_blank" : undefined}
               rel={/^https?:\/\//.test(msg.ctaHref) ? "noopener noreferrer" : undefined}
               /* 공지 바가 거의 검정이라 짙은 남색 버튼은 묻힌다 — 시그니처 블루로 띄운다 */
-              className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-white font-bold text-xs transition-colors"
+              className="shrink-0 inline-flex items-center gap-1 px-3.5 min-h-11 rounded-lg text-white font-bold text-[13px] transition-colors"
               style={{ background: "var(--w-blue-50)" }}
             >
               <Clock size={10} strokeWidth={2.5} />

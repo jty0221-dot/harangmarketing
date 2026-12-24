@@ -34,7 +34,7 @@ export default function ServicePlayer({film,name,steps,agency=false}:Props){
   function attach(v:HTMLVideoElement){
     if(v.hasAttribute('src'))return;
     const compact=window.matchMedia('(max-width: 900px)').matches;
-    v.src=src+(agency&&compact?'-m':'')+'.mp4';
+    v.src=src+(compact?'-m':agency?'-hd':'')+'.mp4';
   }
   function play(v:HTMLVideoElement) {
     attach(v);
