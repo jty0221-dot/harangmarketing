@@ -1,0 +1,47 @@
+# config 형식
+
+## promo
+
+```json
+{
+ "title": "가나동 상점가 지도",
+ "search": "페이지 설명 두세 문장 (600자 미만)",
+ "lead": "핀을 누르면 가게 소개와 혜택이 보입니다.",
+ "perkLabel": "상점가 방문 혜택",
+ "groups": [["eat", "먹거리"], ["life", "생활"]],
+ "offTitle": "핀 없이 소개하는 업체",
+ "offNote": "출장 · 온라인으로 만나는 곳입니다.",
+ "places": [
+  {"id": "a1", "name": "예시식당", "cat": "한식", "group": "eat", "icon": "food",
+   "line": "소개 한 줄", "perk": "음료 서비스", "place": "네이버 플레이스 번호",
+   "lon": 126.7660, "lat": 37.5035, "area": "중동", "addr": "주소", "note": "덧붙일 말"},
+  {"id": "a2", "name": "예시출장", "cat": "누수", "group": "life", "icon": "fix", "line": "소개 한 줄", "url": "https://..."}
+ ]
+}
+```
+
+- 꼭 있어야 하는 값: `id name cat group icon line`. 나머지는 없으면 화면에서 빠진다.
+- `place` 가 있으면 버튼이 네이버 플레이스로, 없으면 `url` 로 간다.
+- `icon`: food cafe hair beauty office gym play flower school wear fix
+
+## market
+
+```json
+{
+ "title": "부천 상권 분석 지도", "search": "...", "lead": "...",
+ "note": "언제, 어디 기준, 표본이라는 단서",
+ "sets": [
+  {"key": "cafe", "label": "카페", "query": "부천 카페", "total": 4320,
+   "find": "가장 중요한 발견 한두 문장", "use": ["제안할 것 1", "제안할 것 2"], "care": "법적 주의 (없으면 빈 값)"}
+ ]
+}
+```
+
+`places.json` 은 한 줄에 한 곳씩 적은 배열이다.
+
+```json
+{"k":"cafe","id":"플레이스 번호","n":"이름","r":1,"v":1785,"b":349,"bk":1,"d":"중동","lon":126.7695,"lat":37.5015}
+```
+
+`k` 업종 키, `r` 순위, `v` 방문자 리뷰, `b` 블로그·카페 리뷰, `bk` 네이버 예약(1/0), `d` 동.
+중앙값, 비율, 동네 분포, 반경 집계는 화면에서 계산한다. `find` 와 `use` 에 숫자를 적을 때는 화면 숫자와 맞춘다.
