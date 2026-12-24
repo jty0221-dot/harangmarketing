@@ -66,6 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/process`,                 lastModified: lm("/process"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/faq`,                     lastModified: lm("/faq"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/blog`,                    lastModified: blogUpdated ? new Date(blogUpdated) : undefined, changeFrequency: "weekly",  priority: 0.7 },
+    { url: `${BASE}/bucheon-map`,             lastModified: lm("/bucheon-map"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/location`,                lastModified: lm("/location"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/location/gyeonggi`,       lastModified: lm("/location/gyeonggi"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/location/seoul`,          lastModified: lm("/location/seoul"), changeFrequency: "monthly", priority: 0.8 },

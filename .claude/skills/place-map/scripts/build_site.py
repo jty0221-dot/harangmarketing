@@ -3,6 +3,7 @@
   python3 build_site.py promo  <base.json> <config.json> <출력폴더>
   python3 build_site.py city   <base.json> <config.json> <출력폴더>      컬러판: 주요 건물 + 업체 + 내 가게 올려 보기
   python3 build_site.py market <base.json> <config.json> <출력폴더> <places.json>
+  --site <주소> 를 붙이면 그 주소의 정적 페이지로 만든다 (홈페이지에 올릴 때). 검색 설명, 대표 주소, 공유 카드(og.jpg)가 들어간다
   --inline 을 붙이면 single.html 한 파일로도 저장한다 (메일·카톡으로 보내거나 홈페이지에 올릴 때)
 
 config 의 title, search 는 <title> 과 검색 설명에 들어간다. 화면 문구에 긴 대시와 별표가 있으면 멈춘다.
@@ -10,6 +11,11 @@ config 의 title, search 는 <title> 과 검색 설명에 들어간다. 화면 �
 import html, json, os, shutil, sys
 
 args = [a for a in sys.argv[1:] if a != '--inline']
+site = ''
+if '--site' in args:
+    i = args.index('--site')
+    site = args[i + 1].rstrip('/')
+    del args[i:i + 2]
 kind, base, config, out = args[:4]
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
 os.makedirs(out, exist_ok=True)
@@ -30,6 +36,27 @@ if kind == 'market':
     data['places'] = args[4]
 
 page = read(f'{A}/{kind}.html').replace('{{TITLE}}', html.escape(cfg['title'])).replace('{{SEARCH}}', html.escape(cfg['search']))
+if site:
+    desc = cfg.get('desc', '')
+    if not desc or len(desc) > 80:
+        sys.exit(f'--site 에는 config 의 desc 가 80자 이내로 있어야 합니다 (지금 {len(desc)}자)')
+    e = lambda v: html.escape(v, quote=True)
+    path = '/' + site.split('/', 3)[3]
+    name = e(cfg['title'] + (' | ' + cfg['brand'] if cfg.get('brand') else ''))
+    # 주소 끝에 빗금이 없어도 자료를 찾도록 base 를 둔다
+    head = f'''<base href="{e(path)}/">
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{e(site)}">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{name}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{e(site)}">
+<meta property="og:image" content="{e(site)}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+'''
+    start, end = page.index('<title>'), page.index('<meta name="viewport"')
+    page = page[:start] + f'<title>{name}</title>\n' + head + page[end:]
 open(f'{out}/index.html', 'w', encoding='utf-8').write(page)
 for f in ('map.js', 'map3d.js', 'style.css'):
     shutil.copy(f'{A}/{f}', out)
