@@ -1,0 +1,6 @@
+/* 시안 캡처가 줄마다 반대 방향으로 흐른다. 한 줄은 같은 묶음을 두 번 이어 붙여 끊김 없이 돈다 */
+.row{display:flex;gap:14px;width:max-content;animation:flow 46s linear infinite}
+.row[data-dir="back"]{animation-direction:reverse;animation-duration:54s}
+.wall{transform:rotate(-5deg) scale(1.14);transform-origin:center}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+@media(prefers-reduced-motion:reduce){.row{animation:none}}

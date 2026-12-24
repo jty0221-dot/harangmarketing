@@ -54,7 +54,8 @@ const films:Record<string,string>={
   "/services#kakaomap": "services-kakaomap",
   "/services#startup": "services-startup"
 };
-export default function Film14({path,consultHref}:{path:string;consultHref?:string}){
+/** media 를 주면 연출 클립 자리에 그것을 놓는다 (실제 자료로 만든 영상을 쓰는 쪽). */
+export default function Film14({path,consultHref,media}:{path:string;consultHref?:string;media?:React.ReactNode}){
  const entry=(copy as Record<string,string[]>)[path];
  const film=films[path];
  if(!film||!entry)return null;
@@ -78,7 +79,7 @@ export default function Film14({path,consultHref}:{path:string;consultHref?:stri
    <p className={s.lead}>{text}</p>
    <div className={s.actions}><a href={consultHref || href}>{action}<ArrowUpRight size={18}/></a>{!learn&&!anchor&&<a href="#service-body">상세 보기<ArrowDown size={16}/></a>}</div>
   </>;
- const stage = <>
+ const stage = media ?? <>
     <ServicePlayer agency={agency} key={film} film={film} name={name} steps={entry.slice(4)}/>
     <small className={s.note}>{agency?<>인물과 상담 장면은 AI로 연출했습니다.　<a href={'/agency59/'+film+'.mp4'} target="_blank" rel="noopener" className="underline">4K 편집본 보기</a></>:["services", "academy", "beauty", "blog-marketing", "cafe", "cafe-distribution", "cafe-examples", "clinic", "medical-ad-guide", "detail-page", "detail-examples", "homepage", "clinic-site", "dental", "derma", "geo", "oriental", "plastic", "tax", "instagram", "persuasion", "photo", "price", "powercontents", "restaurant", "review", "shopping", "free-check", "cases", "place-rank", "contact", "portfolio", "process", "about", "blog", "faq", "location", "seoul", "gyeonggi", "incheon", "kakao-sender", "services-naver-ads", "services-kakaomap", "services-startup"].includes(film)?(film==='place-rank'?'사진은 ':'')+'업종 이해를 위한 연출 이미지입니다.':'하랑마케팅 보유 자료로 구성했습니다.'}</small>
   </>;

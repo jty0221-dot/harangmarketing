@@ -7,13 +7,18 @@ import { RESULT_CASES } from "../../lib/result-cases";
 import { SITE_AUDIT_CASES } from "../../lib/site-audit-cases";
 import { Plain, SearchSketch } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
-import { ArrowRight, Bot, Camera, FileText, ImageOff, LayoutGrid, MapPin, MessageCircle, Phone, Search, ShieldCheck, Smartphone, } from "lucide-react";
+import { ArrowRight, Bot, Camera, ClipboardList, FileText, Globe, ImageOff, LayoutGrid, MapPin, MessageCircle, Phone, Search, ShieldCheck, Smartphone, } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import JsonLd from "../../components/JsonLd";
 import { SITE, breadcrumbLd, faqLd, webPageLd, updatedAt } from "../../lib/seo";
-import { HP_DATA_DATE, HP_STATS } from "../../lib/homepage-portfolio";
+import { HP_DATA_DATE } from "../../lib/homepage-portfolio";
 import HomepageGallery from "./HomepageGallery";
+import HomepageBrief from "./HomepageBrief";
+import IndustryPath from "./IndustryPath";
+import DraftWall from "./DraftWall";
+import ScrollSteps from "../../components/ScrollSteps";
+import BeforeAfterSlider from "../../components/BeforeAfterSlider";
 import { HOMEPAGE_TIERS } from "../../lib/homepage-pricing";
 
 const PATH = "/services/homepage";
@@ -61,6 +66,18 @@ const STEPS: { title: string; desc: string; bold?: string }[] = [
   { title: "오픈 · 인계", desc: "대표님 명의 도메인으로 열고 관리 방법을 알려 드립니다. 월 관리는 선택입니다" },
 ];
 
+const PARTNER_SITES = [
+  { id: "studio", kind: "건축 설계" },
+  { id: "golf", kind: "골프 행사 대행" },
+  { id: "realestate", kind: "부동산 중개" },
+  { id: "translation", kind: "통역 · 번역" },
+  { id: "edu", kind: "교육" },
+  { id: "bio", kind: "바이오 원료" },
+];
+
+// 진행 순서 다섯 단계의 아이콘 (STEPS 와 같은 순서)
+const STEP_ICONS = [MessageCircle, ClipboardList, LayoutGrid, ShieldCheck, Globe];
+
 const FAQ = [
   { q: "가게 사진이 하나도 없는데 괜찮나요?", a: "괜찮습니다. 촬영 가이드를 보내 드리고, 휴대폰으로 찍으신 사진으로 시작합니다. 사진이 늦어지면 그 자리는 비워 두고 먼저 엽니다" },
   { q: "우리 업종이 목록에 없으면요?", a: "가장 가까운 시안에서 시작해 대표님 업종에 맞게 구성과 문구를 새로 짭니다" },
@@ -106,8 +123,6 @@ export default function HomepageServicePage() {
   const pair=reports.find(c=>c.id==="case-02")?.beforeAfter?.[0];
   const stats = [
     { label: "공개 마케팅 보고서", value: reports.length, unit: "건" },
-    { label: "디자인 참고 업종", value: HP_STATS.industries, unit: "종" },
-    { label: "참고 디자인", value: HP_STATS.designs, unit: "가지" },
     { label: "제작 기간", value: 15, unit: "영업일" },
   ];
   return (
@@ -115,7 +130,8 @@ export default function HomepageServicePage() {
       <Header />
       <main className="min-h-screen pt-[104px] md:pt-[108px]" style={{ background: "var(--w-bg-alt)" }}>
         <Suspense fallback={null}><ClinicEntry placement="first" /></Suspense>
-        <Film14 path="/services/homepage" />
+        {/* 첫 화면은 연출 클립이 아니라 실제로 만든 시안 화면이다 (2026-12-23 대표 지시) */}
+        <Film14 path="/services/homepage" media={<DraftWall />} />
         <JsonLd data={LD} />
         <div className={layout74.page}>
           {/* 소개 */}
@@ -136,7 +152,7 @@ export default function HomepageServicePage() {
               <a href="#industry" className="w-btn w-btn-secondary">업종별 설계 보기</a>
               <a href="#brief" className="w-btn w-btn-secondary">제작 견적 받기</a>
             </div>
-            <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="mt-8 grid max-w-[680px] grid-cols-2 gap-3">
               {stats.map((s) => (
                 <div key={s.label} className="w-card px-4 py-4 md:px-5 md:py-5">
                   <p className="w-caption-1" style={{ color: "var(--w-label-assistive)" }}>{s.label}</p>
@@ -170,7 +186,12 @@ export default function HomepageServicePage() {
             <p className="w-caption-1">외식업 · 네이버 플레이스 운영 기록</p>
             <h3 className="w-heading-3 mt-2">사진과 설명이 없던 메뉴를 어떻게 바꿨을까요?</h3>
             <p className="my-3 w-body-2">{pair.caption}</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-9 md:gap-8">{[[pair.before,pair.beforeDate,"작업 전"],[pair.after,pair.afterDate,"작업 후"]].map(([src,date,label])=><figure key={label} className="min-w-0"><figcaption className="text-base mb-4"><b>{label}</b> · {date}</figcaption><a href={src} target="_blank" rel="noopener noreferrer"><img loading="lazy" className="w-full rounded-lg border" src={src} alt={"플레이스 메뉴 "+label+" 확대"}/></a></figure>)}</div>
+            <BeforeAfterSlider
+              ratio="649 / 1205"
+              alt="플레이스 메뉴"
+              before={{ src: pair.before, label: "작업 전", date: pair.beforeDate }}
+              after={{ src: pair.after, label: "작업 후", date: pair.afterDate }}
+            />
             <Link className="w-btn w-btn-secondary mt-5" href="/portfolio/cases/case-02">작업 내역과 측정 결과 확인하기 →</Link>
           </article>}
           <details className="border-y py-4"><summary className="font-bold cursor-pointer">업종별 실제 마케팅 보고서 {reports.length}건</summary>
@@ -213,6 +234,23 @@ export default function HomepageServicePage() {
             <div className="w-card mt-4 p-5"><h3 className="w-title-3">상담할 때 함께 정하는 제작 범위</h3><p className="w-body-2 mt-2" style={{color:"var(--w-label-alt)"}}>업종별 페이지 구성안, 제목·설명과 사업 정보 정리, 질문·답변 초안, 문의 버튼 위치, 모바일 화면과 기본 검색 설정을 확인합니다. 페이지 수·연동·콘텐츠 추가·운영 점검은 선택한 제작 및 관리 계약을 기준으로 정합니다</p><p className="w-caption-1 mt-3" style={{color:"var(--w-label-alt)"}}>검색 순위·검색 서비스의 추천이나 인용·매출은 보장하지 않습니다. 오픈 후에도 실제 유입과 문의를 살펴 개선해야 합니다</p></div>
           </section>
 
+          {/* 협력사와 함께 만들어 실제로 열린 홈페이지. 업체 이름과 로고는 지웠다 (홈페이지공장 partner_cover.py) */}
+          <section className="mb-16" aria-labelledby="hp-partners">
+            <h2 id="hp-partners" className="w-section-title" style={{ color: "var(--w-label-strong)" }}>실제로 열린 홈페이지</h2>
+            <p className="w-body-2 mt-2 mb-6 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
+              협력사와 함께 만든 협력 제작 사례입니다. 업체 이름과 로고는 지우고 보여 드립니다.
+            </p>
+            <ul aria-label="협력 제작 사례" tabIndex={0} className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto scrollbar-hide pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible">
+              {PARTNER_SITES.map((p) => (
+                <li key={p.id} className="w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl bg-white shadow-sm sm:w-auto">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 이름을 지운 캡처를 그대로 쓴다 */}
+                  <img src={`/hp-partners/${p.id}.jpg`} alt={`${p.kind} 홈페이지 첫 화면 (업체 이름은 지움)`} width={1280} height={800} loading="lazy" className="block h-auto w-full" />
+                  <p className="px-5 py-4 text-base font-bold" style={{ color: "var(--w-label-strong)" }}>{p.kind}<span className="ml-2 text-sm font-semibold" style={{ color: "var(--w-label-alt)" }}>협력 제작 사례</span></p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {/* 시안 갤러리 */}
           <section id="gallery" className="scroll-mt-28">
             <h2 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>제작 조건과 견적</h2>
@@ -236,6 +274,8 @@ export default function HomepageServicePage() {
             <Suspense fallback={<Link href="/services/homepage/clinic">병의원 홈페이지 제작</Link>}><ClinicEntry placement="directory" /></Suspense>
             </div>
             <HomepageGallery />
+            <IndustryPath />
+            <HomepageBrief />
           </section>
 
           {/* 사진 안내 (발주 2026-10-04) */}
@@ -282,17 +322,15 @@ export default function HomepageServicePage() {
           {/* 진행 순서 */}
           <section className="mt-16">
             <h2 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>15영업일 진행 순서</h2>
-            <ol className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {STEPS.map((s, i) => (
-                <li key={s.title} className="w-card p-5">
-                  <p className="w-caption-1 w-num font-bold" style={{ color: "var(--w-primary)" }}>{i + 1}단계</p>
-                  <p className="w-title-3 mt-1" style={{ color: "var(--w-label-strong)" }}>{s.title}</p>
-                  <p className="w-body-2 mt-1" style={{ color: "var(--w-label-alt)" }}>
-                    <Emph text={s.desc} bold={s.bold} />
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <div className="mt-6">
+              <ScrollSteps
+                unit="단계"
+                steps={STEPS.map((st, i) => {
+                  const Icon = STEP_ICONS[i];
+                  return { title: st.title, body: <Emph text={st.desc} bold={st.bold} />, icon: <Icon size={16} className="text-white" strokeWidth={2.5} /> };
+                })}
+              />
+            </div>
           </section>
 
           {/* 자주 묻는 질문 (FAQPage 스키마와 같은 내용) */}

@@ -11,8 +11,9 @@ import { RANK_LINES } from '../lib/rank-sets';
  * 만드는 곳은 홈페이지공장\시네틱\harang-rank-wall (wall_film.py) 이다. 영상을 바꾸면 public 의 rank-sets* 파일 다섯을 같이 바꾼다.
  * 화면에 들어왔을 때만 받고 돈다. 움직임 줄이기 · 데이터 절약 설정이면 돌지 않고 첫 그림만 보인다 (HeroSection 과 같은 방식).
  * 좁은 화면(650px 이하)은 세로판을 쓴다. 가로판은 글자가 너무 작아진다.
+ * hero 는 쪽 맨 위 머리 자리용이다. 세로판을 쓰면 상담 단추가 화면 밖으로 밀려서 좁은 화면에서도 가로판을 쓰고 설명을 줄인다.
  */
-export default function RankSetsFilm({ className = '' }: { className?: string }) {
+export default function RankSetsFilm({ className = '', hero = false }: { className?: string; hero?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -45,29 +46,30 @@ export default function RankSetsFilm({ className = '' }: { className?: string })
 
   return (
     <figure className={`m-0 ${className}`}>
-      <div className="mx-auto overflow-hidden rounded-2xl shadow-sm bg-[var(--w-primary)] aspect-video max-[650px]:aspect-[9/16] max-[650px]:max-w-[340px]">
+      <div className={`mx-auto overflow-hidden rounded-2xl shadow-sm bg-[var(--w-primary)] aspect-video ${hero ? '' : 'max-[650px]:aspect-[9/16] max-[650px]:max-w-[340px]'}`}>
         <video
           ref={video}
           muted
           loop
           playsInline
           preload="none"
-          className="block h-full w-full object-cover bg-cover bg-center bg-[url('/rank-sets.jpg')] max-[650px]:bg-[url('/rank-sets-tall.jpg')]"
+          className={`block h-full w-full object-cover bg-cover bg-center bg-[url('/rank-sets.jpg')] ${hero ? '' : "max-[650px]:bg-[url('/rank-sets-tall.jpg')]"}`}
           aria-label="네이버 플레이스 순위 추적 화면을 업종별로 한 세트씩 보여 주는 영상. 세트마다 처음 잰 날과 마지막으로 잰 날의 순위를 나란히 키워 보여 줍니다"
         >
-          <source media="(max-width: 650px)" src="/rank-sets-tall.mp4" type="video/mp4" />
+          {!hero && <source media="(max-width: 650px)" src="/rank-sets-tall.mp4" type="video/mp4" />}
           <source media="(max-width: 1100px)" src="/rank-sets-m.mp4" type="video/mp4" />
           <source src="/rank-sets.mp4" type="video/mp4" />
         </video>
       </div>
       <figcaption className="mt-3 text-xs text-gray-500 leading-relaxed">
+        {hero ? <>실제 순위 추적 화면에서 처음 잰 날과 마지막으로 잰 날의 순위를 키워 보여 주는 영상입니다. {RANK_LINES.hidden}. </> : <>
         <span className="max-[650px]:hidden">
           네이버 플레이스 순위 추적 화면을 세트째 잘라 만든 영상입니다. 날짜와 순위는 화면 그대로이고 {RANK_LINES.hidden}.
           아래 큰 숫자는 그 화면의 첫날과 마지막 날 순위를 옮겨 적은 것입니다.
         </span>
         <span className="min-[651px]:hidden">
           업종별 네이버 플레이스 순위 기록을 담은 영상입니다. 지역 · 주소 · 업체 이름은 가렸고, 병 · 의원은 날짜와 순위만 실었습니다.
-        </span>{' '}
+        </span>{' '}</>}
         개별 매장의 측정 사례이며 결과는 매장마다 다릅니다.
       </figcaption>
     </figure>

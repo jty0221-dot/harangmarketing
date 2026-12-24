@@ -7,7 +7,6 @@ import { PLAIN_TERMS } from "../lib/plain-terms";
 import { PUBLIC_SERVICES, isProgram } from "../lib/service-catalog";
 import MapCover from "./google-business-profile/MapCover";
 import PortfolioCover from "./PortfolioCover";
-import { HP_STATS } from "../lib/homepage-portfolio";
 import { FOOD_PLANS, STAY_PLANS } from "../lib/photo-pricing";
 import type { Metadata } from "next";
 import Header from "../components/Header";
@@ -445,13 +444,13 @@ const SERVICES = [
     tag: "홈페이지",
     title: "홈페이지 제작",
     subtitle: "업종별 디자인과 모바일 화면을 직접 비교해 보세요",
-    desc: `업종 ${HP_STATS.industries}개 · 시안 ${HP_STATS.drafts}개를 미리 만들어 두었습니다. 시안을 고르면 매장 사진과 소개 글을 담고, 방문자가 예약이나 견적 문의까지 쉽게 이어가도록 화면을 구성합니다.`,
+    desc: `업종에 맞는 시안을 상담할 때 함께 고릅니다. 시안을 고르면 매장 사진과 소개 글을 담고, 방문자가 예약이나 견적 문의까지 쉽게 이어가도록 화면을 구성합니다.`,
     timeline: "계약금 입금일부터 15영업일",
     href: "/services/homepage",
     deliverables: [
       { label: "제작비", value: "1,000,000원부터", note: "부가세 별도 · 3단 구성" },
       { label: "월 관리", value: "선택", note: "오픈 후 3개월 오류 수정 무상" },
-      { label: "시안", value: `${HP_STATS.drafts}개`, note: "업종 · 무드별로 직접 눌러 보기" },
+      { label: "시안", value: "업종에 맞게", note: "상담할 때 함께 고르기" },
     ],
     features: ["업종별 시안 중에서 선택", "상호 · 사진 · 문구 교체", "문의 전환 동선", "검색 노출 기본 세팅"],
     rec: "블로그 말고 우리 업체 이름으로 된 홈페이지가 필요한 대표님",

@@ -14,6 +14,11 @@ import FaqAccordion from "../../components/FaqAccordion";
 import JsonLd from "../../components/JsonLd";
 import PlaceRankCasesSection from "../../components/PlaceRankCases";
 import PlaceRankMonitoring from "../../components/PlaceRankMonitoring";
+import RankSetsFilm from "../../components/RankSetsFilm";
+import RankSetsGallery from "../../components/RankSetsGallery";
+import ScrollSteps from "../../components/ScrollSteps";
+import AnimatedCounter from "../../components/AnimatedCounter";
+import { RANK_LINES, RANK_SETS } from "../../lib/rank-sets";
 import {
   SITE, ORG_ID, LOCAL_ID, faqLd, breadcrumbLd, webPageLd, howToLd, updatedAt, type FaqItem,
 } from "../../lib/seo";
@@ -224,7 +229,8 @@ export default function PlaceServicePage() {
       <Header />
 
       <main className="pt-[104px] md:pt-[108px]">
-        <Film14 path="/services/place" />
+        {/* 첫 화면 영상은 연출 클립이 아니라 실제 순위 추적 화면으로 만든 영상이다 (2026-12-23 대표 지시) */}
+        <Film14 path="/services/place" media={<RankSetsFilm hero />} />
         {/* 히어로 */}
         <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
@@ -276,6 +282,41 @@ export default function PlaceServicePage() {
         >
           <SearchSketch focus={["place"]} />
         </Plain>
+
+        {/* 업종 경험을 먼저 보인다. 대표 2026-12-23 「어떤 업종이든 가능하다라는 것으로 어필해야지」 (매장 수를 세는 느낌은 피한다) */}
+        <section className="py-14 md:py-20 bg-gray-50" aria-labelledby="rank-sets">
+          <div className="max-w-6xl mx-auto px-4 md:px-6">
+            <div className="flex items-start gap-3 mb-3">
+              <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
+                <Layers size={16} className="text-white" strokeWidth={2.5} />
+              </div>
+              <h2 id="rank-sets" className="w-section-title text-gray-900 tracking-tight pt-1">
+                {RANK_LINES.lead}
+              </h2>
+            </div>
+            <p className="text-sm md:text-[15px] leading-relaxed text-gray-600 mb-6 max-w-3xl">
+              하랑이 맡아 온 업종은 {TRACK_TOTALS.trades}종입니다. 아래는 그 가운데 순위를 잰 추적 화면으로,
+              협력사와 함께 관리하는 매장의 화면을 세트째 옮겼습니다.
+              업종을 골라 보실 수 있고, 누르면 날짜별 순위가 크게 보입니다.
+            </p>
+            <dl className="grid grid-cols-3 gap-3 md:gap-4 mb-8 max-w-3xl">
+              {[
+                { label: "맡아 온 업종", to: TRACK_TOTALS.trades, unit: "종" },
+                { label: "순위 추적 화면", to: RANK_SETS.length, unit: "건" },
+                { label: "추적 화면의 업종", to: new Set(RANK_SETS.map((s) => s.kind)).size, unit: "가지" },
+              ].map((n) => (
+                <div key={n.label} className="rounded-2xl border border-gray-200 bg-white p-4 md:p-5 shadow-sm">
+                  <dd className="text-2xl md:text-4xl font-black tracking-tight tabular-nums text-[var(--w-primary)]">
+                    <AnimatedCounter to={n.to} duration={1200} />
+                    <span className="ml-0.5 text-sm md:text-lg font-bold text-gray-900">{n.unit}</span>
+                  </dd>
+                  <dt className="mt-1 text-xs md:text-sm font-semibold text-gray-500">{n.label}</dt>
+                </div>
+              ))}
+            </dl>
+            <RankSetsGallery />
+          </div>
+        </section>
 
         {/* 1페이지에 있는 자리는 두 종류다 */}
         <section className="py-14 md:py-20 bg-white">
@@ -384,23 +425,17 @@ export default function PlaceServicePage() {
               밀린 날은 원인부터 찾습니다.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {WORK.map((w) => (
-                <div
-                  key={w.title}
-                  className="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center shrink-0">
-                      <w.icon size={16} className="text-white" strokeWidth={2.5} />
-                    </div>
-                    <h3 className="text-base md:text-lg font-bold text-gray-900">{w.title}</h3>
-                  </div>
-                  <p className="text-sm leading-relaxed text-gray-600">{w.body}</p>
-                </div>
-              ))}
+            <div>
+              {/* 스크롤에 맞춰 지금 읽는 일이 켜진다. 글은 그대로다 */}
+              <ScrollSteps
+                steps={WORK.map((w) => ({
+                  title: w.title,
+                  body: w.body,
+                  icon: <w.icon size={16} className="text-white" strokeWidth={2.5} />,
+                }))}
+              />
 
-              <div className="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 flex flex-col justify-center">
+              <div className="mt-4 rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 flex flex-col justify-center">
                 <p className="text-sm leading-relaxed text-gray-700">
                   진행 범위와 비용은 업종과 현재 상태에 따라 달라집니다.
                   같은 업종이어도 경쟁 강도가 다르면 해야 할 일이 다릅니다.

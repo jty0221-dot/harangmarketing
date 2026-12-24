@@ -44,11 +44,6 @@ export const HP_GROUPS: { key: string; label: string; count: number }[] = (() =>
   return [...m.values()];
 })();
 
-/** 무드 (실사형 = 구조부터 다른 업체형 레이아웃) */
-export const HP_MOODS = ["실사형", "전문", "다크", "몽환", "심플", "화려", "따뜻", "친근", "현장"];
-
-export const HP_STATS = {
-  drafts: HP_DRAFTS.length,
-  industries: new Set(HP_DRAFTS.map((d) => d.industry)).size,
-  designs: new Set(HP_DRAFTS.map((d) => d.design)).size,
-};
+/** 화면에 거는 시안. 많이 늘어놓지 않고 구성이 서로 다른 여섯 개만 보여 준다 (2026-12-24 대표 지시) */
+const PICK_SLUGS = ["cafe-warm-local", "interior-editorial-serif", "gym-bold-industrial", "pension-editorial-serif", "car-import-dark-premium", "cleaning-fresh-nature"];
+export const HP_PICKS = PICK_SLUGS.flatMap((s) => HP_DRAFTS.find((d) => d.slug === s) ?? []);

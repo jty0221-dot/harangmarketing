@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ExternalLink, LayoutTemplate } from "lucide-react";
 import { HP_DRAFTS, hpDemoUrl, hpThumb } from "../lib/homepage-portfolio";
 
@@ -6,7 +5,7 @@ import { HP_DRAFTS, hpDemoUrl, hpThumb } from "../lib/homepage-portfolio";
  * 병원 홈페이지 쪽의 진료과목 시안 묶음 (TR-0080). 정본 데이터는 홈페이지 공장 (content/homepage-portfolio.json).
  * 업체명 · 사진은 전부 가상이라 띠를 같이 단다 (C-52 · 세팅안 나-1).
  */
-export default function ClinicDrafts({ title, prefixes, limit = 9 }: { title: string; prefixes: string[]; limit?: number }) {
+export default function ClinicDrafts({ title, prefixes, limit = 3 }: { title: string; prefixes: string[]; limit?: number }) {
   const drafts = HP_DRAFTS.filter((d) => prefixes.some((p) => d.slug.startsWith(p))).slice(0, limit);
   if (drafts.length === 0) return null;
   return (
@@ -42,9 +41,6 @@ export default function ClinicDrafts({ title, prefixes, limit = 9 }: { title: st
             </a>
           ))}
         </div>
-        <Link href="/services/homepage?group=medical" className="mt-6 inline-flex items-center min-h-11 px-4 rounded-xl border border-gray-200 text-sm font-semibold text-gray-700 hover:border-[var(--w-primary)] transition-colors">
-          병원 · 의원 시안 전체 보기
-        </Link>
       </div>
     </section>
   );

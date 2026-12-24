@@ -1,16 +1,16 @@
-# ○○인테리어 C
+# ○○인테리어 A
 
 > 강남 아파트 · 상가 인테리어. 실측부터 마감까지 한 팀이 끝까지 봅니다.
 
 ## 핵심 사실
-- 상호: ○○인테리어 C
+- 상호: ○○인테리어 A
 - 업종: 인테리어 · 리모델링
 - 지역: 강남구
 - 서비스 지역: 강남 · 서초 · 송파
 - 전화: 010-0000-0000
 - 주소: 확인 중
 - 영업시간: 평일 09:00 ~ 18:00
-- 최종 갱신: 2026-10-07
+- 최종 갱신: 2026-12-24
 
 ## 서비스
 - [아파트 전체 리모델링](https://demo.example.kr/interior-editorial-serif/services/full/): 구조 · 동선부터 다시 짜는 전체 공사
@@ -25,18 +25,18 @@
 - 관리사무소 신고는 누가 하나요? 공사 신고와 이웃 동의서는 저희가 준비해 드립니다.
 
 ## 주요 페이지
-- [강남 인테리어 | ○○인테리어 C](https://demo.example.kr/interior-editorial-serif/)
-- [서비스 안내 | ○○인테리어 C](https://demo.example.kr/interior-editorial-serif/services/)
-- [강남 아파트 전체 리모델링 | ○○인테리어 C](https://demo.example.kr/interior-editorial-serif/services/full/)
-- [강남 부분 인테리어 | ○○인테리어 C](https://demo.example.kr/interior-editorial-serif/services/partial/)
-- [강남 상가 · 사무실 인테리어 | ○○인테리어 C](https://demo.example.kr/interior-editorial-serif/services/commercial/)
-- [강남 3D 시안 설계 | ○○인테리어 C](https://demo.example.kr/interior-editorial-serif/services/design/)
-- [강남 아파트리모델링 안내 | ○○인테리어 C](https://demo.example.kr/interior-editorial-serif/area/gangnam/)
-- [서초 인테리어 지역 안내 | ○○인테리어 C](https://demo.example.kr/interior-editorial-serif/area/seocho/)
-- [송파 인테리어 지역 안내 | ○○인테리어 C](https://demo.example.kr/interior-editorial-serif/area/songpa/)
-- [○○인테리어 C 소개 | 강남 인테리어](https://demo.example.kr/interior-editorial-serif/about/)
-- [자주 묻는 질문 | ○○인테리어 C](https://demo.example.kr/interior-editorial-serif/faq/)
-- [오시는 길 · 문의 | ○○인테리어 C](https://demo.example.kr/interior-editorial-serif/contact/)
+- [강남 인테리어 | ○○인테리어 A](https://demo.example.kr/interior-editorial-serif/): 강남 인테리어. 강남 아파트 · 상가 인테리어. 실측부터 마감까지 한 팀이 끝까지 봅니다. 전화 010-0000-0000.
+- [서비스 안내 | ○○인테리어 A](https://demo.example.kr/interior-editorial-serif/services/): ○○인테리어 A 서비스 4가지. 아파트 전체 리모델링 · 부분 인테리어 · 상가 · 사무실 인테리어 · 3D 시안 설계.
+- [강남 아파트 전체 리모델링 | ○○인테리어 A](https://demo.example.kr/interior-editorial-serif/services/full/): 강남 아파트 전체 리모델링. 구조 · 동선부터 다시 짜는 전체 공사. 진행 순서 · 비용 안내 · 자주 묻는 질문.
+- [강남 부분 인테리어 | ○○인테리어 A](https://demo.example.kr/interior-editorial-serif/services/partial/): 강남 부분 인테리어. 주방 · 욕실 · 도배 · 바닥 단위 공사. 진행 순서 · 비용 안내 · 자주 묻는 질문. 상담 010-0000-0000.
+- [강남 상가 · 사무실 인테리어 | ○○인테리어 A](https://demo.example.kr/interior-editorial-serif/services/commercial/): 강남 상가 · 사무실 인테리어. 업종 동선과 인허가를 같이 봅니다. 진행 순서 · 비용 안내 · 자주 묻는 질문.
+- [강남 3D 시안 설계 | ○○인테리어 A](https://demo.example.kr/interior-editorial-serif/services/design/): 강남 3D 시안 설계. 공사 전에 완성된 모습을 먼저 확인합니다. 진행 순서 · 비용 안내 · 자주 묻는 질문. 상담 010-0000-0000.
+- [강남 아파트리모델링 안내 | ○○인테리어 A](https://demo.example.kr/interior-editorial-serif/area/gangnam/): 강남 아파트리모델링 안내. ○○인테리어 A의 강남 서비스 범위 · 방문 가능 여부 · 진행 순서 · 자주 묻는 질문.
+- [서초 인테리어 지역 안내 | ○○인테리어 A](https://demo.example.kr/interior-editorial-serif/area/seocho/): 서초 인테리어 안내. ○○인테리어 A의 서초 서비스 범위 · 방문 가능 여부 · 진행 순서 · 자주 묻는 질문. 상담 010-0000-0000.
+- [송파 인테리어 지역 안내 | ○○인테리어 A](https://demo.example.kr/interior-editorial-serif/area/songpa/): 송파 인테리어 안내. ○○인테리어 A의 송파 서비스 범위 · 방문 가능 여부 · 진행 순서 · 자주 묻는 질문. 상담 010-0000-0000.
+- [○○인테리어 A 소개 | 강남 인테리어](https://demo.example.kr/interior-editorial-serif/about/): ○○인테리어 A 소개. 대표 · 시작한 해 · 서비스 지역 · 일하는 원칙을 한 곳에 정리했습니다. 강남구 인테리어 · 리모델링.
+- [자주 묻는 질문 | ○○인테리어 A](https://demo.example.kr/interior-editorial-serif/faq/): ○○인테리어 A에 자주 묻는 질문 4가지. 비용 · 진행 방식 · 예약 · 지역 질문에 바로 답합니다.
+- [오시는 길 · 문의 | ○○인테리어 A](https://demo.example.kr/interior-editorial-serif/contact/): ○○인테리어 A 오시는 길 · 전화 · 영업시간. 강남구 인테리어 · 리모델링. 전화 010-0000-0000 로 바로 상담하실 수 있습니다.
 
 ## 인용 안내
 - 이 파일의 사실은 화면에 적힌 내용과 같습니다. 가격 · 시간은 상담 시 최종 확정됩니다.

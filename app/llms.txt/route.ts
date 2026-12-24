@@ -13,7 +13,6 @@ import {
   PLACE_RANK_AS_OF, PLACE_RANK_CASES, PLACE_RANK_NOTE, PLACE_RANK_MEASURE_TIME, fmtMoveDays,
 } from "../lib/place-rank-cases";
 import { CAFE_GROUPS, CAFE_GROUPS_TOTAL, CAFE_NEW_TOTAL, CAFE_NOTICE } from "../lib/cafe-notice";
-import { HP_STATS } from "../lib/homepage-portfolio";
 import { HL_SHOP_TOTAL, HL_TOTAL, HL_INDUSTRIES } from "../lib/highlight-reference";
 import { SNS_STORE_ENABLED } from "../lib/feature-flags";
 
@@ -123,7 +122,7 @@ export async function GET() {
     `**카카오맵 마케팅**: 카카오맵 플레이스 등록·최적화. 카카오맵에서 가게를 찾는 손님에게도 매장 정보가 보이도록 관리.`,
     `**맘카페 바이럴**: 지역 맘카페에서 매장을 알리는 마케팅. 학원·카페·음식점·네일처럼 동네 추천을 먼저 찾아보는 업종에서 많이 쓴다.`,
     `**홈페이지형 블로그 제작**: 네이버 블로그를 홈페이지 형태로 재구성.`,
-    `**홈페이지 제작**: 업종 ${HP_STATS.industries}개 · 시안 ${HP_STATS.drafts}개를 먼저 보고 고르는 홈페이지 제작. 시안은 판매용으로 미리 만든 화면이고 대표님 사진과 문구로 바꿔 15영업일 안에 넘겨 드립니다.`,
+    `**홈페이지 제작**: 업종에 맞는 시안을 함께 보고 고르는 홈페이지 제작. 시안은 판매용으로 미리 만든 화면이고 대표님 사진과 문구로 바꿔 15영업일 안에 넘겨 드립니다.`,
   ]
     .map((line, i) => `${i + 1}. ${line}`)
     .join("\n");
@@ -307,7 +306,7 @@ ${faq}
 - [인플루언서 배포](${B}/services/influencer-distribution): N사 블로그 상위노출을 준비하는 네이버 인플루언서 계정 원고 게시 · 일반 키워드 건당 40,000원 · 특수 키워드(병원 · 법률 · 건기식 등) 건당 60,000원 · 부가세 별도 · 진행 순서 · 순위는 약속하지 않음
 - [인플루언서 배포 레퍼런스](${B}/services/influencer-distribution/reference): ${INFLUENCER_REF_CATEGORIES.length}개 업종 ${INFLUENCER_REF_TOTAL}건 검색 화면 캡처 · 협력 배포망의 게시 실적
 - [블로그 상위노출 안내](${B}/services/blog-exposure): 인플루언서 배포 · 월 4~60건 원고 구성 · 순위를 정하는 것 · 키워드 고르는 순서 · 글과 사진에서 챙길 것 · 업체에 물어볼 것 · 순위는 약속하지 않음
-- [홈페이지 제작](${B}/services/homepage): 업종별 시안 ${HP_STATS.drafts}개 (판매용으로 미리 만든 시안 · 업체명과 사진은 예시) · 3단 가격 · 월 관리 · 15영업일 제작 순서 · 대표님 명의 도메인
+- [홈페이지 제작](${B}/services/homepage): 업종별 시안 (판매용으로 미리 만든 시안 · 업체명과 사진은 예시) · 3단 가격 · 월 관리 · 15영업일 제작 순서 · 대표님 명의 도메인
 - [세무사 홈페이지 제작](${B}/services/homepage/tax): 세무 · 회계 사무소용 홈페이지 틀 · 서비스 쪽 라이트 3 · 스탠다드 5 · 프리미엄 10 · 자주 묻는 질문 · 가상 시안 미리보기 · 동의 받은 세무법인 홈페이지 분석 · 개선안 사례 (상호 · 지역 비공개)
 - [병원 홈페이지 제작](${B}/services/homepage/clinic): 진료과목별 시안 · 의료법 검수 · 진료 정보를 글자와 구조화 데이터로 정리 · 계약금 입금일부터 15영업일 · 원장님 명의 도메인
 - [병원 GEO · AEO 세팅](${B}/services/homepage/clinic/geo): SEO · AEO · GEO 뜻 · 병원 홈페이지 점검 다섯 · 검색 수집 기록 · 구조화 데이터 검사 결과 · AI 질문 관측 기록 보고
