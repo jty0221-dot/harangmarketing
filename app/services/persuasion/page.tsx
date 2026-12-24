@@ -4,7 +4,8 @@ import Footer from "../../components/Footer";
 import { SianMain, PageHead, Section, Steps, QuestionList, CloseBand } from "../../components/sian/Sian";
 import PersuasionSians from "../../components/PersuasionSians";
 import PersuasionForm from "./PersuasionForm";
-import type { FaqItem } from "../../lib/seo";
+import JsonLd from "../../components/JsonLd";
+import { SITE, breadcrumbLd, faqLd, updatedAt, webPageLd, type FaqItem } from "../../lib/seo";
 
 /*
  * 구성 진단 · 설득 공정 시안 (2026-11-12 루미 · 대표 지시 후커블 방법 흡수 · 정본 본부장/스마트스토어/상세페이지_후커블방법_흡수.md 4-1).
@@ -28,6 +29,11 @@ const FAQS: FaqItem[] = [
 export default function PersuasionPage() {
   return (
     <>
+      <JsonLd data={[
+        webPageLd({ path: "/services/persuasion", name: "상세페이지 · 홈페이지 구성 진단", description: "손님이 사기 전에 하는 걱정 세 개와 그 걱정을 받는 섹션 순서를 정리해 드립니다.", dateModified: updatedAt("/services/persuasion") }),
+        faqLd(FAQS, `${SITE.base}/services/persuasion`),
+        breadcrumbLd([{ name: "홈", path: "/" }, { name: "서비스", path: "/services" }, { name: "구성 진단", path: "/services/persuasion" }]),
+      ]} />
       <Header />
       <SianMain>
         <div style={{paddingTop:"108px"}}><Film14 path="/services/persuasion" /></div>

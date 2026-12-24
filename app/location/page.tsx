@@ -7,7 +7,10 @@ import AnswerBlock from "../components/AnswerBlock";
 import { SketchCard, SearchSketch } from "../components/PlainBlock";
 import { PLAIN_TERMS } from "../lib/plain-terms";
 import { ArrowRight, Building2, Train, Store } from "lucide-react";
-import { SITE, ogImage } from "../lib/seo";
+import JsonLd from "../components/JsonLd";
+import RankSetsFilm from "../components/RankSetsFilm";
+import { LOCATIONS } from "../lib/location-pages";
+import { SITE, breadcrumbLd, itemListLd, ogImage, updatedAt, webPageLd } from "../lib/seo";
 
 const BASE = SITE.base;
 
@@ -20,28 +23,17 @@ const BASE = SITE.base;
  * 겸사겸사 지역 페이지를 묶는 내부 링크 허브 역할도 한다.
  */
 
-const LOCATION_LD = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": `${BASE}/location`,
-  name: "지역별 마케팅 서비스 · 하랑마케팅",
-  url: `${BASE}/location`,
-  description:
-    "하랑마케팅이 지원하는 지역별 소상공인 마케팅 안내. 전국 어디든 담당하고, 경기·서울·인천은 방문 상담도 가능합니다.",
-  isPartOf: { "@id": `${BASE}/#website` },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "홈", item: BASE },
-      { "@type": "ListItem", position: 2, name: "지역별 서비스", item: `${BASE}/location` },
-    ],
-  },
-  hasPart: [
-    { "@type": "WebPage", name: "경기도", url: `${BASE}/location/gyeonggi` },
-    { "@type": "WebPage", name: "서울", url: `${BASE}/location/seoul` },
-    { "@type": "WebPage", name: "인천", url: `${BASE}/location/incheon` },
-  ],
-};
+const LOCATION_LD = [
+  webPageLd({
+    path: "/location",
+    name: "지역별 마케팅 서비스 · 하랑마케팅",
+    description: "하랑마케팅이 지원하는 지역별 소상공인 마케팅 안내. 전국 어디든 비대면으로 진행하고, 경기·서울·인천은 방문 상담도 협의합니다.",
+    type: "CollectionPage",
+    dateModified: updatedAt("/location"),
+  }),
+  itemListLd({ path: "/location", name: "지역별 안내", items: Object.values(LOCATIONS).map((l) => ({ name: l.h1, path: l.path, description: l.desc })) }),
+  breadcrumbLd([{ name: "홈", path: "/" }, { name: "지역별 서비스", path: "/location" }]),
+];
 
 export const metadata: Metadata = {
   title: "지역별 마케팅 서비스 · 전국 소상공인 마케팅 대행사",
@@ -91,15 +83,14 @@ const AREAS = [
 export default function LocationHubPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCATION_LD) }} />
+      <JsonLd data={LOCATION_LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
-        <Film14 path="/location" />
+        <Film14 path="/location" media={<RankSetsFilm hero />} />
         <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <h1 className="w-section-title text-gray-900 mb-5">
-              지역마다 검색하는 말이<br />
-              <span className="text-blue-700">다릅니다</span>
+              지역마다 검색하는 말이 다릅니다
             </h1>
             <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
               같은 업종이라도 일산에서 찾는 말과 강남에서 찾는 말이 다릅니다.
@@ -140,7 +131,7 @@ export default function LocationHubPage() {
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
             <h2 className="w-section-title text-gray-900 mb-2 text-center">지역별 전략 보기</h2>
             <p className="text-sm text-gray-500 text-center mb-8">
-              지역을 고르면 그 지역 상권에서 실제로 만든 성과를 볼 수 있습니다
+              지역을 고르면 상권별로 먼저 볼 것과 진행 순서를 볼 수 있습니다
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {AREAS.map((a) => {
@@ -185,7 +176,7 @@ export default function LocationHubPage() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 md:py-3.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-white font-bold text-sm transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 md:py-3.5 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] text-white font-bold text-sm transition-colors"
             >
               내 지역 상권 확인 요청 <ArrowRight size={15} />
             </Link>

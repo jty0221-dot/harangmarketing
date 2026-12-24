@@ -1,14 +1,15 @@
 import { googleProfilePlans, profileWon, profileFeeSummary } from "../../lib/google-profile-prices";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
-import { SITE, ORG_ID } from "../../lib/seo";
+import JsonLd from "../../components/JsonLd";
+import { SITE, ORG_ID, ogImage, faqLd, breadcrumbLd, webPageLd, updatedAt } from "../../lib/seo";
 import ServiceFilm from "../../components/ServiceFilm";
 import s from "./profile.module.css";
 
 const title = "구글 마케팅 · 비즈니스 프로필 대행과 홈페이지 SEO 최적화";
 const description = "구글 비즈니스 프로필 대행 " + profileFeeSummary + ". 구글 지도 등록부터 지점별 정보 수정, 구글 SEO 최적화와 AI 검색을 위한 GEO까지 점검합니다.";
 const url = SITE.base + "/services/google-business-profile";
-export const metadata = {title, description, alternates:{canonical:url}, openGraph:{title,description,url}};
+export const metadata = {title, description, alternates:{canonical:url}, openGraph:{title,description,url,images:[ogImage(title)]}};
 const faq = [
   ["구글에 등록하는 데 비용이 드나요?","구글 비즈니스 프로필 등록과 사용은 무료입니다. 하랑은 독립 대행사로, 선택한 등록·최적화·관리 업무에 대해 대행료를 받습니다."],
   ["비밀번호를 알려드려야 하나요?","소유권은 사장님이 유지하고 하랑은 관리자 초대로 참여합니다. 비밀번호나 인증 코드를 보내지 마세요. 계약이 끝나면 관리자 권한을 정리합니다."],
@@ -17,6 +18,11 @@ const faq = [
 ];
 export default function Profile(){
   return <><Header/><main className={s.page}>
+    <JsonLd data={[
+      webPageLd({ path: "/services/google-business-profile", name: title, description, dateModified: updatedAt("/services/google-business-profile") }),
+      faqLd(faq.map(([q, a]) => ({ q, a })), url),
+      breadcrumbLd([{ name: "홈", path: "/" }, { name: "서비스", path: "/services" }, { name: "구글 비즈니스 프로필 대행", path: "/services/google-business-profile" }]),
+    ]}/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"Service",name:title,url,description,provider:{"@id":ORG_ID},
       offers:googleProfilePlans.map(({name, fee, unit, detail})=>({
         "@type":"Offer",name:"구글 비즈니스 프로필 "+name,description:detail,url:url+"#scope",

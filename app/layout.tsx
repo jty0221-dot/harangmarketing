@@ -185,16 +185,16 @@ oaiq("init",{pixelId:"${OPENAI_PIXEL_ID}"});`,
         <meta name="geo.position" content={`${SITE.geo.lat};${SITE.geo.lng}`} />
         <meta name="ICBM" content={`${SITE.geo.lat}, ${SITE.geo.lng}`} />
 
-        {/* Google tag (gtag.js) — GA4 */}
+        {/* Google tag (gtag.js) — GA4. 이벤트는 dataLayer 에 쌓아 두고 파일은 첫 화면이 다 뜬 뒤에 받는다 (2026-12-25 휴대폰 속도) */}
         {GA_ID && (
           <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
             <script
               dangerouslySetInnerHTML={{
                 __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${GA_ID}');`,
+gtag('config', '${GA_ID}');
+addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s)});`,
               }}
             />
           </>

@@ -21,7 +21,7 @@ export default function ServiceFilm({ name, lazy }: { name: FilmName; lazy?: boo
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[var(--w-primary)] shadow-sm sm:aspect-video">
       <picture>
         <source media="(max-width: 639px)" srcSet={`/film-${name}-v.jpg`} />
-        <img src={`/film-${name}.jpg`} alt="" loading={lazy ? 'lazy' : 'eager'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={`/film-${name}.jpg`} alt="" loading={lazy ? 'lazy' : 'eager'} fetchPriority={lazy ? 'auto' : 'high'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       </picture>
       <video
         ref={video}

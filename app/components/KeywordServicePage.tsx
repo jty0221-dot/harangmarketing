@@ -41,16 +41,33 @@ export interface KeywordServiceData {
   ctaBody: string;
   ctaHref: string;
   related: { label: string; href: string }[];
+  /** 지역 쪽: 맡는 지역 이름. 없으면 대한민국 */
+  areas?: string[];
+  /** 안내 글이면 Service 대신 Article 로 알린다 */
+  article?: boolean;
 }
 
-export default function KeywordServicePage({ d, children, top }: { d: KeywordServiceData; children?: React.ReactNode; /** 머리 바로 아래 (쉬운 풀이) */ top?: React.ReactNode }) {
+export default function KeywordServicePage({ d, children, top, media }: { d: KeywordServiceData; children?: React.ReactNode; /** 첫 화면 영상 자리 */ media?: React.ReactNode; /** 머리 바로 아래 (쉬운 풀이) */ top?: React.ReactNode }) {
   const opening = clinicQuote(d.path, "개원 홈페이지 제작");
   const renewal = clinicQuote(d.path, "기존 홈페이지 개편");
   const questions = d.faqs.filter(item=>item.q!==d.answer.question || item.a!==d.answer.answer);
   const URL = `${SITE.base}${d.path}`;
   const LD = [
     webPageLd({ path: d.path, name: d.h1, description: d.intro, dateModified: updatedAt(d.path) }),
-    {
+    d.article ? {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": `${URL}#article`,
+      headline: d.h1,
+      description: d.intro,
+      datePublished: updatedAt(d.path),
+      dateModified: updatedAt(d.path),
+      image: `${SITE.base}/og-image.png`,
+      inLanguage: "ko-KR",
+      author: { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
+      mainEntityOfPage: { "@id": `${URL}#webpage` },
+    } : {
       "@context": "https://schema.org",
       "@type": "Service",
       "@id": `${URL}#service`,
@@ -58,7 +75,7 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
       description: d.serviceDesc,
       serviceType: d.serviceName,
       provider: { "@id": ORG_ID },
-      areaServed: "대한민국",
+      areaServed: d.areas ?? "대한민국",
       availableChannel: {
         "@type": "ServiceChannel",
         serviceUrl: URL,
@@ -80,7 +97,7 @@ export default function KeywordServicePage({ d, children, top }: { d: KeywordSer
       <JsonLd data={LD} />
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
-        <Film14 path={d.path} consultHref={d.ctaHref} media={d.path === "/services/blog-marketing" ? <ServiceFilm name="blog-marketing" /> : undefined} />
+        <Film14 path={d.path} consultHref={d.ctaHref} media={media ?? (d.path === "/services/blog-marketing" ? <ServiceFilm name="blog-marketing" /> : undefined)} />
         {/* 히어로 */}
         <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">

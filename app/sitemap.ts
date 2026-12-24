@@ -10,6 +10,7 @@ import { RESULT_CASES } from "./lib/result-cases";
 import { INFLUENCER_REFS } from "./lib/influencer-distribution";
 import { CLINIC_LINE_PAGES } from "./lib/clinic-homepage";
 import { sitemapVideos } from "./lib/service-films";
+import { GUIDES, GUIDE_HUB } from "./lib/guides";
 
 const BASE = SITE.base;
 
@@ -67,6 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/process`,                 lastModified: lm("/process"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/faq`,                     lastModified: lm("/faq"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/blog`,                    lastModified: blogUpdated ? new Date(blogUpdated) : undefined, changeFrequency: "weekly",  priority: 0.7 },
+    ...[GUIDE_HUB, ...GUIDES].map((g) => ({ url: `${BASE}${g.path}`, lastModified: lm(g.path), changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${BASE}/location`,                lastModified: lm("/location"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/location/gyeonggi`,       lastModified: lm("/location/gyeonggi"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/location/seoul`,          lastModified: lm("/location/seoul"), changeFrequency: "monthly", priority: 0.8 },

@@ -31,6 +31,7 @@ const dependencies = {
   './lib/result-cases': {RESULT_CASES:[]},
   './lib/influencer-distribution': {INFLUENCER_REFS:[{image:'/influencer-ref/fixture.webp'}]},
   './lib/service-films': {sitemapVideos: (url) => url === base + '/kakao-sender' ? [{title:'Film', content_loc: base + '/film-kakao-sender.mp4'}] : undefined},
+  './lib/guides': {GUIDE_HUB:{path:'/guides'}, GUIDES:[{path:'/guides/fixture'}]},
 };
 // Different build clocks must not pretend that untouched content changed.
 class FutureDate extends Date { constructor(...args) { super(...(args.length ? args : ['2030-01-01'])); }}
@@ -72,6 +73,7 @@ const rss = load('app/rss.xml/route.ts', {
     {path:'/services/homepage/clinic/geo', title:'Undated service', desc:'Details'},
   ]},
   '../lib/seo': {PAGE_UPDATED:{'/services/homepage/clinic':'2026-10-30'}},
+  '../lib/guides': {GUIDES:[{path:'/services/fixture', h1:'Fixture', answer:{answer:'Fixture'}}]},
   '../lib/exposure-pages': {BLOG_EXPOSURE:{path:'/blog_exposure'}, BLOG_EXPOSURE_DESC:'/services/fixture', BLOG_EXPOSURE_TITLE:'/services/fixture', INFLUENCER_DESC:'/services/fixture', INFLUENCER_PAGE:{path:'/influencer_page', title:'Fixture', desc:'Fixture'}, INFLUENCER_TITLE:'/services/fixture'},
 });
 const feed = await (await rss.GET()).text();

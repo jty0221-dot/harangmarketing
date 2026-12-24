@@ -775,6 +775,13 @@ function blogPostingLd(slug: string, title: string, excerpt: string, tag: string
   };
 }
 
+/** 다음 글 셋. 늘 같은 앞 세 편만 걸면 나머지 글은 목록 말고는 들어올 길이 없다. 내린 글은 뺀다. */
+function nextPosts(slug: string) {
+  const all = Object.entries(POSTS).filter(([s]) => s === slug || BLOG_META.some((m) => m.slug === s && !m.unlisted));
+  const at = all.findIndex(([s]) => s === slug);
+  return [...all.slice(at + 1), ...all.slice(0, at)].slice(0, 3);
+}
+
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
@@ -966,9 +973,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </Link>
             </div>
             <div className="space-y-3">
-              {Object.entries(POSTS)
-                .filter(([s]) => s !== slug)
-                .slice(0, 3)
+              {nextPosts(slug)
                 .map(([s, p]) => (
                   <Link key={s} href={`/blog/${s}`}
                     className="flex items-start gap-3 bg-white border border-gray-100 rounded-xl p-4 hover:border-blue-200 hover:shadow-sm transition-all group">

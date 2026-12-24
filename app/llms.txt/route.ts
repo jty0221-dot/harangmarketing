@@ -15,6 +15,7 @@ import {
 import { CAFE_GROUPS, CAFE_GROUPS_TOTAL, CAFE_NEW_TOTAL, CAFE_NOTICE } from "../lib/cafe-notice";
 import { HL_SHOP_TOTAL, HL_TOTAL, HL_INDUSTRIES } from "../lib/highlight-reference";
 import { SNS_STORE_ENABLED } from "../lib/feature-flags";
+import { GUIDES } from "../lib/guides";
 
 /**
  * /llms.txt — 생성형 엔진 최적화(GEO) 전용 엔드포인트
@@ -36,7 +37,7 @@ const HL_INDUSTRY_GROUPS = Array.from(new Set(HL_INDUSTRIES.map((name) => name.s
  * 마지막 갱신 줄은 이 날짜와 이 문서가 읽어 오는 데이터(순위 계측일 · 카페 공지일 · 최신 블로그 글)의 날짜 중
  * 가장 늦은 날을 적는다. 전에는 new Date() 라서 내용이 그대로여도 하루 한 번 다시 만들어질 때마다 날짜만 바뀌었다.
  */
-const LLMS_TEXT_UPDATED = "2026-09-30";
+const LLMS_TEXT_UPDATED = "2026-12-25";
 
 /*
  * 회사 나이와 대표 경력은 다른 숫자다 (전역 규칙 1-C). 회사는 개업한 해를 1년차로 세어 2026년에 7년차다.
@@ -159,6 +160,10 @@ ${services}
 ${CAFE_GROUPS.map((g) => `- ${g.label} ${g.cafes.length}곳`).join("\n")}
 - 모두 ${CAFE_GROUPS_TOTAL}곳이고 그중 ${CAFE_NEW_TOTAL}곳은 새로 더해진 카페다. 어느 카페에 올릴지는 업종과 키워드를 보고 상담에서 정한다. 목록은 카페 규정에 따라 바뀔 수 있어 상담 시점 기준으로 안내한다.
 - 카페 이름과 묶음별 단가는 ${B}/services/cafe-distribution 의 공지 팝업과 등급표에 있다.
+
+## 업체 고르는 법 안내
+
+${GUIDES.map((g) => `- [${g.h1}](${B}${g.path}): ${g.answer.answer}`).join("\n")}
 
 ## 특화 업종
 

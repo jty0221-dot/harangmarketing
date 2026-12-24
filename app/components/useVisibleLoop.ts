@@ -24,10 +24,13 @@ export function useVisibleLoop() {
       visible = entry.isIntersecting;
       update();
     }, { threshold: 0.2 });
-    observer.observe(el);
+    // 첫 그림과 글이 먼저 뜬 다음에 영상을 받는다
+    const start = () => observer.observe(el);
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
     document.addEventListener('visibilitychange', update);
     motion.addEventListener('change', update);
     return () => {
+      window.removeEventListener('load', start);
       observer.disconnect();
       document.removeEventListener('visibilitychange', update);
       motion.removeEventListener('change', update);

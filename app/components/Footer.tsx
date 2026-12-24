@@ -7,6 +7,7 @@ import type { PlatformId } from "../lib/sns-store";
 import { SITE, companyYear, kstYear } from "../lib/seo";
 import { SNS_STORE_ENABLED } from "../lib/feature-flags";
 import { PRICE_MIN, won } from "../lib/cafe-distribution";
+import { GUIDES, GUIDE_HUB } from "../lib/guides";
 
 // 신규 출시 배지 만료일 · 도입(2026-08-07 · bcd085a) 60일 뒤이며 이 날이 지나면 배지를 감춘다
 const NEW_BADGE_UNTIL = "2026-10-06";
@@ -282,6 +283,10 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                 { label: "카페 배포", href: "/services/cafe-distribution" },
                 { label: "파워컨텐츠", href: "/services/powercontents" },
               ],
+            },
+            {
+              title: "안내",
+              items: [{ label: "업체 고르는 법", href: GUIDE_HUB.path }, ...GUIDES.map((g) => ({ label: g.short, href: g.path }))],
             },
             {
               title: "지역별",
