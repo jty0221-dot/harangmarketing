@@ -83,14 +83,15 @@ function createMap3D(box, base, opt, T, blds) {
 
   // 건물 -----------------------------------------------------------------
   // 벽에는 층마다 창문을 그리고, 멀어지면 어른거리지 않게 평균색으로 바꾼다
-  const U = { uWall: { value: new T.Color() }, uGlass: { value: new T.Color() }, uNight: { value: 0 } };
+  const U = { uWall: { value: new T.Color() }, uGlass: { value: new T.Color() }, uNight: { value: 0 }, uGround: { value: new T.Color() } }, uDim = { value: 0 };
   const skin = colored => {
     const m = new T.MeshLambertMaterial({ vertexColors: colored, flatShading: true });
     if (opt.vivid) m.onBeforeCompile = s => {
-      Object.assign(s.uniforms, U);
+      Object.assign(s.uniforms, U, { uDim: colored ? uDim : { value: 0 } });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = (modelMatrix * vec4(transformed, 1.)).xyz;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 uWall, uGlass; uniform float uNight;')
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 uWall, uGlass; uniform float uNight, uDim; uniform vec3 uGround;')
         .replace('#include <color_fragment>', `#include <color_fragment>
+          diffuseColor.rgb = mix(diffuseColor.rgb, uGround, uDim);
           vec3 glow = vec3(0.), wn = normalize(cross(dFdx(vW), dFdy(vW)));
           if (abs(wn.y) < .5) {
             vec2 c = vec2(dot(vW.xz, normalize(vec2(-wn.z, wn.x))) / 3.8, (vW.y - .5) / 3.1), f = fract(c), w = fwidth(c) + 1e-4;
@@ -100,7 +101,7 @@ function createMap3D(box, base, opt, T, blds) {
             vec3 hue = diffuseColor.rgb;
             diffuseColor.rgb = mix(hue, uWall, .6 - .35 * uNight) * (.86 + .14 * smoothstep(0., 9., vW.y));
             diffuseColor.rgb = mix(diffuseColor.rgb, uGlass, win * (.42 + .4 * uNight));
-            glow = mix(vec3(1., .66, .26), hue, .15) * win * lit * uNight * 1.25;
+            glow = mix(vec3(1., .66, .26), hue, .15) * win * lit * uNight * 1.25 * (1. - uDim * .75);
           }`)
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += glow;');
     };
@@ -170,6 +171,12 @@ function createMap3D(box, base, opt, T, blds) {
   cols.count = 0; cols.frustumCulled = false; cols.renderOrder = 21; scene.add(cols);
   cols.onBeforeRender = r => r.clearDepth();   // 기둥이 건물에 묻히지 않게 앞에 그린다
 
+  // 업체 자리의 빛기둥과 바닥 원. opt.beams() → [{x, y, color, on}]
+  const beam = new T.InstancedMesh(new T.CylinderGeometry(.55, 1, 1, 20, 1, true).translate(0, .5, 0), new T.MeshBasicMaterial({ transparent: true, opacity: .3, side: T.DoubleSide, depthWrite: false }), 200);
+  const spot = new T.InstancedMesh(new T.CircleGeometry(1, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ transparent: true, opacity: .38, depthTest: false, depthWrite: false }), 200);
+  beam.renderOrder = 30; spot.renderOrder = 14;
+  for (const m of [beam, spot]) { m.count = 0; m.frustumCulled = false; scene.add(m); }
+
   // 빛 --------------------------------------------------------------------
   const sky = new T.HemisphereLight(0xffffff, 0x9fb0c8, 2.1), sun = new T.DirectionalLight(0xffffff, 1.9);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0008; sun.shadow.normalBias = .6;
@@ -183,7 +190,7 @@ function createMap3D(box, base, opt, T, blds) {
     const a = c('b0'), b = c('b1'), d = c('b2'), t = new T.Color();
     if (opt.vivid) {
       const u = [0, 1, 2, 3, 4, 5, 6, 7].map(i => c('u' + i)), lo = c('t0'), hi = c('t1'), hsl = {}, night = c('city').getHSL(hsl).l < .3;
-      U.uWall.value.copy(c('wall')); U.uGlass.value.copy(c('glass')); U.uNight.value = night ? 1 : 0;
+      U.uWall.value.copy(c('wall')); U.uGlass.value.copy(c('glass')); U.uNight.value = night ? 1 : 0; U.uGround.value.copy(c(night ? 'r4' : 'wall'));
       sky.intensity = night ? .85 : 2.7; sun.intensity = night ? .45 : 2; sun.color.set(night ? 0x9db8ff : 0xfff1d6); shade.material.opacity = night ? .35 : .22;
       for (const m of town) {
         const at = m.geometry.attributes.color, K = m.geometry.userData.use;
@@ -238,6 +245,15 @@ function createMap3D(box, base, opt, T, blds) {
     cols.count = Math.min(400, list.length);
     list.slice(0, 400).forEach((p, i) => { const w = p.on ? u * 1.35 : u; cols.setMatrixAt(i, M.makeScale(w, colH(p.v), w).setPosition(p.x, 0, p.y)); cols.setColorAt(i, col.setStyle(p.on ? C.navy : C[p.c])); });
     cols.instanceMatrix.needsUpdate = true; if (cols.instanceColor) cols.instanceColor.needsUpdate = true;
+    uDim.value = opt.dim?.() || 0;
+    const lit = (opt.beams?.() || []).slice(0, 200), wide = Math.max(9, 7 / s.k);
+    beam.count = spot.count = lit.length;
+    lit.forEach((p, i) => {
+      const w = p.on ? 1.5 : 1, c = col.setStyle(p.color);
+      beam.setMatrixAt(i, M.makeScale(wide * w, (roofs[p.id] || 0) + 46 / s.k * w, wide * w).setPosition(p.x, 0, p.y)); beam.setColorAt(i, c);
+      spot.setMatrixAt(i, M.makeScale(wide * 3.2 * w, 1, wide * 3.2 * w).setPosition(p.x, 0, p.y)); spot.setColorAt(i, c);
+    });
+    for (const m of [beam, spot]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
     const r = opt.ring?.();
     disc.visible = rim.visible = !!r;
     if (r) for (const m of [disc, rim]) { m.position.set(r.x, 0, r.y); m.scale.set(r.r, 1, r.r); }
