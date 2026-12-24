@@ -14,7 +14,7 @@
 </section>
 <aside>
 <div class="head"><h1>{{TITLE}}</h1><p class="sub" id="lead"></p>
-<div class="tabs" id="tabs"><button data-t="mark" aria-pressed="true">주요 건물</button><button data-t="shop" aria-pressed="false">업체</button><button data-t="mine" aria-pressed="false">내 가게</button></div>
+<div class="tabs" id="tabs"><button data-t="shop" aria-pressed="true">업체</button><button data-t="mark" aria-pressed="false">주요 건물</button><button data-t="mine" aria-pressed="false">내 가게</button></div>
 <div class="chips" id="chips"></div></div>
 <div class="body" id="body"><p class="sub">지도를 불러오는 중입니다.</p></div>
 </aside></main>
@@ -31,7 +31,7 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
 (async () => {
   const [base, cfg] = await Promise.all([load('base'), load('config')]);
   $('lead').textContent = cfg.lead;
-  let tab = 'mark', grp = '', sel = null, tour = 0, boxes = [];
+  let tab = 'shop', grp = '', sel = null, tour = 0, boxes = [];
   const my = { name: '', job: 'food', x: null, y: null };
   const shops = cfg.places, marks = cfg.landmarks, byId = {};
   for (const p of [...shops, ...marks]) { byId[p.id] = p; if (p.lon) [p.x, p.y] = [(p.lon - base.lon0) * base.kx, (base.lat0 - p.lat) * base.ky]; }
@@ -44,8 +44,10 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
   const map = await openMap($('map'), base, {
     vivid: true,
     marks: () => [...marks.filter(p => p.kind !== 'park' && p.kind !== 'move'), ...shops].filter(p => p.x != null),
-    pins: () => tab === 'shop' ? shown().filter(p => p.x != null).map(p => ({ ...p, on: p.id === sel }))
-      : tab === 'mine' && my.x != null ? [{ id: 'my', x: my.x, y: my.y, name: my.name || '내 가게', icon: my.job, on: true }] : [],
+    // 업체 화면에서는 다른 건물 색을 눌러 업체 건물만 도드라지게 한다
+    dim: () => tab === 'shop' ? .34 : 0,
+    beams: () => tab === 'shop' ? shown().filter(p => p.x != null).map(p => ({ ...p, on: p.id === sel })) : [],
+    pins: () => tab === 'mine' && my.x != null ? [{ id: 'my', x: my.x, y: my.y, name: my.name || '내 가게', icon: my.job, on: true }] : [],
     ring: () => tab === 'mine' && my.x != null ? { x: my.x, y: my.y, r: 500 } : null,
     draw: label, hit: (x, y) => boxes.findLast(b => x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h),
     onPick: id => id !== 'my' && pick(id), onTap: (x, y) => { if (tab === 'mine') { my.x = x; my.y = y; mine(); map.paint(); } },
@@ -53,28 +55,45 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
   });
   const tag = p => KIND[p.kind][0];
 
-  // 건물 지붕에서 기둥을 올려 이름표를 단다. 멀리서는 중요한 곳부터 보인다
+  // 지붕에서 기둥을 올려 이름표를 단다. 업체 화면에서는 업체 간판이 먼저 자리를 잡고, 주요 건물은 길잡이로 작게 남는다
   function label(g, api, free) {
-    boxes = []; const chips = [];
-    if (tab === 'shop') for (const p of shown()) if (p.x != null) { const [x, y] = api.pos(p.x, p.y, api.roof?.(p.id) || 0); free(x - 20, y - 42, 40, 44); }   // 핀 자리를 비워 둔다
-    const list = marks.filter(p => p.id === sel || (tab !== 'mark' ? p.tier === 1 : (!grp || p.kind === grp) && (grp || p.tier === 1 || api.k > (p.tier === 2 ? .1 : .2))));
-    list.sort((a, b) => (b.id === sel) - (a.id === sel) || a.tier - b.tier);
+    boxes = []; const chips = [], font = (f, w = 700) => g.font = `${w} ${f}px Pretendard Variable, Pretendard, sans-serif`;
+    const bar = document.querySelector('.tools'); free(bar.offsetLeft - 4, 0, api.W, bar.offsetTop + bar.offsetHeight + 4);   // 단추 밑에는 이름표를 두지 않는다
+    const biz = tab === 'shop' ? shown().filter(p => p.x != null) : [];
+    const spots = marks.filter(p => p.id === sel || (tab !== 'mark' ? p.tier === 1 || api.k > .35 && p.tier === 2 : (!grp || p.kind === grp) && (grp || p.tier === 1 || api.k > (p.tier === 2 ? .1 : .2))));
+    const list = [...biz, ...spots].sort((a, b) => (b.id === sel) - (a.id === sel) || !!a.mark - !!b.mark || (a.tier || 0) - (b.tier || 0));
     for (const p of list) {
-      const [x, y] = api.pos(p.x, p.y, api.roof?.(p.id) || 0), on = p.id === sel, f = on ? 16 : p.tier === 1 ? 15 : 13;
-      if (x < -20 || x > api.W + 20 || y < 0 || y > api.H + 40) continue;
-      g.font = `700 ${f}px Pretendard Variable, Pretendard, sans-serif`;
-      const w = g.measureText(p.name).width + 18, h = f + 13;
+      const [x, y] = api.pos(p.x, p.y, api.roof?.(p.id) || 0), on = p.id === sel, sign = !p.mark, guide = p.mark && tab === 'shop';
+      const f = on ? 16 : sign ? 15 : guide ? 13 : p.tier === 1 ? 15 : 13;
+      if (x < 10 || x > api.W - 10 || y < 20 || y > api.H + 40) continue;
+      font(f);
+      const perk = sign && on && p.perk ? p.perk : '', ic = sign ? 24 : 0, w1 = g.measureText(p.name).width + 18 + ic, w = perk ? Math.max(w1, Math.min(260, (font(13, 600), g.measureText(perk).width + 20))) : w1, h = f + (sign ? 17 : 13) + (perk ? 20 : 0);
+      const L = Math.max(4, Math.min(api.W - w - 4, x - w / 2)), ups = sign ? [20, 54, 88, 122, 156, 190] : [22, 48, 74];
       let top = null;
-      for (const up of [22, 48, 74]) if (free(x - w / 2 - 2, y - up - h - 2, w + 4, h + 4)) { top = y - up - h; break; }
-      if (top === null) { if (!on) continue; top = y - 22 - h; }
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x, top + h); g.lineWidth = 2; g.strokeStyle = p.color; g.stroke();
+      for (const up of ups) if (y - up - h > 2 && free(L - 2, y - up - h - 2, w + 4, h + 4)) { top = y - up - h; break; }
+      if (top === null && on) top = Math.max(4, y - 20 - h);
+      if (top === null) {   // 간판 놓을 자리가 없으면 아이콘만 남긴다. 가까이 가면 간판이 된다
+        if (sign && free(x - 13, y - 30, 26, 26)) { chips.push(() => { g.beginPath(); g.arc(x, y - 17, 13, 0, 7); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = p.color; g.fill(); mark(g, p.icon, x, y - 17, 14); }); boxes.push({ x: x - 22, y: y - 39, w: 44, h: 44, id: p.id }); }
+        continue;
+      }
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x, top + h); g.lineWidth = sign ? 3 : 2; g.strokeStyle = p.color; g.globalAlpha = guide ? .6 : 1; g.stroke(); g.globalAlpha = 1;
       g.beginPath(); g.arc(x, y, 3.5, 0, 7); g.fillStyle = '#fff'; g.fill(); g.stroke();
-      chips.push(() => { g.font = `700 ${f}px Pretendard Variable, Pretendard, sans-serif`; g.beginPath(); g.roundRect(x - w / 2, top, w, h, 8); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = on ? '#001536' : p.color; g.fill();
-      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.name, x, top + h / 2 + 1); });
-      boxes.push({ x: x - w / 2, y: top - 6, w, h: h + 12, id: p.id });
+      chips.push(() => {
+        g.save(); if (sign) { g.shadowColor = 'rgba(0,21,54,.4)'; g.shadowBlur = 8; g.shadowOffsetY = 2; }
+        g.beginPath(); g.roundRect(L, top, w, h, sign ? 10 : 8); g.lineWidth = sign || !guide ? 3 : 2; g.strokeStyle = guide ? p.color : '#fff'; g.stroke(); g.restore();
+        g.beginPath(); g.roundRect(L, top, w, h, sign ? 10 : 8); g.fillStyle = guide && !on ? '#fff' : on && !sign ? '#001536' : p.color; g.fill();
+        g.fillStyle = guide && !on ? p.color : '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; font(f);
+        const mid = top + (perk ? (h - 20) / 2 : h / 2) + 1, x0 = L + (perk ? 9 : (w - w1) / 2 + 9);
+        if (sign) mark(g, p.icon, x0 + 8, mid - 1, 17);
+        g.fillText(p.name, x0 + ic, mid);
+        if (perk) { font(13, 600); let t = perk; while (g.measureText(t).width > w - 18) t = t.slice(0, -2); g.fillText(t === perk ? t : t + '…', L + 9, top + h - 14); }
+      });
+      boxes.push({ x: L, y: top - 6, w, h: h + 12, id: p.id });
     }
-    for (const c of chips) c();
+    for (const c of chips.reverse()) c();
+    boxes.reverse();
   }
+  function mark(g, name, x, y, size) { const k = size / 24; g.save(); g.translate(x - size / 2, y - size / 2); g.scale(k, k); g.lineWidth = 2.2; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#fff'; g.stroke(new Path2D(ICONS[name] || ICONS.office)); g.restore(); }
 
   const row = (p, d) => `<li><button class="row${p.x == null ? ' off' : ''}" data-id="${esc(p.id)}"><span class="ic"${p.x == null ? '' : ` style="background:${p.color}"`}>${p.mark ? svg(p.kind) : icon(p.icon)}</span><span><b>${esc(p.name)}</b><small>${esc(p.mark ? [tag(p), p.fact].filter(Boolean).join(' · ') : [p.cat, p.area].filter(Boolean).join(' · '))}</small></span>${d == null ? '' : `<em>${dist(d)}</em>`}</button></li>`;
   const svg = k => k === 'edu' ? icon('school') : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${{ park: 'M12 22v-7M7 15h10a4 4 0 0 0 1-7.9 6 6 0 0 0-12 0A4 4 0 0 0 7 15Z', move: 'M6 3h12a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2ZM4 11h16M8 17l-2 4M16 17l2 4', med: 'M12 5v14M5 12h14', shop: 'M6 8h12l1 13H5L6 8ZM9 8V6a3 3 0 0 1 6 0v2' }[k] || 'M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h4M8 11h4M8 15h4'}"/></svg>`;
@@ -89,7 +108,7 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
     $('body').innerHTML = `<button class="back" id="back">전체 목록으로</button><div class="card"><p class="sub">${esc(p.mark ? tag(p) : p.cat)}</p><h2>${esc(p.name)}</h2>${p.mark ? (p.fact ? `<p>${esc(p.fact)}</p>` : '') : `<p>${esc(p.line)}</p>`}
       ${p.perk ? `<div class="perk"><span>${esc(cfg.perkLabel)}</span><b>${esc(p.perk)}</b></div>` : ''}${p.addr ? `<p class="sub">${esc(p.addr)}</p>` : ''}${p.note ? `<p class="sub">${esc(p.note)}</p>` : ''}
       <div class="acts">${url ? `<a class="btn main" href="${esc(url)}" target="_blank" rel="noopener">${p.place ? '네이버 플레이스에서 보기' : '업체 페이지 보기'}</a>` : ''}${p.mark ? '<button id="put" class="main">이 근처에 내 가게 올려 보기</button>' : ''}</div></div>
-      ${n.length ? `<h2>1km 안의 업체</h2><p class="sub">지도 위 직선거리입니다.</p><ul>${n.map(([o, d]) => row(o, d)).join('')}</ul>` : ''}`;
+      ${p.mark || p.x == null ? '' : `<h2>찾아오는 길잡이</h2><p class="sub">가까운 주요 건물입니다. 지도 위 직선거리입니다.</p><ul>${near(p, marks, 3000, 3).map(([o, d]) => row(o, d)).join('')}</ul>`}${n.length ? `<h2>${p.mark ? '1km 안의 업체' : '이어서 들르기 좋은 업체'}</h2><p class="sub">지도 위 직선거리입니다.</p><ul>${n.map(([o, d]) => row(o, d)).join('')}</ul>` : ''}`;
     $('back').onclick = () => { sel = null; list(); map.paint(); };
     if (p.mark) $('put').onclick = () => { open('mine'); map.fly(p.x, p.y, Math.max(map.k, .7)); };
     $('body').scrollTop = 0;
@@ -98,7 +117,7 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
     const p = byId[id], z = Math.max(map.k, tour ? .8 : .55);
     if (tab === 'mine' || (tab === 'shop') === !!p.mark) { tab = p.mark ? 'mark' : 'shop'; grp = ''; bar(); }
     sel = id; card(p);
-    if (p.x != null) map.fly(p.x, p.y, z, tour ? 2200 : 900); else map.paint();
+    if (p.x != null) map.fly(p.x, p.y, z, tour ? 2200 : 900); else if (tour) map.fit(base.box, 20); else map.paint();   // 출장·온라인 업체는 부천 전체를 배경으로 소개한다
     if (tour) map.orbit?.(true);
   }
 
@@ -128,14 +147,15 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
   }
 
   const whole = () => { const s = shown().filter(p => p.x != null), X = s.map(p => p.x), Y = s.map(p => p.y); return s.length > 1 ? [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)] : null; };
+  const [w0, s0, e0, n0] = cfg.start, first = [(w0 - base.lon0) * base.kx, (base.lat0 - n0) * base.ky, (e0 - base.lon0) * base.kx, (base.lat0 - s0) * base.ky], home = () => map.fit(first, 10);
   function play(on) {
     clearTimeout(tour); tour = 0; map.orbit?.(false); $('cap').hidden = true;
     if ($('tour')) { $('tour').textContent = on ? '멈추기' : '둘러보기'; $('tour').setAttribute('aria-pressed', on); }
     if (!on) return;
-    const s = shown().filter(p => p.x != null && (tab === 'shop' || grp || p.tier === 1)); let i = Math.max(0, s.findIndex(p => p.id === sel));
+    const s = shown().filter(p => tab === 'shop' || p.x != null && (grp || p.tier === 1)); let i = Math.max(0, s.findIndex(p => p.id === sel));
     const go = () => {
       const p = s[i++ % s.length]; tour = setTimeout(go, 5200); pick(p.id);
-      $('cap').hidden = false; $('cap').innerHTML = `<span>${esc(p.mark ? tag(p) : p.cat)}</span><b>${esc(p.name)}</b><p>${esc((p.mark ? p.fact : p.line) || '')}</p>`;
+      $('cap').hidden = false; $('cap').innerHTML = `<span>${esc(p.mark ? tag(p) : p.cat)}</span><b>${esc(p.name)}</b><p>${esc((p.mark ? p.fact : p.line) || '')}</p>${p.perk ? `<em>${esc(cfg.perkLabel)} · ${esc(p.perk)}</em>` : ''}`;
     };
     if (s.length) go();
   }
@@ -146,7 +166,7 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
     $('chips').innerHTML = `<button id="tour" class="main">${tour ? '멈추기' : '둘러보기'}</button>` + [['', '전체'], ...g].map(([k, n]) => [k, n, all.filter(p => !k || (p.group || p.kind) === k).length]).filter(a => a[2]).map(([k, n, c]) => `<button data-g="${k}" aria-pressed="${k === grp}">${esc(n)} ${c}</button>`).join('');
   }
   function open(t) { if (tour) play(false); tab = t; grp = ''; sel = null; bar(); if (t === 'mine') { $('body').innerHTML = ''; mine(); } else list(); map.paint(); }
-  $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { open(b.dataset.t); if (b.dataset.t === 'shop') map.fit(whole()); } };
+  $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { open(b.dataset.t); if (b.dataset.t === 'shop') home(); } };
   $('chips').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'tour') return play(!tour);
@@ -163,7 +183,10 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
   $('night').onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; sky(); }; sky();
   $('full').onclick = () => $('main').classList.toggle('full');
   bar(); list();
-  const [w, s, e, n] = cfg.start; map.start([(w - base.lon0) * base.kx, (base.lat0 - n) * base.ky, (e - base.lon0) * base.kx, (base.lat0 - s) * base.ky], 10);
+  map.start(first, 10);
+  // 주소 뒤에 #업체id 를 붙이면 그 업체가 바로 열린다
+  const go = () => { const id = decodeURIComponent(self.location.hash.slice(1)); if (byId[id]) { if (tour) play(false); pick(id); } };
+  addEventListener('hashchange', go); if (self.location.hash) setTimeout(go, still.matches ? 0 : 1700);
 })().catch(e => { $('body').textContent = '지도 자료를 불러오지 못했습니다. 새로고침해 주세요. (' + e.message + ')'; });
 }
 </script>
