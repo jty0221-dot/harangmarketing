@@ -148,6 +148,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/process": "2026-10-02",
   "/faq": "2026-12-22",
   "/blog": "2026-10-01",
+  "/bucheon-map": "2026-12-24",
   "/location": "2026-09-24",
   "/location/gyeonggi": "2026-10-01",
   "/location/seoul": "2026-10-01",
