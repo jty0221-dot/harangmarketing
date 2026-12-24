@@ -31,6 +31,16 @@ function createMap3D(box, base, opt, T, blds) {
   const FOV = 36, TAN = Math.tan(FOV * Math.PI / 360), TILT = .96, AZ = -.32;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(FOV, 1, 1, 1e5), C = {};
   scene.fog = new T.Fog(0, 1, 2);
+  // 느린 기기에서는 움직이는 동안만 단계(low 0~3)를 낮춘다. 멈추면 다시 선명하게 그린다
+  const phone = matchMedia('(pointer: coarse)').matches, sharp = () => Math.min(2, devicePixelRatio || 1);
+  let low = 0, res = 0, slow = 0, fast = 0, last = 0, ups = 0;
+  const setRes = r => { if (r !== res) { res = r; R.setPixelRatio(r); } };
+  function pace(t) {   // 이어진 프레임 사이가 벌어지면 한 단계 낮추고, 오래 넉넉하면 한 단계 올린다
+    const d = t - last; last = t;
+    if (d > 400 || d <= 0) return;
+    if (d > 40) { fast = 0; if (++slow >= 5 && low < 3) { low++; slow = 0; } }
+    else { slow = Math.max(0, slow - .5); if (d < 20 && ++fast > 240 && low && ups < 2) { low--; ups++; fast = 0; } }
+  }
   let W = 0, H = 0, dpr = 1, raf = 0, anim = 0, idle = 0, fitted = null, hits = [], spin = 0;
   const s = { x: 0, y: 0, k: .07, az: 0, tilt: 0 };   // 바라보는 곳(미터), 1m 당 픽셀, 방향, 기울기
 
@@ -83,17 +93,18 @@ function createMap3D(box, base, opt, T, blds) {
 
   // 건물 -----------------------------------------------------------------
   // 벽에는 층마다 창문을 그리고, 멀어지면 어른거리지 않게 평균색으로 바꾼다
-  const U = { uWall: { value: new T.Color() }, uGlass: { value: new T.Color() }, uNight: { value: 0 }, uGround: { value: new T.Color() } }, uDim = { value: 0 };
+  const U = { uWall: { value: new T.Color() }, uGlass: { value: new T.Color() }, uNight: { value: 0 }, uGround: { value: new T.Color() }, uPlain: { value: 0 } }, uDim = { value: 0 };
   const skin = colored => {
     const m = new T.MeshLambertMaterial({ vertexColors: colored, flatShading: true });
     if (opt.vivid) m.onBeforeCompile = s => {
       Object.assign(s.uniforms, U, { uDim: colored ? uDim : { value: 0 } });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = (modelMatrix * vec4(transformed, 1.)).xyz;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 uWall, uGlass; uniform float uNight, uDim; uniform vec3 uGround;')
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 uWall, uGlass; uniform float uNight, uDim, uPlain; uniform vec3 uGround;')
         .replace('#include <color_fragment>', `#include <color_fragment>
           diffuseColor.rgb = mix(diffuseColor.rgb, uGround, uDim);
           vec3 glow = vec3(0.), wn = normalize(cross(dFdx(vW), dFdy(vW)));
-          if (abs(wn.y) < .5) {
+          if (abs(wn.y) < .5 && uPlain > .5) { glow = vec3(1., .66, .26) * .15 * uNight; diffuseColor.rgb = mix(mix(diffuseColor.rgb, uWall, .6 - .35 * uNight), uGlass, .13 + .12 * uNight); }
+          else if (abs(wn.y) < .5) {
             vec2 c = vec2(dot(vW.xz, normalize(vec2(-wn.z, wn.x))) / 3.8, (vW.y - .5) / 3.1), f = fract(c), w = fwidth(c) + 1e-4;
             vec2 e = smoothstep(vec2(.2, .28) - w, vec2(.2, .28) + w, f) * (1. - smoothstep(vec2(.8, .8) - w, vec2(.8, .8) + w, f));
             float far = smoothstep(.3, .9, max(w.x, w.y)), win = mix(e.x * e.y, .31, far);
@@ -143,10 +154,12 @@ function createMap3D(box, base, opt, T, blds) {
   };
   blds.forEach((b, i) => {
     if (owner.has(i)) { const m = solid([b], false); m.userData.ids = owner.get(i); special.push(m); return; }
-    const key = Math.floor(b[2] / 3000) + ',' + Math.floor(b[3] / 3000);
+    // 1km 칸으로 나눠 화면 밖은 그리지 않고, 작은 집은 따로 묶어 멀리서는 뺀다
+    let a = 0; const o = outline(b); o.forEach((q, i) => { const n = o[(i + 1) % o.length]; a += q[0] * n[1] - n[0] * q[1]; });
+    const key = Math.floor(b[2] / 2000) + ',' + Math.floor(b[3] / 2000) + (Math.abs(a) < 260 && b[0] < 14 ? ',s' : '');
     tiles.has(key) ? tiles.get(key).push(b) : tiles.set(key, [b]);
   });
-  const town = [...tiles.values()].map(l => solid(l, true));
+  const town = [...tiles].map(([key, l]) => { const m = solid(l, true); m.userData.small = key.endsWith('s'); return m; });
   // 나무. 녹지 안에 고르게 흩어 심는 장식이고 실제 나무 자리가 아니다
   const woods = [];
   if (opt.vivid) {
@@ -160,11 +173,16 @@ function createMap3D(box, base, opt, T, blds) {
         if (inside(s[0], p, q) && !s.slice(1).some(h => inside(h, p, q))) spots[a > 2e5 && rnd() < .5 ? 1 : 0].push([p, q, 5 + rnd() * 4, rnd()]);
       }
     }
-    const M = new T.Matrix4();
+    const M = new T.Matrix4(), side = 1500;
     [new T.IcosahedronGeometry(1, 0).translate(0, 1.1, 0), new T.ConeGeometry(.8, 2.9, 6).translate(0, 1.45, 0)].forEach((shape, i) => {
-      const w = new T.InstancedMesh(shape, new T.MeshLambertMaterial({ flatShading: true }), spots[i].length);
-      spots[i].forEach(([x, y, r], n) => w.setMatrixAt(n, M.makeScale(r, r, r).setPosition(x, 0, y)));
-      w.userData.mix = spots[i].map(s => s[3]); w.castShadow = true; w.frustumCulled = false; w.renderOrder = 20; scene.add(w); woods.push(w);
+      const plots = new Map(), mat = new T.MeshLambertMaterial({ flatShading: true });
+      for (const t of spots[i]) { const key = Math.floor(t[0] / side) + ',' + Math.floor(t[1] / side); plots.has(key) ? plots.get(key).push(t) : plots.set(key, [t]); }
+      for (const l of plots.values()) {
+        l.sort((a, b) => a[3] * 97 % 1 - b[3] * 97 % 1);   // 앞에서부터 일부만 그려도 고르게 남도록 섞는다
+        const w = new T.InstancedMesh(shape, mat, l.length);
+        l.forEach(([x, y, r], n) => w.setMatrixAt(n, M.makeScale(r, r, r).setPosition(x, 0, y)));
+        w.computeBoundingSphere(); w.userData.mix = l.map(s => s[3]); w.castShadow = true; w.renderOrder = 20; scene.add(w); woods.push(w);
+      }
     });
   }
   const cols = new T.InstancedMesh(new T.CylinderGeometry(1, 1, 1, 20).translate(0, .5, 0), new T.MeshLambertMaterial({ depthTest: true }), 400);
@@ -179,7 +197,7 @@ function createMap3D(box, base, opt, T, blds) {
 
   // 빛 --------------------------------------------------------------------
   const sky = new T.HemisphereLight(0xffffff, 0x9fb0c8, 2.1), sun = new T.DirectionalLight(0xffffff, 1.9);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0008; sun.shadow.normalBias = .6;
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(phone ? 1024 : 2048); sun.shadow.bias = -.0008; sun.shadow.normalBias = .6;
   scene.add(sky, sun, sun.target);
 
   function colors() {
@@ -226,7 +244,10 @@ function createMap3D(box, base, opt, T, blds) {
   };
   const unit = () => Math.max(12, 5 / s.k);
   const colH = n => unit() * (1.5 + Math.sqrt(n) / 6);
+  let cast = null;
   function shadow() {
+    if (cast && Math.hypot(cast.x - s.x, cast.y - s.y) * s.k < W * .12 && Math.abs(Math.log(cast.k / s.k)) < .15) return;   // 거의 그대로면 다시 만들지 않는다
+    cast = { ...s };
     const e = Math.min(6500, Math.max(400, .8 * W / s.k)), c = sun.shadow.camera;
     sun.position.set(s.x - e, e * 1.7 + 300, s.y + e * .75); sun.target.position.set(s.x, 0, s.y);
     c.left = c.bottom = -e; c.right = c.top = e; c.near = 1; c.far = e * 5 + 1500; c.updateProjectionMatrix();
@@ -234,11 +255,18 @@ function createMap3D(box, base, opt, T, blds) {
   }
   const paint = () => { if (!raf) raf = requestAnimationFrame(render); };
   const M = new T.Matrix4(), col = new T.Color();
-  function render() {
+  function detail() {
+    lanes.visible = s.k > .09;
+    for (const m of town) if (m.userData.small) m.visible = s.k > [.035, .035, .09, .16][low];
+    const part = Math.min(1, Math.max(.3, s.k / .22)) * (low > 1 ? .5 : 1);
+    for (const w of woods) w.count = Math.ceil(w.userData.mix.length * part);
+    U.uPlain.value = low > 2 ? 1 : 0;
+  }
+  function render(t) {
     raf = 0;
     if (!W) return;
-    look();
-    lanes.visible = s.k > .09;
+    pace(t); look(); detail();
+    setRes([sharp(), Math.min(1.5, sharp()), 1, .8][low]);
     const sel = new Set((opt.pins?.() || []).filter(p => p.on).map(p => p.id));
     for (const m of special) m.material.color.setStyle(m.userData.ids.some(i => sel.has(i)) ? C.navy : tint[m.userData.ids[0]] || C.pri);
     const list = opt.cols?.() || [], u = unit();
@@ -262,7 +290,7 @@ function createMap3D(box, base, opt, T, blds) {
     hits = drawOverlay(g, opt, api, base);
     if (s.tilt < .1) drawScale(g, api);
     clearTimeout(idle);
-    if (!anim && !spin) idle = setTimeout(() => { shadow(); look(); R.render(scene, cam); }, 140);
+    if (!anim && !spin) idle = setTimeout(() => { const l = low; low = Math.min(low, 1); shadow(); look(); detail(); setRes(sharp()); R.render(scene, cam); low = l; }, 160);
   }
 
   // 움직이기 ---------------------------------------------------------------
@@ -278,13 +306,12 @@ function createMap3D(box, base, opt, T, blds) {
     const o = { ...s }, t0 = performance.now(), e = { ...s, ...to };
     e.az = o.az + Math.atan2(Math.sin(e.az - o.az), Math.cos(e.az - o.az));
     const dip = Math.min(1, Math.hypot(e.x - o.x, e.y - o.y) * o.k / W) * .4;
-    let lit = false;
     (function step(t) {
       const p = Math.min(1, Math.max(0, (t - t0) / ms)), q = p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2;
       for (const n of ['x', 'y', 'az', 'tilt']) s[n] = o[n] + (e[n] - o[n]) * q;
       s.k = o.k * (e.k / o.k) ** q * (1 - dip * Math.sin(Math.PI * p));
       clamp();
-      if (p > .8 && !lit) { lit = true; const c = { ...s }; Object.assign(s, e); shadow(); Object.assign(s, c); }
+      if (p === 1) shadow();   // 그림자는 도착해서 한 번만
       anim = p < 1 ? requestAnimationFrame(step) : 0; paint();
     })(t0);
   }
@@ -358,8 +385,8 @@ function createMap3D(box, base, opt, T, blds) {
   gl.addEventListener('webglcontextrestored', () => paint());
 
   const size = () => {
-    W = box.clientWidth; H = box.clientHeight; dpr = Math.min(3, devicePixelRatio || 1);
-    cv.width = W * dpr; cv.height = H * dpr; R.setPixelRatio(Math.min(2, dpr)); R.setSize(W, H, false);
+    W = box.clientWidth; H = box.clientHeight; dpr = sharp();
+    cv.width = W * dpr; cv.height = H * dpr; R.setSize(W, H, false);
   };
   const ro = new ResizeObserver(() => { if (box.clientWidth === W && box.clientHeight === H) return; size(); fitted ? fit(...fitted, 0) : clamp(); paint(); });
   const mo = new MutationObserver(colors);
@@ -367,7 +394,7 @@ function createMap3D(box, base, opt, T, blds) {
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colors);
   document.fonts?.ready.then(paint);
   const api = {
-    is3d: true, paint, fly, fit, zoomAt, orbit, pos, colH, C, text: (...a) => drawText(g, C, ...a),
+    is3d: true, get low() { return low; }, paint, fly, fit, zoomAt, orbit, pos, colH, C, text: (...a) => drawText(g, C, ...a),
     get k() { return s.k; }, get W() { return W; }, get H() { return H; }, get tilted() { return s.tilt > .1; },
     roof: id => roofs[id] || 0,
     tilt: on => go({ tilt: on ? TILT : 0, az: on ? AZ : 0 }, 700),
