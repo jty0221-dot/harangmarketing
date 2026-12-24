@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main>
+<section id="map" aria-label="지도"><canvas tabindex="0" aria-label="지도. 끌어서 이동, 화살표와 더하기 빼기 키로 조작"></canvas>
+<div class="tools"><button id="in" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="out" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="all" aria-label="전체 보기"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div>
+<div class="cap" id="cap" hidden aria-live="polite"></div>
+<a class="src" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap, Overture Maps</a>
+</section>
+<aside>
+<div class="head"><h1>{{TITLE}}</h1><p class="sub" id="lead"></p>
+<input type="search" id="q" placeholder="가게 이름, 업종, 동네로 찾기" aria-label="업체 찾기">
+<div class="chips" id="chips"></div></div>
+<div class="body" id="body"><p class="sub">지도를 불러오는 중입니다.</p></div>
+</aside></main>
+<script src="map.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+(async () => {
+  const [base, cfg] = await Promise.all([load('base'), load('config')]);
+  $('lead').textContent = cfg.lead;
+  let grp = '', sel = null, tour = 0, q = '';
+  const map = createMap($('map'), base, {
+    pins: () => shown().filter(p => p.x != null).map(p => ({ ...p, on: p.id === sel })),
+    onPick: id => pick(id), onGrab: () => tour && play(false),
+  });
+  for (const p of cfg.places) if (p.lon) [p.x, p.y] = map.xy(p.lon, p.lat);
+  const byId = Object.fromEntries(cfg.places.map(p => [p.id, p]));
+  const shown = () => cfg.places.filter(p => (!grp || p.group === grp) && (!q || [p.name, p.cat, p.addr, p.line].join(' ').toLowerCase().includes(q)));
+  const row = (p, far) => `<li><button class="row${p.x == null ? ' off' : ''}" data-id="${esc(p.id)}"><span class="ic">${icon(p.icon)}</span><span><b>${esc(p.name)}</b><small>${esc([p.cat, p.area].filter(Boolean).join(' · '))}</small></span>${far == null ? '' : `<em>${dist(far)}</em>`}</button></li>`;
+  const link = p => p.place ? `https://map.naver.com/p/entry/place/${p.place}` : p.url;
+
+  function list() {
+    const s = shown(), on = s.filter(p => p.x != null), off = s.filter(p => p.x == null);
+    $('body').innerHTML = s.length ? `<ul>${on.map(p => row(p)).join('')}</ul>${off.length ? `<h2>${esc(cfg.offTitle)}</h2><p class="sub">${esc(cfg.offNote)}</p><ul>${off.map(p => row(p)).join('')}</ul>` : ''}`
+      : '<p>찾는 업체가 없습니다. 검색어를 지우거나 다른 분류를 눌러 보세요.</p>';
+  }
+  function card(p) {
+    const near = p.x == null ? [] : cfg.places.filter(o => o !== p && o.x != null).map(o => [o, Math.hypot(o.x - p.x, o.y - p.y)]).sort((a, b) => a[1] - b[1]).slice(0, 4).filter(a => a[1] < 1000);
+    $('body').innerHTML = `<button class="back" id="back">전체 목록으로</button><div class="card"><p class="sub">${esc(p.cat)}</p><h2>${esc(p.name)}</h2><p>${esc(p.line)}</p>
+      ${p.perk ? `<div class="perk"><span>${esc(cfg.perkLabel)}</span><b>${esc(p.perk)}</b></div>` : ''}
+      ${p.addr ? `<p class="sub">${esc(p.addr)}</p>` : ''}${p.note ? `<p class="sub">${esc(p.note)}</p>` : ''}
+      <div class="acts">${link(p) ? `<a class="btn main" href="${esc(link(p))}" target="_blank" rel="noopener">${p.place ? '네이버 플레이스에서 보기' : '업체 페이지 보기'}</a>` : ''}
+      <button id="copy">소개 글 복사</button><button id="next">다음 업체</button></div></div>
+      ${near.length ? `<h2>걸어서 이어 들르기 좋은 곳</h2><p class="sub">지도 위 직선거리입니다.</p><ul>${near.map(([o, d]) => row(o, d)).join('')}</ul>` : ''}`;
+    $('back').onclick = () => { sel = null; list(); map.paint(); };
+    $('copy').onclick = e => copyText(e.currentTarget, [`${p.name} · ${p.cat}`, p.line, p.perk && `${cfg.perkLabel}: ${p.perk}`, p.addr, link(p)].filter(Boolean).join('\n'));
+    $('next').onclick = () => { const s = shown(); pick(s[(s.indexOf(p) + 1) % s.length].id); };
+    $('body').scrollTop = 0;
+  }
+  function pick(id) {
+    const p = byId[id]; sel = id; card(p);
+    if (p.x != null) { const z = Math.max(map.k, .3); map.fly(p.x, p.y + (tour ? map.H * .16 / z : 0), z, tour ? 1400 : 700); } else map.paint();
+  }
+  const whole = ms => {
+    const s = shown().filter(p => p.x != null); if (!s.length) return;
+    const X = s.map(p => p.x), Y = s.map(p => p.y);
+    return [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)];
+  };
+  // 둘러보기: 핀을 차례로 옮겨 다닌다. 화면 녹화해서 릴스·쇼츠로 쓰는 용도
+  function play(on) {
+    clearTimeout(tour); tour = 0; $('cap').hidden = true; $('tour').textContent = '둘러보기'; $('tour').setAttribute('aria-pressed', on);
+    if (!on) return;
+    $('tour').textContent = '멈추기';
+    const s = shown().filter(p => p.x != null); let i = Math.max(0, s.findIndex(p => p.id === sel));
+    const go = () => {
+      const p = s[i++ % s.length]; tour = setTimeout(go, 4600); pick(p.id);
+      $('cap').hidden = false; $('cap').innerHTML = `<span>${esc(p.cat)}</span><b>${esc(p.name)}</b><p>${esc(p.line)}</p>`;
+    };
+    if (s.length) go();
+  }
+  const chips = () => { $('chips').innerHTML = `<button id="tour" class="main">둘러보기</button>` + [['', '전체'], ...cfg.groups].map(([k, n]) => `<button data-g="${esc(k)}" aria-pressed="${k === grp}">${esc(n)} ${cfg.places.filter(p => !k || p.group === k).length}</button>`).join(''); };
+  $('chips').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'tour') return play(!tour);
+    if (tour) play(false);
+    grp = b.dataset.g; sel = null;
+    for (const c of $('chips').querySelectorAll('[data-g]')) c.setAttribute('aria-pressed', c === b);
+    list(); whole() ? map.fit(whole()) : map.paint();
+  };
+  $('q').oninput = e => { if (tour) play(false); q = e.target.value.trim().toLowerCase(); sel = null; list(); whole() ? map.fit(whole()) : map.paint(); };
+  $('body').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) { if (tour) play(false); pick(b.dataset.id); } });
+  $('in').onclick = () => map.zoomAt(1.5); $('out').onclick = () => map.zoomAt(1 / 1.5);
+  $('all').onclick = () => whole() && map.fit(whole());
+  chips(); list(); map.start(whole(), 60);
+})().catch(e => { $('body').textContent = '지도 자료를 불러오지 못했습니다. 새로고침해 주세요. (' + e.message + ')'; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
