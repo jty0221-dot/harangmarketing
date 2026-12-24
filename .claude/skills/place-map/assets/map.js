@@ -26,12 +26,86 @@ const ICONS = {
 };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n] || ICONS.office}"/></svg>`;
 
+// 핀, 이름표, 역, 동 이름. 2D(map.js)와 3D(map3d.js)가 같이 쓴다. 눌러 볼 수 있는 자리를 돌려준다
+function drawText(g, C, s, x, y, size, color, weight = 600, align = 'center') {
+  g.font = `${weight} ${size}px Pretendard Variable, Pretendard, sans-serif`;
+  g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.lineWidth = 4; g.strokeStyle = C.halo; g.strokeText(s, x, y);
+  g.fillStyle = color; g.fillText(s, x, y);
+}
+
+function drawOverlay(g, opt, api, base) {
+  const { C, W, H, k, pos } = api, text = api.text, hits = [];
+  const taken = [];
+  const free = (x, y, w, h) => !taken.some(t => x < t[0] + t[2] && t[0] < x + w && y < t[1] + t[3] && t[1] < y + h) && taken.push([x, y, w, h]);
+  opt.draw?.(g, api, free);
+  const pins = (opt.pins?.() || []).map(p => { const s = pos(p.x, p.y, api.roof?.(p.id)); return { ...p, px: s[0], py: s[1] }; });
+  // 겹치는 핀은 숫자 하나로 묶는다. 고른 핀은 묶지 않는다
+  const groups = [];
+  for (const p of pins) {
+    const m = !p.on && groups.find(q => !q[0].on && Math.hypot(q[0].px - p.px, q[0].py - p.py) < 34);
+    m ? m.push(p) : groups.push([p]);
+  }
+  groups.sort((a, b) => !!a[0].on - !!b[0].on || a[0].py - b[0].py);
+  const labels = [];
+  for (const q of groups) {
+    const p = q[0], many = q.length > 1, r = p.on ? 21 : many ? 19 : 16;
+    const px = q.reduce((s, a) => s + a.px, 0) / q.length, py = q.reduce((s, a) => s + a.py, 0) / q.length, y = py - r - 6;
+    if (px < -60 || px > W + 60 || y < -60 || y > H + 60) continue;
+    g.beginPath();
+    if (many) g.arc(px, y, r, 0, 7);
+    else { g.arc(px, y, r, Math.PI / 2 + .45, Math.PI / 2 - .45); g.lineTo(px, py); g.closePath(); }
+    g.lineWidth = 4; g.strokeStyle = '#fff'; g.shadowColor = 'rgba(0,21,54,.35)'; g.shadowBlur = 6; g.shadowOffsetY = 2; g.stroke();
+    g.shadowColor = 'transparent'; g.fillStyle = p.on ? C.navy : C.pri; g.fill();
+    if (many) {
+      g.fillStyle = '#fff'; g.font = '700 16px Pretendard Variable, Pretendard, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(q.length, px, y + 1);
+    } else {
+      const s = r / 21;
+      g.save(); g.translate(px - 12 * s, y - 12 * s); g.scale(s, s); g.lineWidth = 2; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#fff';
+      g.stroke(new Path2D(ICONS[p.icon] || ICONS.office)); g.restore();
+      labels.push([p, px, py]);
+    }
+    taken.push([px - r, y - r, 2 * r, 2 * r + 6]);
+    hits.push({ x: px, y, r: Math.max(r, 22), q });
+  }
+  for (const [p, px, py] of labels.reverse()) {
+    g.font = '700 14px Pretendard Variable, Pretendard, sans-serif';
+    const w = g.measureText(p.name).width + 6;
+    if (free(px - w / 2, py + 2, w, 20) || p.on) text(p.name, px, py + 12, 14, C.ink, 700);
+  }
+  for (const [n, x, y] of base.stations) {
+    const [a, b] = pos(x, y);
+    if (a < -40 || a > W + 40 || b < -20 || b > H + 20) continue;
+    const w = n.length * 13 + 14;
+    if (!free(a - 6, b - 9, w, 18)) continue;
+    g.beginPath(); g.arc(a, b, 4, 0, 7); g.fillStyle = C.halo; g.fill(); g.lineWidth = 2; g.strokeStyle = C.mute; g.stroke();
+    text(n, a + 8, b, 13, C.mute, 600, 'left');
+  }
+  if (k > .1) for (const [n, x, y] of base.dong) {
+    const w = n.length * 13, [a, b] = pos(x, y);
+    if (a > 0 && a < W && b > 0 && b < H && free(a - w / 2, b - 9, w, 18)) text(n, a, b, 13, C.mute, 500);
+  }
+  return hits;
+}
+function drawScale(g, api) {
+  const { C, H, k } = api, m = [100, 200, 500, 1000, 2000].find(v => v * k > 56) || 2000, w = m * k, y = H - 14;
+  api.text(m < 1000 ? m + 'm' : m / 1000 + 'km', 16 + w / 2, y - 11, 13, C.ink, 600);
+  g.fillStyle = C.ink; g.fillRect(16, y, w, 2); g.fillRect(16, y - 4, 2, 6); g.fillRect(14 + w, y - 4, 2, 6);
+}
+function readColors(probe, C) {
+  for (const n of ['out', 'city', 'edge', 'green', 'water', 'r4', 'r3', 'r2', 'r1', 'r0', 'rail', 'mute', 'ink', 'halo', 'pri', 'navy', 'mid', 'low', 'b0', 'b1', 'b2']) {
+    probe.style.color = `var(--${n})`;
+    C[n] = getComputedStyle(probe).color;
+  }
+}
+
 // opt.pins()  → [{x, y, id, ...}]  위에 얹을 것   opt.draw(ctx, map)  → 직접 그리기
 // opt.onPick(id)  핀을 눌렀을 때   opt.onTap(x, y)  빈 곳을 눌렀을 때 (미터 좌표)
 function createMap(box, base, opt) {
   const cv = box.querySelector('canvas'), g = cv.getContext('2d');
   const probe = box.appendChild(Object.assign(document.createElement('i'), { hidden: true }));
-  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, k = .07, C = {}, raf = 0, anim = 0, fitted = null, hits = [];
+  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, k = .07, raf = 0, anim = 0, fitted = null, hits = [];
+  const C = {};
 
   const path = (list, close) => {
     const p = new Path2D();
@@ -43,25 +117,15 @@ function createMap(box, base, opt) {
     }
     return p;
   };
-  const P = { city: path(base.city, 1), water: path(base.water, 1) };
+  const P = { city: path(base.city, 1), green: path(base.green || [], 1), water: path(base.water, 1) };
   for (const n of ['dongline', 'stream', 'rail', 'r0', 'r1', 'r2', 'r3', 'r4']) P[n] = path(base[n]);
 
   const colors = () => {
-    for (const n of ['out', 'city', 'edge', 'water', 'r4', 'r3', 'r2', 'r1', 'r0', 'rail', 'mute', 'ink', 'halo', 'pri', 'navy', 'mid', 'low']) {
-      probe.style.color = `var(--${n})`;
-      C[n] = getComputedStyle(probe).color;
-    }
+    readColors(probe, C);
     paint();
   };
   const sx = x => (x - cx) * k + W / 2, sy = y => (y - cy) * k + H / 2;
   const paint = () => { if (!raf) raf = requestAnimationFrame(render); };
-
-  function text(s, x, y, size, color, weight = 600, align = 'center') {
-    g.font = `${weight} ${size}px Pretendard Variable, Pretendard, sans-serif`;
-    g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    g.lineWidth = 4; g.strokeStyle = C.halo; g.strokeText(s, x, y);
-    g.fillStyle = color; g.fillText(s, x, y);
-  }
 
   function render() {
     raf = 0;
@@ -72,6 +136,7 @@ function createMap(box, base, opt) {
     g.lineCap = g.lineJoin = 'round';
     const line = (n, px, c = C[n]) => { g.lineWidth = px / k; g.strokeStyle = c; g.stroke(P[n]); };
     g.fillStyle = C.city; g.fill(P.city, 'evenodd');
+    g.fillStyle = C.green; g.fill(P.green, 'evenodd');
     g.fillStyle = C.water; g.fill(P.water, 'evenodd');
     line('stream', Math.max(1, 6 * k), C.water);
     const z = Math.min(1, k / .5);
@@ -81,59 +146,8 @@ function createMap(box, base, opt) {
     if (k > .09) { g.globalAlpha = .55; line('dongline', 1, C.mute); g.globalAlpha = 1; }
     g.lineWidth = 2.5 / k; g.strokeStyle = C.edge; g.stroke(P.city);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    hits = [];
-    const taken = [];
-    const free = (x, y, w, h) => !taken.some(t => x < t[0] + t[2] && t[0] < x + w && y < t[1] + t[3] && t[1] < y + h) && taken.push([x, y, w, h]);
-    opt.draw?.(g, api, free);
-    const pins = (opt.pins?.() || []).map(p => ({ ...p, px: sx(p.x), py: sy(p.y) }));
-    // 겹치는 핀은 숫자 하나로 묶는다. 고른 핀은 묶지 않는다
-    const groups = [];
-    for (const p of pins) {
-      const m = !p.on && groups.find(q => !q[0].on && Math.hypot(q[0].px - p.px, q[0].py - p.py) < 34);
-      m ? m.push(p) : groups.push([p]);
-    }
-    groups.sort((a, b) => !!a[0].on - !!b[0].on || a[0].py - b[0].py);
-    const labels = [];
-    for (const q of groups) {
-      const p = q[0], many = q.length > 1, r = p.on ? 21 : many ? 19 : 16;
-      const px = q.reduce((s, a) => s + a.px, 0) / q.length, py = q.reduce((s, a) => s + a.py, 0) / q.length, y = py - r - 6;
-      if (px < -60 || px > W + 60 || y < -60 || y > H + 60) continue;
-      g.beginPath();
-      if (many) g.arc(px, y, r, 0, 7);
-      else { g.arc(px, y, r, Math.PI / 2 + .45, Math.PI / 2 - .45); g.lineTo(px, py); g.closePath(); }
-      g.lineWidth = 4; g.strokeStyle = '#fff'; g.shadowColor = 'rgba(0,21,54,.35)'; g.shadowBlur = 6; g.shadowOffsetY = 2; g.stroke();
-      g.shadowColor = 'transparent'; g.fillStyle = p.on ? C.navy : C.pri; g.fill();
-      if (many) {
-        g.fillStyle = '#fff'; g.font = '700 16px Pretendard Variable, Pretendard, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(q.length, px, y + 1);
-      } else {
-        const s = r / 21;
-        g.save(); g.translate(px - 12 * s, y - 12 * s); g.scale(s, s); g.lineWidth = 2; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#fff';
-        g.stroke(new Path2D(ICONS[p.icon] || ICONS.office)); g.restore();
-        labels.push([p, px, py]);
-      }
-      taken.push([px - r, y - r, 2 * r, 2 * r + 6]);
-      hits.push({ x: px, y, r: Math.max(r, 22), q });
-    }
-    for (const [p, px, py] of labels.reverse()) {
-      g.font = '700 14px Pretendard Variable, Pretendard, sans-serif';
-      const w = g.measureText(p.name).width + 6;
-      if (free(px - w / 2, py + 2, w, 20) || p.on) text(p.name, px, py + 12, 14, C.ink, 700);
-    }
-    for (const [n, x, y] of base.stations) {
-      const a = sx(x), b = sy(y);
-      if (a < -40 || a > W + 40 || b < -20 || b > H + 20) continue;
-      const w = n.length * 13 + 14;
-      if (!free(a - 6, b - 9, w, 18)) continue;
-      g.beginPath(); g.arc(a, b, 4, 0, 7); g.fillStyle = C.halo; g.fill(); g.lineWidth = 2; g.strokeStyle = C.mute; g.stroke();
-      text(n, a + 8, b, 13, C.mute, 600, 'left');
-    }
-    if (k > .1) for (const [n, x, y] of base.dong) {
-      const w = n.length * 13; if (free(sx(x) - w / 2, sy(y) - 9, w, 18)) text(n, sx(x), sy(y), 13, C.mute, 500);
-    }
-    const m = [100, 200, 500, 1000, 2000].find(v => v * k > 56) || 2000;
-    const bw = m * k, by = H - 14;
-    text(m < 1000 ? m + 'm' : m / 1000 + 'km', 16 + bw / 2, by - 11, 13, C.ink, 600);
-    g.fillStyle = C.ink; g.fillRect(16, by, bw, 2); g.fillRect(16, by - 4, 2, 6); g.fillRect(14 + bw, by - 4, 2, 6);
+    hits = drawOverlay(g, opt, api, base);
+    drawScale(g, api);
   }
 
   const clamp = () => {
@@ -211,7 +225,7 @@ function createMap(box, base, opt) {
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colors);
   document.fonts?.ready.then(paint);
   const api = {
-    paint, fly, fit, zoomAt, sx, sy, text, get k() { return k; }, get W() { return W; }, get H() { return H; }, C,
+    paint, fly, fit, zoomAt, pos: (x, y) => [sx(x), sy(y)], text: (...a) => drawText(g, C, ...a), get k() { return k; }, get W() { return W; }, get H() { return H; }, C,
     // 경위도 → 미터
     xy: (lon, lat) => [(lon - base.lon0) * base.kx, (base.lat0 - lat) * base.ky],
     start(b, pad) { W = box.clientWidth; H = box.clientHeight; fitted = [b, pad]; colors(); ro.observe(box); },

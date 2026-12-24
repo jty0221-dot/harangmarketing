@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="style.css">
 </head><body>
 <main>
-<section id="map" aria-label="지도"><canvas tabindex="0" aria-label="지도. 끌어서 이동, 화살표와 더하기 빼기 키로 조작"></canvas>
-<div class="tools"><button id="in" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="out" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="all" aria-label="전체 보기"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div>
+<section id="map" aria-label="지도"><canvas tabindex="0" aria-label="지도. 끌어서 이동, 오른쪽 버튼이나 두 손가락으로 회전, 화살표와 더하기 빼기 키로 조작"></canvas>
+<div class="tools"><button id="in" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="out" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="all" aria-label="전체 보기"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><button id="tilt" class="only3" aria-label="입체와 평면 바꾸기">평면</button><button id="turn" class="only3" aria-label="45도 돌리기"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5"/></svg></button></div>
 <div class="cap" id="cap" hidden aria-live="polite"></div>
 <a class="src" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap, Overture Maps</a>
 </section>
@@ -19,6 +19,7 @@
 <div class="body" id="body"><p class="sub">지도를 불러오는 중입니다.</p></div>
 </aside></main>
 <script src="map.js"></script>
+<script src="map3d.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i);
@@ -26,11 +27,13 @@ const $ = i => document.getElementById(i);
   const [base, cfg] = await Promise.all([load('base'), load('config')]);
   $('lead').textContent = cfg.lead;
   let grp = '', sel = null, tour = 0, q = '';
-  const map = createMap($('map'), base, {
+  const X0 = (base.lon0), at = p => [(p.lon - X0) * base.kx, (base.lat0 - p.lat) * base.ky];
+  for (const p of cfg.places) if (p.lon) [p.x, p.y] = at(p);
+  const map = await openMap($('map'), base, {
     pins: () => shown().filter(p => p.x != null).map(p => ({ ...p, on: p.id === sel })),
+    marks: () => cfg.places.filter(p => p.x != null),
     onPick: id => pick(id), onGrab: () => tour && play(false),
   });
-  for (const p of cfg.places) if (p.lon) [p.x, p.y] = map.xy(p.lon, p.lat);
   const byId = Object.fromEntries(cfg.places.map(p => [p.id, p]));
   const shown = () => cfg.places.filter(p => (!grp || p.group === grp) && (!q || [p.name, p.cat, p.addr, p.line].join(' ').toLowerCase().includes(q)));
   const row = (p, far) => `<li><button class="row${p.x == null ? ' off' : ''}" data-id="${esc(p.id)}"><span class="ic">${icon(p.icon)}</span><span><b>${esc(p.name)}</b><small>${esc([p.cat, p.area].filter(Boolean).join(' · '))}</small></span>${far == null ? '' : `<em>${dist(far)}</em>`}</button></li>`;
@@ -56,7 +59,7 @@ const $ = i => document.getElementById(i);
   }
   function pick(id) {
     const p = byId[id]; sel = id; card(p);
-    if (p.x != null) { const z = Math.max(map.k, .3); map.fly(p.x, p.y + (tour ? map.H * .16 / z : 0), z, tour ? 1400 : 700); } else map.paint();
+    if (p.x != null) { const z = Math.max(map.k, tour && map.is3d ? .9 : .5); map.fly(p.x, p.y + (tour ? map.H * (map.is3d ? .08 : .16) / z : 0), z, tour ? 1800 : 900); if (tour) map.orbit?.(true); } else map.paint();
   }
   const whole = ms => {
     const s = shown().filter(p => p.x != null); if (!s.length) return;
@@ -65,7 +68,7 @@ const $ = i => document.getElementById(i);
   };
   // 둘러보기: 핀을 차례로 옮겨 다닌다. 화면 녹화해서 릴스·쇼츠로 쓰는 용도
   function play(on) {
-    clearTimeout(tour); tour = 0; $('cap').hidden = true; $('tour').textContent = '둘러보기'; $('tour').setAttribute('aria-pressed', on);
+    clearTimeout(tour); tour = 0; map.orbit?.(false); $('cap').hidden = true; $('tour').textContent = '둘러보기'; $('tour').setAttribute('aria-pressed', on);
     if (!on) return;
     $('tour').textContent = '멈추기';
     const s = shown().filter(p => p.x != null); let i = Math.max(0, s.findIndex(p => p.id === sel));
@@ -88,6 +91,7 @@ const $ = i => document.getElementById(i);
   $('body').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) { if (tour) play(false); pick(b.dataset.id); } });
   $('in').onclick = () => map.zoomAt(1.5); $('out').onclick = () => map.zoomAt(1 / 1.5);
   $('all').onclick = () => whole() && map.fit(whole());
+  $('tilt').onclick = () => { const on = !map.tilted; map.tilt(on); $('tilt').textContent = on ? '평면' : '입체'; }; $('turn').onclick = () => map.turn(Math.PI / 4);
   chips(); list(); map.start(whole(), 60);
 })().catch(e => { $('body').textContent = '지도 자료를 불러오지 못했습니다. 새로고침해 주세요. (' + e.message + ')'; });
 }

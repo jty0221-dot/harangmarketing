@@ -4,6 +4,7 @@
 --ink:light-dark(#171719,#f2f4f7);--sub:light-dark(#5a5c63,#a9b0bc);--pri:light-dark(#0066ff,#3385ff);--prit:light-dark(#005eeb,#7fb2ff);
 --navy:light-dark(#001536,#ff5a36);--tint:light-dark(#eaf2ff,#15294a);
 --out:light-dark(#e8eaed,#0a0e14);--city:light-dark(#fff,#171e29);--edge:light-dark(#0066ff,#3385ff);--water:light-dark(#c9defc,#16365f);
+--green:light-dark(#d9efd8,#16301f);--b0:light-dark(#b9c2cf,#10161f);--b1:light-dark(#fbfcfd,#2c3749);--b2:light-dark(#cfe0fb,#46689f);
 --r4:light-dark(#eceef1,#212a37);--r3:light-dark(#dfe2e7,#2a3443);--r2:light-dark(#d3d7de,#344052);--r1:light-dark(#c5cad3,#3f4c60);--r0:light-dark(#b3bac6,#4c5b72);
 --rail:light-dark(#8e96a5,#6c7a90);--mute:light-dark(#5a606c,#9aa5b6);--halo:light-dark(#fff,#0f141c);--mid:light-dark(#6aa5ff,#2a5da8);--low:light-dark(#aab1bd,#59657a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -54,3 +55,6 @@ aside{border-left:0;border-top:1px solid var(--line)}
 .head{padding:14px 16px 10px}.body{padding:12px 16px 28px}.chips{margin-inline:-16px;padding-inline:16px}
 h1{font-size:21px}.head .sub{display:none}input[type=search]{margin-top:10px}}
 .src{position:absolute;right:8px;bottom:6px;font-size:13px;color:var(--mute);background:var(--out);padding:1px 6px;border-radius:6px;text-decoration:none}
+#gl{cursor:inherit}
+.wait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px;white-space:nowrap}
+.only3{font-size:15px}#map:not(.is3d) .only3{display:none}

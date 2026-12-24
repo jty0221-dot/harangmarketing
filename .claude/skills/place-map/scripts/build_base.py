@@ -7,6 +7,7 @@
 import json, math, os, sys
 from shapely import LineString, Point
 from shapely.geometry import shape
+from shapely.geometry.polygon import orient
 from shapely.ops import linemerge, transform, unary_union
 
 geo, out = sys.argv[1:3]
@@ -43,7 +44,7 @@ def polys(g, tol, minarea=0):
     r = []
     for p in getattr(g, 'geoms', [g]):
         if p.geom_type == 'Polygon' and p.area > minarea:
-            p = p.simplify(tol)
+            p = orient(p.simplify(tol))  # 바깥 고리와 구멍을 방향으로 구분한다 (map3d.js)
             r += [enc(c.coords) for c in [p.exterior, *p.interiors]]
     return r
 
@@ -66,6 +67,7 @@ base = {
     'city': polys(city, 6),
     'dong': [[f['properties']['emdnm'], *(round(v) for v in m(shape(f['geometry'])).representative_point().coords[0])] for f in dongs],
     'dongline': lines([m(shape(f['geometry'])).boundary for f in dongs], wide, 8),
+    'green': polys(unary_union([m(shape(f['geometry'])).buffer(0) for n in ('land', 'land_use') for f in load(n) if 'Polygon' in f['geometry']['type']]).intersection(wide), 6, 900),
     'water': polys(unary_union([g.buffer(0) for g in water if 'Polygon' in g.geom_type]).intersection(wide), 5, 400),
     'stream': lines([g for g in water if g.geom_type == 'LineString'], wide, 5, 60),
     'rail': lines(pick('rail'), wide, 5, 80),

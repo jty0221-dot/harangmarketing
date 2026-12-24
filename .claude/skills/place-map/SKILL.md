@@ -1,11 +1,13 @@
 ---
 name: place-map
-description: 동네 지도 위에 업체를 핀으로 띄우는 웹 지도를 만든다. 협력업체·상점가·고객사 홍보 지도(promo)와 네이버 플레이스 상위 100곳을 찍어 비교하는 상권 분석 지도(market) 두 종류다. "지도로 만들어줘", "상권 지도", "업체 지도", "경쟁사 지도", "부천 지도처럼 우리 동네도", "플레이스 지도", "출장 지역 지도"라고 하거나, 업체 위치·리뷰·순위를 지도에서 보여 주면 좋은 제안서·영업 자료·홍보물을 만들 때 쓴다.
+description: 동네를 건물까지 입체(3D)로 세운 웹 지도에 업체를 핀으로 띄운다. 협력업체·상점가·고객사 홍보 지도(promo)와 네이버 플레이스 상위 100곳을 찍어 비교하는 상권 분석 지도(market) 두 종류다. "지도로 만들어줘", "3D 지도", "상권 지도", "업체 지도", "경쟁사 지도", "부천 지도처럼 우리 동네도", "플레이스 지도", "출장 지역 지도"라고 하거나, 업체 위치·리뷰·순위를 지도에서 보여 주면 좋은 제안서·영업 자료·홍보물을 만들 때 쓴다.
 ---
 
 # 동네 업체 지도
 
 지도 타일이나 지도 API 키 없이 공개 지도 자료를 직접 그린다. 그래서 아티팩트에서도 열리고, 파일 하나로 묶어 보낼 수도 있다.
+
+건물은 외곽선을 높이만큼 세워 3D 로 그린다(`assets/map3d.js`, three.js). 3D 를 못 여는 기기나 three.js 를 못 받는 곳에서는 저절로 평면 지도(`assets/map.js`)로 열린다.
 
 ## 먼저 정할 것
 
@@ -28,8 +30,9 @@ description: 동네 지도 위에 업체를 핀으로 띄우는 웹 지도를 �
    pip install pyarrow shapely admdongkor
    python3 scripts/fetch_basemap.py 2026-12-16.0 126.735,37.450,126.850,37.560 부천시 ./geo
    python3 scripts/build_base.py ./geo ./base.json
+   python3 scripts/build_buildings.py ./geo ./base.json ./buildings.json
    ```
-   좌표 상자는 시 경계보다 사방 2km 쯤 넉넉히 잡는다. 도로 20,380개(6MB)가 140KB 로 줄어드는 것이 정상이다.
+   좌표 상자는 시 경계보다 사방 2km 쯤 넉넉히 잡는다. 도로 20,380개(6MB)가 200KB, 부천 건물 16,595채가 700KB 로 줄어드는 것이 정상이다. `buildings.json` 은 `base.json` 과 같은 폴더에 둔다. 없으면 평면 지도로 만들어진다.
 2. **업체 자료** : `references/collect.md` 대로 네이버 플레이스에서 가져온다.
 3. **config.json** : 형식은 `references/config.md`. 소개 문구와 혜택은 업체가 확정한 것만 그대로 쓴다.
 4. **합치기**
@@ -38,8 +41,8 @@ description: 동네 지도 위에 업체를 핀으로 띄우는 웹 지도를 �
    python3 scripts/build_site.py market base.json market.json ./site-market places.json --inline
    ```
    `--inline` 은 `single.html` 한 파일도 만든다. 메일로 보내거나 홈페이지에 올릴 때 쓴다.
-5. **확인** : 폴더를 로컬 서버로 띄워 1280px, 375px, 밝은 화면, 어두운 화면을 캡처해 본다. 핀을 하나 누르고, 검색하고, 둘러보기를 켜 본다.
-6. **게시** : `index.html map.js style.css base.json config.json`(market 은 `places.json` 도)을 아티팩트로 올린다. `single.html` 은 올리지 않는다.
+5. **확인** : 폴더를 로컬 서버로 띄워 1280px, 375px, 밝은 화면, 어두운 화면을 캡처해 본다. 핀을 하나 누르고, 검색하고, 둘러보기를 켜 본다. 끌기, 오른쪽 버튼 회전, 평면/입체 단추도 눌러 본다. 화면 없는 크롬은 `--use-angle=swiftshader --enable-unsafe-swiftshader` 로 띄우고, three.js 주소가 막힌 곳에서는 `npm pack three@0.170.0` 으로 받은 `three.module.min.js` 를 대신 물려 준다.
+6. **게시** : `index.html map.js map3d.js style.css base.json buildings.json config.json`(market 은 `places.json` 도)을 아티팩트로 올린다. `single.html` 은 올리지 않는다.
 
 ## 지킬 것
 
@@ -48,5 +51,6 @@ description: 동네 지도 위에 업체를 핀으로 띄우는 웹 지도를 �
 - 화면 문구에 긴 대시와 별표를 쓰지 않는다. `build_site.py` 가 config 를 검사해 멈춘다.
 - 병원은 의료법 제56조를 확인한 뒤에만 홍보 지도에 넣는다. 담배는 넣지 않는다.
 - 오른쪽 아래 `© OpenStreetMap, Overture Maps` 표기는 도로 자료의 사용 조건이다. 지우지 않는다.
+- 건물 높이는 자료에 있는 값, 층수×3.1m, 쓰임새·넓이 추정 순으로 쓴다. 부천은 79%가 추정이다. 화면에 저절로 붙는 `건물 높이 N%는 추정` 표기를 지우지 않고, 높이를 사실처럼 말하지 않는다.
 - 네이버 자료를 외부에 공개로 다시 싣기 전에는 약관을 확인한다. 상담용으로 화면을 보여 주는 선에서 쓴다.
 - 색을 바꿀 때는 `assets/style.css` 의 `--pri`, `--prit`, `--navy` 만 고친다.

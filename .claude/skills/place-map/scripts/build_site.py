@@ -22,13 +22,15 @@ if bad:
 ids = [p['id'] for p in cfg.get('places', [])]
 if len(ids) != len(set(ids)):
     sys.exit('places 의 id 가 겹칩니다')
-data = {'base': base, 'config': config}
+# 3D 용 건물 자료는 base.json 옆에 둔다. 없으면 평면 지도로 열린다
+blds = os.path.join(os.path.dirname(os.path.abspath(base)), 'buildings.json')
+data = {'base': base, 'config': config, **({'buildings': blds} if os.path.exists(blds) else {})}
 if kind == 'market':
     data['places'] = args[4]
 
 page = read(f'{A}/{kind}.html').replace('{{TITLE}}', html.escape(cfg['title'])).replace('{{SEARCH}}', html.escape(cfg['search']))
 open(f'{out}/index.html', 'w', encoding='utf-8').write(page)
-for f in ('map.js', 'style.css'):
+for f in ('map.js', 'map3d.js', 'style.css'):
     shutil.copy(f'{A}/{f}', out)
 for n, p in data.items():
     if os.path.abspath(p) != os.path.abspath(f'{out}/{n}.json'):
@@ -36,6 +38,6 @@ for n, p in data.items():
 if '--inline' in sys.argv:
     tags = ''.join(f'<script type="application/json" id="data-{n}">{read(p).replace("</", "<\\/")}</script>\n' for n, p in data.items())
     one = page.replace('<link rel="stylesheet" href="style.css">', f'<style>{read(A + "/style.css")}</style>')
-    one = one.replace('<script src="map.js"></script>', f'{tags}<script>{read(A + "/map.js")}</script>')
+    one = one.replace('<script src="map.js"></script>', f'{tags}<script>{read(A + "/map.js")}</script>').replace('<script src="map3d.js"></script>', f'<script>{read(A + "/map3d.js")}</script>')
     open(f'{out}/single.html', 'w', encoding='utf-8').write(one)
 print(out, {f: os.path.getsize(f'{out}/{f}') for f in sorted(os.listdir(out))})
