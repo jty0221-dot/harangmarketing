@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="style.css">
 </head><body>
 <main>
-<section id="map" aria-label="지도"><canvas tabindex="0" aria-label="지도. 끌어서 이동, 화살표와 더하기 빼기 키로 조작"></canvas>
-<div class="tools"><button id="in" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="out" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="all" aria-label="전체 보기"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div>
+<section id="map" aria-label="지도"><canvas tabindex="0" aria-label="지도. 끌어서 이동, 오른쪽 버튼이나 두 손가락으로 회전, 화살표와 더하기 빼기 키로 조작"></canvas>
+<div class="tools"><button id="in" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="out" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="all" aria-label="전체 보기"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><button id="tilt" class="only3" aria-label="입체와 평면 바꾸기">평면</button><button id="turn" class="only3" aria-label="45도 돌리기"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5"/></svg></button></div>
 <a class="src" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap, Overture Maps</a>
 </section>
 <aside>
@@ -28,6 +28,7 @@ h3{font-size:15px;margin:16px 0 6px}.say{font-size:18px;line-height:1.5;font-wei
 .n{width:40px;flex:none!important;font-weight:700;font-size:16px;text-align:center}
 </style>
 <script src="map.js"></script>
+<script src="map3d.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i);
@@ -37,36 +38,39 @@ const TIER = [['1~10위', 1, 10, 'pri'], ['11~50위', 11, 50, 'mid'], ['51~100�
 (async () => {
   const [base, cfg, all] = await Promise.all([load('base'), load('config'), load('places')]);
   $('lead').textContent = cfg.lead;
-  $('map').insertAdjacentHTML('beforeend', `<div class="key">${TIER.map(t => `<div><i style="background:var(--${t[3]})"></i>노출 ${t[0]}</div>`).join('')}<div>원이 클수록 방문자 리뷰 많음</div></div>`);
+  $('map').insertAdjacentHTML('beforeend', `<div class="key">${TIER.map(t => `<div><i style="background:var(--${t[3]})"></i>노출 ${t[0]}</div>`).join('')}<div><span id="how">기둥이 높을수록</span> 방문자 리뷰 많음</div></div>`);
   let key = cfg.sets[0].key, spot = null, rad = 500, few = false, nobook = false, sel = null;
   const tier = r => r <= 10 ? 'pri' : r <= 50 ? 'mid' : 'low';
   const size = p => 4 + Math.min(10, Math.sqrt(p.v) / 7);
   const set = () => all.filter(p => p.k === key), vis = p => (!few || p.v < 100) && (!nobook || !p.bk);
-  const map = createMap($('map'), base, {
+  for (const p of all) { p.x = (p.lon - base.lon0) * base.kx; p.y = (base.lat0 - p.lat) * base.ky; }
+  const map = await openMap($('map'), base, {
+    cols: () => set().filter(vis).map(p => ({ x: p.x, y: p.y, v: p.v, c: tier(p.r), on: p === sel })),
+    ring: () => spot && { x: spot.x, y: spot.y, r: rad },
     draw(g, m, free) {
       const C = m.C;
-      if (spot) {
-        g.beginPath(); g.arc(m.sx(spot.x), m.sy(spot.y), rad * m.k, 0, 7); g.globalAlpha = .1; g.fillStyle = C.pri; g.fill(); g.globalAlpha = 1; g.lineWidth = 2; g.strokeStyle = C.pri; g.stroke();
-        g.beginPath(); g.arc(m.sx(spot.x), m.sy(spot.y), 5, 0, 7); g.fillStyle = C.ink; g.fill();
+      if (spot && !m.is3d) {
+        const [a, b] = m.pos(spot.x, spot.y);
+        g.beginPath(); g.arc(a, b, rad * m.k, 0, 7); g.globalAlpha = .1; g.fillStyle = C.pri; g.fill(); g.globalAlpha = 1; g.lineWidth = 2; g.strokeStyle = C.pri; g.stroke();
+        g.beginPath(); g.arc(a, b, 5, 0, 7); g.fillStyle = C.ink; g.fill();
       }
-      for (const p of set().filter(vis).sort((a, b) => b.r - a.r)) {
-        const x = m.sx(p.x), y = m.sy(p.y); if (x < -20 || y < -20 || x > m.W + 20 || y > m.H + 20) continue;
+      if (!m.is3d) for (const p of set().filter(vis).sort((a, b) => b.r - a.r)) {
+        const [x, y] = m.pos(p.x, p.y); if (x < -20 || y < -20 || x > m.W + 20 || y > m.H + 20) continue;
         g.beginPath(); g.arc(x, y, size(p), 0, 7); g.fillStyle = C[tier(p.r)]; g.fill(); g.lineWidth = p === sel ? 4 : 1.5; g.strokeStyle = p === sel ? C.navy : C.halo; g.stroke();
       }
       for (const p of set().filter(vis).sort((a, b) => (b === sel) - (a === sel))) if (p === sel || m.k > .35 || p.r <= 3) {
-        const x = m.sx(p.x), y = m.sy(p.y) + size(p) + 10, w = p.n.length * 13;
+        const [x, y0] = m.pos(p.x, p.y, m.is3d ? m.colH(p.v) : 0), y = m.is3d ? y0 - 12 : y0 + size(p) + 10, w = p.n.length * 13;
         if (free(x - w / 2, y - 9, w, 18) || p === sel) m.text(p.n, x, y, 13, C.ink, 700);
       }
     },
     hit(x, y, m) {
       let best = null, d = 1e9;
-      for (const p of set().filter(vis)) { const e = Math.hypot(m.sx(p.x) - x, m.sy(p.y) - y); if (e < Math.max(12, size(p) + 4) && e < d) { d = e; best = p; } }
+      for (const p of set().filter(vis)) { const [a, b] = m.pos(p.x, p.y), t = m.is3d ? m.pos(p.x, p.y, m.colH(p.v))[1] : b, e = Math.hypot(a - x, y < t ? t - y : y > b ? y - b : 0); if (e < Math.max(12, size(p) + 4) && e < d) { d = e; best = p; } }
       return best && { id: best.id };
     },
     onPick(id) { sel = set().find(p => p.id === id); spot = sel; show(); map.paint(); },
     onTap(x, y) { sel = null; spot = { x, y }; show(); map.paint(); },
   });
-  for (const p of all) [p.x, p.y] = map.xy(p.lon, p.lat);
 
   const bars = (t, f, unit = '') => {
     const v = TIER.map(([, a, b]) => f(set().filter(p => p.r >= a && p.r <= b))), top = Math.max(...v, 1);
@@ -113,8 +117,10 @@ const TIER = [['1~10위', 1, 10, 'pri'], ['11~50위', 11, 50, 'mid'], ['51~100�
     for (const c of $('chips').children) c.setAttribute('aria-pressed', c === b);
     show(); map.paint();
   };
-  $('body').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) { sel = spot = set().find(p => p.id === b.dataset.id); show(); map.fly(sel.x, sel.y, Math.max(map.k, .22)); } });
+  $('body').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) { sel = spot = set().find(p => p.id === b.dataset.id); show(); map.fly(sel.x, sel.y, Math.max(map.k, .3)); } });
   $('in').onclick = () => map.zoomAt(1.5); $('out').onclick = () => map.zoomAt(1 / 1.5); $('all').onclick = () => map.fit(base.box, 16);
+  $('tilt').onclick = () => { const on = !map.tilted; map.tilt(on); $('tilt').textContent = on ? '평면' : '입체'; }; $('turn').onclick = () => map.turn(Math.PI / 4);
+  if (!map.is3d) $('how').textContent = '원이 클수록';
   show(); map.start(base.box, 16);
 })().catch(e => { $('body').textContent = '지도 자료를 불러오지 못했습니다. 새로고침해 주세요. (' + e.message + ')'; });
 }

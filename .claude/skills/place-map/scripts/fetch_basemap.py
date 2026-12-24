@@ -1,4 +1,4 @@
-"""Overture Maps 공개 버킷에서 도로·철도·물길·역을 받아 GeoJSON 으로 저장한다. API 키가 필요 없다.
+"""Overture Maps 공개 버킷에서 도로·철도·물길·역·녹지·건물을 받아 GeoJSON 으로 저장한다. API 키가 필요 없다.
 
   pip install pyarrow shapely admdongkor
   python3 fetch_basemap.py <릴리스> <서,남,동,북> <시군구 이름 앞부분> <저장 폴더>
@@ -35,12 +35,17 @@ def save(name, feats):
 
 
 for theme, typ, extra in [('transportation', 'segment', None), ('base', 'water', None),
-                          ('base', 'infrastructure', pc.field('subtype') == 'transit')]:
+                          ('base', 'infrastructure', pc.field('subtype') == 'transit'),
+                          ('base', 'land', pc.field('subtype') == 'forest'),
+                          ('base', 'land_use', pc.field('subtype') == 'park'),
+                          ('buildings', 'building', None)]:
     d = ds.dataset(f'overturemaps-us-west-2/release/{rel}/theme={theme}/type={typ}/', filesystem=s3, format='parquet')
-    rows = d.to_table(columns=['geometry', 'subtype', 'class', 'names'],
+    more = ['height', 'num_floors'] if typ == 'building' else []
+    rows = d.to_table(columns=['geometry', 'subtype', 'class', 'names', *more],
                       filter=box if extra is None else box & extra).to_pylist()
     save(typ, [{'type': 'Feature',
-                'properties': {'subtype': r['subtype'], 'class': r['class'], 'name': (r['names'] or {}).get('primary')},
+                'properties': {'subtype': r['subtype'], 'class': r['class'], 'name': (r['names'] or {}).get('primary'),
+                               **{k: r[k] for k in more}},
                 'geometry': json.loads(shapely.to_geojson(shapely.from_wkb(r['geometry'])))} for r in rows])
 
 import admdongkor  # 행정동 경계 (geopandas 포함)
