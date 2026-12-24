@@ -37,7 +37,7 @@ def save(name, feats):
 for theme, typ, extra in [('transportation', 'segment', None), ('base', 'water', None),
                           ('base', 'infrastructure', pc.field('subtype') == 'transit'),
                           ('base', 'land', pc.field('subtype') == 'forest'),
-                          ('base', 'land_use', pc.field('subtype') == 'park'),
+                          ('base', 'land_use', pc.field('subtype').isin(['park', 'residential', 'developed', 'education', 'medical', 'agriculture', 'religious'])),
                           ('buildings', 'building', None)]:
     d = ds.dataset(f'overturemaps-us-west-2/release/{rel}/theme={theme}/type={typ}/', filesystem=s3, format='parquet')
     more = ['height', 'num_floors'] if typ == 'building' else []

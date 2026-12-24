@@ -45,3 +45,16 @@
 
 `k` 업종 키, `r` 순위, `v` 방문자 리뷰, `b` 블로그·카페 리뷰, `bk` 네이버 예약(1/0), `d` 동.
 중앙값, 비율, 동네 분포, 반경 집계는 화면에서 계산한다. `find` 와 `use` 에 숫자를 적을 때는 화면 숫자와 맞춘다.
+
+## city (컬러판)
+
+promo 의 항목에 아래를 더한다.
+
+| 항목 | 내용 |
+|---|---|
+| `start` | 처음 보여 줄 상자 `[서, 남, 동, 북]`. 건물이 빽빽한 중심가로 잡는다 |
+| `landmarks` | `{id, name, kind, lon, lat, tier, fact?}`. `kind` 는 civic shop play med edu park move high. `tier` 1 은 늘 보이고 2, 3 은 가까이 가면 보인다 |
+| `cta` | `{lead, ask, kakao, check, note}`. `ask` 는 문의 글 첫 줄, `kakao` 는 채널 채팅 주소, `check` 는 무료 진단 주소 |
+
+`places` 의 `group` 은 eat play beauty life 를 쓴다. 핀 색이 여기에 묶여 있다.
+좌표는 `building.geojson` 에서 이름으로 찾는다. 이름 있는 건물이 부천만 4,938동이다.

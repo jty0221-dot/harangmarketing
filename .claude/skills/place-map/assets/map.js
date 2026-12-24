@@ -56,7 +56,7 @@ function drawOverlay(g, opt, api, base) {
     if (many) g.arc(px, y, r, 0, 7);
     else { g.arc(px, y, r, Math.PI / 2 + .45, Math.PI / 2 - .45); g.lineTo(px, py); g.closePath(); }
     g.lineWidth = 4; g.strokeStyle = '#fff'; g.shadowColor = 'rgba(0,21,54,.35)'; g.shadowBlur = 6; g.shadowOffsetY = 2; g.stroke();
-    g.shadowColor = 'transparent'; g.fillStyle = p.on ? C.navy : C.pri; g.fill();
+    g.shadowColor = 'transparent'; g.fillStyle = p.on ? C.navy : !many && p.color || C.pri; g.fill();
     if (many) {
       g.fillStyle = '#fff'; g.font = '700 16px Pretendard Variable, Pretendard, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(q.length, px, y + 1);
     } else {
@@ -93,7 +93,7 @@ function drawScale(g, api) {
   g.fillStyle = C.ink; g.fillRect(16, y, w, 2); g.fillRect(16, y - 4, 2, 6); g.fillRect(14 + w, y - 4, 2, 6);
 }
 function readColors(probe, C) {
-  for (const n of ['out', 'city', 'edge', 'green', 'water', 'r4', 'r3', 'r2', 'r1', 'r0', 'rail', 'mute', 'ink', 'halo', 'pri', 'navy', 'mid', 'low', 'b0', 'b1', 'b2']) {
+  for (const n of ['out', 'city', 'edge', 'green', 'water', 'r4', 'r3', 'r2', 'r1', 'r0', 'rail', 'mute', 'ink', 'halo', 'pri', 'navy', 'mid', 'low', 'b0', 'b1', 'b2', ...(document.documentElement.classList.contains('vivid') ? ['farm', 'wall', 'glass', 't0', 't1', 'u0', 'u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7'] : [])]) {
     probe.style.color = `var(--${n})`;
     C[n] = getComputedStyle(probe).color;
   }
