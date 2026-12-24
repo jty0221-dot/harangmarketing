@@ -1,6 +1,7 @@
 """템플릿과 자료를 합쳐 게시용 폴더를 만든다.
 
   python3 build_site.py promo  <base.json> <config.json> <출력폴더>
+  python3 build_site.py city   <base.json> <config.json> <출력폴더>      컬러판: 주요 건물 + 업체 + 내 가게 올려 보기
   python3 build_site.py market <base.json> <config.json> <출력폴더> <places.json>
   --inline 을 붙이면 single.html 한 파일로도 저장한다 (메일·카톡으로 보내거나 홈페이지에 올릴 때)
 
@@ -19,7 +20,7 @@ cfg = json.loads(cfg_text)
 bad = [w for w in ('\u2014', '**') if w in json.dumps(cfg, ensure_ascii=False)]
 if bad:
     sys.exit(f'config 문구에 쓰면 안 되는 부호가 있습니다: {bad}')
-ids = [p['id'] for p in cfg.get('places', [])]
+ids = [p['id'] for p in cfg.get('places', []) + cfg.get('landmarks', [])]
 if len(ids) != len(set(ids)):
     sys.exit('places 의 id 가 겹칩니다')
 # 3D 용 건물 자료는 base.json 옆에 둔다. 없으면 평면 지도로 열린다

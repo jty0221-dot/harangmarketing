@@ -9,7 +9,8 @@ async function openMap(box, base, opt) {
     await new Promise(r => setTimeout(r, 30));
     const m = createMap3D(box, base, opt, T, b);
     box.classList.add('is3d');
-    const n = Math.round(b.filter(x => x[1]).length / b.length * 100);
+    const n = Math.round(b.filter(x => x[1] & 1).length / b.length * 100);
+    m.unknown = Math.round(b.filter(x => x[1] < 2).length / b.length * 100);
     if (n) box.querySelector('.src').textContent += ` · 건물 높이 ${n}%는 추정`;
     return m;
   } catch (e) {
@@ -18,7 +19,8 @@ async function openMap(box, base, opt) {
   } finally { wait.remove(); }
 }
 
-// 더 쓰는 opt:  marks() → [{x, y, id}] 색을 입힐 건물   cols() → [{x, y, v, c, on}] 값 기둥   ring() → {x, y, r} 바닥의 원
+// opt.vivid 이면 컬러판: 건물마다 용도 색, 창문, 나무, 어두운 화면에서는 불 켜진 야경. <html class="vivid"> 와 같이 쓴다
+// 더 쓰는 opt:  marks() → [{x, y, id, color?}] 색을 입힐 건물   cols() → [{x, y, v, c, on}] 값 기둥   ring() → {x, y, r} 바닥의 원
 function createMap3D(box, base, opt, T, blds) {
   const cv = box.querySelector('canvas'), g = cv.getContext('2d');
   const gl = document.createElement('canvas'); gl.id = 'gl';
@@ -69,7 +71,8 @@ function createMap3D(box, base, opt, T, blds) {
     }
     return geo(P, I);
   }
-  flat(area(base.city), 'city', 1); flat(area(base.green || []), 'green', 2); flat(area(base.water), 'water', 3); flat(ribbon(base.stream, 8), 'water', 3);
+  flat(area(base.city), 'city', 1); flat(area(base.green || []), 'green', 2); if (opt.vivid) flat(area(base.farm || []), 'farm', 2);
+  flat(area(base.water), 'water', 3); flat(ribbon(base.stream, 8), 'water', 3);
   const lanes = flat(ribbon(base.r4, 5), 'r4', 4);
   flat(ribbon(base.r3, 11), 'r3', 5); flat(ribbon(base.r2, 17), 'r2', 6); flat(ribbon(base.r1, 24), 'r1', 7); flat(ribbon(base.r0, 26), 'r0', 8);
   flat(ribbon(base.rail, 5), 'rail', 9); flat(ribbon(base.city, 16), 'edge', 10);
@@ -79,7 +82,31 @@ function createMap3D(box, base, opt, T, blds) {
   const rim = flat(new T.RingGeometry(.975, 1, 96).rotateX(-Math.PI / 2), 'pri', 13);
 
   // 건물 -----------------------------------------------------------------
-  const roofs = {}, owner = new Map();
+  // 벽에는 층마다 창문을 그리고, 멀어지면 어른거리지 않게 평균색으로 바꾼다
+  const U = { uWall: { value: new T.Color() }, uGlass: { value: new T.Color() }, uNight: { value: 0 } };
+  const skin = colored => {
+    const m = new T.MeshLambertMaterial({ vertexColors: colored, flatShading: true });
+    if (opt.vivid) m.onBeforeCompile = s => {
+      Object.assign(s.uniforms, U);
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = (modelMatrix * vec4(transformed, 1.)).xyz;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 uWall, uGlass; uniform float uNight;')
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          vec3 glow = vec3(0.), wn = normalize(cross(dFdx(vW), dFdy(vW)));
+          if (abs(wn.y) < .5) {
+            vec2 c = vec2(dot(vW.xz, normalize(vec2(-wn.z, wn.x))) / 3.8, (vW.y - .5) / 3.1), f = fract(c), w = fwidth(c) + 1e-4;
+            vec2 e = smoothstep(vec2(.2, .28) - w, vec2(.2, .28) + w, f) * (1. - smoothstep(vec2(.8, .8) - w, vec2(.8, .8) + w, f));
+            float far = smoothstep(.3, .9, max(w.x, w.y)), win = mix(e.x * e.y, .31, far);
+            float lit = mix(step(.52, fract(sin(dot(floor(c) + floor(wn.xz * 7.), vec2(12.99, 78.23))) * 43758.5)), .48, far);
+            vec3 hue = diffuseColor.rgb;
+            diffuseColor.rgb = mix(hue, uWall, .6 - .35 * uNight) * (.86 + .14 * smoothstep(0., 9., vW.y));
+            diffuseColor.rgb = mix(diffuseColor.rgb, uGlass, win * (.42 + .4 * uNight));
+            glow = mix(vec3(1., .66, .26), hue, .15) * win * lit * uNight * 1.25;
+          }`)
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += glow;');
+    };
+    return m;
+  };
+  const roofs = {}, tint = {}, owner = new Map();
   const outline = b => { const o = []; let x = b[2], y = b[3]; o.push([x / 2, y / 2]); for (let i = 4; i < b.length; i += 2) o.push([(x += b[i]) / 2, (y += b[i + 1]) / 2]); return o; };
   const inside = (o, x, y) => { let c = false; for (let i = 0, j = o.length - 1; i < o.length; j = i++) if (o[i][1] > y !== o[j][1] > y && x < (o[j][0] - o[i][0]) * (y - o[i][1]) / (o[j][1] - o[i][1]) + o[i][0]) c = !c; return c; };
   const away = (o, x, y) => Math.min(...o.map(([a, b], i) => { const [c, d] = o[(i + 1) % o.length], L = (c - a) ** 2 + (d - b) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / L)); return Math.hypot(a + t * (c - a) - x, b + t * (d - b) - y); }));
@@ -91,13 +118,14 @@ function createMap3D(box, base, opt, T, blds) {
       if (e < d) { d = e; best = i; }
     }
     if (best < 0) continue;
-    roofs[p.id] = blds[best][0];
+    roofs[p.id] = blds[best][0]; tint[p.id] = p.color;
     owner.set(best, [...(owner.get(best) || []), p.id]);
   }
   const tiles = new Map(), special = [];
   const solid = (list, colored) => {
-    const P = [], I = [], L = [];
+    const P = [], I = [], L = [], K = [];
     for (const b of list) {
+      for (let i = 4; i < b.length + 2; i++) K.push(b[1] >> 1);   // 꼭짓점마다 용도 번호
       const o = outline(b), n = o.length, at = P.length / 3, h = b[0];
       for (const [x, y] of o) { P.push(x, 0, y); L.push(-1); }
       for (const [x, y] of o) { P.push(x, h, y); L.push(h); }
@@ -107,9 +135,9 @@ function createMap3D(box, base, opt, T, blds) {
         I.push(at + n + a, at + n + (up ? c : d), at + n + (up ? d : c));
       }
     }
-    const q = geo(P, I); q.userData.h = L;
+    const q = geo(P, I); q.userData.h = L; q.userData.use = K;
     if (colored) q.setAttribute('color', new T.BufferAttribute(new Float32Array(P.length), 3));
-    const m = new T.Mesh(q, new T.MeshLambertMaterial({ vertexColors: colored, flatShading: true }));
+    const m = new T.Mesh(q, skin(colored));
     m.castShadow = m.receiveShadow = true; m.renderOrder = 20; scene.add(m); return m;
   };
   blds.forEach((b, i) => {
@@ -118,6 +146,26 @@ function createMap3D(box, base, opt, T, blds) {
     tiles.has(key) ? tiles.get(key).push(b) : tiles.set(key, [b]);
   });
   const town = [...tiles.values()].map(l => solid(l, true));
+  // 나무. 녹지 안에 고르게 흩어 심는 장식이고 실제 나무 자리가 아니다
+  const woods = [];
+  if (opt.vivid) {
+    const spots = [[], []], ring = (base.green || []).map(pts), set = [];
+    for (const r of ring) T.ShapeUtils.area(r.map(q => new T.Vector2(...q))) < 0 && set.length ? set.at(-1).push(r) : set.push([r]);
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (const s of set) {
+      const X = s[0].map(q => q[0]), Y = s[0].map(q => q[1]), a = Math.abs(T.ShapeUtils.area(s[0].map(q => new T.Vector2(...q)))), gap = a > 2e5 ? 40 : 24;
+      for (let x = Math.min(...X); x < Math.max(...X); x += gap) for (let y = Math.min(...Y); y < Math.max(...Y); y += gap) {
+        const p = x + rnd() * gap, q = y + rnd() * gap;
+        if (inside(s[0], p, q) && !s.slice(1).some(h => inside(h, p, q))) spots[a > 2e5 && rnd() < .5 ? 1 : 0].push([p, q, 5 + rnd() * 4, rnd()]);
+      }
+    }
+    const M = new T.Matrix4();
+    [new T.IcosahedronGeometry(1, 0).translate(0, 1.1, 0), new T.ConeGeometry(.8, 2.9, 6).translate(0, 1.45, 0)].forEach((shape, i) => {
+      const w = new T.InstancedMesh(shape, new T.MeshLambertMaterial({ flatShading: true }), spots[i].length);
+      spots[i].forEach(([x, y, r], n) => w.setMatrixAt(n, M.makeScale(r, r, r).setPosition(x, 0, y)));
+      w.userData.mix = spots[i].map(s => s[3]); w.castShadow = true; w.frustumCulled = false; w.renderOrder = 20; scene.add(w); woods.push(w);
+    });
+  }
   const cols = new T.InstancedMesh(new T.CylinderGeometry(1, 1, 1, 20).translate(0, .5, 0), new T.MeshLambertMaterial({ depthTest: true }), 400);
   cols.count = 0; cols.frustumCulled = false; cols.renderOrder = 21; scene.add(cols);
   cols.onBeforeRender = r => r.clearDepth();   // 기둥이 건물에 묻히지 않게 앞에 그린다
@@ -133,6 +181,18 @@ function createMap3D(box, base, opt, T, blds) {
     for (const n in mats) for (const m of mats[n]) m.color.copy(c(n));
     scene.background = c('out'); scene.fog.color.copy(c('out'));
     const a = c('b0'), b = c('b1'), d = c('b2'), t = new T.Color();
+    if (opt.vivid) {
+      const u = [0, 1, 2, 3, 4, 5, 6, 7].map(i => c('u' + i)), lo = c('t0'), hi = c('t1'), hsl = {}, night = c('city').getHSL(hsl).l < .3;
+      U.uWall.value.copy(c('wall')); U.uGlass.value.copy(c('glass')); U.uNight.value = night ? 1 : 0;
+      sky.intensity = night ? .85 : 2.7; sun.intensity = night ? .45 : 2; sun.color.set(night ? 0x9db8ff : 0xfff1d6); shade.material.opacity = night ? .35 : .22;
+      for (const m of town) {
+        const at = m.geometry.attributes.color, K = m.geometry.userData.use;
+        for (let i = 0; i < K.length; i++) at.setXYZ(i, u[K[i]].r, u[K[i]].g, u[K[i]].b);
+        at.needsUpdate = true;
+      }
+      for (const w of woods) { w.userData.mix.forEach((q, i) => w.setColorAt(i, t.copy(lo).lerp(hi, q))); if (w.instanceColor) w.instanceColor.needsUpdate = true; }
+      return paint();
+    }
     for (const m of town) {
       const at = m.geometry.attributes.color, L = m.geometry.userData.h;
       for (let i = 0; i < L.length; i++) { L[i] < 0 ? t.copy(a) : t.copy(b).lerp(d, Math.min(1, Math.max(0, (L[i] - 15) / 60))); at.setXYZ(i, t.r, t.g, t.b); }
@@ -173,7 +233,7 @@ function createMap3D(box, base, opt, T, blds) {
     look();
     lanes.visible = s.k > .09;
     const sel = new Set((opt.pins?.() || []).filter(p => p.on).map(p => p.id));
-    for (const m of special) m.material.color.setStyle(m.userData.ids.some(i => sel.has(i)) ? C.navy : C.pri);
+    for (const m of special) m.material.color.setStyle(m.userData.ids.some(i => sel.has(i)) ? C.navy : tint[m.userData.ids[0]] || C.pri);
     const list = opt.cols?.() || [], u = unit();
     cols.count = Math.min(400, list.length);
     list.slice(0, 400).forEach((p, i) => { const w = p.on ? u * 1.35 : u; cols.setMatrixAt(i, M.makeScale(w, colH(p.v), w).setPosition(p.x, 0, p.y)); cols.setColorAt(i, col.setStyle(p.on ? C.navy : C[p.c])); });
