@@ -5,6 +5,7 @@
   python3 build_site.py market <base.json> <config.json> <출력폴더> <places.json>
   --site <주소> 를 붙이면 그 주소의 정적 페이지로 만든다 (홈페이지에 올릴 때). 검색 설명, 대표 주소, 공유 카드(og.jpg)가 들어간다
   --ga <G-측정ID> 를 --site 와 같이 붙이면 그 주소에서 열렸을 때만 구글 애널리틱스로 방문과 업체별 클릭을 센다
+  --site 폴더에 s/<업체id>.jpg(make_cards.js 로 만든다)가 있으면 업체별 페이지 s/<업체id>.html 도 만든다. 메신저에 보내면 그 업체 카드가 뜬다
   --inline 을 붙이면 single.html 한 파일로도 저장한다 (메일·카톡으로 보내거나 홈페이지에 올릴 때)
 
 config 의 title, search 는 <title> 과 검색 설명에 들어간다. 화면 문구에 긴 대시와 별표가 있으면 멈춘다.
@@ -67,9 +68,27 @@ if site:
         # 미리보기 주소나 로컬에서 연 방문은 세지 않는다
         head += f'''<script>if(location.hostname==={json.dumps(site.split('/')[2])}){{window.dataLayer=[];window.gtag=function(){{dataLayer.push(arguments)}};gtag('js',new Date());gtag('config','{ga}');const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={ga}';document.head.append(s)}}</script>
 '''
+    # 업체별 공유 카드. 화면은 같고 메신저가 읽는 제목과 그림만 업체 것으로 바꾼다
+    cards = [p for p in cfg.get('places', []) if p.get('card') is not False and os.path.exists(f"{out}/s/{p['id']}.jpg")]
+    head += f'<script>window.SHARE={json.dumps({"site": site, "ids": [p["id"] for p in cards]})}</script>\n'
     start, end = page.index('<title>'), page.index('<meta name="viewport"')
     page = page[:start] + f'<title>{name}</title>\n' + head + page[end:]
 open(f'{out}/index.html', 'w', encoding='utf-8').write(page)
+if site:
+    for f in os.listdir(f'{out}/s') if os.path.isdir(f'{out}/s') else []:
+        if f.endswith('.html'):
+            os.remove(f'{out}/s/{f}')
+    for p in cards:
+        t, d = e(p['name']) + ' | ' + e(' '.join(filter(None, [p.get('area'), p['cat']]))), e(p['line'])
+        one = page
+        for a, b in ((f'<title>{name}</title>', f'<title>{t}</title>'), (f'name="description" content="{e(desc)}"', f'name="description" content="{d}"'),
+                     (f'og:title" content="{name}"', f'og:title" content="{t}"'), (f'og:description" content="{e(desc)}"', f'og:description" content="{d}"'),
+                     (f'og:url" content="{e(site)}"', f'og:url" content="{e(site)}/{p["id"]}"'), (f'{e(site)}/og.jpg', f'{e(site)}/s/{p["id"]}.jpg'),
+                     ('window.SHARE={', f'window.SHARE={{"open": "{p["id"]}", ')):
+            if one.count(a) != 1:
+                sys.exit(f'업체별 페이지에서 바꿀 자리를 못 찾았습니다: {a}')
+            one = one.replace(a, b)
+        open(f'{out}/s/{p["id"]}.html', 'w', encoding='utf-8').write(one)
 for f in ('map.js', 'map3d.js', 'style.css'):
     shutil.copy(f'{A}/{f}', out)
 for n, p in data.items():

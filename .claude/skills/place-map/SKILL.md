@@ -44,7 +44,7 @@ description: 동네를 건물까지 입체(3D)로 세운 웹 지도에 업체를
    python3 scripts/build_site.py market base.json market.json ./site-market places.json --inline
    ```
    `--inline` 은 `single.html` 한 파일도 만든다. 메일로 보낼 때 쓴다.
-   홈페이지에 올릴 때는 `--site https://www.harangmarketing.com/<이름>` 을 붙여 `public/<이름>/` 에 만들고, `next.config.ts` 의 `rewrites` 와 `app/sitemap.ts` 에 주소를 더한다. 방문과 업체별 클릭을 세려면 `--ga <G-측정ID>` 도 붙인다(측정 ID 는 `app/layout.tsx`). 업체 클릭은 `select_content` 이벤트로 가고 `content_type` 은 `map_view`(소개 열기), `map_visit`(네이버 플레이스나 업체 페이지로 이동), `content_id` 는 업체 이름이다. 공유 카드 `og.jpg`(1200x630)는 화면을 캡처해 넣는다. 저장소가 공개라 업체 자료도 공개된다. 대표 확인을 받은 자료만 올린다.
+   홈페이지에 올릴 때는 `--site https://www.harangmarketing.com/<이름>` 을 붙여 `public/<이름>/` 에 만들고, `next.config.ts` 의 `rewrites` 와 `app/sitemap.ts` 에 주소를 더한다. 방문과 업체별 클릭을 세려면 `--ga <G-측정ID>` 도 붙인다(측정 ID 는 `app/layout.tsx`). 업체 클릭은 `select_content` 이벤트로 가고 `content_type` 은 `map_view`(소개 열기), `map_visit`(네이버 플레이스나 업체 페이지로 이동), `content_id` 는 업체 이름이다. 공유 카드 `og.jpg`(1200x630)는 화면을 캡처해 넣는다. 업체별 공유 카드는 `node scripts/make_cards.js public/<이름>` 으로 `s/<업체id>.jpg` 를 만들고 `build_site.py` 를 한 번 더 돌리면 `s/<업체id>.html` 까지 생긴다. `next.config.ts` 의 `rewrites` 에 `/<이름>/<업체id>` 도 더한다. 업체 소개를 고치면 그 업체 카드도 다시 만든다. 저장소가 공개라 업체 자료도 공개된다. 대표 확인을 받은 자료만 올린다.
 5. **확인** : 폴더를 로컬 서버로 띄워 1280px, 375px, 밝은 화면, 어두운 화면을 캡처해 본다. 핀을 하나 누르고, 검색하고, 둘러보기를 켜 본다. 끌기, 오른쪽 버튼 회전, 평면/입체 단추도 눌러 본다. 화면 없는 크롬은 `--use-angle=swiftshader --enable-unsafe-swiftshader` 로 띄우고, three.js 주소가 막힌 곳에서는 `npm pack three@0.170.0` 으로 받은 `three.module.min.js` 를 대신 물려 준다.
 6. **게시** : `index.html map.js map3d.js style.css base.json buildings.json config.json`(market 은 `places.json` 도)을 아티팩트로 올린다. `single.html` 은 올리지 않는다.
 
