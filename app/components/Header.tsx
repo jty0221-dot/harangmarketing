@@ -83,6 +83,7 @@ const ALL_NAV_ITEMS: NavItem[] = [
     sub: [
       ...PUBLIC_SERVICES.map(service => ({ label: service.title, href: service.href })),
       { label: "진행 과정", href: "/process" },
+      { label: "부천 3D 업체 지도", href: "/bucheon-map" },
     ],
   },
   // 하랑 스튜디오(/studio)는 위 '서비스' 드롭다운 첫 줄에 둔다.
