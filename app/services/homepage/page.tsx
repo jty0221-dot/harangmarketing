@@ -16,7 +16,7 @@ import { HP_DATA_DATE } from "../../lib/homepage-portfolio";
 import HomepageGallery from "./HomepageGallery";
 import HomepageBrief from "./HomepageBrief";
 import IndustryPath from "./IndustryPath";
-import DraftWall from "./DraftWall";
+import ServiceFilm from "@/app/components/ServiceFilm";
 import ScrollSteps from "../../components/ScrollSteps";
 import BeforeAfterSlider from "../../components/BeforeAfterSlider";
 import { HOMEPAGE_TIERS } from "../../lib/homepage-pricing";
@@ -130,8 +130,8 @@ export default function HomepageServicePage() {
       <Header />
       <main className="min-h-screen pt-[104px] md:pt-[108px]" style={{ background: "var(--w-bg-alt)" }}>
         <Suspense fallback={null}><ClinicEntry placement="first" /></Suspense>
-        {/* 첫 화면은 연출 클립이 아니라 실제로 만든 시안 화면이다 (2026-12-23 대표 지시) */}
-        <Film14 path="/services/homepage" media={<DraftWall />} />
+        {/* 첫 화면은 연출 클립이 아니라 실제로 만든 화면으로 만든 영상이다 (2026-12-24 대표 지시) */}
+        <Film14 path="/services/homepage" media={<ServiceFilm name="homepage" />} />
         <JsonLd data={LD} />
         <div className={layout74.page}>
           {/* 소개 */}

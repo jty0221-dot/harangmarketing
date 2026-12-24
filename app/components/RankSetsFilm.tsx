@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useVisibleLoop } from './useVisibleLoop';
 import { RANK_LINES } from '../lib/rank-sets';
 
 /**
@@ -14,35 +14,7 @@ import { RANK_LINES } from '../lib/rank-sets';
  * hero 는 쪽 맨 위 머리 자리용이다. 세로판을 쓰면 상담 단추가 화면 밖으로 밀려서 좁은 화면에서도 가로판을 쓰고 설명을 줄인다.
  */
 export default function RankSetsFilm({ className = '', hero = false }: { className?: string; hero?: boolean }) {
-  const video = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const el = video.current;
-    if (!el) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    let visible = false;
-    el.muted = true;
-    const update = () => {
-      if (!visible || document.hidden || motion.matches || connection?.saveData) {
-        el.pause();
-        return;
-      }
-      if (el.paused) void el.play().catch(() => { el.controls = true; });
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    }, { threshold: 0.2 });
-    observer.observe(el);
-    document.addEventListener('visibilitychange', update);
-    motion.addEventListener('change', update);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', update);
-      motion.removeEventListener('change', update);
-    };
-  }, []);
+  const video = useVisibleLoop();
 
   return (
     <figure className={`m-0 ${className}`}>

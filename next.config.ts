@@ -45,14 +45,6 @@ const nextConfig: NextConfig = {
       { source: "/cases/restaurant-mapo-delivery-2x", destination: "/cases/place-rank", permanent: true },
     ];
   },
-  /* 부천 컬러 3D 지도. public/bucheon-map 의 정적 파일을 빗금 없는 주소로 연다 (place-map 스킬로 만든다) */
-  async rewrites() {
-    return [
-      { source: "/bucheon-map", destination: "/bucheon-map/index.html" },
-      // 업체별 공유 카드 주소
-      { source: "/bucheon-map/:id(p\\d+|o\\d+)", destination: "/bucheon-map/s/:id.html" },
-    ];
-  },
   async headers() {
     return [
       { source: "/sian/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
