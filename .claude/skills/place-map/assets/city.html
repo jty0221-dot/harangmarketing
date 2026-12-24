@@ -112,10 +112,16 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
     const n = p.x == null ? [] : near(p, shops, 1000, 5), url = p.place ? `https://map.naver.com/p/entry/place/${p.place}` : p.url;
     $('body').innerHTML = `<button class="back" id="back">전체 목록으로</button><div class="card"><p class="sub">${esc(p.mark ? tag(p) : p.cat)}</p><h2>${esc(p.name)}</h2>${p.mark ? (p.fact ? `<p>${esc(p.fact)}</p>` : '') : `<p>${esc(p.line)}</p>`}
       ${p.perk ? `<div class="perk"><span>${esc(cfg.perkLabel)}</span><b>${esc(p.perk)}</b></div>` : ''}${p.addr ? `<p class="sub">${esc(p.addr)}</p>` : ''}${p.note ? `<p class="sub">${esc(p.note)}</p>` : ''}
-      <div class="acts">${url ? `<a class="btn main" id="visit" href="${esc(url)}" target="_blank" rel="noopener">${p.place ? '네이버 플레이스에서 보기' : '업체 페이지 보기'}</a>` : ''}${p.mark ? '<button id="put" class="main">이 근처에 내 가게 올려 보기</button>' : ''}</div></div>
+      <div class="acts">${url ? `<a class="btn main" id="visit" href="${esc(url)}" target="_blank" rel="noopener">${p.place ? '네이버 플레이스에서 보기' : '업체 페이지 보기'}</a>` : ''}${self.SHARE && !p.mark ? '<button id="share" class="wide">이 업체 공유하기</button>' : ''}${p.mark ? '<button id="put" class="main">이 근처에 내 가게 올려 보기</button>' : ''}</div></div>
       ${p.mark || p.x == null ? '' : `<h2>찾아오는 길잡이</h2><p class="sub">가까운 주요 건물입니다. 지도 위 직선거리입니다.</p><ul>${near(p, marks, 3000, 3).map(([o, d]) => row(o, d)).join('')}</ul>`}${n.length ? `<h2>${p.mark ? '1km 안의 업체' : '이어서 들르기 좋은 업체'}</h2><p class="sub">지도 위 직선거리입니다.</p><ul>${n.map(([o, d]) => row(o, d)).join('')}</ul>` : ''}`;
     $('back').onclick = () => { sel = null; list(); map.paint(); };
     if (url) $('visit').onclick = () => track('select_content', { content_type: 'map_visit', content_id: p.name });
+    if ($('share')) $('share').onclick = e => {
+      const { site, ids } = self.SHARE, url = site + (ids.includes(p.id) ? '/' : '#') + p.id;
+      track('select_content', { content_type: 'map_share', content_id: p.name });
+      // 휴대폰은 공유 창, PC 는 주소 복사
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: p.name, url }).catch(() => {}); else copyText(e.currentTarget, url);
+    };
     if (p.mark) $('put').onclick = () => { open('mine'); map.fly(p.x, p.y, Math.max(map.k, .7)); };
     $('body').scrollTop = 0;
   }
@@ -194,8 +200,8 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
   bar(); list();
   map.start(first, 10);
   // 주소 뒤에 #업체id 를 붙이면 그 업체가 바로 열린다
-  const go = () => { const id = decodeURIComponent(self.location.hash.slice(1)); if (byId[id]) { if (tour) play(false); pick(id); seen(byId[id], 'link'); } };
-  addEventListener('hashchange', go); if (self.location.hash) setTimeout(go, still.matches ? 0 : 1700);
+  const go = () => { const id = decodeURIComponent(self.location.hash.slice(1)) || self.SHARE?.open; if (byId[id]) { if (tour) play(false); pick(id); seen(byId[id], 'link'); } };
+  addEventListener('hashchange', go); if (self.location.hash || self.SHARE?.open) setTimeout(go, still.matches ? 0 : 1700);
 })().catch(e => { $('body').textContent = '지도 자료를 불러오지 못했습니다. 새로고침해 주세요. (' + e.message + ')'; });
 }
 </script>
