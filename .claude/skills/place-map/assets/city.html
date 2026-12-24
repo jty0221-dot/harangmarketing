@@ -79,7 +79,7 @@ const JOBS = [['food', '음식점'], ['cafe', '카페'], ['hair', '미용실'], 
       g.beginPath(); g.moveTo(x, y); g.lineTo(x, top + h); g.lineWidth = sign ? 3 : 2; g.strokeStyle = p.color; g.globalAlpha = guide ? .6 : 1; g.stroke(); g.globalAlpha = 1;
       g.beginPath(); g.arc(x, y, 3.5, 0, 7); g.fillStyle = '#fff'; g.fill(); g.stroke();
       chips.push(() => {
-        g.save(); if (sign) { g.shadowColor = 'rgba(0,21,54,.4)'; g.shadowBlur = 8; g.shadowOffsetY = 2; }
+        g.save(); if (sign) { g.beginPath(); g.roundRect(L - 1, top + 2, w + 2, h + 2, 11); g.fillStyle = 'rgba(0,21,54,.28)'; g.fill(); }
         g.beginPath(); g.roundRect(L, top, w, h, sign ? 10 : 8); g.lineWidth = sign || !guide ? 3 : 2; g.strokeStyle = guide ? p.color : '#fff'; g.stroke(); g.restore();
         g.beginPath(); g.roundRect(L, top, w, h, sign ? 10 : 8); g.fillStyle = guide && !on ? '#fff' : on && !sign ? '#001536' : p.color; g.fill();
         g.fillStyle = guide && !on ? p.color : '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; font(f);
