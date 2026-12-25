@@ -322,8 +322,11 @@ for name, (want, urls) in D3.items():
             try:
                 f.write_bytes(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Encoding': 'identity'}), timeout=60).read())
                 break
-            except OSError as x:
+            except Exception as x:
                 last = str(x)
+                # 파이썬이 인증서를 못 찾는 컴퓨터에서는 윈도우에 들어 있는 curl 로 한 번 더 받는다
+                if shutil.which('curl') and not subprocess.run(['curl', '-fsSL', '--retry', '2', '-m', '90', '-o', str(f), u]).returncode:
+                    break
         if not f.exists() or sha(f.read_bytes()) != want:
             stop(f'3D 지도 파일을 받지 못했습니다: {name} {last}')
     out['d3/' + name] = f.read_bytes()
