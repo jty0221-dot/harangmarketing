@@ -214,11 +214,12 @@ START, END = "document.querySelector('style').textContent=", "el('back74').oncli
 block = M[M.index(START):M.index(END) + len(END)]
 css = json.loads(block[len(START):block.index('\n')].rstrip(';'))
 body = json.loads(re.search(r'^document\.body\.innerHTML=(".*");?$', block, re.M)[1])
-body = once(body, '동네를 누르면 그곳의 회원 가게를 볼 수 있어요.', '동네를 누르면 가게 위치가 지도에 번호로 나와요.')
-body = once(body, '<input type="search" id="q" aria-label="업체 검색" placeholder="동네·상호·업종 검색">', '<div class="find24"><input type="search" id="q" aria-label="업체 검색" placeholder="역 이름·동네·업종·상호 검색" enterkeyhint="search" maxlength="40"><div class="ask24"><button id="near24" aria-pressed="false">내 주변 가까운 순</button><button id="found24" hidden></button></div></div>')
+body = once(body, '동네를 누르면 그곳의 회원 가게를 볼 수 있어요.', '동네나 간판을 누르면 가게 위치와 길찾기가 나와요.')
+body = once(body, '<input type="search" id="q" aria-label="업체 검색" placeholder="동네·상호·업종 검색">', '<div class="find24"><input type="search" id="q" aria-label="업체 검색" placeholder="역 이름·동네·업종·상호 검색" enterkeyhint="search" maxlength="40"><div class="ask24"><button id="near24" aria-pressed="false" aria-label="내 주변 가까운 순">내 주변<span> 가까운 순</span></button></div></div>')
 body = once(body, '<div class="send9">', '<div class="send9" id="send24">')
 body = once(body, '<button id="mine">', '<button id="top24">공유</button><button id="mine">')
 body = once(body, '<strong>부천시 동네별 업체</strong><small>', '<strong id="folio24">부천시 동네별 업체</strong><small id="gu24">')
+body = once(body, '<button id="chartMode">', '<button id="found24" hidden></button><button id="chartMode">')
 
 # 이름표를 놓을 수 없는 자리: 구 이름, 북쪽 표시, 축척, 이미 있는 이름표와 점
 full = [(306, 194, 402, 226), (272, 308, 368, 340), (387, 454, 483, 486), (636, 10, 676, 82), (20, 586, 150, 636)]
@@ -265,10 +266,18 @@ for d in gu:
         body = body[:k] + sign(d) + body[k:]
 road = ''.join(f'<path class="r{i}" d="{geo["roads"][i]}"/>' for i in (2, 1, 0, 3))
 body = once(body, '</g><g fill="#355778"', f'</g><g class="road24" transform="translate(106 9) scale(.5)" pointer-events="none">{road}</g><g fill="#355778"')
-body = once(body, '</svg></div><div class="legend">', '</svg><div id="ink24"></div></div><div id="pick24" hidden></div><div class="legend"><div id="bydong" role="group" aria-label="동네 바로가기"></div>')
+icon = lambda d: '<svg aria-hidden="true" viewBox="0 0 24 24">' + d + '</svg>'
+tools = ('<div id="tools24" data-ui24 role="group" aria-label="지도 움직이기" hidden>'
+         '<button id="big24" aria-pressed="false" aria-label="지도 크게 보기">' + icon('<path class="a" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path class="b" d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/>') + '</button>'
+         '<button id="in24" aria-label="확대">' + icon('<path d="M5 12h14M12 5v14"/>') + '</button><button id="out24" aria-label="축소">' + icon('<path d="M5 12h14"/>') + '</button>'
+         '<button id="turn24" aria-label="지도 돌리기">' + icon('<path class="n" d="M12 2.5l4.6 9.5H7.4z"/><path class="s" d="M12 21.5L7.4 12h9.2z"/>') + '</button>'
+         '<button id="night24" aria-pressed="false" aria-label="밤 풍경">' + icon('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>') + '</button></div>'
+         '<button id="tour24" data-ui24 aria-pressed="false" hidden>' + icon('<path class="a" d="M8 5.5v13l10.5-6.5z"/><path class="b" d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/>') + '<span>업체 둘러보기</span></button><p id="wait24" data-ui24 hidden>3D 지도를 준비하고 있어요</p><p id="own24" data-ui24 hidden>© OpenStreetMap, Overture Maps</p>')
+body = once(body, '<div class="map" id="chart">', '<div class="stage24"><div class="map" id="chart">')
+body = once(body, '</svg></div><div class="legend">', '</svg><div id="ink24"></div></div>' + tools + '<div id="pick24" data-ui24 hidden></div></div><div class="legend"><div id="bydong" role="group" aria-label="동네 바로가기"></div>')
 body = once(body, '<summary>동네별 목록과 지도 출처</summary><div id="bydong"></div>', '<summary>지도 출처</summary>')
 body = once(body, '<p>점은 동네 안의 기준점이고 숫자는 업체 수입니다. 방문 전 업체 링크에서 상세 위치를 확인하세요.</p>', '<p id="tip24"></p>')
-body = once(body, '경계 자료 ↗</a>', '경계 자료 ↗</a><p class="src24">확대 지도의 도로·철도·역은 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors ↗</a>, Overture Maps 자료이고, 업체 핀은 네이버 지도에 등록된 위치입니다. 거리는 직선 기준입니다.</p>')
+body = once(body, '경계 자료 ↗</a>', '경계 자료 ↗</a><p class="src24">확대 지도의 도로·철도·역은 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors ↗</a>, Overture Maps 자료이고, 업체 핀은 네이버 지도에 등록된 위치입니다. 거리는 직선 기준입니다.</p><p class="src24">3D 지도의 땅과 건물은 OpenStreetMap contributors, Overture Maps 자료입니다. 높이 자료가 없는 건물(열 곳 가운데 여덟 곳쯤)은 둘레에 맞춘 추정 높이이고, 건물 색과 나무는 보기 좋게 꾸민 것입니다. 화면은 three.js(MIT)로 그립니다.</p>')
 body = once(body, '2026.12.21 기준 · ', '목록 갱신 ' + DAY + ' · 업체 순서는 매일 바뀝니다. ')
 app = src('app24.js')
 app = once(app, '/*__COPY__*/', src('copy.js').strip())
@@ -293,6 +302,25 @@ s = once(s, '부천에서 가게를 찾을 때, 동네와 업종으로 둘러보
 s = once(s, '<meta property="og:type" content="website">', '<meta name="description" content="부천 사업자 모임 회원 가게를 동네, 역, 업종으로 찾는 지도입니다. 위치와 길찾기, 네이버플레이스 링크를 함께 봅니다."><link rel="canonical" href="' + SITE + 'map.html"><meta property="og:type" content="website">')
 s = once(s, '<noscript><a href="/?m=member">부천 사업자 모임 지도</a></noscript>', '<noscript><h1>부천 사장님 지도</h1><ul>' + ''.join(f'<li><a href="/s/{keys[r[0]]}.html">{e(r[0])}</a> {e(r[3])} · {e(r[1])}</li>' for r in shown) + '</ul></noscript>')
 out['map.html'] = s
+
+# 3D 지도가 쓰는 파일. 내용이 바뀌면 알 수 있게 해시로 고정하고, 한 번 받은 것은 d3 폴더에 두고 다시 쓴다
+RAW = 'https://raw.githubusercontent.com/jty0221-dot/harangmarketing/f3a23146e423ea41e3883b3f3ee4a05aaa0bed32/public/bucheon-map/'
+D3 = {'three.module.min.js': ('512c8b83df15a015a5ed8fcf7e580be4b46ce4ee', ['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js', 'https://unpkg.com/three@0.170.0/build/three.module.min.js']),
+      'base.json': ('a738dc24ea093660391ad35c888d2601892bd137', [RAW + 'base.json']), 'buildings.json': ('3b79396f2e7f1110d92eaac45f5d8acecec00af5', [RAW + 'buildings.json'])}
+for name, (want, urls) in D3.items():
+    f, last = HERE / 'd3' / name, ''
+    if not f.exists() or sha(f.read_bytes()) != want:
+        f.parent.mkdir(exist_ok=True)
+        for u in [] if OFFLINE else urls:
+            try:
+                f.write_bytes(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Encoding': 'identity'}), timeout=60).read())
+                break
+            except OSError as x:
+                last = str(x)
+        if not f.exists() or sha(f.read_bytes()) != want:
+            stop(f'3D 지도 파일을 받지 못했습니다: {name} {last}')
+    out['d3/' + name] = f.read_bytes()
+out['d3/sky24.js'] = src('sky24.js')
 
 # ---- 4. 업체별 위치 그림 ----
 roads = {i: [] for i in range(4)}
