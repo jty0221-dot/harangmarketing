@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Megaphone, X, ArrowRight, ArrowLeft } from "lucide-react";
 import {
   CAFE_NOTICE,
@@ -14,13 +13,14 @@ import {
   NOTICE_PAGES,
   cafeSheetAlt,
   groupPrice,
-  noticeShowsOn,
 } from "../lib/cafe-notice";
 import { won } from "../lib/cafe-distribution";
 import { todayKst } from "../lib/search-care-offer";
 
 /**
  * 대표카페 운영 공지 카드
+ *
+ * 2026-12-25 대표 지시로 저절로 뜨지 않는다. 안내 카드(CafeOffersCard)나 페이지 버튼을 누르면 열린다.
  *
  * 예전 진입 팝업(EntryPopup · 2026-09-30 삭제)과 같은 문법을 쓴다. 화면을 덮지 않고 구석에 붙는 카드다.
  * 배경을 어둡게 깔지 않아 뒤 내용을 계속 볼 수 있고, 닫으면 다시 뜨지 않는다.
@@ -63,28 +63,10 @@ import { todayKst } from "../lib/search-care-offer";
  * cafe-distribution.ts 의 등급표에서 찾아온다. 이 파일에는 문장도 숫자도 적지 않는다.
  */
 export default function CafeNoticePopup() {
-  const pathname = usePathname() || "";
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [page, setPage] = useState(1);
   const bodyRef = useRef<HTMLDivElement>(null);
-
-  const onNoticePath = noticeShowsOn(pathname);
-
-  useEffect(() => {
-    if (!onNoticePath) return;
-
-    // 시크릿 창이나 저장소 차단 설정에서는 읽기 자체가 예외를 던진다.
-    // 기록을 못 읽는 것과 안 읽은 것은 다르지만, 공지는 한 번 더 뜨는 쪽이 낫다.
-    try {
-      if (localStorage.getItem(NOTICE_STORAGE_KEY) === todayKst()) return;
-    } catch {
-      /* 저장소를 못 쓰는 브라우저. 그냥 띄운다 */
-    }
-
-    const timer = setTimeout(() => setOpen(true), 800);
-    return () => clearTimeout(timer);
-  }, [onNoticePath]);
 
   // 페이지의 카페 목록 다시 보기 버튼(CafeNoticeReopen). 닫기 기록과 상관없이 첫 장부터 연다.
   useEffect(() => {
