@@ -4,6 +4,10 @@
 # 올리기는 deploy.cjs. 그 사이 다른 작업이 공개됐으면 그 내용을 이어받아 다시 만든 뒤에 올린다.
 # 업체 자료(이름·메뉴·좌표)는 작업 폴더의 data24.json 에만 둔다. 이 저장소는 공개라서 여기에 적지 않는다.
 #   new    더하는 업체 [이름, 업종, 분류 번호(5는 묶음 없음), 동, 소개, 링크, 링크 이름, 플레이스 번호, 그림 설명, 그림]
+#   photos 대표 이미지 {업체: [사진 주소나 photos24 안의 파일 이름, 설명, 종류(업체 사진·업체 로고·브랜드 이미지), 맞춤]}. 업체가 직접 올린 것만 쓴다 (방문자 후기 사진은 쓰지 않는다)
+#          맞춤: 잘라 넣을 때는 '가로% 세로% 확대', 통째로 얹을 때는 '#바탕색 여백% 옆으로%'(#blend 는 그림의 바탕을 번지게). 비우면 사진은 가운데를 자르고 로고는 얹는다
+#          끝에 whole 을 붙이면 글자가 있는 그림이라 업체 페이지에서도 자르지 않는다. 사진이 없는 업체는 이름을 적은 간판 그림이 된다
+#   link   링크 바꾸기 {업체: [주소, 링크 이름]}. 보안 주소(https)가 고장 난 홈페이지만 http 로 적는다
 #   quiet  업종과 위치만 보여 주고 따로 권하지 않는 업체      closed  지도에서 내린 업체 (나간 주소에 안내를 남긴다)
 #   item   업체가 직접 적은 메뉴와 서비스 (할인·증정·자랑 문구는 넣지 않는다)      alias  네이버에 다르게 등록된 이름
 #   notes  방문 전 안내 (빈 글이면 지운다)      geo  지도 칸으로 바꾼 위치. 확인한 곳만 적고 지어내지 않는다
@@ -121,6 +125,11 @@ TAG.update(DATA.get('tag', {}))
 stop = lambda m: (_ for _ in ()).throw(SystemExit('[중단] ' + m))
 assert not {r[0] for r in NEW} & {r[0] for r in data}
 data += [r[:7] for r in NEW]
+PHOTO, LINK = DATA.get('photos', {}), DATA.get('link', {})
+if (set(PHOTO) | set(LINK)) - {r[0] for r in data}:
+    stop('photos 나 link 에 업체 목록에 없는 이름이 있습니다: ' + str((set(PHOTO) | set(LINK)) - {r[0] for r in data}))
+for r in data:
+    r[5:7] = LINK.get(r[0], r[5:7])
 notes = {n: t for n, t in {**notes, **DATA['notes']}.items() if t}
 roles = json.loads(re.search(r'^const roles631=(\{.*?\});', M, re.M)[1])
 pid = {x['name']: x['pid'] for x in json.loads((HERE.parent / DATA['catalog']).read_bytes()) if x['pid']}
@@ -141,7 +150,7 @@ assert len(town) == 24
 for r in data:
     if r[3] not in {*town, *away, *visit}:
         stop(f'지도에 자리가 없는 동네입니다. 부천 밖이면 data24.json 의 away 에 적어 주세요: {r[0]} · {r[3]}')
-    if not r[5].startswith('https://') or re.search('[<>]', ''.join(map(str, r)) + notes.get(r[0], '')):
+    if not r[5].startswith(('https://', 'http://') if r[0] in LINK else 'https://') or re.search('[<>]', ''.join(map(str, r)) + notes.get(r[0], '')):
         stop(f'링크는 https:// 로 시작해야 하고 글에 꺾쇠는 쓸 수 없습니다: {r[0]}')
     if r[1] not in TAG and r[0] not in QUIET:
         stop(f'처음 보는 업종입니다. data24.json 의 tag 에 같이 찾는 말을 적어 주세요: {r[0]} · {r[1]}')
@@ -150,18 +159,80 @@ for r in data:
 if (set(ITEM) | set(ALIAS) | QUIET | set(DATA['geo'])) - set(keys):
     stop('data24.json 에 업체 목록에 없는 이름이 있습니다: ' + str((set(ITEM) | set(ALIAS) | QUIET | set(DATA['geo'])) - set(keys)))
 for r in NEW:
-    n = 'shops/' + sha(r[0].encode())[:14]
-    if r[9].startswith('<'):
-        n += '.svg'
-        out[n] = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#dcf4f1"/><circle cx="160" cy="90" r="86" fill="#c0ece6"/>'
-                  '<g stroke="#163767" stroke-width="6" fill="white" stroke-linecap="round" stroke-linejoin="round">' + r[9] + '</g></svg>').encode()
-    else:  # 업체가 보내 준 사진: photos24 폴더의 파일 이름
-        f = HERE / 'photos24' / r[9]
-        if not f.is_file() or f.suffix not in ('.jpg', '.webp', '.png') or f.stat().st_size > 400000:
-            stop(f'photos24 폴더에 사진이 없거나 400KB 를 넘습니다: {r[0]} · {r[9]}')
-        n += f.suffix
-        out[n] = f.read_bytes()
-    photos[r[0]] = [n, r[8], '업종 그림' if n.endswith('.svg') else '업체 사진']
+    n = 'shops/' + sha(r[0].encode())[:14] + '.svg'
+    out[n] = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#dcf4f1"/><circle cx="160" cy="90" r="86" fill="#c0ece6"/>'
+              '<g stroke="#163767" stroke-width="6" fill="white" stroke-linecap="round" stroke-linejoin="round">' + (r[9] if r[9].startswith('<') else '<path fill="#59d4be" d="M96 72 108 40h104l12 32z"/><path d="M104 72v78h112V72"/>') + '</g></svg>').encode()
+    photos[r[0]] = [n, r[8], '업종 그림']
+    if not r[9].startswith('<'):  # 업체가 보내 준 사진: photos24 폴더의 파일 이름
+        PHOTO.setdefault(r[0], [r[9], r[8], '업체 사진'])
+
+# ---- 2-2. 대표 이미지 ----
+# 받은 원본과 다 만든 그림은 photos24 에 두고 다시 쓴다. 하나를 못 받아도 멈추지 않고, 그 업체는 이름을 적은 간판 그림으로 두고 알려 준다
+PIC, SIGN, missed = HERE / 'photos24', '업종 그림', []
+PIC.mkdir(exist_ok=True)
+picture = lambda b: b[:3] in (b'\xff\xd8\xff', b'\x89PN', b'GIF') or b[:4] == b'RIFF' and b[8:12] == b'WEBP'
+
+
+def original(n, src):
+    # 사진 주소면 받아 온 파일의 이름을, 파일 이름이면 그대로 돌려준다. 못 쓰는 사진이면 이유를 적고 빈 글
+    f, why = PIC / ('from_' + sha(src.encode())[:16] if '://' in src else src), '파일이 없음'
+    if '://' in src and not f.exists():
+        why, part = '사진 주소에서 받지 못함', PIC / (f.name + '.part')
+        for u in [] if OFFLINE else [src] * 2:
+            try:
+                b = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'image/*'}), timeout=30).read(30_000_000)
+            except Exception:
+                # 파이썬이 인증서를 못 찾는 컴퓨터에서는 윈도우에 들어 있는 curl 로 받는다
+                b = subprocess.run(['curl', '-fsL', '-m', '40', '-A', 'Mozilla/5.0', '-o', str(part), u]).returncode == 0 and part.read_bytes() if shutil.which('curl') else b''
+            if b and picture(b):
+                part.write_bytes(b)
+                os.replace(part, f)
+                break
+        part.unlink(missing_ok=True)
+    if f.is_file() and picture(f.read_bytes()):
+        return f.name
+    missed.append(f'{n} ({why if not f.is_file() else "그림 파일이 아님"})')
+    return ''
+
+
+def draw(jobs):
+    # {업체: 할 일} 을 {업체: 그림} 으로. 못 그린 업체는 빠진다
+    code, made = src('photo.cjs'), {}
+    to = {n: PIC / (sha((n + Jm(j) + code + (sha((PIC / j['from']).read_bytes()) if 'from' in j else '')).encode())[:16] + '.webp') for n, j in jobs.items()}
+    need = [{**j, 'name': n, 'to': to[n].name} for n, j in jobs.items() if not to[n].exists()]
+    if need:
+        (PIC / 'todo.json').write_text(Jm(need), encoding='utf8')
+        if subprocess.run(['node', str(HERE / 'src24' / 'photo.cjs')], cwd=HERE, encoding='utf8', errors='replace').returncode:
+            stop('대표 이미지를 만들지 못했습니다.')
+    for n, f in to.items():
+        b = f.read_bytes() if f.exists() else b''
+        if b[8:12] == b'WEBP' and 1000 < len(b) < 400000:
+            made[n] = 'shops/' + sha(b)[:14] + '.webp'  # 그림이 바뀌면 이름도 바뀌어 옛 그림이 남지 않는다
+            out[made[n]] = b
+    return made
+
+
+def fitting(kind, how):
+    if kind not in ('업체 사진', '업체 로고', '브랜드 이미지'):
+        stop('photos 의 종류는 업체 사진, 업체 로고, 브랜드 이미지 가운데 하나입니다: ' + kind)
+    v = [x for x in how.split() if x != 'whole']
+    if v and v[0][0] == '#' or not v and kind != '업체 사진':
+        return {'how': 'logo', **({'color': v[0]} if v else {}), **dict(zip(('pad', 'dx'), map(float, v[1:])))}
+    return {'how': 'photo', **dict(zip(('x', 'y', 'zoom'), map(float, v)))}
+
+
+PHOTO = {n: (p + [''])[:4] for n, p in PHOTO.items()}
+jobs = {n: {'from': f, **fitting(p[2], p[3])} for n, p in PHOTO.items() if (f := original(n, p[0]))}
+ready = draw(jobs)
+missed += [n + ' (열리지 않는 그림)' for n in jobs if n not in ready]
+for n, f in ready.items():
+    photos[n] = [f, *PHOTO[n][1:3]]
+# 간판 색은 지도 간판(app24.css 의 .c0 부터 .c5)과 같게
+signs = {r[0]: {'how': 'sign', 'color': ('#d63c12', '#7a35d6', '#cf2370', '#0b7d62', '#1a5fe0', '#56636b')[r[2]], 'icon': out[photos[r[0]][0]].decode()} for r in data if photos[r[0]][2] == SIGN and photos[r[0]][0].endswith('.svg')}
+kinds = {r[0]: r[1] for r in data}
+for n, f in draw(signs).items():
+    photos[n] = [f, f'{n}, {kinds[n]}', SIGN]
+fill = lambda n: n in ready or photos[n][2] in ('업체 사진', SIGN)  # 칸을 꽉 채울 그림. 여기서 만들지 않은 로고는 잘리지 않게 맞춘다
 
 
 def along(line, step=11):
@@ -455,7 +526,7 @@ for r in order:
 
 # ---- 6. 카톡 미리보기 그림 ----
 uri = lambda n: photos[n][0]
-cards = [dict(key=keys[r[0]], kind='shop', title=r[0], sub=r[1], place=r[3], line=r[4], photo=[uri(r[0])], fit='cover' if photos[r[0]][2] == '업체 사진' else 'contain',
+cards = [dict(key=keys[r[0]], kind='shop', title=r[0], sub=r[1], place=r[3], line=r[4], photo=[uri(r[0])], fit='cover' if fill(r[0]) else 'contain',
               near=(lambda s: f'{s[0]}에서 직선 {meter(s[1])}' if s else '')(station(r[0]))) for r in shown]
 groups = []
 
@@ -535,13 +606,13 @@ for r in data:
     more = ''
     if not quiet:
         more = '<section><h2>부천 사업자 모임의 다른 업체</h2><div class="more">' + ''.join(
-            f'<a href="/s/{keys[x[0]]}.html"><img loading="lazy" alt="" src="/{uri(x[0])}"' + ('' if photos[x[0]][2] == '업체 사진' else ' class="fit"') + f'><b>{e(x[0])}</b><small>{e(x[3])} · {e(x[1])}</small></a>' for x in picks[n]) + '</div></section>'
+            f'<a href="/s/{keys[x[0]]}.html"><img loading="lazy" alt="" src="/{uri(x[0])}"' + ('' if fill(x[0]) else ' class="fit"') + f'><b>{e(x[0])}</b><small>{e(x[3])} · {e(x[1])}</small></a>' for x in picks[n]) + '</div></section>'
     pic = photos[n]
     note = ' · '.join(x for x in (notes.get(n), far) if x)
     fix = f'[부천 사장님 지도 수정 요청]\n업체: {title}\n지금 소개: {line}\n바꿀 내용:\n지도에서 내리려면 내림이라고 적어 주세요.'
     out[path] = (head(title, desc, path, COVER if quiet else og[k], '<meta name="robots" content="noindex">' if quiet else '') + f'{ld}<style>{PAGE}</style></head><body>'
                  '<header><a href="/map.html"><img alt="" src="/mark.png"><span>부천 <b>사장님 지도</b></span></a><a class="all" href="/map.html">전체 업체</a></header>'
-                 f'<main><img class="photo{"" if pic[2] == "업체 사진" else " fit"}" alt="{e(pic[1])}" src="/{pic[0]}"><div class="info"><p class="tags"><b>{e(kind)}</b> {e(place)}</p><h1>{e(n)}</h1><p class="line">{e(line)}</p>'
+                 f'<main><img class="photo{" whole" if n in ready and "whole" in PHOTO[n][3] else "" if fill(n) else " fit"}" alt="{e(pic[1])}" src="/{pic[0]}"><div class="info"><p class="tags"><b>{e(kind)}</b> {e(place)}</p><h1>{e(n)}</h1><p class="line">{e(line)}</p>'
                  + (f'<p class="item"><b>메뉴·서비스</b>{e(ITEM[n])}</p>' if n in ITEM else '')
                  + (f'<p class="note">{e(note)}</p>' if note else '') +
                  f'<div class="act"><a class="main" rel="noopener noreferrer" target="_blank" href="{e(url)}">{e(site_name)} ↗</a>{go}<button id="share" type="button">카톡에 공유하기</button></div></div>'
@@ -604,5 +675,9 @@ os.replace(new, HERE / 'release.json')
 for d in HERE.glob('public_????_??????'):
     if d != pub:
         shutil.rmtree(d, ignore_errors=True)
+if signs:
+    print(f'사진이 없어 이름 간판을 보여 주는 업체 {len(signs)}곳: ' + ', '.join(signs))
+if missed:
+    print('[확인] 정해 둔 사진을 넣지 못한 업체: ' + ', '.join(missed))
 print(f'업체 {len(data)}곳, 위치 핀 {len(geo["geo"])}곳, 업체 페이지 {len(data)}개, 동네·업종 공유 주소 {len(groups)}개, 미리보기 그림 {len(cards)}장')
 print(f'파일 {len(out)}개, {sum(map(len, out.values())) / 1e6:.1f}MB, 버전 {build}, 폴더 {pub.name}')
