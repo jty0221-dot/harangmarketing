@@ -17,9 +17,9 @@ const boxOf = l => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y]
 const steps = a => { let x = a[0], y = a[1]; const o = [[x, y]]; for (let i = 2; i < a.length; i += 2) o.push([x += a[i], y += a[i + 1]]); return o }
 const rub = (o, x, y) => Math.min(...o.map(([a, b], i) => { const [c, d] = o[(i + 1) % o.length], L = (c - a) ** 2 + (d - b) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / L)); return Math.hypot(a + t * (c - a) - x, b + t * (d - b) - y) }))
 
-// box 지도 칸, lands [{name, rings}] 동네 경계, shops [{id, x, y, c, i}] 업체 자리(i 는 간판 그림), marks 길잡이 건물, parts 구 이름, holder 간판을 넣을 곳
+// box 지도 칸, lands [{name, rings}] 동네 경계, shops [{id, x, y, c, i}] 업체 자리(i 는 간판 그림), marks 길잡이 건물, parts 구 이름, roads [{name, at}] 큰길 이름과 적을 만한 자리들, holder 간판을 넣을 곳
 // on: pick(업체) land(동네) grab(손으로 움직이기 시작) near(가까이 보는지가 바뀜) turn(방향) hint(말) fail()
-export async function createSky({ box, holder, base, blds, lands, shops, marks, parts, on }) {
+export async function createSky({ box, holder, base, blds, lands, shops, marks, parts, roads, on }) {
   const still = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(pointer: coarse)').matches, sharp = () => Math.min(2, devicePixelRatio || 1)
   const gl = document.createElement('canvas'), cv = document.createElement('canvas'), g = cv.getContext('2d')
   gl.className = 'gl24'; cv.className = 'cv24'; cv.tabIndex = 0; cv.setAttribute('role', 'img')
@@ -268,6 +268,7 @@ export async function createSky({ box, holder, base, blds, lands, shops, marks, 
     if (lack && close && n) { if (!view.frame && n < 8) skip = true; else cap = Math.floor(n * .6); tight = s.k; live = true }
     return poles.reverse()
   }
+  let streets = []
   function overlay(poles) {
     const d = sharp(), night = dark > .5, halo = night ? '#0f1730' : '#ffffff', ink = night ? '#dfe6fb' : '#33473f'
     g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = 'round'
@@ -295,6 +296,13 @@ export async function createSky({ box, holder, base, blds, lands, shops, marks, 
     for (const m of marks) {
       if (m.tier > deep) continue; const [a, b] = pos(m.x, m.y, (m.h || 0) * grown); if (a < 8 || b < 20 || a > W - 8 || b > H - 8) continue; g.font = '600 11.5px ' + font; const w = g.measureText(m.name).width, l = [a - w / 2 - 2, b - 18, a + w / 2 + 2, b - 2]; if (!free(l)) continue
       used.push(l); g.beginPath(); g.arc(a, b + 2, 2.6, 0, 7); g.fillStyle = ink; g.fill(); word(m.name, l[0] + 2, b - 9.5, 11.5, ink, 600)
+    }
+    // 가까이서 볼 때는 큰길 이름을 적는다. 적던 자리를 먼저 골라 움직이는 동안 이리저리 튀지 않게 한다
+    streets = []
+    if (s.k > .2) for (let i = 0, left = W < 700 ? 3 : 6; i < roads.length && left; i++) {
+      const r = roads[i], l = []; r.at.forEach((q, j) => { const [a, b] = pos(...q); if (a > 16 && a < W - 16 && b > 14 && b < H - 12) l.push([a, b, j === r.was ? -1 : Math.hypot(a - W / 2, b - H / 2), j]) }); r.was = -1; if (!l.length) continue
+      g.font = '600 11.5px ' + font; const w = g.measureText(r.name).width / 2 + 2, q = l.sort((p, q) => p[2] - q[2]).find(([a, b]) => free([a - w, b - 8, a + w, b + 8]))
+      if (q) { r.was = q[3]; left--; const l = [q[0] - w, q[1] - 8, q[0] + w, q[1] + 8]; used.push(l); streets.push({ n: r.name, b: l }); word(r.name, q[0] - w + 2, q[1], 11.5, night ? '#e9cf94' : '#80601a', 600) }
     }
   }
 
@@ -343,8 +351,8 @@ export async function createSky({ box, holder, base, blds, lands, shops, marks, 
   // 지금 볼 곳 ----------------------------------------------------------------
   const pads = () => { const c = bars.filter(r => r[1] > H * .45).reduce((m, r) => r[2] - r[0] > W * .6 ? Math.max(m, H - r[1]) : m, 0), wide = W > 700; return [wide ? 96 : 104, wide ? 90 : 34, c ? c + 16 : wide ? 40 : 30, wide ? 60 : 30] }
   function target() {
-    bars = ui(); const p = byId.get(view.at), pad = pads()
-    if (p) { const h = roof[p.id] || 10, r = W > 700 ? 190 : 130; return aim([[p.x - r, p.y - r * .6, 0], [p.x + r, p.y - r * .6, 0], [p.x - r, p.y + r * .6, 0], [p.x + r, p.y + r * .6, 0], [p.x, p.y, h]], pad, { tilt: 1.02 }, 1.5) }
+    bars = ui(); const p = byId.get(view.at), pad = view.pad || pads()   // with, pad: 위치 그림을 찍을 때만 쓴다. 가까운 역까지 한 화면에 담는다
+    if (p) { const h = roof[p.id] || 10, r = W > 700 ? 190 : 130; return aim([...(view.with || []).map(q => [...q, 0]), [p.x - r, p.y - r * .6, 0], [p.x + r, p.y - r * .6, 0], [p.x - r, p.y + r * .6, 0], [p.x + r, p.y + r * .6, 0], [p.x, p.y, h]], pad, { tilt: 1.02 }, 1.5) }
     if (view.frame) { const P = view.frame.map(q => [q[0], q[1], 0]), [a, b, c, d] = boxOf(P), x = (a + c) / 2, y = (b + d) / 2, r = 330; return aim([...P, ...view.pins.filter(q => q.no).map(q => byId.get(q.id)).filter(Boolean).map(q => [q.x, q.y, roof[q.id] || 0]), [x - r, y, 0], [x + r, y, 0]], pad, { tilt: TILT }, 1) }
     return null
   }
@@ -451,8 +459,10 @@ export async function createSky({ box, holder, base, blds, lands, shops, marks, 
   Object.assign(s, home()); await R.compileAsync?.(scene, cam)
   document.fonts?.ready.then(() => { measure(); paint() })
   return {
+    // 움직임 없이 지금 볼 곳을 바로 선명하게 그린다. 위치 그림을 찍을 때 쓴다
+    snap() { low = 0; cast = null; shadow(); setRes(sharp()); for (let i = 0; i < 60; i++) { look(); place(); if (!live) break } draw() },
     show, near, spin, zoom: f => zoomAt(f, W / 2, H / 2, 350), turn: (a = Math.PI / 4) => go({ az: s.az + a }, 700), paint,
-    get state() { return { ...s, whole, near: near(), low, W, H, signs: signs.filter(a => a.show).map(a => ({ id: a.id, land: a.land, full: !!a.full, w: a.full ? a.w : SIGN })), busy: acts.size > 0 || live || !!raf, calls: R.info.render.calls, triangles: R.info.render.triangles } },
+    get state() { return { ...s, whole, near: near(), low, W, H, signs: signs.filter(a => a.show).map(a => ({ id: a.id, land: a.land, full: !!a.full, w: a.full ? a.w : SIGN })), streets, busy: acts.size > 0 || live || !!raf, calls: R.info.render.calls, triangles: R.info.render.triangles } },
     home(ms = 1100) { face = home; from = null; settle(ms, home()) }, front(ms = 1100) { face = front; from = null; settle(ms) }, pos,
     night(yes, ms = 900) { const a = dark, b = yes ? 1 : 0; run('night', ms, p => { dark = a + (b - a) * p; paintColors() }) },
     // 처음 한 번: 부천 전체에서 도심으로 날아들며 가운데부터 건물이 올라온다

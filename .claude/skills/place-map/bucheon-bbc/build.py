@@ -294,6 +294,7 @@ body = json.loads(re.search(r'^document\.body\.innerHTML=(".*");?$', block, re.M
 body = once(body, '동네를 누르면 그곳의 회원 가게를 볼 수 있어요.', '동네나 간판을 누르면 가게 위치와 길찾기가 나와요.')
 body = once(body, '<input type="search" id="q" aria-label="업체 검색" placeholder="동네·상호·업종 검색">', '<div class="find24"><input type="search" id="q" aria-label="업체 검색" placeholder="역 이름·동네·업종·상호 검색" enterkeyhint="search" maxlength="40"><div class="ask24"><button id="near24" aria-pressed="false" aria-label="내 주변 가까운 순">내 주변<span> 가까운 순</span></button></div></div>')
 body = once(body, '<div class="send9">', '<div class="send9" id="send24">')
+body = once(body, '<button id="share9">카톡에 공유하기</button>', '<button id="share9">카톡에 공유하기</button><button id="put24" hidden>휴대폰 홈 화면에 추가</button>')
 body = once(body, '<button id="mine">', '<button id="top24">공유</button><button id="mine">')
 body = once(body, '<strong>부천시 동네별 업체</strong><small>', '<strong id="folio24">부천시 동네별 업체</strong><small id="gu24">')
 body = once(body, '<button id="chartMode">', '<button id="found24" hidden></button><button id="chartMode">')
@@ -392,23 +393,40 @@ out['map.html'] = s
 RAW = 'https://raw.githubusercontent.com/jty0221-dot/harangmarketing/f3a23146e423ea41e3883b3f3ee4a05aaa0bed32/public/bucheon-map/'
 D3 = {'three.module.min.js': ('512c8b83df15a015a5ed8fcf7e580be4b46ce4ee', ['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js', 'https://unpkg.com/three@0.170.0/build/three.module.min.js']),
       'base.json': ('a738dc24ea093660391ad35c888d2601892bd137', [RAW + 'base.json']), 'buildings.json': ('3b79396f2e7f1110d92eaac45f5d8acecec00af5', [RAW + 'buildings.json'])}
+
+
+def exact(f, want, urls):
+    # 정해 둔 것과 똑같은 파일일 때만 쓴다. 한 곳이 막히면 다음 곳에서 받는다
+    good, last = lambda: f.exists() and sha(f.read_bytes()) == want, ''
+    f.parent.mkdir(exist_ok=True)
+    for u in [] if OFFLINE else urls:
+        if good():
+            break
+        try:
+            f.write_bytes(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Encoding': 'identity'}), timeout=60).read())
+        except Exception as x:
+            last = str(x)
+            # 파이썬이 인증서를 못 찾는 컴퓨터에서는 윈도우에 들어 있는 curl 로 한 번 더 받는다
+            if shutil.which('curl'):
+                subprocess.run(['curl', '-fsSL', '--retry', '2', '-m', '90', '-o', str(f), u])
+    return good(), last
+
+
 for name, (want, urls) in D3.items():
-    f, last = HERE / 'd3' / name, ''
-    if not f.exists() or sha(f.read_bytes()) != want:
-        f.parent.mkdir(exist_ok=True)
-        for u in [] if OFFLINE else urls:
-            try:
-                f.write_bytes(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Encoding': 'identity'}), timeout=60).read())
-                break
-            except Exception as x:
-                last = str(x)
-                # 파이썬이 인증서를 못 찾는 컴퓨터에서는 윈도우에 들어 있는 curl 로 한 번 더 받는다
-                if shutil.which('curl') and not subprocess.run(['curl', '-fsSL', '--retry', '2', '-m', '90', '-o', str(f), u]).returncode:
-                    break
-        if not f.exists() or sha(f.read_bytes()) != want:
-            stop(f'3D 지도 파일을 받지 못했습니다: {name} {last}')
+    f = HERE / 'd3' / name
+    ok, last = exact(f, want, urls)
+    if not ok:
+        stop(f'3D 지도 파일을 받지 못했습니다: {name} {last}')
     out['d3/' + name] = f.read_bytes()
 out['d3/sky24.js'] = src('sky24.js')
+# 미리보기 그림과 QR 안내판에 쓰는 글꼴(프리텐다드). 받지 못하면 컴퓨터에 있는 글꼴로 그린다
+if not os.environ.get('BBC_FONT'):
+    f = HERE / 'd3' / 'PretendardVariable.woff2'
+    if exact(f, '2c1029bc9d8a62ba0388faf0aa19cddbd996e7e4', [h + 'pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2' for h in ('https://cdn.jsdelivr.net/npm/', 'https://unpkg.com/')])[0]:
+        os.environ['BBC_FONT'] = str(f)
+    else:
+        print('[확인] 그림용 글꼴을 받지 못해 컴퓨터에 있는 글꼴로 만듭니다. 다음에 올릴 때 다시 받습니다.')
+FONT = 'Pretendard' if os.environ.get('BBC_FONT') else ''
 
 # ---- 4. 업체별 위치 그림 ----
 roads = {i: [] for i in range(4)}
@@ -531,10 +549,42 @@ for r in order:
     picks[r[0]].sort(key=lambda x: far(r, x))
     assert len({x[0] for x in picks[r[0]]} - {r[0]} - QUIET) == 3
 
+# ---- 5-2. 업체가 어디 있는지 보여 주는 3D 그림 ----
+def drop(f):
+    # 다른 프로그램이 붙잡고 있으면 그냥 둔다. 다음에 만들 때 지워진다
+    try:
+        f.unlink()
+    except OSError:
+        pass
+
+
+# 핀이 있는 업체마다 페이지용과 미리보기용 두 장을 찍는다. 한 번 찍은 것은 지도나 위치가 바뀔 때까지 다시 쓴다
+SPOTS = HERE / 'spots24'
+stamp = ''.join(src(f) for f in ('sky24.js', 'app24.js', 'app24.css', 'map24.json', 'spots.cjs')) + ''.join(w for w, _ in D3.values()) + FONT
+where = {r[0]: sha((stamp + Jm([*r[:3], geo['geo'][r[0]]])).encode())[:16] for r in data if r[0] in geo['geo']}
+shots = {n: dict(page=k + '.webp', card=k + '-w.webp') for n, k in where.items()}
+todo = [dict(name=n, **new) for n, v in shots.items() if (new := {a: f for a, f in v.items() if not (SPOTS / f).exists()})]
+if todo:
+    shutil.rmtree(SPOTS / 'site', ignore_errors=True)
+    for p in ['map.html', *('d3/' + f for f in (*D3, 'sky24.js'))]:
+        t = SPOTS / 'site' / p
+        t.parent.mkdir(parents=True, exist_ok=True)
+        t.write_bytes(out[p].encode() if isinstance(out[p], str) else out[p])
+    (SPOTS / 'todo.json').write_text(Jm(todo), encoding='utf8')
+    subprocess.run(['node', str(HERE / 'src24' / 'spots.cjs')], cwd=HERE, encoding='utf8', errors='replace')
+    shutil.rmtree(SPOTS / 'site', ignore_errors=True)
+shots = {n: {a: (SPOTS / f).read_bytes() for a, f in v.items()} for n, v in shots.items() if all((SPOTS / f).exists() for f in v.values())}
+for n, v in shots.items():
+    assert all(b[8:12] == b'WEBP' and 9000 < len(b) < 400000 for b in v.values()), n
+    out[f's/{keys[n]}-{where[n][:6]}.webp'] = v['page']
+for f in SPOTS.glob('*.webp'):
+    if f.name[:16] not in where.values():
+        drop(f)
+
 # ---- 6. 카톡 미리보기 그림 ----
 uri = lambda n: photos[n][0]
 cards = [dict(key=keys[r[0]], kind='shop', title=r[0], sub=r[1], place=r[3], line=r[4], photo=[uri(r[0])], fit='cover' if fill(r[0]) else 'contain',
-              near=(lambda s: f'{s[0]}에서 직선 {meter(s[1])}' if s else '')(station(r[0]))) for r in shown]
+              near=(lambda s: f'{s[0]}에서 직선 {meter(s[1])}' if s else '')(station(r[0])), spot=where[r[0]] + '-w.webp' if r[0] in shots else '') for r in shown]
 groups = []
 
 
@@ -559,7 +609,7 @@ work = HERE / 'cards24'
 work.mkdir(exist_ok=True)
 need = []
 for c in cards:
-    c['file'] = sha((Jm(c) + src('card.html') + ''.join(sha(out[p]) for p in c['photo'])).encode())[:16] + '.jpg'
+    c['file'] = sha((Jm(c) + src('card.html') + FONT + ''.join(sha(out[p]) for p in c['photo'])).encode())[:16] + '.jpg'
     if not (work / c['file']).exists():
         need.append(c)
 if need:
@@ -568,6 +618,8 @@ if need:
             t = work / 'photo' / Path(p).name
             t.parent.mkdir(exist_ok=True)
             t.write_bytes(out[p])
+        if c.get('spot'):
+            (work / 'photo' / c['spot']).write_bytes((SPOTS / c['spot']).read_bytes())
     (work / 'todo.json').write_text(Jm(dict(mark='mark.png', cards=need)), encoding='utf8')
     (work / 'mark.png').write_bytes(out['mark.png'])
     r = subprocess.run(['node', str(HERE / 'src24' / 'cards.cjs')], cwd=HERE, encoding='utf8', errors='replace')
@@ -580,6 +632,65 @@ for c in cards:
     out[c['og']] = b
 og = {c['key']: c['og'] for c in cards}
 
+# ---- 6-2. 가게에 붙일 QR 안내판과 휴대폰 앱 그림 ----
+# 손님이 비추면 그 업체 페이지가 열린다. 주소 끝의 ?q 는 안내판으로 들어온 방문을 나중에 따로 셀 수 있게 남긴 표시다
+QR, draws = HERE / 'qr24', ''.join(src(f) for f in ('poster.html', 'poster.cjs', 'qr.cjs')) + sha(out['mark.png']) + FONT
+ICONS = {'icon192': (192, .92, 112), 'icon512': (512, .92, 112), 'iconfull': (512, .76, 0), 'icon180': (180, .92, 0)}
+app = {k: f'{k}-{sha((draws + Jm(v)).encode())[:6]}.png' for k, v in ICONS.items()}
+papers = {}
+for r in data:
+    n, quiet, st = r[0], r[0] in QUIET, station(r[0])
+    pinned = n in geo['geo']
+    j = dict(url=f'{SITE}s/{keys[n]}.html?q', name=n, kind=r[1], at=[(gu[r[3]] + ' ' if r[3] in gu else '') + r[3]] + ([f'{st[0]}에서 직선 {meter(st[1])}'] if st else []), quiet=quiet, map=n in shots,
+             fit=n not in shots and not fill(n), can=['위치 보기', '길찾기'] if quiet else ['가게 위치 보내기', '길찾기', '근처 가게 찾기'] if pinned else ['업체 소개 보기', '링크 보내기', '부천 가게 찾기'])
+    pic = shots[n]['page'] if n in shots else out[uri(n)]
+    j['pic'] = sha(pic)[:16] + ('.webp' if n in shots else Path(uri(n)).suffix)
+    j['file'] = sha((draws + Jm(j)).encode())[:16] + '.jpg'
+    papers[n] = (j, pic)
+posters, icons = [v for v in papers.values() if not (QR / v[0]['file']).exists()], [[f, *ICONS[k]] for k, f in app.items() if not (QR / f).exists()]
+if posters or icons:
+    (QR / 'use').mkdir(parents=True, exist_ok=True)
+    (QR / 'use' / 'mark.png').write_bytes(out['mark.png'])
+    for j, pic in posters:
+        (QR / 'use' / j['pic']).write_bytes(pic)
+    (QR / 'todo.json').write_text(Jm(dict(mark='mark.png', posters=[j for j, _ in posters], icons=icons)), encoding='utf8')
+    if subprocess.run(['node', str(HERE / 'src24' / 'poster.cjs')], cwd=HERE, encoding='utf8', errors='replace').returncode:
+        raise SystemExit('[중단] QR 안내판 그림을 만들지 못했습니다.')
+    shutil.rmtree(QR / 'use', ignore_errors=True)
+sheet = {}
+for n, (j, _) in papers.items():
+    b = (QR / j['file']).read_bytes()
+    assert b[:2] == b'\xff\xd8' and 60000 < len(b) < 900000, n
+    sheet[n] = f's/{keys[n]}-qr-{j["file"][:6]}.jpg'
+    out[sheet[n]] = b
+for k, f in app.items():
+    out[f] = (QR / f).read_bytes()
+for f in QR.glob('*.*'):
+    if f.suffix in ('.jpg', '.png') and f.name not in {j['file'] for j, _ in papers.values()} | set(app.values()):
+        drop(f)
+# 컴퓨터에서 바로 꺼내 보낼 수 있게 업체 이름으로도 한 벌 둔다
+hand, was = HERE / 'QR안내판', json.loads((QR / 'names.json').read_text(encoding='utf8')) if (QR / 'names.json').exists() else []
+hand.mkdir(exist_ok=True)
+mine = {re.sub(r'[\\/:*?"<>|]', ' ', n).strip() + '.jpg': out[p] for n, p in sheet.items()}
+for f in set(was) - set(mine):
+    drop(hand / f)
+held = []
+for f, b in mine.items():
+    try:
+        if not (hand / f).exists() or (hand / f).read_bytes() != b:
+            (hand / f).write_bytes(b)
+    except OSError:
+        held.append(f)
+if held:
+    print('[확인] QR안내판 폴더에서 바꾸지 못한 그림: ' + ' / '.join(held[:6]) + '. 열어 둔 그림을 닫고 한 번 더 만들면 됩니다.')
+(QR / 'names.json').write_text(Jm(sorted({*mine, *(f for f in was if (hand / f).exists())})), encoding='utf8')
+# 휴대폰 홈 화면에 까는 앱 정보. 옛 화면이 남지 않게 저장해 두는 기능(서비스 워커)은 쓰지 않는다
+out['app24.webmanifest'] = Jm({'id': '/map.html', 'name': '부천 사장님 지도', 'short_name': '부천 사장님 지도', 'description': '우리 동네 가게를 3D 지도로 찾아보세요', 'lang': 'ko', 'start_url': '/map.html', 'scope': '/', 'display': 'standalone', 'background_color': '#f6f5f1', 'theme_color': '#123d38',
+                              'icons': [{'src': '/' + app[k], 'sizes': f'{ICONS[k][0]}x{ICONS[k][0]}', 'type': 'image/png', 'purpose': 'maskable' if k == 'iconfull' else 'any'} for k in ('icon192', 'icon512', 'iconfull')]})
+phone = f'<meta name="theme-color" content="#123d38"><link rel="apple-touch-icon" href="/{app["icon180"]}">'
+s = once(out['map.html'], '<link rel="icon" href="mark.png">', '<link rel="icon" href="mark.png"><link rel="manifest" href="/app24.webmanifest"><meta name="apple-mobile-web-app-title" content="부천 사장님 지도">' + phone)
+out['map.html'] = once(s, '<a href=\\"/?m=member&amp;intro=1\\">회원 소개 작성</a>', '<a href=\\"/?m=member&amp;intro=1\\">회원 소개 작성</a><a href=\\"/qr.html\\">가게용 QR 안내판</a>')
+
 # ---- 7. 업체별 페이지와 동네·업종 공유 주소 ----
 PAGE = src('shop.css').strip()
 
@@ -588,7 +699,7 @@ def head(title, desc, path, image, robots='', url=True):
     return ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">'
             f'{robots}<title>{e(title)} | 부천 사장님 지도</title><meta name="description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="부천 사장님 지도">'
             f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">' + (f'<meta property="og:url" content="{SITE}{path}">' if url else '') +
-            f'<meta property="og:image" content="{SITE}{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/mark.png">')
+            f'<meta property="og:image" content="{SITE}{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/mark.png">' + phone)
 
 
 for r in data:
@@ -606,7 +717,7 @@ for r in data:
             o['address'] = {'@type': 'PostalAddress', 'addressCountry': 'KR', 'addressRegion': '경기도', 'addressLocality': '부천시 ' + gu[d], 'streetAddress': d}
         ld = '<script type="application/ld+json">' + Jm(o).replace('<', '\\u003c') + '</script>'
     # 지도에 핀이 없는 업체는 빈 동네나 다른 업체의 핀으로 보내지 않는다
-    back = (f'/map.html?dong={SLUG[d]}&at={k}', '부천 지도에서 같이 보기') if n in geo['geo'] else (f'/map.html?at={k}', '모임 업체 지도 보기')
+    back = (f'/map.html?dong={SLUG[d]}&at={k}', '3D 지도에서 둘러보기') if n in geo['geo'] else (f'/map.html?at={k}', '모임 업체 지도 보기')
     go = (f'<a class="go" rel="noopener noreferrer" target="_blank" href="{ways[n]}">{"길찾기" if n in geo["geo"] else "네이버 지도"} ↗</a>' if n in ways else '')
     if n in naver and n in geo['geo']:
         go += f'<a class="nv" rel="noopener noreferrer" target="_blank" href="{naver[n]}">네이버 지도 ↗</a>'
@@ -623,9 +734,10 @@ for r in data:
                  + (f'<p class="item"><b>메뉴·서비스</b>{e(ITEM[n])}</p>' if n in ITEM else '')
                  + (f'<p class="note">{e(note)}</p>' if note else '') +
                  f'<div class="act"><a class="main" rel="noopener noreferrer" target="_blank" href="{e(url)}">{e(site_name)} ↗</a>{go}<button id="share" type="button">카톡에 공유하기</button></div></div>'
-                 + (f'<figure>{little_map(n)}<figcaption>도로·역 © OpenStreetMap contributors, Overture Maps · 업체 위치는 네이버 지도 등록 기준</figcaption></figure>' if n in geo['geo'] else '') +
+                 + ('' if n not in geo['geo'] else f'<figure><a href="{e(back[0])}"><img loading="lazy" width="1170" height="876" alt="{e(n)} 위치를 표시한 3D 지도{e(". " + far if far else "")}" src="/s/{k}-{where[n][:6]}.webp"></a><figcaption>© OpenStreetMap contributors, Overture Maps · 건물 높이는 일부 추정 · 업체 위치는 네이버 지도 등록 기준</figcaption></figure>' if n in shots
+                    else f'<figure>{little_map(n)}<figcaption>도로·역 © OpenStreetMap contributors, Overture Maps · 업체 위치는 네이버 지도 등록 기준</figcaption></figure>') +
                  f'<a class="wide" href="{e(back[0])}">{back[1]}</a>{more}</main>'
-                 f'<footer>목록 갱신 {DAY} · 방문 전 영업 여부와 예약 조건을 확인해 주세요.<br><a href="/#join">부천 사업자 모임 카톡방</a><button id="fix" type="button" data-text="{e(fix)}">정보 수정 요청</button></footer><div id="toast" role="status"></div>'
+                 f'<footer>목록 갱신 {DAY} · 방문 전 영업 여부와 예약 조건을 확인해 주세요.<br><a href="/#join">부천 사업자 모임 카톡방</a><a href="/qr.html?at={k}">가게용 QR 안내판</a><button id="fix" type="button" data-text="{e(fix)}">정보 수정 요청</button></footer><div id="toast" role="status"></div>'
                  f'<script>{src("copy.js").strip()}\n{src("shop.js").strip()}</script></body></html>')
 for g, slug, rows, vis, q in groups:
     path = f's/{slug}.html'
@@ -636,6 +748,9 @@ for g, slug, rows, vis, q in groups:
 plain = lambda title, text, robots='<meta name="robots" content="noindex">': (head(title, text, 'map.html', COVER, robots) + f'<style>{PAGE}</style></head><body><header><a href="/map.html"><img alt="" src="/mark.png"><span>부천 <b>사장님 지도</b></span></a></header>'
                                 f'<main style="display:block"><div class="info"><h1>{e(title)}</h1><p class="line">{e(text)}</p></div><a class="wide" href="/map.html">부천 사장님 지도 보기</a></main></body></html>')
 out['s/pick.html'] = head('골라 보낸 부천 업체 목록', '보내신 분이 고른 업체를 지도에서 보세요.', 's/pick.html', COVER, '<meta name="robots" content="noindex">', False) + '</head><body><p><a href="/map.html">부천 사장님 지도 보기</a></p><script>location.replace("/map.html"+location.search)</script></body></html>'
+out['qr.html'] = (head('가게용 QR 안내판', '계산대나 출입문에 붙여 두면 손님이 휴대폰으로 가게 위치를 보고 친구에게 보낼 수 있어요.', 'qr.html', COVER, '<meta name="robots" content="noindex">') + f'<style>{PAGE}{src("qr.css").strip()}</style></head><body>'
+                  '<header><a href="/map.html"><img alt="" src="/mark.png"><span>부천 <b>사장님 지도</b></span></a><a class="all" href="/map.html">전체 업체</a></header>' + src('qr.html').strip()
+                  + f'<script>{src("copy.js").strip()}\n' + once(once(src('qr.js').strip(), '__LIST__', Jm([[keys[n], n, p] for n, p in sorted(sheet.items())]).replace('<', '\\u003c')), '__SITE__', J(SITE)) + '</script></body></html>')
 out['404.html'] = plain('찾으시는 페이지가 없어요', '주소가 바뀌었거나 지금은 없는 페이지입니다. 지도에서 다시 찾아보세요.')
 for k in set(sent) - set(keys.values()):
     out[f's/{k}.html'] = plain('지금은 이 지도에 없는 업체입니다', '부천 사업자 모임의 다른 업체를 지도에서 둘러보세요.')
@@ -690,5 +805,6 @@ if signs:
     print(f'사진이 없어 이름 간판을 보여 주는 업체 {len(signs)}곳: ' + ', '.join(signs))
 if missed:
     print('[확인] 정해 둔 사진을 넣지 못한 업체: ' + ', '.join(missed))
-print(f'업체 {len(data)}곳, 위치 핀 {len(geo["geo"])}곳, 업체 페이지 {len(data)}개, 동네·업종 공유 주소 {len(groups)}개, 미리보기 그림 {len(cards)}장')
+print(f'QR 안내판 {len(sheet)}장: 사이트의 /qr.html 과 이 폴더의 QR안내판 폴더')
+print(f'업체 {len(data)}곳, 위치 핀 {len(geo["geo"])}곳, 업체 페이지 {len(data)}개, 동네·업종 공유 주소 {len(groups)}개, 3D 위치 그림 {len(shots)}곳, 미리보기 그림 {len(cards)}장')
 print(f'파일 {len(out)}개, {sum(map(len, out.values())) / 1e6:.1f}MB, 버전 {build}, 폴더 {pub.name}')

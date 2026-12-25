@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 // 업체 대표 이미지(640x640) 만들기. photos24/todo.json 을 읽는다.
 // photo 사진을 보기 좋은 자리로 자른다   logo 로고를 바탕색 위에 얹는다   sign 사진이 없는 업체의 이름을 적은 간판 그림을 그린다
-const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '..', 'photos24'), { open } = require('./browser.cjs')
+const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '..', 'photos24'), { open, save } = require('./browser.cjs')
 const todo = JSON.parse(fs.readFileSync(path.join(dir, 'todo.json'), 'utf8')), uri = (b, type) => 'data:' + type + ';base64,' + b.toString('base64')
 const type = b => b[0] === 0xff ? 'image/jpeg' : b[0] === 0x89 ? 'image/png' : b[0] === 0x47 ? 'image/gif' : 'image/webp'
 // 그림과 이름은 위에서 80 부터 480 사이에 둔다(전체 640). 업체 페이지는 위아래를 80 씩 자르고, 목록은 480 아래 오른쪽에 딱지를 붙인다
@@ -46,7 +46,7 @@ div{position:absolute;left:46px;right:46px;top:338px;height:150px;display:grid;g
         return c.toDataURL('image/webp', j.how === 'photo' ? .84 : .92)
       }, [uri(from, type(from)), j])
       if (!out.startsWith('data:image/webp')) throw Error('webp 를 만들지 못하는 브라우저입니다')
-      const f = path.join(dir, j.to); fs.writeFileSync(f + '.tmp', Buffer.from(out.split(',')[1], 'base64')); fs.renameSync(f + '.tmp', f); n++
+      save(path.join(dir, j.to), Buffer.from(out.split(',')[1], 'base64')); n++
     } catch (e) { console.log('  그림을 만들지 못함: ' + j.name + ' (' + e.message.split('\n')[0].replace(/^page\.\w+: (Error: )?/, '').slice(0, 120) + ')') }
     if (todo.length) console.log('대표 이미지 ' + n + '장', ((Date.now() - t0) / 1000).toFixed(1) + '초')
   } finally { await b.close() }

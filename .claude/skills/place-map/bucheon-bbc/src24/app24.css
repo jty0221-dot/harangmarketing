@@ -44,7 +44,7 @@
 .legend #bydong button{flex:none;padding:9px 12px;font-size:14px}.legend #bydong b{color:#0c6b57}.legend #bydong button[aria-pressed=true],.legend #bydong button[aria-pressed=true] b{background:#153d39;color:#fff}
 .land9 path[id^=dong-]{cursor:pointer}#chart>svg>g[text-anchor]{pointer-events:none}
 #bydong button[aria-disabled=true]{opacity:.5}.save{position:relative}.save:after{content:'';position:absolute;inset:-9px}
-.hand24{border:0;border-radius:18px;padding:18px;width:min(420px,calc(100% - 24px))}.hand24 p{margin:0 0 10px}.hand24 textarea{width:100%;font-size:16px;margin-bottom:10px}
+.hand24{border:0;border-radius:18px;padding:18px;width:min(420px,calc(100% - 24px))}.hand24 p{margin:0 0 10px}.hand24 textarea{width:100%;font-size:16px;margin-bottom:10px}.hand24 ol{margin:0 0 16px;padding-left:21px;line-height:1.55}.hand24 li{margin-bottom:7px}#put24{grid-column:1/-1;background:#fff;color:#17483f}#put24[hidden]{display:none}
 .got24{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#fff7d1;font-size:14px}.got24 button{flex:none;padding:10px 13px}
 .src24{font-size:12px}
 @media(min-width:801px) and (min-height:481px){#found24{display:none}}

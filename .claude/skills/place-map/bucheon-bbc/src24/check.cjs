@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 // 만든 폴더를 실제 브라우저로 열어 본다. 하나라도 틀리면 종료 코드 1 (build.py 가 올릴 파일을 바꾸지 않는다)
 const fs = require('fs'), path = require('path'), http = require('http'), { open, listen } = require('./browser.cjs')
-const dir = path.resolve(process.argv[2]), type = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8' }
+const dir = path.resolve(process.argv[2]), type = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json' }
 const server = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')), hit = f.startsWith(dir) && fs.existsSync(f); r.writeHead(hit ? 200 : 404, { 'content-type': type[path.extname(f)] || 'text/plain' }); r.end(hit ? fs.readFileSync(f) : '') })
 const bad = [], ok = (c, ...t) => { if (!c) bad.push(t.join(' ')) }
 listen(server).then(async B => {
@@ -29,6 +29,9 @@ listen(server).then(async B => {
         const e = await s.evaluate(async () => { const i = new Image(); i.src = new URL(document.querySelector('[property="og:image"]').content).pathname; for (const x of [i, ...document.images]) { x.loading = 'eager'; await x.decode() } return [document.querySelector('h1').textContent, i.naturalWidth / i.naturalHeight > 1.5, document.documentElement.scrollWidth <= innerWidth].join() }).catch(e => e.message)
         ok(e === r[0] + ',true,true', '업체 페이지', r[0], e)
       }
+      // 가게용 QR 안내판이 업체마다 있는지, 앱으로 깔 때 쓰는 그림이 있는지
+      await go(s, 'qr.html'); const q = await s.evaluate(async () => { const miss = []; for (const [, n, f] of all) { const i = new Image(); i.src = '/' + f; await i.decode().catch(() => miss.push(n)) } return [all.length, document.documentElement.scrollWidth <= innerWidth, miss.join('/')] }); ok(q[0] === total && q[1] && !q[2], 'QR 안내판', ...q)
+      const app = await (await fetch(B + 'app24.webmanifest')).json(); for (const i of app.icons) ok((await fetch(B + i.src.slice(1))).ok, '앱 그림', i.src)
     })()])
   // 3D: 켜지는지, 동네마다 간판이 모두 서는지. 그림 기능이 없는 컴퓨터에서는 건너뛰고 그렇다고 적는다 (방문자 화면은 평면 지도로 나온다)
   let sky3 = '3D 는 이 컴퓨터의 검사용 브라우저로 확인하지 못했습니다(방문자 화면과는 상관없음)'

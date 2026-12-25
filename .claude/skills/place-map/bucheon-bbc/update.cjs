@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), { spawn } = require('child_process'), here = f => path.join(__dirname, f), [id, ...more] = process.argv.slice(2), only = more.includes('--build'), pack = more.find(a => a !== '--build')
 if (id === '--pack') { console.log(zlib.deflateSync(JSON.stringify(JSON.parse(fs.readFileSync(pack, 'utf8'))), { level: 9 }).toString('base64url')); process.exit() }
 const FROM = (process.env.BBC_FROM || 'https://raw.githubusercontent.com/jty0221-dot/harangmarketing/') + id + '/.claude/skills/place-map/bucheon-bbc/'
-const LIST = ['build.py', 'deploy.cjs', 'test.cjs', ...['app24.js', 'app24.css', 'sky24.js', 'map24.json', 'copy.js', 'shop.css', 'shop.js', 'card.html', 'cards.cjs', 'browser.cjs', 'check.cjs', 'cover.cjs', 'cover.jpg', 'photo.cjs'].map(f => 'src24/' + f)]
+const LIST = ['build.py', 'deploy.cjs', 'test.cjs', ...['app24.js', 'app24.css', 'sky24.js', 'map24.json', 'copy.js', 'shop.css', 'shop.js', 'card.html', 'cards.cjs', 'browser.cjs', 'check.cjs', 'cover.cjs', 'cover.jpg', 'photo.cjs', 'spots.cjs', 'qr.cjs', 'qr.html', 'qr.css', 'qr.js', 'poster.cjs', 'poster.html'].map(f => 'src24/' + f)]
 const note = s => { try { fs.appendFileSync(here('지도올리기_결과.txt'), s) } catch {} }, say = s => { console.log(s); note(s + '\n') }
 const no = m => { say('\n[아직 공개되지 않았습니다] ' + m + '\n공개 사이트는 그대로입니다. 이 화면을 Claude 에게 보여 주세요.'); process.exit(1) }
 const load = async f => {

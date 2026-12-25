@@ -264,7 +264,7 @@ async function raise(){
  try{
   const [m,base,blds]=await Promise.all([import('/d3/sky24.js'),file('base.json'),file('buildings.json')]);ground=base;
   const at3=([n,x,y,tier])=>{const p=xy([x,y]);return {name:n,x:p[0],y:p[1],tier}};
-  sky=await m.createSky({box:el('chart'),holder:el('ink24'),base,blds,lands:lands.map(d=>({name:d,rings:outline(d)})),shops:data.filter(r=>spot(r[0])).map(r=>{const p=xy(spot(r[0]));return {id:r[0],c:r[2],i:icon24(r[1],r[2]),x:p[0],y:p[1]}}),marks:map24.marks.map(at3),parts:[['오정구',354,210],['원미구',320,324],['소사구',435,470]].map(at3),
+  sky=await m.createSky({box:el('chart'),holder:el('ink24'),base,blds,lands:lands.map(d=>({name:d,rings:outline(d)})),shops:data.filter(r=>spot(r[0])).map(r=>{const p=xy(spot(r[0]));return {id:r[0],c:r[2],i:icon24(r[1],r[2]),x:p[0],y:p[1]}}),marks:map24.marks.map(at3),parts:[['오정구',354,210],['원미구',320,324],['소사구',435,470]].map(at3),roads:map24.names.map(([name,v])=>({name,at:v.flatMap((_,i)=>i%3?[]:[xy([v[i],v[i+1]])])})),
    on:{pick:tap,land:d=>{if(d&&!el('dong-'+d).classList.contains('on24'))go(d)},grab:()=>stroll(false),hint:toast,near:modeName,turn:a=>{el('turn24').firstElementChild.style.transform='rotate('+(-a).toFixed(3)+'rad)'},fail:lower}});
   dress();if(mode==='sky'){render();sky.rise()}else sky.stop(true)
  }catch(e){console.warn('3D',e);lower()}
@@ -371,6 +371,16 @@ el('copy9').onclick=()=>copy(el('address9').value,'링크를 복사했어요. �
 // 휴대폰에서는 지도가 먼저 보이게 공유 칸을 지도 아래로 옮기고, 맨 위에는 작은 공유 단추를 둔다
 const slim=matchMedia('(max-width:800px)'),place=()=>slim.matches?el('areas').after(el('send24')):el('cats').before(el('send24'));place();slim.onchange=place;
 el('top24').onclick=el('share9').onclick=()=>{const u=el('address9').value;share((title?title+' | ':'')+'부천 사장님 지도',u,u.includes('/map.html?')?el('count').textContent+' | 부천 사장님 지도':'')};
+// 지도를 휴대폰에 앱처럼 깐다. 크롬과 삼성 인터넷은 설치 창을 바로 띄우고, 아이폰은 순서를 알려 준다. 깔 수 없는 카톡 같은 앱 안과 이미 깐 화면에서는 단추가 나오지 않는다
+const put24=el('put24'),ua24=navigator.userAgent;let setup24;
+put24.hidden=navigator.standalone||!(/iPhone|iPad/.test(ua24)||/Macintosh/.test(ua24)&&navigator.maxTouchPoints>1)||!/Safari\//.test(ua24)||/KAKAOTALK|NAVER|Instagram|FBA[NV]|Line\/|Daum/i.test(ua24);
+addEventListener('beforeinstallprompt',e=>{if(!matchMedia('(pointer:coarse)').matches)return;e.preventDefault();setup24=e;put24.hidden=false});
+addEventListener('appinstalled',()=>{put24.hidden=true;toast('홈 화면에 추가했어요.')});
+put24.onclick=()=>{
+ if(setup24){setup24.prompt();setup24=null;put24.hidden=true;return}
+ const d=document.createElement('dialog');d.className='hand24';d.innerHTML='<p><b>아이폰 홈 화면에 추가하기</b></p><ol><li>브라우저의 공유 단추를 누르세요. 안 보이면 주소 옆 메뉴를 누르고 공유를 고르세요.</li><li>목록을 아래로 내려 홈 화면에 추가를 누르세요.</li><li>추가를 누르면 지도가 앱처럼 열려요.</li></ol><button type="button">닫기</button>';
+ d.lastChild.onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()
+};
 let wide=0;addEventListener('resize',()=>{clearTimeout(wide);wide=setTimeout(()=>{if(last&&!in3d()&&el('chart').clientWidth)view(last,sight,litNow,ringNow)},120)});
 // 우리가 부른 뒤로 가기면 화면은 이미 맞으므로 주소만 맞춘다 (그 사이 다른 동네를 눌렀어도 풀리지 않게)
 addEventListener('popstate',()=>{const own=leaving;leaving=false;if(!history.state?.big)large(false,true);seen=location.pathname+location.search;if(own)return sync();read();render();again()});
