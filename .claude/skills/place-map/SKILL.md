@@ -48,6 +48,18 @@ description: 동네를 건물까지 입체(3D)로 세운 웹 지도에 업체를
 5. **확인** : 폴더를 로컬 서버로 띄워 1280px, 375px, 밝은 화면, 어두운 화면을 캡처해 본다. 핀을 하나 누르고, 검색하고, 둘러보기를 켜 본다. 끌기, 오른쪽 버튼 회전, 평면/입체 단추도 눌러 본다. 화면 없는 크롬은 `--use-angle=swiftshader --enable-unsafe-swiftshader` 로 띄우고, three.js 주소가 막힌 곳에서는 `npm pack three@0.170.0` 으로 받은 `three.module.min.js` 를 대신 물려 준다.
 6. **게시** : `index.html map.js map3d.js style.css base.json buildings.json config.json`(market 은 `places.json` 도)을 아티팩트로 올린다. `single.html` 은 올리지 않는다.
 
+## 운영 중인 평면 지도 고치기 (`bucheon-bbc/`)
+
+부천 사장님 지도(`bucheon-bbc.vercel.app/map.html`)를 다시 만드는 코드다. 3D 가 아니라, 동네를 누르면 가게 위치가 번호로 나오는 평면 지도다. 가게 위치 핀, 길찾기, 내 주변 가까운 순, 역 이름 검색, 업체별·동네별 공유 페이지와 카톡 미리보기 그림을 더한다.
+
+- **업체 이름, 메뉴, 좌표는 작업 폴더의 `data24.json` 에만 둔다.** 이 폴더에는 코드만 둔다. 적는 법은 `build.py` 맨 위에 있다.
+- 작업 폴더에는 이 폴더의 파일과 `data24.json`, `live_files.json`(고치기 전 운영 파일 목록), `node_modules/playwright-core` 가 있어야 한다.
+- 순서: `python -X utf8 build.py` → `node test.cjs` → `node deploy.cjs --check` → 대표 확인 → `node deploy.cjs`.
+- 업체를 더할 때는 `new`, `geo`, `total` 을, 내릴 때는 `closed`, `total` 을 고친다. 처음 나오는 동네는 이름표가 빈자리에 저절로 생긴다.
+- 그 사이 다른 작업이 공개됐으면 `deploy.cjs` 가 그 내용을 이어받아 다시 만든다. 지도 화면까지 바뀌었으면 멈춘다. 이때 억지로 올리지 않는다.
+- **공개 주소에서 받은 파일이 새 파일과 같을 때만 공개됐다고 보고한다.** 배포 명령이 끝난 것과 공개된 것은 다르다.
+- 고치는 자리가 이 사이트의 화면에 맞춰져 있어 다른 지역에 그대로 쓸 수는 없다. 카톡 공유(`copy.js`), 미리보기 그림(`cards.cjs`, `card.html`), 업체 페이지(`shop.css`, `shop.js`)는 가져다 쓸 수 있다.
+
 ## 지킬 것
 
 - **좌표를 지어내지 않는다.** 이름과 동네가 둘 다 맞을 때만 핀을 찍는다. 못 찾은 곳과 출장·온라인 업체는 `lon`, `lat` 을 비우면 핀 없는 목록으로 간다.

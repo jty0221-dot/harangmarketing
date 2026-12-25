@@ -1,0 +1,566 @@
+# 부천 사장님 지도(bucheon-bbc.vercel.app/map.html) 만들기
+# 1) 지금 운영 중인 파일을 해시로 확인해 base 에 모은다  2) 지도 화면을 고친다  3) 업체별·동네별 공유 페이지를 만든다
+# 새 폴더에 만들고 브라우저 검사까지 통과했을 때만 release.json 을 바꾼다. 원본 폴더는 읽기만 한다.
+# 올리기는 deploy.cjs. 그 사이 다른 작업이 공개됐으면 그 내용을 이어받아 다시 만든 뒤에 올린다.
+# 업체 자료(이름·메뉴·좌표)는 작업 폴더의 data24.json 에만 둔다. 이 저장소는 공개라서 여기에 적지 않는다.
+#   new    더하는 업체 [이름, 업종, 분류 번호(5는 묶음 없음), 동, 소개, 링크, 링크 이름, 플레이스 번호, 그림 설명, 그림]
+#   quiet  업종과 위치만 보여 주고 따로 권하지 않는 업체      closed  지도에서 내린 업체 (나간 주소에 안내를 남긴다)
+#   item   업체가 직접 적은 메뉴와 서비스 (할인·증정·자랑 문구는 넣지 않는다)      alias  네이버에 다르게 등록된 이름
+#   notes  방문 전 안내 (빈 글이면 지운다)      geo  지도 칸으로 바꾼 위치. 확인한 곳만 적고 지어내지 않는다
+#   rank   업체 카드에 '진단·순위' 단추를 보일지      tag  새 업종과 같이 찾는 말      away, visit  부천 밖 지역, 방문하지 않는 업체의 자리 이름
+import hashlib, html, json, math, os, re, shutil, subprocess, sys, time, urllib.request
+from datetime import datetime
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+HERE = Path(__file__).resolve().parent
+SITE = 'https://bucheon-bbc.vercel.app/'
+DATA = json.loads((HERE / 'data24.json').read_text(encoding='utf8'))
+DAY = DATA['day']
+OFFLINE = os.environ.get('BBC_OFFLINE') == '1'
+J = lambda o: json.dumps(o, ensure_ascii=False)
+Jm = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+sha = lambda b: hashlib.sha1(b).hexdigest()
+e = lambda t: html.escape(str(t), quote=True)
+src = lambda n: (HERE / 'src24' / n).read_text(encoding='utf8')
+
+
+def once(s, a, b):
+    if s.count(a) != 1:
+        raise SystemExit(f'[중단] 바꿀 자리를 찾지 못했습니다 ({s.count(a)}곳): {a[:70]}')
+    return s.replace(a, b)
+
+
+def fetch(path):
+    if OFFLINE:
+        raise SystemExit('[중단] 없는 파일: ' + path)
+    q = urllib.request.Request(os.environ.get('BBC_SITE', SITE).rstrip('/') + '/' + urllib.request.quote(path) + '?v=' + str(int(time.time())), headers={'User-Agent': 'Mozilla/5.0', 'Accept-Encoding': 'identity'})
+    return urllib.request.urlopen(q, timeout=20).read()
+
+
+# ---- 1. 운영본 확인 ----
+def walk(nodes, p=''):
+    for x in nodes:
+        q = p + x['name']
+        if x.get('children') is not None:
+            yield from walk(x['children'], q + '/')
+        else:
+            yield q.removeprefix('src/'), x['uid']
+
+
+live = dict(walk(json.loads((HERE / 'live_files.json').read_text(encoding='utf8'))))
+assert len(live) > 50 and {'map.html', 'index.html'} <= set(live), '운영 파일 목록이 이상합니다'
+base, found = {}, {}
+(HERE / 'base').mkdir(exist_ok=True)
+for d in (HERE / 'base', *HERE.glob('public_*'), *(HERE.parent / p for p in DATA['sources'])):
+    if d.is_dir():
+        for f in d.rglob('*'):
+            if f.is_file() and f.suffix in ('.html', '.jpg', '.png', '.svg', '.webp') and f.stat().st_size < 9e6:
+                b = f.read_bytes()
+                found.setdefault(sha(b), b)
+got = 0
+for p, h in live.items():
+    b = found.get(h)
+    if b is None:
+        b = fetch(p)
+        got += 1
+        if sha(b) != h:
+            raise SystemExit('[중단] 운영에서 받은 파일이 목록과 다릅니다: ' + p)
+    base[p] = b
+    t = HERE / 'base' / p
+    t.parent.mkdir(parents=True, exist_ok=True)
+    if not t.exists() or t.read_bytes() != b:
+        t.write_bytes(b)
+print(f'기준본 {len(base)}개 확인 (운영에서 새로 받음 {got}개)')
+out = dict(base)
+
+# live_files.json 은 고치기 전 원본(업체 34곳) 목록이라 바꾸지 않는다. 지금 공개된 것은 deploy.cjs 가 적은 두 파일에서 읽는다
+load = lambda n: json.loads((HERE / n).read_text(encoding='utf8')) if (HERE / n).exists() else {}
+done, now = load('published.json'), load('live_now.json')  # 우리가 마지막으로 올린 것, 그 뒤 다른 작업이 올린 것
+cur = now or done or {'id': DATA['base_id'], 'files': live}
+if cur['files']['map.html'] not in (live['map.html'], done.get('files', live)['map.html']):
+    raise SystemExit('[중단] 다른 작업이 지도 화면(map.html)을 바꿨습니다. 두 작업을 합쳐야 합니다.')
+
+
+def take(p):
+    h = cur['files'][p]
+    if h not in found:
+        found[h] = fetch(p)
+        if sha(found[h]) != h:
+            raise SystemExit('[중단] 운영에서 받은 파일이 목록과 다릅니다: ' + p)
+        t = HERE / 'base' / '_now' / (h + Path(p).suffix)
+        t.parent.mkdir(exist_ok=True)
+        t.write_bytes(found[h])
+    return found[h]
+
+# ---- 2. 업체 자료 ----
+NEW, QUIET, CLOSED, ITEM, ALIAS = DATA['new'], set(DATA['quiet']), set(DATA['closed']), DATA['item'], DATA['alias']
+# 업종별로 같이 찾는 말 (화면에는 보이지 않는다)
+TAG = {
+    '고깃집': '맛집 밥집 식당 식사 고기 구이 회식', '닭칼국수': '맛집 밥집 식당 식사 국수 점심', '오리 전문점': '맛집 밥집 식당 식사 오리고기 회식', '아구찜': '맛집 밥집 식당 식사 해물 아귀찜',
+    '이자카야': '맛집 술집 일식 회 사시미 회식', '주점': '맛집 술집 안주 회식', '수제 퓨전한식 주점': '맛집 술집 안주 한식주점 식사', '국수': '맛집 밥집 식당 식사 점심', '꼬마김밥 · 분식': '맛집 밥집 식당 식사 떡볶이 점심',
+    '카페': '커피 디저트 케이크 빵 빵집', '파티룸': '모임 대관 공간대여 노래방 보드게임', '보드게임방': '보드게임카페 놀거리 모임 데이트',
+    '미용실': '뷰티 헤어 머리 헤어샵 염색 탈색 파마 펌 컷 커트', '네일케어': '뷰티 네일샵 네일아트 손톱 발톱 뷰티샵', '속눈썹샵': '속눈썹펌 속눈썹연장 뷰티샵', '눈썹문신': '반영구 눈썹샵 뷰티샵', '토탈 뷰티테라피': '피부관리 속눈썹 뷰티샵 에스테틱', '재활 PT': '피티 헬스 헬스장 운동 트레이닝', '건강 뉴트리션': '영양제 건강식품',
+    '맞춤양복점': '정장 양복 수트 예복 옷', '꽃집': '꽃 꽃다발 플라워 화분 화환', '입시학원': '학원 교육 공부 국어학원 영어학원 수학학원 과학학원 중학생 고등학생', '영어교습': '교육 영어학원 영어회화', '사주상담': '사주 타로 운세 역학',
+    '세무사': '세금 세무 회계 기장 부가세 종소세', '홈페이지 제작': '웹사이트 웹제작 디자인', '촬영 스튜디오': '사진 영상 사진관 스튜디오', '소방공사': '소방 소방시설 인허가 공사', '법인차 렌트': '렌트카 렌터카 장기렌트 리스 자동차',
+    '부수입 멘토링': '공공조달 나라장터 부업', '보험': '보험설계사 보장분석', '마케팅 대행': '광고 홍보 블로그 플레이스', '마케팅': '광고 홍보 브랜딩 디자인',
+}
+SLUG = {'원미동': 'wonmi', '약대동': 'yakdae', '도당동': 'dodang', '계수동': 'gyesu', '작동': 'jak', '대장동': 'daejang', '고강동': 'gogang', '내동': 'nae', '삼정동': 'samjeong', '송내동': 'songnae', '괴안동': 'goean', '소사동': 'sosa', '역곡동': 'yeokgok',
+        '오정동': 'ojeong', '원종동': 'wonjong', '여월동': 'yeowol', '춘의동': 'chunui', '상동': 'sangdong', '중동': 'jungdong', '심곡동': 'simgok', '심곡본동': 'simgokbon', '소사본동': 'sosabon',
+        '범박동': 'beombak', '옥길동': 'okgil', '타지역': 'away', '상담·출장': 'visit', '식사·술집': 'food', '카페·모임': 'cafe', '뷰티·운동': 'beauty', '생활·교육': 'life', '사업 지원': 'biz'}
+
+M = base['map.html'].decode()
+data = json.loads(re.search(r'^const data=(\[\[.*?\]\]), labels=', M, re.M)[1])
+labels = json.loads(re.search(r'^const data=\[\[.*?\]\], labels=(\[.*?\]);', M, re.M)[1].replace("'", '"'))
+photos = json.loads(re.search(r'^const photos85=(\{.*?\});$', M, re.M)[1])
+gu = json.loads(re.search(r'const gu96=(\{.*?\})', M)[1])
+notes = json.loads(re.search(r'notes96=(\{.*?\});', M)[1])
+away = json.loads(re.search(r'away96=(\[.*?\])', M)[1]) + DATA.get('away', [])
+visit = ['담당자 상담', '개별 상담', '서울·경기 시공'] + DATA.get('visit', [])
+TAG.update(DATA.get('tag', {}))
+stop = lambda m: (_ for _ in ()).throw(SystemExit('[중단] ' + m))
+assert not {r[0] for r in NEW} & {r[0] for r in data}
+data += [r[:7] for r in NEW]
+notes = {n: t for n, t in {**notes, **DATA['notes']}.items() if t}
+roles = json.loads(re.search(r'^const roles631=(\{.*?\});', M, re.M)[1])
+pid = {x['name']: x['pid'] for x in json.loads((HERE.parent / DATA['catalog']).read_bytes()) if x['pid']}
+pid.update({r[0]: r[7] for r in NEW if r[7]})
+# 한번 나간 공유 주소는 계속 열리게 한다: 같은 업체는 전에 쓴 주소를 그대로 쓰고, 빠진 업체 주소에는 안내를 남긴다
+KEYS = HERE / 'share_keys.json'
+if not KEYS.exists() and (HERE / 'published.json').exists():
+    stop('share_keys.json 이 없습니다. 새로 만들면 카톡에 이미 나간 공유 주소가 바뀔 수 있습니다.')
+sent = json.loads(KEYS.read_text(encoding='utf8')) if KEYS.exists() else {}
+used_key = {n: k for k, n in sent.items()}
+lost = {k: n for k, n in sent.items() if n not in {r[0] for r in data} | CLOSED}
+if lost:
+    raise SystemExit('[중단] 이름이 바뀐 업체면 share_keys.json 의 이름을 새 이름으로 고치고, 내린 업체면 data24.json 의 closed 에 적어 주세요: ' + str(lost))
+keys = {r[0]: used_key.get(r[0]) or pid.get(r[0]) or 'b' + sha(r[0].encode())[:9] for r in data}
+assert len(set(keys.values())) == len(data) == DATA['total'], len(data)
+town = dict(reversed(x.split(' ')) for x in re.findall(r'<title>([가-힣]+구 [가-힣]+동)</title>', M))  # 지도에 그려진 부천 24개 동
+assert len(town) == 24
+for r in data:
+    if r[3] not in {*town, *away, *visit}:
+        stop(f'지도에 자리가 없는 동네입니다. 부천 밖이면 data24.json 의 away 에 적어 주세요: {r[0]} · {r[3]}')
+    if not r[5].startswith('https://') or re.search('[<>]', ''.join(map(str, r)) + notes.get(r[0], '')):
+        stop(f'링크는 https:// 로 시작해야 하고 글에 꺾쇠는 쓸 수 없습니다: {r[0]}')
+    if r[1] not in TAG and r[0] not in QUIET:
+        stop(f'처음 보는 업종입니다. data24.json 의 tag 에 같이 찾는 말을 적어 주세요: {r[0]} · {r[1]}')
+    if r[3] in town:
+        gu.setdefault(r[3], town[r[3]])
+if (set(ITEM) | set(ALIAS) | QUIET | set(DATA['geo'])) - set(keys):
+    stop('data24.json 에 업체 목록에 없는 이름이 있습니다: ' + str((set(ITEM) | set(ALIAS) | QUIET | set(DATA['geo'])) - set(keys)))
+for r in NEW:
+    n = 'shops/' + sha(r[0].encode())[:14]
+    if r[9].startswith('<'):
+        n += '.svg'
+        out[n] = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#dcf4f1"/><circle cx="160" cy="90" r="86" fill="#c0ece6"/>'
+                  '<g stroke="#163767" stroke-width="6" fill="white" stroke-linecap="round" stroke-linejoin="round">' + r[9] + '</g></svg>').encode()
+    else:  # 업체가 보내 준 사진: photos24 폴더의 파일 이름
+        f = HERE / 'photos24' / r[9]
+        if not f.is_file() or f.suffix not in ('.jpg', '.webp', '.png') or f.stat().st_size > 400000:
+            stop(f'photos24 폴더에 사진이 없거나 400KB 를 넘습니다: {r[0]} · {r[9]}')
+        n += f.suffix
+        out[n] = f.read_bytes()
+    photos[r[0]] = [n, r[8], '업종 그림' if n.endswith('.svg') else '업체 사진']
+
+
+def along(line, step=11):
+    # 도로를 따라 11칸마다 이름을 놓을 자리 (x, y, 기울기)
+    spots, left = [], step / 2
+    for x0, y0, x1, y1 in zip(line[::2], line[1::2], line[2::2], line[3::2]):
+        n, a = math.hypot(x1 - x0, y1 - y0), round((math.degrees(math.atan2(y1 - y0, x1 - x0)) + 90) % 180 - 90)
+        while left <= n:
+            spots += [round(x0 + (x1 - x0) * left / n), round(y0 + (y1 - y0) * left / n), a]
+            left += step
+        left -= n
+    return spots
+
+
+geo = {**json.loads(src('map24.json')), 'geo': DATA['geo']}
+geo['roads'] = [''.join(x) for x in geo['roads']]
+geo['names'] = [[n, [t for line in lines for t in along(line)]] for n, *lines in geo['names']]
+cat = lambda r: labels[r[2] + 1] if r[2] < 5 else ''
+area = lambda d: '부천 ' + d + ' ' if d in gu else d + ' ' if d in away else ''
+group = lambda d: '부천' if d in gu else '타지역' if d in away else '상담·출장'
+PX = 17.7  # 지도 1칸 = 17.7m
+
+
+def way(n):
+    # 위치를 아는 곳은 목적지가 채워진 길찾기(카카오맵 공식 주소: /link/to/이름,위도,경도), 모르는 곳은 네이버 플레이스
+    if n in geo['geo']:
+        (a, b, c, d, f, g), (x, y) = geo['aff'], geo['geo'][n]
+        x, y, z = x - a, y - d, b * g - c * f
+        return 'https://map.kakao.com/link/to/' + urllib.request.quote(n.replace(',', ''), safe='') + f',{37.5 + (b * y - f * x) / z:.6f},{126.78 + (g * x - c * y) / z:.6f}'
+    return 'https://map.naver.com/p/entry/place/' + pid[n] if n in pid else ''
+
+
+ways = {r[0]: way(r[0]) for r in data if way(r[0])}
+gap = lambda a, b: math.dist(a, b) * PX
+meter = lambda m: f'{max(10, round(m / 50) * 50)}m' if m < 975 else f'{m / 1000:.1f}km'
+
+
+def station(n):
+    if n not in geo['geo']:
+        return None
+    s = min(geo['stations'], key=lambda s: gap(s[1:], geo['geo'][n]))
+    m = gap(s[1:], geo['geo'][n])
+    return (s[0], m) if m <= 1500 else None
+
+
+# ---- 3. 지도 화면 (map.html 과 모임 홈 안의 지도는 같은 코드다) ----
+START, END = "document.querySelector('style').textContent=", "el('back74').onclick=()=>el('areas').scrollIntoView({block:'start'});"
+block = M[M.index(START):M.index(END) + len(END)]
+css = json.loads(block[len(START):block.index('\n')].rstrip(';'))
+body = json.loads(re.search(r'^document\.body\.innerHTML=(".*");?$', block, re.M)[1])
+body = once(body, '동네를 누르면 그곳의 회원 가게를 볼 수 있어요.', '동네를 누르면 가게 위치가 지도에 번호로 나와요.')
+body = once(body, '<input type="search" id="q" aria-label="업체 검색" placeholder="동네·상호·업종 검색">', '<div class="find24"><input type="search" id="q" aria-label="업체 검색" placeholder="역 이름·동네·업종·상호 검색" enterkeyhint="search" maxlength="40"><div class="ask24"><button id="near24" aria-pressed="false">내 주변 가까운 순</button><button id="found24" hidden></button></div></div>')
+body = once(body, '<div class="send9">', '<div class="send9" id="send24">')
+body = once(body, '<button id="mine">', '<button id="top24">공유</button><button id="mine">')
+body = once(body, '<strong>부천시 동네별 업체</strong><small>', '<strong id="folio24">부천시 동네별 업체</strong><small id="gu24">')
+
+# 이름표를 놓을 수 없는 자리: 구 이름, 북쪽 표시, 축척, 이미 있는 이름표와 점
+full = [(306, 194, 402, 226), (272, 308, 368, 340), (387, 454, 483, 486), (636, 10, 676, 82), (20, 586, 150, 636)]
+for q in re.findall(r'translate\(([\d.]+) ([\d.]+)\)"><path d="M(-?[\d.]+),(-?[\d.]+) L0 0".*?<rect x="-[\d.]+" y="-29" width="([\d.]+)"', body):
+    x, y, a, b, w = map(float, q)
+    full += [(x - w / 2 - 5, y - 34, x + w / 2 + 5, y + 34), (x + a - 12, y + b - 12, x + a + 12, y + b + 12)]
+assert len(full) == 5 + 2 * body.count('class="loc96"')
+
+
+def sign(d):
+    # 이름표가 없던 동네에 업체가 생기면, 다른 이름표와 겹치지 않는 가장 가까운 빈자리에 이름표를 만든다
+    shape = max(([tuple(map(float, p.split(','))) for p in part.strip(' Z').split()] for part in re.search(rf'id="dong-{d}" d="([^"]+)"', body)[1].split('M')[1:]), key=len)
+    edge = list(zip(shape, shape[1:] + shape[:1]))
+
+    def depth(x, y):
+        odd, near = False, 1e9
+        for (x0, y0), (x1, y1) in edge:
+            odd ^= (y0 > y) != (y1 > y) and x < (x1 - x0) * (y - y0) / (y1 - y0) + x0
+            t = max(0, min(1, ((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2 or 1)))
+            near = min(near, math.hypot(x - x0 - t * (x1 - x0), y - y0 - t * (y1 - y0)))
+        return near if odd else -near
+    xs, ys = [p[0] for p in shape], [p[1] for p in shape]
+    px, py = max(((x, y) for x in range(int(min(xs)), int(max(xs)) + 1, 3) for y in range(int(min(ys)), int(max(ys)) + 1, 3)), key=lambda p: depth(*p))
+    px, py, w = px + 106, py + 9, 146 if len(d) < 4 else 166
+    full.append((px - 12, py - 12, px + 12, py + 12))
+    for k in (1, .85, .7, .55):  # 자리가 없으면 조금씩 줄인다
+        a, b = w * k / 2, 29 * k
+        free = [(x, y) for x in range(int(a) + 5, 699 - int(a), 3) for y in range(int(b) + 5, 660 - int(b), 3) if not any(x - a < q[2] and x + a > q[0] and y - b < q[3] and y + b > q[1] for q in full)]
+        if free:
+            break
+    else:
+        stop('지도에 이름표를 놓을 자리가 없습니다: ' + d)
+    x, y = min(free, key=lambda p: math.dist(p, (px, py)))
+    full.append((x - a - 5, y - b - 5, x + a + 5, y + b + 5))
+    c, px, py = w / 2 - 27, round((px - x) / k, 1), round((py - y) / k, 1)
+    return (f'<g role="button" class="loc96" tabindex="0" id="{d}" transform="translate({x} {y})' + (f' scale({k})' if k < 1 else '') + f'"><path d="M{px},{py} L0 0" stroke="#244e74" stroke-width="2.5"/><circle cx="{px}" cy="{py}" r="10" fill="#083f63" stroke="white" stroke-width="4"/>'
+            f'<rect x="-{w / 2}" y="-29" width="{w}" height="58" rx="22" fill="white" stroke="#adc3d7" stroke-width="2"/><text x="-19" y="9" font-weight="bold" font-size="25" text-anchor="middle" fill="#133452">{d}</text>'
+            f'<circle cx="{c}" cy="0" r="21" fill="#087864"/><text x="{c}" y="8" font-size="23" font-weight="bold" text-anchor="middle" fill="white">0</text></g>')
+
+
+for d in gu:
+    if f'class="loc96" tabindex="0" id="{d}"' not in body:
+        k = body.index('<g role="button" class="loc96"')
+        body = body[:k] + sign(d) + body[k:]
+road = ''.join(f'<path class="r{i}" d="{geo["roads"][i]}"/>' for i in (2, 1, 0, 3))
+body = once(body, '</g><g fill="#355778"', f'</g><g class="road24" transform="translate(106 9) scale(.5)" pointer-events="none">{road}</g><g fill="#355778"')
+body = once(body, '</svg></div><div class="legend">', '</svg><div id="ink24"></div></div><div id="pick24" hidden></div><div class="legend"><div id="bydong" role="group" aria-label="동네 바로가기"></div>')
+body = once(body, '<summary>동네별 목록과 지도 출처</summary><div id="bydong"></div>', '<summary>지도 출처</summary>')
+body = once(body, '<p>점은 동네 안의 기준점이고 숫자는 업체 수입니다. 방문 전 업체 링크에서 상세 위치를 확인하세요.</p>', '<p id="tip24"></p>')
+body = once(body, '경계 자료 ↗</a>', '경계 자료 ↗</a><p class="src24">확대 지도의 도로·철도·역은 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors ↗</a>, Overture Maps 자료이고, 업체 핀은 네이버 지도에 등록된 위치입니다. 거리는 직선 기준입니다.</p>')
+body = once(body, '2026.12.21 기준 · ', '목록 갱신 ' + DAY + ' · 업체 순서는 매일 바뀝니다. ')
+app = src('app24.js')
+app = once(app, '/*__COPY__*/', src('copy.js').strip())
+app = once(app, '/*__PHOTOS__*/', 'const photos85=' + Jm(photos) + ',roles631=' + Jm(roles) + ';')
+app = once(app, '/*__CONST__*/', f'const site24={J(SITE)},gu96={Jm(gu)},away96={Jm(away)},notes96={Jm(notes)};\nconst keys24={Jm(keys)},way24={Jm(ways)},norank24={Jm([r[0] for r in (NEW if DATA['rank'] else data)])},quiet24={Jm(sorted(QUIET))},slug24={Jm({k: v for k, v in SLUG.items() if k in gu or k not in town})},tag24={Jm(TAG)},item24={Jm(ITEM)},alias24={Jm(ALIAS)};\n'
+           'const map24=' + Jm({k: geo[k] for k in ('aff', 'geo', 'stations', 'marks', 'names')}) + ';')
+new = START + J(css + src('app24.css')) + '\ndocument.body.innerHTML=' + J(body) + '\nconst data=' + J(data) + ', labels=' + J(labels) + ';\n' + app.rstrip()
+assert '</script' not in new.lower()
+out['map.html'] = once(M, block, new)
+# 모임 홈 안에 있던 같은 지도는 빼고 지도 화면으로 바로 보낸다 (옛 주소의 업체·동네 선택은 그대로 넘긴다)
+I = take('index.html').decode()
+if "location.replace('/map.html'" not in I:  # 옛 지도가 아직 들어 있는 홈만 고친다
+    assert '\r\n' in I
+    I = once(I, "document.title='우리 방 업체 지도 | 부천 사업자 모임'\r\n" + block.replace('\n', '\r\n'),
+             "const to=new URLSearchParams(location.search);to.delete('m');location.replace('/map.html'+(String(to)?'?'+to:'')+location.hash)")
+    assert I.count('href="?m=member"') == 4
+    I = I.replace('href="?m=member"', 'href="/map.html"')
+out['index.html'] = I
+shown = [r for r in data if r[0] not in QUIET]
+s = out['map.html']
+s = once(s, '부천에서 가게를 찾을 때, 동네와 업종으로 둘러보세요. 업체 사진과 방문 링크를 한곳에 모았습니다.', '신중동역, 상동역처럼 역 이름으로도 찾아보세요. 부천 사업자 모임 회원 가게의 위치와 방문 링크를 한곳에 모았습니다.')
+s = once(s, '<meta property="og:type" content="website">', '<meta name="description" content="부천 사업자 모임 회원 가게를 동네, 역, 업종으로 찾는 지도입니다. 위치와 길찾기, 네이버플레이스 링크를 함께 봅니다."><link rel="canonical" href="' + SITE + 'map.html"><meta property="og:type" content="website">')
+s = once(s, '<noscript><a href="/?m=member">부천 사업자 모임 지도</a></noscript>', '<noscript><h1>부천 사장님 지도</h1><ul>' + ''.join(f'<li><a href="/s/{keys[r[0]]}.html">{e(r[0])}</a> {e(r[3])} · {e(r[1])}</li>' for r in shown) + '</ul></noscript>')
+out['map.html'] = s
+
+# ---- 4. 업체별 위치 그림 ----
+roads = {i: [] for i in range(4)}
+for i, d in enumerate(geo['roads']):
+    for part in re.findall(r'M(-?\d+) ?(-?\d+)l([^M]*)', d):
+        x, y = int(part[0]), int(part[1])
+        line = [(x, y)]
+        v = [int(t) for t in re.findall(r'-?\d+', part[2])]
+        for a, b in zip(v[::2], v[1::2]):
+            x += a
+            y += b
+            line.append((x, y))
+        roads[i].append([(a / 2 + 106, b / 2 + 9) for a, b in line])
+
+
+def little_map(n):
+    g = geo['geo'].get(n)
+    if not g:
+        return ''
+    W, H = 360, 210
+    pts = [g]
+    st = station(n)
+    if st and st[1] <= 1000:
+        pts.append(next(s[1:] for s in geo['stations'] if s[0] == st[0]))
+    x0, x1, y0, y1 = min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts)
+    w = max(56, (x1 - x0) * W / (W - 130), (y1 - y0) * H / (H - 90) * W / H)
+    k = W / w
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    X, Y = lambda x: (x - cx) * k + W / 2, lambda y: (y - cy) * k + H / 2
+    svg = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{e(n)} 위치 그림"><rect width="{W}" height="{H}" fill="#f4f6f0"/>']
+    for i, c, sw in ((2, '#d6ddd3', 4), (1, '#f6cf80', 6), (0, '#efb45b', 7), (3, '#8a949c', 2)):
+        d = ''
+        for line in roads[i]:
+            p = [(X(x), Y(y)) for x, y in line]
+            run = []
+            for a, b in zip(p, p[1:]):
+                if max(a[0], b[0]) > -20 and min(a[0], b[0]) < W + 20 and max(a[1], b[1]) > -20 and min(a[1], b[1]) < H + 20:
+                    run = run or [a]
+                    run.append(b)
+                elif run:
+                    d += 'M' + ' '.join(f'{x:.0f},{y:.0f}' for x, y in run)
+                    run = []
+            if run:
+                d += 'M' + ' '.join(f'{x:.0f},{y:.0f}' for x, y in run)
+        if d:
+            svg.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"' + (' stroke-dasharray="7 4"' if i == 3 else '') + '/>')
+    px, py = X(g[0]), Y(g[1])
+    lw = len(n) * 13.5 + 20
+    lx = min(max(px, lw / 2 + 6), W - lw / 2 - 6)
+    used = [(px - 14, py - 34, px + 14, py + 3), (lx - lw / 2, py + 4, lx + lw / 2, py + 30)]
+    inside = lambda b: b[0] > 3 and b[1] > 3 and b[2] < W - 3 and b[3] < H - 3
+    free = lambda b: inside(b) and not any(b[0] < u[2] and b[2] > u[0] and b[1] < u[3] and b[3] > u[1] for u in used)
+
+    def label(t, x, y, size, color, dot, rect):
+        if not (6 < x < W - 6 and 6 < y < H - 6):
+            return
+        tw, th, r = len(t) * size * .95 + 4, size + 4, dot + 3
+        for a, b in ((x + r, y - th / 2), (x - r - tw, y - th / 2), (x - tw / 2, y - r - th), (x - tw / 2, y + r)):
+            q = (a, b, a + tw, b + th)
+            if free(q) and not any(x > u[0] and x < u[2] and y > u[1] and y < u[3] for u in used):
+                used.extend([q, (x - dot, y - dot, x + dot, y + dot)])
+                svg.append((f'<rect x="{x - dot:.1f}" y="{y - dot:.1f}" width="{dot * 2}" height="{dot * 2}" rx="3" fill="#fff" stroke="#1f56a5" stroke-width="3"/>' if rect else f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{dot}" fill="#7d8d85"/>')
+                           + f'<text x="{a + 2:.1f}" y="{b + th - 4:.1f}" font-size="{size}" font-weight="{800 if rect else 500}" fill="{color}" paint-order="stroke" stroke="#fff" stroke-width="3">{e(t)}</text>')
+                return
+    for s in geo['stations']:
+        label(s[0], X(s[1]), Y(s[2]), 13, '#163e78', 5, True)
+    for m in sorted(geo['marks'], key=lambda m: m[3]):
+        label(m[0], X(m[1]), Y(m[2]), 11.5, '#54645d', 2.5, False)
+    c = 0
+    for name, v in geo['names']:
+        for x, y, a in sorted(((X(v[i]), Y(v[i + 1]), v[i + 2]) for i in range(0, len(v), 3)), key=lambda t: math.hypot(t[0] - W / 2, t[1] - H / 2)):
+            tw, r = len(name) * 11.5 + 4, math.radians(a)
+            bw, bh = abs(tw * math.cos(r)) + abs(12 * math.sin(r)), abs(tw * math.sin(r)) + abs(12 * math.cos(r))
+            q = (x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2)
+            if free(q):
+                used.append(q)
+                c += 1
+                svg.append(f'<text transform="translate({x:.1f} {y:.1f}) rotate({a})" y="4" text-anchor="middle" font-size="11.5" fill="#75653f" paint-order="stroke" stroke="#fff" stroke-width="3">{e(name)}</text>')
+                break
+        if c >= 5:
+            break
+    svg.append(f'<path d="M{px:.1f} {py:.1f}c-3-7-12-11-12-20a12 12 0 0 1 24 0c0 9-9 13-12 20z" fill="#c2410c" stroke="#fff" stroke-width="2.5"/><circle cx="{px:.1f}" cy="{py - 20:.1f}" r="4.5" fill="#fff"/>'
+               f'<rect x="{lx - lw / 2:.1f}" y="{py + 4:.1f}" width="{lw:.1f}" height="26" rx="13" fill="#123d38"/><text x="{lx:.1f}" y="{py + 22:.1f}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">{e(n)}</text></svg>')
+    return ''.join(svg)
+
+
+# ---- 5. 같이 보여 줄 다른 업체 ----
+# 같은 분류(경쟁 업종)는 빼고, 모든 업체가 똑같이 세 번씩 나오게 짝지은 뒤 가까운 곳끼리 바꿔 간다
+order = [r for r in data if r[0] not in QUIET]
+
+
+def far(a, b):
+    g = geo['geo']
+    if a[0] in g and b[0] in g:
+        return gap(g[a[0]], g[b[0]])
+    return 800 if a[3] == b[3] else 3000 if gu.get(a[3]) == gu.get(b[3]) else 6000
+
+
+seen, picks = {r[0]: 0 for r in order}, {}
+for r in sorted(order, key=lambda r: (sum(x[2] != r[2] for x in order), sum(x[3] == r[3] for x in order))):
+    pool = sorted((x for x in order if x is not r and x[2] != r[2]), key=lambda x: (seen[x[0]] >= 3, seen[x[0]], far(r, x)))
+    picks[r[0]] = pool[:3]
+    for x in pool[:3]:
+        seen[x[0]] += 1
+assert set(seen.values()) == {3}, seen
+changed = True
+while changed:
+    changed = False
+    for a in order:
+        for b in order:
+            for i in range(3):
+                for j in range(3):
+                    A, B = picks[a[0]], picks[b[0]]
+                    x, y = A[i], B[j]
+                    if a is b or x is y or y is a or x is b or y in A or x in B or y[2] == a[2] or x[2] == b[2]:
+                        continue
+                    if far(a, y) + far(b, x) < far(a, x) + far(b, y) - 1:
+                        A[i], B[j], changed = y, x, True
+for r in order:
+    picks[r[0]].sort(key=lambda x: far(r, x))
+    assert len({x[0] for x in picks[r[0]]} - {r[0]} - QUIET) == 3
+
+# ---- 6. 카톡 미리보기 그림 ----
+uri = lambda n: photos[n][0]
+cards = [dict(key=keys[r[0]], kind='shop', title=r[0], sub=r[1], place=r[3], line=r[4], photo=[uri(r[0])], fit='cover' if photos[r[0]][2] == '업체 사진' else 'contain',
+              near=(lambda s: f'{s[0]}에서 직선 {meter(s[1])}' if s else '')(station(r[0]))) for r in shown]
+groups = []
+
+
+def mixed(rows):
+    # 업종을 골고루 섞고 날마다 시작을 바꿔, 미리보기에 늘 같은 업체만 나오지 않게 한다
+    n = {c: [r for r in rows if r[2] == c] for c in {r[2] for r in rows}}
+    rows = sorted(rows, key=lambda r: (n[r[2]].index(r) + .5) / len(n[r[2]]))
+    k = datetime.strptime(DAY, '%Y.%m.%d').toordinal() % len(rows) if rows else 0
+    return rows[k:] + rows[:k]
+
+
+for g, slug in SLUG.items():
+    rows = [r for r in data if g in (r[3], cat(r)) or g == group(r[3]) and g != '부천']
+    vis = mixed([r for r in rows if r[0] not in QUIET])
+    if not rows:
+        continue
+    q = f'cat={labels.index(g)}' if g in labels else f'dong={slug}'
+    groups.append((g, slug, rows, vis, q))
+    real = [r for r in vis if photos[r[0]][2] == '업체 사진'] or vis
+    cards.append(dict(key=slug, kind='group', title=('부천 ' if g in gu else '') + g, sub=f'업체 {len(rows)}곳', place='', line=', '.join(r[0] for r in vis[:4]) + ('\u00a0등' if len(vis) > 4 else ''), photo=[uri(r[0]) for r in real[:4]], fit='cover', near=''))
+work = HERE / 'cards24'
+work.mkdir(exist_ok=True)
+need = []
+for c in cards:
+    c['file'] = sha((Jm(c) + src('card.html') + ''.join(sha(out[p]) for p in c['photo'])).encode())[:16] + '.jpg'
+    if not (work / c['file']).exists():
+        need.append(c)
+if need:
+    for c in need:
+        for p in c['photo']:
+            t = work / 'photo' / Path(p).name
+            t.parent.mkdir(exist_ok=True)
+            t.write_bytes(out[p])
+    (work / 'todo.json').write_text(Jm(dict(mark='mark.png', cards=need)), encoding='utf8')
+    (work / 'mark.png').write_bytes(out['mark.png'])
+    r = subprocess.run(['node', str(HERE / 'src24' / 'cards.cjs')], cwd=HERE, encoding='utf8', errors='replace')
+    if r.returncode:
+        raise SystemExit('[중단] 카톡 미리보기 그림을 만들지 못했습니다.')
+for c in cards:
+    b = (work / c['file']).read_bytes()
+    assert b[:2] == b'\xff\xd8' and 8000 < len(b) < 400000, c
+    c['og'] = f's/{c["key"]}-{c["file"][:6]}.jpg'
+    out[c['og']] = b
+og = {c['key']: c['og'] for c in cards}
+
+# ---- 7. 업체별 페이지와 동네·업종 공유 주소 ----
+PAGE = src('shop.css').strip()
+
+
+def head(title, desc, path, image, robots='', url=True):
+    return ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">'
+            f'{robots}<title>{e(title)} | 부천 사장님 지도</title><meta name="description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="부천 사장님 지도">'
+            f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">' + (f'<meta property="og:url" content="{SITE}{path}">' if url else '') +
+            f'<meta property="og:image" content="{SITE}{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/mark.png">')
+
+
+for r in data:
+    n, kind, c, d, line, url, site_name = r
+    k, quiet, st = keys[n], n in QUIET, station(n)
+    place = (gu[d] + ' ' if d in gu else '') + d
+    far = f'{st[0]}에서 직선 {meter(st[1])}' if st else ''
+    path = f's/{k}.html'
+    desc = line + ('' if quiet else '. 위치와 길찾기를 확인하세요.' if n in geo['geo'] else '. 상담 링크를 확인하세요.')
+    title = f'{n} · {area(d)}{kind}'
+    ld = ''
+    if not quiet:
+        o = {'@context': 'https://schema.org', '@type': 'LocalBusiness', 'name': n, 'description': line, 'url': SITE + path, 'image': SITE + og[k], 'sameAs': [url]}
+        if d in gu:
+            o['address'] = {'@type': 'PostalAddress', 'addressCountry': 'KR', 'addressRegion': '경기도', 'addressLocality': '부천시 ' + gu[d], 'streetAddress': d}
+        ld = '<script type="application/ld+json">' + Jm(o).replace('<', '\\u003c') + '</script>'
+    # 지도에 핀이 없는 업체는 빈 동네나 다른 업체의 핀으로 보내지 않는다
+    back = (f'/map.html?dong={SLUG[d]}&at={k}', '부천 지도에서 같이 보기') if n in geo['geo'] else ('/map.html', '모임 업체 지도 보기')
+    go = (f'<a class="go" rel="noopener noreferrer" target="_blank" href="{ways[n]}">{"길찾기" if n in geo["geo"] else "네이버 지도"} ↗</a>' if n in ways else '')
+    more = ''
+    if not quiet:
+        more = '<section><h2>부천 사업자 모임의 다른 업체</h2><div class="more">' + ''.join(
+            f'<a href="/s/{keys[x[0]]}.html"><img loading="lazy" alt="" src="/{uri(x[0])}"' + ('' if photos[x[0]][2] == '업체 사진' else ' class="fit"') + f'><b>{e(x[0])}</b><small>{e(x[3])} · {e(x[1])}</small></a>' for x in picks[n]) + '</div></section>'
+    pic = photos[n]
+    note = ' · '.join(x for x in (notes.get(n), far) if x)
+    fix = f'[부천 사장님 지도 수정 요청]\n업체: {title}\n지금 소개: {line}\n바꿀 내용:\n지도에서 내리려면 내림이라고 적어 주세요.'
+    out[path] = (head(title, desc, path, 'map-cover.png' if quiet else og[k], '<meta name="robots" content="noindex">' if quiet else '') + f'{ld}<style>{PAGE}</style></head><body>'
+                 '<header><a href="/map.html"><img alt="" src="/mark.png"><span>부천 <b>사장님 지도</b></span></a><a class="all" href="/map.html">전체 업체</a></header>'
+                 f'<main><img class="photo{"" if pic[2] == "업체 사진" else " fit"}" alt="{e(pic[1])}" src="/{pic[0]}"><div class="info"><p class="tags"><b>{e(kind)}</b> {e(place)}</p><h1>{e(n)}</h1><p class="line">{e(line)}</p>'
+                 + (f'<p class="item"><b>메뉴·서비스</b>{e(ITEM[n])}</p>' if n in ITEM else '')
+                 + (f'<p class="note">{e(note)}</p>' if note else '') +
+                 f'<div class="act"><a class="main" rel="noopener noreferrer" target="_blank" href="{e(url)}">{e(site_name)} ↗</a>{go}<button id="share" type="button">카톡에 공유하기</button></div></div>'
+                 + (f'<figure>{little_map(n)}<figcaption>도로·역 © OpenStreetMap contributors, Overture Maps · 업체 위치는 네이버 지도 등록 기준</figcaption></figure>' if n in geo['geo'] else '') +
+                 f'<a class="wide" href="{e(back[0])}">{back[1]}</a>{more}</main>'
+                 f'<footer>목록 갱신 {DAY} · 방문 전 영업 여부와 예약 조건을 확인해 주세요.<br><a href="/#join">부천 사업자 모임 카톡방</a><button id="fix" type="button" data-text="{e(fix)}">정보 수정 요청</button></footer><div id="toast" role="status"></div>'
+                 f'<script>{src("copy.js").strip()}\n{src("shop.js").strip()}</script></body></html>')
+for g, slug, rows, vis, q in groups:
+    path = f's/{slug}.html'
+    names = ', '.join(r[0] for r in vis[:5]) + (' 등' if len(vis) > 5 else '')
+    out[path] = (head(f'{"부천 " if g in gu else ""}{g} 업체 {len(rows)}곳', f'{names}. 부천 사업자 모임 회원 업체를 지도에서 보세요.', path, og[slug])
+                 + f'<noscript><meta http-equiv="refresh" content="0;url=/map.html?{q}"></noscript></head><body><p><a href="/map.html?{q}">{e(g)} 업체를 지도에서 보기</a></p><script>location.replace("/map.html?{q}")</script></body></html>')
+
+plain = lambda title, text, robots='<meta name="robots" content="noindex">': (head(title, text, 'map.html', 'map-cover.png', robots) + f'<style>{PAGE}</style></head><body><header><a href="/map.html"><img alt="" src="/mark.png"><span>부천 <b>사장님 지도</b></span></a></header>'
+                                f'<main style="display:block"><div class="info"><h1>{e(title)}</h1><p class="line">{e(text)}</p></div><a class="wide" href="/map.html">부천 사장님 지도 보기</a></main></body></html>')
+out['s/pick.html'] = head('골라 보낸 부천 업체 목록', '보내신 분이 고른 업체를 지도에서 보세요.', 's/pick.html', 'map-cover.png', '<meta name="robots" content="noindex">', False) + '</head><body><p><a href="/map.html">부천 사장님 지도 보기</a></p><script>location.replace("/map.html"+location.search)</script></body></html>'
+out['404.html'] = plain('찾으시는 페이지가 없어요', '주소가 바뀌었거나 지금은 없는 페이지입니다. 지도에서 다시 찾아보세요.')
+for k in set(sent) - set(keys.values()):
+    out[f's/{k}.html'] = plain('지금은 이 지도에 없는 업체입니다', '부천 사업자 모임의 다른 업체를 지도에서 둘러보세요.')
+
+# ---- 8. 검색에 알리는 목록 ----
+out['robots.txt'] = 'User-agent: *\nAllow: /\nSitemap: ' + SITE + 'sitemap.xml\n'
+out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(
+    f'<url><loc>{SITE}{p}</loc><lastmod>{DAY.replace(".", "-")}</lastmod></url>' for p in ['map.html'] + [f's/{keys[r[0]]}.html' for r in shown]) + '</urlset>\n'
+
+# ---- 8-2. 지도 파일이 아닌 것은 지금 공개된 것을 그대로 넘겨받는다 ----
+made = set(out) - set(live) | {'map.html', 'version24.txt'}
+ours = made | set(done.get('made', [])) | {'index.html'}
+for p in set(out) - ours - set(cur['files']):
+    del out[p]
+theirs = {p: take(p) for p in set(cur['files']) - ours}
+out.update(theirs)
+n = sum(live.get(p) != cur['files'][p] for p in theirs)
+if n:
+    print(f'다른 작업이 공개한 파일 {n}개를 이어받음')
+
+# ---- 9. 검사하고 public 바꾸기 ----
+out = {p: b.encode() if isinstance(b, str) else b for p, b in out.items()}
+for p, h in cur['files'].items():
+    assert p in ours or sha(out[p]) == h, p
+for p, b in out.items():
+    if p.startswith('s/') and p.endswith('.html'):
+        t = re.sub(r'<(style|script)[^>]*>.*?</\1>', '', b.decode(), flags=re.S)
+        assert not re.search('[\u2013\u2014\u3161\U0001f300-\U0001faff]', t), p
+        for a in re.findall(r'(?:href|src)="/([^"?#]*)', t):
+            assert not a or a in out, (p, a)
+build = sha(''.join(sorted(p + sha(b) for p, b in out.items())).encode())[:12]
+out['version24.txt'] = (build + '\n').encode()
+pub = HERE / time.strftime('public_%m%d_%H%M%S')
+for p, b in out.items():
+    t = pub / p
+    t.parent.mkdir(parents=True, exist_ok=True)
+    t.write_bytes(b)
+KEYS.write_text(json.dumps({**sent, **{k: n for n, k in keys.items()}}, ensure_ascii=False, indent=1), encoding='utf8')
+if subprocess.run(['node', str(HERE / 'src24' / 'check.cjs'), str(pub)]).returncode:
+    raise SystemExit('[중단] 화면 검사에서 걸렸습니다. 올릴 파일은 바꾸지 않았습니다: ' + pub.name)
+new = HERE / 'release.new'
+new.write_text(Jm(dict(build=build, dir=pub.name, shops=len(data), project=DATA['project'], team=DATA['team'], base=dict(id=cur['id'], files=cur['files']), made=sorted(made), files={p: sha(b) for p, b in out.items()})), encoding='utf8')
+os.replace(new, HERE / 'release.json')
+for d in HERE.glob('public_????_??????'):
+    if d != pub:
+        shutil.rmtree(d, ignore_errors=True)
+print(f'업체 {len(data)}곳, 위치 핀 {len(geo["geo"])}곳, 업체 페이지 {len(data)}개, 동네·업종 공유 주소 {len(groups)}개, 미리보기 그림 {len(cards)}장')
+print(f'파일 {len(out)}개, {sum(map(len, out.values())) / 1e6:.1f}MB, 버전 {build}, 폴더 {pub.name}')
