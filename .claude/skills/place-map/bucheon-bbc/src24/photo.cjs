@@ -4,11 +4,11 @@
 const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '..', 'photos24'), { open } = require('./browser.cjs')
 const todo = JSON.parse(fs.readFileSync(path.join(dir, 'todo.json'), 'utf8')), uri = (b, type) => 'data:' + type + ';base64,' + b.toString('base64')
 const type = b => b[0] === 0xff ? 'image/jpeg' : b[0] === 0x89 ? 'image/png' : b[0] === 0x47 ? 'image/gif' : 'image/webp'
-// 이름은 아래에서 4분의 1보다 위에 둔다. 업체 페이지는 위아래를 조금 자르고, 목록은 오른쪽 아래에 딱지를 붙인다
+// 그림과 이름은 위에서 80 부터 480 사이에 둔다(전체 640). 업체 페이지는 위아래를 80 씩 자르고, 목록은 480 아래 오른쪽에 딱지를 붙인다
 const SIGN = `<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{width:640px;height:640px;overflow:hidden;background:var(--c);color:#fff;font-family:"Pretendard","Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}
 i{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:repeat(11,1fr);opacity:.2}b{height:62px;border-radius:0 0 30px 30px}b:nth-child(odd){background:#fff}
-img{position:absolute;left:199px;top:92px;width:242px;height:242px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 10px #fff}
-div{position:absolute;left:46px;right:46px;top:352px;height:150px;display:grid;grid-template-columns:100%;align-content:center}h1{font-weight:800;line-height:1.12;letter-spacing:-.06em}</style><i>${'<b></b>'.repeat(11)}</i><img alt=""><div><h1></h1></div>`
+img{position:absolute;left:213px;top:106px;width:214px;height:214px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 10px #fff}
+div{position:absolute;left:46px;right:46px;top:338px;height:150px;display:grid;grid-template-columns:100%;align-content:center}h1{font-weight:800;line-height:1.12;letter-spacing:-.06em}</style><i>${'<b></b>'.repeat(11)}</i><img alt=""><div><h1></h1></div>`
 ;(async () => {
   const b = await open(), t0 = Date.now(); let n = 0
   try {
