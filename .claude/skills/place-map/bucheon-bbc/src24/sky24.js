@@ -219,7 +219,7 @@ export async function createSky({ box, holder, base, blds, lands, shops, marks, 
   const stations = base.stations.filter(a => rub([...city], a[1], a[2]) < 60 || land(a[1], a[2])), ui = () => { const o = box.getBoundingClientRect(); return [...box.parentNode.querySelectorAll('[data-ui24]')].filter(e => e.offsetWidth && !e.hidden).map(e => { const r = e.getBoundingClientRect(); return [r.left - o.left - 4, r.top - o.top - 4, r.right - o.left + 4, r.bottom - o.top + 4] }).filter(r => r[3] > 0 && r[1] < H) }
   let bars = []
   function makeSigns() {
-    holder.textContent = ''; signs = []; tight = 0; cap = 99
+    holder.textContent = ''; signs = []; tight = 0; cap = 99; skip = false
     for (const p of view.pins) {
       const q = byId.get(p.id); if (!q) continue
       const b = document.createElement('button'); b.className = 'pin24 sign24 c' + q.c; b.dataset.pin = p.id; b.setAttribute('aria-label', (p.no ? p.no + '번 ' : '') + p.id + ' ' + p.kind)
@@ -236,11 +236,11 @@ export async function createSky({ box, holder, base, blds, lands, shops, marks, 
   // 간판 자리 후보: 기둥이 짧고 덜 비켜난 것부터. 이름이 안 들어가면 번호만 남기고 둘레로 넓혀 찾는다
   // d 는 옆으로 비켜난 정도(이름이 있으면 간판 반쪽이 1, 번호만 있으면 화면 칸), u 는 기둥 높이. 0 보다 작으면 자리 아래에 매단다
   const rank = (us, ds, cost) => us.flatMap(u => ds.map(d => [d, u, (u < 0 ? 26 - u : u) + Math.abs(d) * cost])).sort((p, q) => p[2] - q[2])
-  const WIDE = rank([16, 51, 86, 121, -46], [0, 1, -1], 1), TOWN = rank([12, 28, 44, 60, 76, 92, 108, 124, 140, -38, -54], [0, .5, -.5, 1, -1, 1.6, -1.6, 2.2, -2.2, 3, -3], 15), MINI = rank([10, 43, 76, 109, 142, 175, -40, -73], [0, 34, -34, 68, -68, 102, -102], .45)
+  const WIDE = rank([16, 34, 51, 69, 86, 104, 121, -46], [0, 1, -1, .5, -.5], 1), TOWN = rank([12, 28, 44, 60, 76, 92, 108, 124, 140, -38, -54], [0, .5, -.5, 1, -1, 1.6, -1.6, 2.2, -2.2, 3, -3], 15), MINI = rank([10, 43, 76, 109, 142, 175, -40, -73], [0, 34, -34, 68, -68, 102, -102], .45)
   const beside = (a, b, w) => [[a + 10, b - 9, a + 14 + w, b + 9], [a - 14 - w, b - 9, a - 10, b + 9], [a - w / 2 - 2, b + 9, a + w / 2 + 2, b + 26], [a - w / 2 - 2, b - 26, a + w / 2 + 2, b - 9]]
-  let live = false, rails = [], cap = 99, tight = 0   // cap: 이름까지 넣을 간판 수. 자리가 모자라면 줄이고, 그때 크기(tight)보다 20% 넘게 확대하면 되돌린다
+  let live = false, rails = [], cap = 99, tight = 0, skip = false   // cap: 이름까지 넣을 간판 수. 자리가 모자라면 줄이고, 그때 크기(tight)보다 20% 넘게 확대하면 되돌린다. skip: 줄여도 모자라면 자리 없는 간판만 쉬게 한다
   function place() {
-    used = bars.map(r => [...r]); live = false; const close = near(), poles = [], names = () => n < cap; let lack = 0, n = 0; if (s.k > tight * 1.2) cap = 99
+    used = bars.map(r => [...r]); live = false; const close = near(), poles = [], names = () => n < cap; let lack = 0, n = 0; if (s.k > tight * 1.2) { cap = 99; skip = false }
     const hit = b => used.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1])
     rails = []; if (close) for (const [t, x, y] of stations) {
       const [a, b] = pos(x, y); if (a < 8 || b < 8 || a > W - 8 || b > H - 8 || hit([a - 6, b - 8, a + 6, b + 8])) continue
@@ -256,6 +256,7 @@ export async function createSky({ box, holder, base, blds, lands, shops, marks, 
       const free = q => q[4] >= 4 && q[4] + SIGN <= H - 3 && !hit([q[3] - 2, q[4] - 2, q[3] + q[5] + 2, q[4] + SIGN + 2])
       let got = a.show && a.to && at(...a.to); if (!got || !free(got) || top && !got[0] || got[0] && !names() && !top && !a.land || !got[0] && a.wait-- < 1) { got = null; a.wait = 12 }   // 지난번 자리가 비어 있으면 그대로 두어 움직이는 동안 튀지 않게 한다
       for (const full of a.land || top ? [1] : names() ? [1, 0] : [0]) { if (got) break; for (const [d, up] of a.land ? TOWN : full ? WIDE : MINI) { const q = at(full, d, up); if (free(q)) { got = q; break } } }
+      if (!got && skip && !top && !a.land) { if (a.show) { a.show = false; a.el.hidden = true } continue }
       if (!got) { lack++; if (a.land && !a.hard) a.hard = live = true; got = at(a.land || top ? 1 : 0, 0, 12); got[4] = Math.max(4, got[4]) }
       const [full, d, up, x, , w] = got; a.to = [full, d, up]; if (full && !top) n++
       if (!a.show) { a.show = true; a.el.hidden = false; a.up = still.matches ? up : Math.max(0, up - 14); a.px = x - rx }
@@ -264,7 +265,7 @@ export async function createSky({ box, holder, base, blds, lands, shops, marks, 
       const y = Math.max(4, ry - a.up - SIGN), left = rx + a.px; a.el.style.transform = 'translate(' + left.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'
       used.push([x - 2, ry - up - SIGN - 2, x + w + 2, ry - up + 2]); poles.push([a, rx, ry, Math.min(left + w - 13, Math.max(left + 13, rx)), y + SIGN / 2 > ry ? y + 2 : y + SIGN - 2])
     }
-    if (lack && close && n) { cap = Math.floor(n * .6); tight = s.k; live = true }
+    if (lack && close && n) { if (!view.frame && n < 8) skip = true; else cap = Math.floor(n * .6); tight = s.k; live = true }
     return poles.reverse()
   }
   function overlay(poles) {
@@ -351,7 +352,9 @@ export async function createSky({ box, holder, base, blds, lands, shops, marks, 
   // 처음 화면: 가게가 가장 많이 모인 곳을 가까이서 본다. 열자마자 서 있는 건물과 간판이 보이게
   function front() {
     const l = view.pins.map(p => byId.get(p.id)).filter(Boolean); if (!l.length) return home()
-    let r = W > 700 ? 1500 : 1150, best; do { best = l.map(p => l.filter(q => Math.hypot(q.x - p.x, q.y - p.y) < r)).reduce((a, b) => b.length > a.length ? b : a); r *= 1.3 } while (best.length < Math.min(4, l.length / 2) && r < 5000)   // 흩어져 있으면 넓혀 본다
+    // 업체 순서는 매일 바뀌므로 수가 같으면 더 촘촘한 쪽을 골라 늘 같은 곳이 나오게 한다. 작은 화면은 이름이 들어갈 만큼만 담고, 흩어져 있으면 넓혀 본다
+    const n = Math.min(16, Math.max(7, Math.round(W * H / 16000))), group = (p, r) => { const g = l.map(q => [Math.hypot(q.x - p.x, q.y - p.y), q]).filter(e => e[0] < r).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1)).slice(0, n); return { l: g.map(e => e[1]), far: g.reduce((m, e) => m + e[0], 0), id: p.id } }
+    let r = W > 700 ? 1500 : 1150, best; do { best = l.map(p => group(p, r)).sort((a, b) => b.l.length - a.l.length || a.far - b.far || (a.id < b.id ? -1 : 1))[0].l; r *= 1.3 } while (best.length < Math.min(4, l.length / 2) && r < 5000)
     const [a, b, c, d] = boxOf(best.map(q => [q.x, q.y])), x = (a + c) / 2, y = (b + d) / 2
     const t = aim([...best.map(q => [q.x, q.y, roof[q.id] || 0]), [x - 500, y, 0], [x + 500, y, 0]], W > 700 ? [84, 84, 34, 34] : [Math.min(76, H * .2), 26, 24, 26], { az: AZ, tilt: TILT }, .8); t.k = Math.max(t.k, whole * 2.6); return t
   }
@@ -438,7 +441,7 @@ export async function createSky({ box, holder, base, blds, lands, shops, marks, 
   let dead = 0; gl.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = setTimeout(() => on.fail?.(), 5000) }); gl.addEventListener('webglcontextrestored', () => { clearTimeout(dead); cast = null; paint() })
 
   // 크기가 바뀌면 보던 곳을 다시 맞춘다
-  const size = () => { W = box.clientWidth; H = box.clientHeight; const small = W < 500 || H < 360; SIGN = small ? 28 : 32; box.classList.toggle('small24', small); tight = 0; cap = 99; const d = sharp(); cv.width = W * d; cv.height = H * d; res = 0; if (W) { R.setPixelRatio(d); R.setSize(W, H, false); whole = home().k; bars = ui() } }
+  const size = () => { W = box.clientWidth; H = box.clientHeight; const small = W < 500 || H < 360; SIGN = small ? 28 : 32; box.classList.toggle('small24', small); tight = 0; cap = 99; skip = false; const d = sharp(); cv.width = W * d; cv.height = H * d; res = 0; if (W) { R.setPixelRatio(d); R.setSize(W, H, false); whole = home().k; bars = ui() } }
   const ro = new ResizeObserver(() => { if (stopped || !box.clientWidth || box.clientWidth === W && box.clientHeight === H) return; const busy = acts.has('fly'), still = kept(), close = near(); size(); measure()
     // 맞춰 둔 시점 그대로면 새 크기에 다시 맞추고, 손으로 옮겨 놓은 시점이면 그 자리를 지킨다
     if (busy) settle(700); else if (still) Object.assign(s, set = clamp(target() || face())); else if (!close) Object.assign(s, clamp(home({ az: s.az, tilt: s.tilt }))); cast = null; paint() })

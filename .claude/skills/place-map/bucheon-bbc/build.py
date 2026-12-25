@@ -8,7 +8,8 @@
 #          맞춤: 잘라 넣을 때는 '가로% 세로% 확대', 통째로 얹을 때는 '#바탕색 여백% 옆으로%'(#blend 는 그림의 바탕을 번지게). 비우면 사진은 가운데를 자르고 로고는 얹는다
 #          끝에 whole 을 붙이면 글자가 있는 그림이라 업체 페이지에서도 자르지 않는다. 사진이 없는 업체는 이름을 적은 간판 그림이 된다
 #   link   링크 바꾸기 {업체: [주소, 링크 이름]}. 보안 주소(https)가 고장 난 홈페이지만 http 로 적는다
-#   quiet  업종과 위치만 보여 주고 따로 권하지 않는 업체      closed  지도에서 내린 업체 (나간 주소에 안내를 남긴다)
+#   quiet  업종과 위치만 보여 주고 따로 권하지 않는 업체      total  지도에 있어야 할 업체 수 (다르면 멈춘다)
+#   closed 지도에서 내린 업체. 이름만 적으면 다른 칸에 자료가 남아 있어도 함께 빠지고, 이름을 지우면 되돌아온다. 이미 나간 주소에는 안내를 남긴다
 #   item   업체가 직접 적은 메뉴와 서비스 (할인·증정·자랑 문구는 넣지 않는다)      alias  네이버에 다르게 등록된 이름
 #   notes  방문 전 안내 (빈 글이면 지운다)      geo  지도 칸으로 바꾼 위치. 확인한 곳만 적고 지어내지 않는다
 #   rank   업체 카드에 '진단·순위' 단추를 보일지      tag  새 업종과 같이 찾는 말      away, visit  부천 밖 지역, 방문하지 않는 업체의 자리 이름
@@ -98,10 +99,13 @@ def take(p):
     return found[h]
 
 # ---- 2. 업체 자료 ----
-NEW, QUIET, CLOSED, ITEM, ALIAS = DATA['new'], set(DATA['quiet']), set(DATA['closed']), DATA['item'], DATA['alias']
+CLOSED = set(DATA['closed'])
+still = lambda v: {n: x for n, x in v.items() if n not in CLOSED}
+NEW, QUIET = [r for r in DATA['new'] if r[0] not in CLOSED], set(DATA['quiet']) - CLOSED
+ITEM, ALIAS, SPOT, PHOTO, LINK = (still(DATA.get(k, {})) for k in ('item', 'alias', 'geo', 'photos', 'link'))
 # 업종별로 같이 찾는 말 (화면에는 보이지 않는다)
 TAG = {
-    '고깃집': '맛집 밥집 식당 식사 고기 고기집 구이 회식', '닭칼국수': '맛집 밥집 식당 식사 국수 점심', '오리 전문점': '맛집 밥집 식당 식사 오리고기 회식', '아구찜': '맛집 밥집 식당 식사 해물 아귀찜',
+    '고깃집': '맛집 밥집 식당 식사 고기 고기집 구이 회식', '닭칼국수': '맛집 밥집 식당 식사 국수 국수집 점심', '오리 전문점': '맛집 밥집 식당 식사 오리고기 회식', '아구찜': '맛집 밥집 식당 식사 해물 아귀찜',
     '이자카야': '맛집 술집 일식 회 사시미 회식', '주점': '맛집 술집 안주 회식', '수제 퓨전한식 주점': '맛집 술집 안주 한식주점 식사', '국수': '맛집 밥집 식당 식사 점심', '꼬마김밥 · 분식': '맛집 밥집 식당 식사 떡볶이 점심',
     '카페': '커피 디저트 케이크 빵 빵집', '파티룸': '모임 대관 공간대여 노래방 보드게임', '보드게임방': '보드게임카페 놀거리 모임 데이트',
     '미용실': '뷰티 헤어 머리 헤어샵 염색 탈색 파마 펌 컷 커트', '네일케어': '뷰티 네일샵 네일아트 손톱 발톱 뷰티샵', '속눈썹샵': '속눈썹펌 속눈썹연장 뷰티샵', '눈썹문신': '반영구 눈썹샵 뷰티샵', '토탈 뷰티테라피': '피부관리 속눈썹 뷰티샵 에스테틱', '재활 PT': '피티 헬스 헬스장 운동 트레이닝', '건강 뉴트리션': '영양제 건강식품',
@@ -114,9 +118,9 @@ SLUG = {'원미동': 'wonmi', '약대동': 'yakdae', '도당동': 'dodang', '계
         '범박동': 'beombak', '옥길동': 'okgil', '타지역': 'away', '상담·출장': 'visit', '식사·술집': 'food', '카페·모임': 'cafe', '뷰티·운동': 'beauty', '생활·교육': 'life', '사업 지원': 'biz'}
 
 M = base['map.html'].decode()
-data = json.loads(re.search(r'^const data=(\[\[.*?\]\]), labels=', M, re.M)[1])
+data = [r for r in json.loads(re.search(r'^const data=(\[\[.*?\]\]), labels=', M, re.M)[1]) if r[0] not in CLOSED]
 labels = json.loads(re.search(r'^const data=\[\[.*?\]\], labels=(\[.*?\]);', M, re.M)[1].replace("'", '"'))
-photos = json.loads(re.search(r'^const photos85=(\{.*?\});$', M, re.M)[1])
+photos = still(json.loads(re.search(r'^const photos85=(\{.*?\});$', M, re.M)[1]))
 gu = json.loads(re.search(r'const gu96=(\{.*?\})', M)[1])
 notes = json.loads(re.search(r'notes96=(\{.*?\});', M)[1])
 away = json.loads(re.search(r'away96=(\[.*?\])', M)[1]) + DATA.get('away', [])
@@ -125,13 +129,12 @@ TAG.update(DATA.get('tag', {}))
 stop = lambda m: (_ for _ in ()).throw(SystemExit('[중단] ' + m))
 assert not {r[0] for r in NEW} & {r[0] for r in data}
 data += [r[:7] for r in NEW]
-PHOTO, LINK = DATA.get('photos', {}), DATA.get('link', {})
 if (set(PHOTO) | set(LINK)) - {r[0] for r in data}:
     stop('photos 나 link 에 업체 목록에 없는 이름이 있습니다: ' + str((set(PHOTO) | set(LINK)) - {r[0] for r in data}))
 for r in data:
     r[5:7] = LINK.get(r[0], r[5:7])
-notes = {n: t for n, t in {**notes, **DATA['notes']}.items() if t}
-roles = json.loads(re.search(r'^const roles631=(\{.*?\});', M, re.M)[1])
+notes = {n: t for n, t in still({**notes, **DATA['notes']}).items() if t}
+roles = still(json.loads(re.search(r'^const roles631=(\{.*?\});', M, re.M)[1]))
 pid = {x['name']: x['pid'] for x in json.loads((HERE.parent / DATA['catalog']).read_bytes()) if x['pid']}
 pid.update({r[0]: r[7] for r in NEW if r[7]})
 # 한번 나간 공유 주소는 계속 열리게 한다: 같은 업체는 전에 쓴 주소를 그대로 쓰고, 빠진 업체 주소에는 안내를 남긴다
@@ -144,7 +147,9 @@ lost = {k: n for k, n in sent.items() if n not in {r[0] for r in data} | CLOSED}
 if lost:
     raise SystemExit('[중단] 이름이 바뀐 업체면 share_keys.json 의 이름을 새 이름으로 고치고, 내린 업체면 data24.json 의 closed 에 적어 주세요: ' + str(lost))
 keys = {r[0]: used_key.get(r[0]) or pid.get(r[0]) or 'b' + sha(r[0].encode())[:9] for r in data}
-assert len(set(keys.values())) == len(data) == DATA['total'], len(data)
+if len(data) != DATA['total']:
+    stop(f'업체가 {len(data)}곳인데 data24.json 의 total 에는 {DATA["total"]}곳으로 적혀 있습니다. 넣거나 뺀 업체 이름을 확인해 주세요.')
+assert len(set(keys.values())) == len(data)
 town = dict(reversed(x.split(' ')) for x in re.findall(r'<title>([가-힣]+구 [가-힣]+동)</title>', M))  # 지도에 그려진 부천 24개 동
 assert len(town) == 24
 for r in data:
@@ -156,8 +161,9 @@ for r in data:
         stop(f'처음 보는 업종입니다. data24.json 의 tag 에 같이 찾는 말을 적어 주세요: {r[0]} · {r[1]}')
     if r[3] in town:
         gu.setdefault(r[3], town[r[3]])
-if (set(ITEM) | set(ALIAS) | QUIET | set(DATA['geo'])) - set(keys):
-    stop('data24.json 에 업체 목록에 없는 이름이 있습니다: ' + str((set(ITEM) | set(ALIAS) | QUIET | set(DATA['geo'])) - set(keys)))
+gu = {d: g for d, g in gu.items() if d in {r[3] for r in data}}  # 업체가 모두 빠진 동네는 이름표도 뺀다
+if (set(ITEM) | set(ALIAS) | QUIET | set(SPOT)) - set(keys):
+    stop('data24.json 에 업체 목록에 없는 이름이 있습니다: ' + str((set(ITEM) | set(ALIAS) | QUIET | set(SPOT)) - set(keys)))
 for r in NEW:
     n = 'shops/' + sha(r[0].encode())[:14] + '.svg'
     out[n] = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#dcf4f1"/><circle cx="160" cy="90" r="86" fill="#c0ece6"/>'
@@ -247,7 +253,7 @@ def along(line, step=11):
     return spots
 
 
-geo = {**json.loads(src('map24.json')), 'geo': DATA['geo']}
+geo = {**json.loads(src('map24.json')), 'geo': SPOT}
 geo['roads'] = [''.join(x) for x in geo['roads']]
 geo['names'] = [[n, [t for line in lines for t in along(line)]] for n, *lines in geo['names']]
 cat = lambda r: labels[r[2] + 1] if r[2] < 5 else ''
@@ -292,6 +298,7 @@ body = once(body, '<button id="mine">', '<button id="top24">공유</button><butt
 body = once(body, '<strong>부천시 동네별 업체</strong><small>', '<strong id="folio24">부천시 동네별 업체</strong><small id="gu24">')
 body = once(body, '<button id="chartMode">', '<button id="found24" hidden></button><button id="chartMode">')
 
+body = re.sub(r'<g role="button" class="loc96" tabindex="0" id="([^"]+)".*?</g>', lambda m: m[0] if m[1] in gu else '', body)
 # 이름표를 놓을 수 없는 자리: 구 이름, 북쪽 표시, 축척, 이미 있는 이름표와 점
 full = [(306, 194, 402, 226), (272, 308, 368, 340), (387, 454, 483, 486), (636, 10, 676, 82), (20, 586, 150, 636)]
 for q in re.findall(r'translate\(([\d.]+) ([\d.]+)\)"><path d="M(-?[\d.]+),(-?[\d.]+) L0 0".*?<rect x="-[\d.]+" y="-29" width="([\d.]+)"', body):
@@ -675,6 +682,10 @@ os.replace(new, HERE / 'release.json')
 for d in HERE.glob('public_????_??????'):
     if d != pub:
         shutil.rmtree(d, ignore_errors=True)
+if gone := sorted(CLOSED & {n for k in ('geo', 'item', 'notes', 'photos') for n in DATA.get(k, {})} | CLOSED & {r[0] for r in DATA['new']} | CLOSED & set(sent.values())):
+    print(f'지도에서 뺀 업체 {len(gone)}곳: ' + ' / '.join(gone))
+if left := [n for n in sorted(CLOSED) if n in out['index.html'].decode()]:
+    print('[확인] 모임 홈의 도구 목록에는 아직 남아 있는 업체: ' + ' / '.join(left))
 if signs:
     print(f'사진이 없어 이름 간판을 보여 주는 업체 {len(signs)}곳: ' + ', '.join(signs))
 if missed:

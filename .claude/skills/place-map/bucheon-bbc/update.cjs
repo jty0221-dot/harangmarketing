@@ -29,6 +29,9 @@ const merge = add => {
   if (JSON.stringify(d) === was) return
   fs.writeFileSync(here('data24_' + new Date(Date.now() + 324e5).toISOString().slice(5, 19).replace(/\D/g, '') + '.json'), old)
   fs.writeFileSync(f + '.new', JSON.stringify(d, null, 1)); fs.renameSync(f + '.new', f)
+  const was0 = JSON.parse(old).closed || [], out = (d.closed || []).filter(n => !was0.includes(n)), back = was0.filter(n => !(d.closed || []).includes(n))
+  if (out.length) say('지도에서 뺄 업체: ' + out.join(' / '))
+  if (back.length) say('지도에 다시 넣을 업체: ' + back.join(' / '))
   if (add.photos) say('대표 이미지를 바꿀 업체: ' + Object.keys(add.photos).join(', '))
 }
 ;(async () => {
