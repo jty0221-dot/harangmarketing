@@ -299,6 +299,13 @@ out['index.html'] = I
 shown = [r for r in data if r[0] not in QUIET]
 s = out['map.html']
 s = once(s, '부천에서 가게를 찾을 때, 동네와 업종으로 둘러보세요. 업체 사진과 방문 링크를 한곳에 모았습니다.', '신중동역, 상동역처럼 역 이름으로도 찾아보세요. 부천 사업자 모임 회원 가게의 위치와 방문 링크를 한곳에 모았습니다.')
+# 카톡에 보낼 때 뜨는 큰 그림. src24/cover.cjs 로 다시 만들 수 있다. 그림을 바꾸면 카톡이 옛 그림을 기억하지 않게 파일 이름도 따라 바뀐다
+cover = (HERE / 'src24' / 'cover.jpg').read_bytes()
+assert cover[:2] == b'\xff\xd8' and len(cover) < 400000
+COVER = f'map-cover-{sha(cover)[:6]}.jpg'
+out[COVER] = cover
+s = once(s, 'map-cover.png', COVER)
+s = once(s, '<meta property="og:title" content="부천 사장님 지도 · 부천 사업자 모임">', '<meta property="og:title" content="부천 사장님 지도 · 3D로 둘러보는 우리 동네 가게">')
 s = once(s, '<meta property="og:type" content="website">', '<meta name="description" content="부천 사업자 모임 회원 가게를 동네, 역, 업종으로 찾는 지도입니다. 위치와 길찾기, 네이버플레이스 링크를 함께 봅니다."><link rel="canonical" href="' + SITE + 'map.html"><meta property="og:type" content="website">')
 s = once(s, '<noscript><a href="/?m=member">부천 사업자 모임 지도</a></noscript>', '<noscript><h1>부천 사장님 지도</h1><ul>' + ''.join(f'<li><a href="/s/{keys[r[0]]}.html">{e(r[0])}</a> {e(r[3])} · {e(r[1])}</li>' for r in shown) + '</ul></noscript>')
 out['map.html'] = s
@@ -529,7 +536,7 @@ for r in data:
     pic = photos[n]
     note = ' · '.join(x for x in (notes.get(n), far) if x)
     fix = f'[부천 사장님 지도 수정 요청]\n업체: {title}\n지금 소개: {line}\n바꿀 내용:\n지도에서 내리려면 내림이라고 적어 주세요.'
-    out[path] = (head(title, desc, path, 'map-cover.png' if quiet else og[k], '<meta name="robots" content="noindex">' if quiet else '') + f'{ld}<style>{PAGE}</style></head><body>'
+    out[path] = (head(title, desc, path, COVER if quiet else og[k], '<meta name="robots" content="noindex">' if quiet else '') + f'{ld}<style>{PAGE}</style></head><body>'
                  '<header><a href="/map.html"><img alt="" src="/mark.png"><span>부천 <b>사장님 지도</b></span></a><a class="all" href="/map.html">전체 업체</a></header>'
                  f'<main><img class="photo{"" if pic[2] == "업체 사진" else " fit"}" alt="{e(pic[1])}" src="/{pic[0]}"><div class="info"><p class="tags"><b>{e(kind)}</b> {e(place)}</p><h1>{e(n)}</h1><p class="line">{e(line)}</p>'
                  + (f'<p class="item"><b>메뉴·서비스</b>{e(ITEM[n])}</p>' if n in ITEM else '')
@@ -545,9 +552,9 @@ for g, slug, rows, vis, q in groups:
     out[path] = (head(f'{"부천 " if g in gu else ""}{g} 업체 {len(rows)}곳', f'{names}. 부천 사업자 모임 회원 업체를 지도에서 보세요.', path, og[slug])
                  + f'<noscript><meta http-equiv="refresh" content="0;url=/map.html?{q}"></noscript></head><body><p><a href="/map.html?{q}">{e(g)} 업체를 지도에서 보기</a></p><script>location.replace("/map.html?{q}")</script></body></html>')
 
-plain = lambda title, text, robots='<meta name="robots" content="noindex">': (head(title, text, 'map.html', 'map-cover.png', robots) + f'<style>{PAGE}</style></head><body><header><a href="/map.html"><img alt="" src="/mark.png"><span>부천 <b>사장님 지도</b></span></a></header>'
+plain = lambda title, text, robots='<meta name="robots" content="noindex">': (head(title, text, 'map.html', COVER, robots) + f'<style>{PAGE}</style></head><body><header><a href="/map.html"><img alt="" src="/mark.png"><span>부천 <b>사장님 지도</b></span></a></header>'
                                 f'<main style="display:block"><div class="info"><h1>{e(title)}</h1><p class="line">{e(text)}</p></div><a class="wide" href="/map.html">부천 사장님 지도 보기</a></main></body></html>')
-out['s/pick.html'] = head('골라 보낸 부천 업체 목록', '보내신 분이 고른 업체를 지도에서 보세요.', 's/pick.html', 'map-cover.png', '<meta name="robots" content="noindex">', False) + '</head><body><p><a href="/map.html">부천 사장님 지도 보기</a></p><script>location.replace("/map.html"+location.search)</script></body></html>'
+out['s/pick.html'] = head('골라 보낸 부천 업체 목록', '보내신 분이 고른 업체를 지도에서 보세요.', 's/pick.html', COVER, '<meta name="robots" content="noindex">', False) + '</head><body><p><a href="/map.html">부천 사장님 지도 보기</a></p><script>location.replace("/map.html"+location.search)</script></body></html>'
 out['404.html'] = plain('찾으시는 페이지가 없어요', '주소가 바뀌었거나 지금은 없는 페이지입니다. 지도에서 다시 찾아보세요.')
 for k in set(sent) - set(keys.values()):
     out[f's/{k}.html'] = plain('지금은 이 지도에 없는 업체입니다', '부천 사업자 모임의 다른 업체를 지도에서 둘러보세요.')
