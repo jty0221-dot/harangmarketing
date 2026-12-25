@@ -50,7 +50,7 @@ export const BLOG_META: BlogMeta[] = [
   },
   {
     slug: "small-budget-place-top",
-    title: "마케팅 예산 30만원으로 플레이스 1위 가능한가?",
+    title: "마케팅 예산 30만원, 플레이스에서 무엇부터 할까?",
     excerpt: "작은 예산으로 가장 효과적인 조합을 찾는 방법. 대표 10년 경력 누적 500건 프로젝트 데이터를 바탕으로 예산별 최적 전략을 제시합니다.",
     tag: "마케팅 비용",
     date: "2024-12-08",

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import KeywordServicePage from "../../components/KeywordServicePage";
+import RankSetsFilm from "../../components/RankSetsFilm";
+import ServiceFilm from "../../components/ServiceFilm";
 import { GUIDES } from "../../lib/guides";
 import { SITE, ogImage } from "../../lib/seo";
 
@@ -30,7 +32,7 @@ export default async function Page({ params }: Props) {
   const g = await find(params);
   if (!g) notFound();
   return (
-    <KeywordServicePage d={g}>
+    <KeywordServicePage d={g} media={g.film === "rank" ? <RankSetsFilm hero /> : <ServiceFilm name={g.film} />}>
       <section className="bg-[var(--w-blue-99)] py-14 md:py-20">
         <div className="mx-auto max-w-5xl space-y-12 px-4 md:space-y-16 md:px-6 lg:px-8">
           {g.tables.map((t) => (

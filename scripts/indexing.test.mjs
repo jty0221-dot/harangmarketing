@@ -98,7 +98,7 @@ const blogPage = load('app/blog/[slug]/page.tsx', {
   'lucide-react': Object.fromEntries(['ArrowLeft','Clock','TrendingUp','CheckCircle2','ArrowRight','MessageCircle','BookOpen'].map(name => [name,ignoredComponent])),
   '../../lib/blog-posts': {getAllPosts: () => [], getPostBySlug: () => ({slug:'cms-fixture',title:hostileTitle,excerpt:'<img src=x onerror=alert(1)>',date:'2026-10-20',body:'<p>Approved body</p>',published:true})},
   '../../lib/blog-meta': {BLOG_META:[]},
-  '../../lib/seo': {ogImage:() => ({}),fitDesc:value => value},
+  '../../lib/seo': {ogImage:() => ({}),fitDesc:value => value,updatedAt:(_, date) => date},
 });
 const html = renderToStaticMarkup(await blogPage({params:Promise.resolve({slug:'cms-fixture'})}));
 assert.equal((html.match(/<script/g) ?? []).length, 1);

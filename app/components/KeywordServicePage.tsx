@@ -50,6 +50,8 @@ export interface KeywordServiceData {
 export default function KeywordServicePage({ d, children, top, media }: { d: KeywordServiceData; children?: React.ReactNode; /** 첫 화면 영상 자리 */ media?: React.ReactNode; /** 머리 바로 아래 (쉬운 풀이) */ top?: React.ReactNode }) {
   const opening = clinicQuote(d.path, "개원 홈페이지 제작");
   const renewal = clinicQuote(d.path, "기존 홈페이지 개편");
+  /** 안내 글은 연출 영상 머리가 없어 제목 옆에 영상을 놓는다 */
+  const filmHero = Boolean(d.article && media);
   const questions = d.faqs.filter(item=>item.q!==d.answer.question || item.a!==d.answer.answer);
   const URL = `${SITE.base}${d.path}`;
   const LD = [
@@ -100,12 +102,16 @@ export default function KeywordServicePage({ d, children, top, media }: { d: Key
         <Film14 path={d.path} consultHref={d.ctaHref} media={media ?? (d.path === "/services/blog-marketing" ? <ServiceFilm name="blog-marketing" /> : undefined)} />
         {/* 히어로 */}
         <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
-          <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+          <div className={filmHero ? "max-w-6xl mx-auto px-4 md:px-6 lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:items-center" : "max-w-4xl mx-auto px-4 md:px-6 lg:px-8"}>
+            <div className={filmHero ? "lg:self-end" : undefined}>
             <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-200 px-3 py-1.5 mb-6">
               <PackageCheck size={14} className="text-blue-700" strokeWidth={2.5} />
               <span className="text-xs md:text-[13px] font-bold text-blue-700">{d.badge}</span>
             </div>
             <h1 className="w-section-title text-gray-900 mb-5">{d.h1}</h1>
+            </div>
+            {filmHero && <div className="mb-6 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mb-0">{media}</div>}
+            <div className={filmHero ? "lg:self-start" : undefined}>
             <p className="speakable text-base md:text-lg text-gray-700 leading-relaxed mb-8 max-w-3xl">{d.intro}</p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
               {opening && renewal && <>
@@ -127,6 +133,7 @@ export default function KeywordServicePage({ d, children, top, media }: { d: Key
                 항목별 비용 보기
               </Link>
             </p>
+            </div>
           </div>
         </section>
 
@@ -139,11 +146,12 @@ export default function KeywordServicePage({ d, children, top, media }: { d: Key
           <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
             <h2 className="w-section-title text-gray-900 mb-8 md:mb-10">{d.includesTitle ?? "무엇이 포함되나요"}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              {d.includes.map((k) => (
+              {d.includes.map((k, i) => (
                 <div key={k.title} className="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm">
-                  <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center mb-4">
-                    <ListChecks size={16} className="text-white" strokeWidth={2.5} />
-                  </div>
+                  {/* 안내 글은 번호, 지역 쪽은 제목만, 서비스 쪽은 아이콘 */}
+                  {!d.areas && <div className="w-9 h-9 rounded-xl bg-[var(--w-primary)] shadow-sm flex items-center justify-center mb-4 text-sm font-black text-white">
+                    {d.article ? i + 1 : <ListChecks size={16} className="text-white" strokeWidth={2.5} />}
+                  </div>}
                   <h3 className="text-base md:text-lg font-bold text-gray-900 mb-2">{k.title}</h3>
                   <p className="text-sm text-gray-600 leading-relaxed">{k.body}</p>
                 </div>

@@ -85,7 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /admin 발행 글 + 기존 정적 글을 함께 포함한다 (getBlogIndex 참고)
   const blogPages: MetadataRoute.Sitemap = blogIndex.map((post) => ({
     url: `${BASE}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: new Date(updatedAt(`/blog/${post.slug}`, post.date)),
     changeFrequency: "monthly",
     priority: 0.7,
   }));

@@ -1,4 +1,5 @@
 import Film14 from "@/app/components/Film14";
+import ServiceFilm from "@/app/components/ServiceFilm";
 import type { Metadata } from "next";
 import { Plain, SearchSketch } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
@@ -75,7 +76,7 @@ export default function ShoppingPage() {
     <>
       <Header />
       <main className="pt-[104px] md:pt-[108px]">
-        <Film14 path="/services/shopping" />
+        <Film14 path="/services/shopping" media={<ServiceFilm name="shopping" />} />
         <section className="bg-[var(--w-blue-99)] py-12 md:py-16 relative overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <h1 className="w-section-title text-gray-900 mb-5">

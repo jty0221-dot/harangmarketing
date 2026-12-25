@@ -8,7 +8,7 @@ import JsonLd from "../../components/JsonLd";
 import { ArrowLeft, Clock, TrendingUp, CheckCircle2, ArrowRight, MessageCircle, BookOpen } from "lucide-react";
 import { getAllPosts, getPostBySlug } from "../../lib/blog-posts";
 import { BLOG_META } from "../../lib/blog-meta";
-import { ogImage, fitDesc } from "../../lib/seo";
+import { ogImage, fitDesc, updatedAt } from "../../lib/seo";
 
 const POSTS: Record<string, {
   title: string;
@@ -227,7 +227,7 @@ const POSTS: Record<string, {
     cta: "배달·음식점 마케팅 상담하기",
   },
   "small-budget-place-top": {
-    title: "마케팅 예산 30만원으로 플레이스 1위 가능한가?",
+    title: "마케팅 예산 30만원, 플레이스에서 무엇부터 할까?",
     tag: "마케팅 비용",
     tagColor: "bg-blue-50 text-blue-600",
     readTime: "6분",
@@ -236,7 +236,7 @@ const POSTS: Record<string, {
     sections: [
       {
         heading: "월 30만원으로 할 수 있는 것",
-        body: "결론부터 말씀드리면 '가능합니다', 단 업종과 경쟁 강도에 따라 달라집니다. 핵심은 예산을 넓게 쓰지 않고 1~2개 채널에 집중하는 것입니다.",
+        body: "30만원으로 1위를 약속할 수는 없습니다. 업종과 경쟁 강도에 따라 결과가 달라집니다. 핵심은 예산을 넓게 쓰지 않고 1~2개 채널에 집중하는 것입니다.",
         tips: [
           "플레이스 SEO 최적화 · 정보 · 사진 · 키워드를 한 번에 잡는 1회성 세팅",
           "블로그 포스팅 주 1회 · 지역+키워드 최적화, 편수는 상권 경쟁도에 맞춰 조정",
@@ -746,7 +746,7 @@ function blogPostingLd(slug: string, title: string, excerpt: string, tag: string
     "description": excerpt,
     "url": `${BASE}/blog/${slug}`,
     "datePublished": date ?? "2024-11-01",
-    "dateModified": date ?? "2024-11-01",
+    "dateModified": updatedAt(`/blog/${slug}`, date ?? "2024-11-01"),
     "author": {
       "@type": "Organization",
       "name": "하랑마케팅",
@@ -796,7 +796,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <main className="pt-[104px] md:pt-[108px]">
           <section className="bg-[var(--w-blue-99)] py-12 md:py-20">
             <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
-              <Link href="/blog" className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-gray-600 hover:text-gray-900 text-xs mb-6 transition-colors">
+              <Link href="/blog" className="flex w-fit items-center gap-1.5 min-h-11 md:min-h-0 text-gray-600 hover:text-gray-900 text-xs mb-3 md:mb-6 transition-colors">
                 <ArrowLeft size={13} /> 블로그 목록으로
               </Link>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border mb-4 bg-blue-50 text-blue-700 border-blue-200">
@@ -876,7 +876,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         {/* Hero */}
         <section className="bg-[var(--w-blue-99)] py-12 md:py-20">
           <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
-            <Link href="/blog" className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-gray-600 hover:text-gray-900 text-xs mb-6 transition-colors">
+            <Link href="/blog" className="flex w-fit items-center gap-1.5 min-h-11 md:min-h-0 text-gray-600 hover:text-gray-900 text-xs mb-3 md:mb-6 transition-colors">
               <ArrowLeft size={13} /> 블로그 목록으로
             </Link>
             <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border mb-4 ${post.tagColor}`}>

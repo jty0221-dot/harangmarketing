@@ -31,7 +31,7 @@ export default async function PhotoPortfolioPage({ params }: { params: Promise<{
   const groups = portfoliosFor(type);
   const path = '/services/photo/' + type;
   return <><Header /><main className="bg-[var(--w-bg)] pt-[104px] text-[var(--w-label)] md:pt-[108px]">
-        <Film14 path={"/services/photo/"+type} media={<ServiceFilm name="photo" />} />
+        <Film14 path={"/services/photo/"+type} media={<ServiceFilm name={type === "stay" ? "stay" : "photo"} />} />
     <JsonLd data={webPageLd({ path, name: data.title, description: data.description, type: 'CollectionPage', dateModified: PHOTO_UPDATED })} />
     <JsonLd data={breadcrumbLd([{ name: '홈', path: '/' }, { name: '매장 사진촬영', path: '/services/photo' }, { name: data.label, path }])} />
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ItemList', '@id': SITE.base + path + '#list', numberOfItems: groups.length, itemListElement: groups.map((group, index) => ({ '@type': 'ListItem', position: index + 1, name: group.name, url: SITE.base + path + '/' + group.id })) }} />

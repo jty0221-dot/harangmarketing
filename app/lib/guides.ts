@@ -1,6 +1,7 @@
 import type { KeywordServiceData } from "../components/KeywordServicePage";
 import { HOMEPAGE_TIERS } from "./homepage-pricing";
 import { SITE, companyYear } from "./seo";
+import type { FilmName } from "./service-films";
 import { UNIT_PRICES } from "./unit-prices";
 
 /**
@@ -23,6 +24,8 @@ export interface Guide extends KeywordServiceData {
   desc: string;
   keywords: string[];
   tables: GuideTable[];
+  /** 머리에 놓을 이미 있는 영상. rank 는 순위 기록 영상이다 */
+  film: FilmName | "rank";
 }
 
 const price = (item: string) => {
@@ -33,7 +36,7 @@ const price = (item: string) => {
 
 const VAT = "하랑마케팅이 서비스 안내에 공개한 단가이고 모두 부가세 별도입니다. 업체마다 포함하는 일이 다르니 금액과 범위를 같이 비교하세요.";
 
-type Own = Pick<Guide, "short" | "title" | "desc" | "keywords" | "tables" | "h1" | "intro" | "answer" | "facts" | "includesTitle" | "includes" | "steps" | "stepsTitle" | "faqs" | "related">;
+type Own = Pick<Guide, "short" | "title" | "desc" | "keywords" | "tables" | "film" | "h1" | "intro" | "answer" | "facts" | "includesTitle" | "includes" | "steps" | "stepsTitle" | "faqs" | "related">;
 
 const guide = (slug: string, own: Own): Guide => ({
   path: `/guides/${slug}`,
@@ -55,6 +58,7 @@ const guide = (slug: string, own: Own): Guide => ({
 
 export const GUIDES: Guide[] = [
   guide("marketing-agency", {
+    film: "blog-design",
     short: "마케팅 대행사",
     title: "마케팅 대행사 추천받기 전 확인할 7가지와 비용 비교",
     desc: "마케팅 대행사와 온라인 마케팅 업체를 고를 때 물어볼 7가지, 대행사 유형별 차이, 채널별 비용 단위와 계약서에서 볼 항목을 표로 정리했습니다.",
@@ -136,6 +140,7 @@ export const GUIDES: Guide[] = [
     ],
   }),
   guide("small-business-marketing", {
+    film: "restaurant",
     short: "소상공인 마케팅 방법",
     title: "소상공인 마케팅 방법, 무엇부터 할지 정하는 순서",
     desc: "소상공인 마케팅을 처음 시작할 때 할 일을 순서대로 정리했습니다. 직접 할 일과 맡길 일, 업종별 우선 채널, 첫 달 점검표를 표로 확인하세요.",
@@ -222,6 +227,7 @@ export const GUIDES: Guide[] = [
     ],
   }),
   guide("homepage-company", {
+    film: "homepage",
     short: "홈페이지 제작 업체",
     title: "홈페이지 제작 업체 추천받기 전 견적서에서 볼 8가지",
     desc: "홈페이지 제작 업체를 고를 때 견적서에서 확인할 8가지와 제작 방식별 차이, 제작비와 유지비 항목, 도메인 소유권까지 표로 정리했습니다.",
@@ -302,6 +308,7 @@ export const GUIDES: Guide[] = [
     ],
   }),
   guide("place-agency", {
+    film: "rank",
     short: "플레이스 마케팅 업체",
     title: "네이버 플레이스 상위노출 업체 고르는 법과 비용 비교",
     desc: "네이버 플레이스 상위노출 업체를 고르기 전에 볼 6가지입니다. 하는 일의 차이, 순위를 재는 방법, 피해야 할 작업과 비용 단위를 표로 비교했습니다.",
@@ -381,6 +388,7 @@ export const GUIDES: Guide[] = [
     ],
   }),
   guide("blog-agency", {
+    film: "blog-marketing",
     short: "블로그 마케팅 업체",
     title: "블로그 마케팅 업체 고르는 법, 원고와 비용 비교표",
     desc: "블로그 마케팅 업체를 고를 때 볼 6가지와 내 블로그 관리, 블로그 배포, 체험단의 차이, 원고 단가와 계약 전에 물어볼 질문을 표로 정리했습니다.",
