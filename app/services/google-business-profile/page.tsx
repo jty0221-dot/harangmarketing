@@ -7,7 +7,7 @@ import ServiceFilm from "../../components/ServiceFilm";
 import s from "./profile.module.css";
 
 const title = "구글 마케팅 · 비즈니스 프로필 대행과 홈페이지 SEO 최적화";
-const description = "구글 비즈니스 프로필 대행 " + profileFeeSummary + ". 구글 지도 등록부터 지점별 정보 수정, 구글 SEO 최적화와 AI 검색을 위한 GEO까지 점검합니다.";
+const description = "구글 비즈니스 프로필 대행 " + profileFeeSummary + ". 구글 지도 등록과 정보 수정, SEO와 GEO까지 점검합니다.";
 const url = SITE.base + "/services/google-business-profile";
 export const metadata = {title, description, alternates:{canonical:url}, openGraph:{title,description,url,images:[ogImage(title)]}};
 const faq = [

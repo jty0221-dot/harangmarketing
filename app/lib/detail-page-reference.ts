@@ -148,14 +148,6 @@ export const REF_CATEGORIES: RefCategory[] = [
     { slug: "soy-crab",                title: "간장게장",                            when: "2024-11",  cuts: 13,  tw: 560,  th: 443,  fw: 760,  fh: 38107, parts: [9527, 9527, 9527, 9526] },
     ],
   },
-  {
-    slug: "course",
-    label: "강의·컨설팅",
-    short: "강의·컨설팅",
-    works: [
-    { slug: "image-consulting",        title: "이미지 컨설팅 강의",                      when: "2024-06",  cuts: 17,  tw: 560,  th: 747,  fw: 760,  fh: 68682, parts: [11447, 11447, 11447, 11447, 11447, 11447] },
-    ],
-  },
 ];
 
 /** 전체 공개 건수 */

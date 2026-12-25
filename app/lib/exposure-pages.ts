@@ -27,7 +27,7 @@ export const BLOG_EXPOSURE_LINK: { label: string; href: string } | null = { labe
 export const INFLUENCER_PATH = "/services/influencer-distribution";
 export const INFLUENCER_TITLE = "인플루언서 배포 | N사 블로그 상위노출을 준비하는 원고 게시 대행";
 export const INFLUENCER_DESC =
-  `인플루언서 배포로 N사 블로그 상위노출을 준비합니다. 업종에 맞는 네이버 인플루언서 계정에 글을 올립니다. ${INFLUENCER_OFFER.tiers[0].price}부터(부가세 별도), 검색 화면 캡처 ${INFLUENCER_REF_TOTAL}건을 공개합니다.`;
+  `인플루언서 배포로 N사 블로그 상위노출을 준비합니다. ${INFLUENCER_OFFER.tiers[0].price}부터(부가세 별도), 검색 화면 캡처 ${INFLUENCER_REF_TOTAL}건을 공개합니다.`;
 
 export const INFLUENCER_PAGE: KeywordServiceData = {
   path: INFLUENCER_PATH,
@@ -84,7 +84,7 @@ export const INFLUENCER_PAGE: KeywordServiceData = {
 
 export const BLOG_EXPOSURE_TITLE = "블로그 상위노출 | 인플루언서 배포와 월 4~60건 원고로 준비";
 export const BLOG_EXPOSURE_DESC =
-  "블로그 상위노출을 알아보는 대표님께 드리는 안내입니다. 인플루언서 배포와 월 4~60건 원고 구성, 네이버가 보는 것, 키워드 고르는 순서를 정리했습니다.";
+  "블로그 상위노출 안내입니다. 인플루언서 배포와 월 4~60건 원고 구성, 네이버가 보는 것, 키워드 고르는 순서를 정리했습니다.";
 
 export const BLOG_EXPOSURE: KeywordServiceData = {
   path: BLOG_EXPOSURE_PATH,

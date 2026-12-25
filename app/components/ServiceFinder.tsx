@@ -9,15 +9,15 @@ import { PUBLIC_SERVICES } from '../lib/service-catalog';
 
 const goals = [
   { id: 'all', label: '전체 보기', services: PUBLIC_SERVICES.map(s => s.id) as readonly string[] },
-  { id: 'search', label: '검색 유입', services: ['place', 'blog', 'cafe-distribution', 'review', 'powercontents', 'naver-ads', 'google-business-profile', 'kakaomap'] },
+  { id: 'search', label: '검색 유입', services: ['place', 'blog', 'cafe-distribution', 'review', 'review-marketing', 'powercontents', 'naver-ads', 'google-business-profile', 'kakaomap'] },
   { id: 'content', label: '콘텐츠 제작', services: ['homepage', 'photo', 'detail-page', 'sns', 'blog', 'powercontents'] },
   { id: 'opening', label: '개업 준비', services: ['startup', 'homepage', 'photo', 'place', 'google-business-profile', 'kakaomap', 'sns'] },
   { id: 'operation', label: '운영 효율', services: ['studio', 'kakao-sender', 'blog', 'sns', 'naver-ads'] },
 ];
 
-// 품목 그림 (public/ 아래). 실제 작업물로 만든 영상의 첫 그림을 쓰고, 그런 영상이 아직 없는 품목(리뷰 · 스튜디오)만 films53 포스터를 쓴다.
+// 품목 그림 (public/ 아래). 실제 작업물로 만든 영상의 첫 그림을 쓰고, 그런 영상이 아직 없는 품목(스튜디오)만 films53 포스터를 쓴다.
 const POSTER: Record<string, string> = {
-  place: 'rank-sets-m.webp', blog: 'film-blog-marketing.jpg', 'cafe-distribution': 'film-cafe-distribution.jpg', review: 'films53/review.webp', sns: 'film-instagram.jpg',
+  place: 'rank-sets-m.webp', blog: 'film-blog-marketing.jpg', 'cafe-distribution': 'film-cafe-distribution.jpg', review: 'film-campaign.jpg', 'review-marketing': 'film-review.jpg', sns: 'film-instagram.jpg',
   photo: 'film-photo.jpg', homepage: 'film-homepage.jpg', 'detail-page': 'film-detail-page.jpg', powercontents: 'film-powercontents.jpg',
   'naver-ads': 'film-naver-ads.jpg', 'google-business-profile': 'film-google.jpg', kakaomap: 'film-kakaomap.jpg', startup: 'film-blog-design.jpg',
   studio: 'films53/studio.webp', 'kakao-sender': 'film-kakao-sender.jpg',

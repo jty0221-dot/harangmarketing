@@ -39,12 +39,12 @@ if BOARD not in ("cafe", "allinone"):
 
 if BOARD == "cafe":
     BASE = "https://www.willmade.net/cafe/"
-    PUBLIC_DIR = "public/cafe-ref"
+    PUBLIC_DIR = "public/cafe-ref-m"
     WORK = os.path.join(HERE, "work")        # 작업 산출물 (git 에 올리지 않음)
 else:
     # 올인원(인플루언서 배포) 게시판. 구조는 카페 게시판과 같고, 데이터는 따로 둔다
     BASE = "https://www.willmade.net/all-in-one/"
-    PUBLIC_DIR = "public/influencer-ref"
+    PUBLIC_DIR = "public/influencer-ref-m"
     WORK = os.path.join(HERE, "work", "allinone")
 
 # 올인원 캡처는 썸네일 속 초록색이 N 뱃지로 잡히고, 뱃지 없는 확대 캡처가 앞 행에 붙어 온다.
@@ -204,11 +204,18 @@ def read_categories():
             continue
         base = m.start(2)
         blocks[slug] = {
-            "prefix": pm.group(1).replace("/cafe-ref/", ""),
+            "prefix": pm.group(1).replace("/cafe-ref-m/", ""),
             "keywords": re.findall(r'"([^"]*)"', km.group(1)),
             "kwspan": (base + km.start(1), base + km.end(1)),
         }
     return src, blocks
+
+
+def hidden_files():
+    """REF_HIDE_GROUPS 에 적힌 캡처 이름. 그림은 지웠고 검색어 자리만 남아 있다."""
+    with open(TS_FILE, encoding="utf-8") as f:
+        m = re.search(r"const REF_HIDE_GROUPS.*?\n\];", f.read(), re.S)
+    return {f"{n}.png" for n in re.findall(r'"(refs?(?:-[a-z])?-\d+)"', m.group(0))} if m else set()
 
 
 def append_keywords(src, blocks, additions):

@@ -42,7 +42,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     continue
   }
   case "$changed" in
-    *app/lib/cafe-distribution.ts*|*public/cafe-ref/*) need_cafe=1 ;;
+    *app/lib/cafe-distribution.ts*|*public/cafe-ref-m/*) need_cafe=1 ;;
   esac
   case "$changed" in
     *app/lib/detail-page-reference.ts*|*public/detail-ref/*) need_detail=1 ;;

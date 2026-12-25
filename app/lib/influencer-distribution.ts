@@ -13,7 +13,7 @@
  *     금액을 바꾸는 것은 C-35 결재다.
  *   · 원본 홍보물의 「인플루언서 20인 이상 추가 확보」 는 공급 쪽 숫자라 적지 않는다. 대표 확인 뒤에만 넣는다.
  *
- * 레퍼런스는 scripts/cafe-ref (--board allinone) 가 influencer-ref.json 과 public/influencer-ref 를 같이 고친다.
+ * 레퍼런스는 scripts/cafe-ref (--board allinone) 가 influencer-ref.json 과 public/influencer-ref-m 을 같이 고친다.
  * 캡처에서 판독한 키워드이므로 손으로 고치지 않는다.
  */
 import refs from "./influencer-ref.json";
@@ -121,7 +121,7 @@ const INFLUENCER_HIDDEN = new Set<string>(["inf-002", "inf-013", "inf-015", "inf
 /** 최신 날짜가 앞에 온다 (apply.py 가 정렬해 둔다) */
 export const INFLUENCER_REFS: InfluencerRef[] = refs
   .filter((r) => !INFLUENCER_HIDDEN.has(r.file.replace(/\.png$/, "")))
-  .map((r) => ({ image: `/influencer-ref/${r.file}`, keyword: r.keyword, category: r.category, date: r.date, w: r.w, h: r.h }));
+  .map((r) => ({ image: `/influencer-ref-m/${r.file}`, keyword: r.keyword, category: r.category, date: r.date, w: r.w, h: r.h }));
 
 export const INFLUENCER_REF_TOTAL = INFLUENCER_REFS.length;
 

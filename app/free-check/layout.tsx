@@ -4,7 +4,7 @@ import { SITE, ORG_ID, webPageLd, updatedAt, breadcrumbLd, ogImage } from "../li
 
 export const metadata: Metadata = {
   title: "무료 플레이스 진단 | 지금 내 매장 순위 확인",
-  description: "내 매장의 네이버 플레이스 10칸과 손님이 찾는 말, 채널 현황을 직접 잰 숫자로 무료 진단해 드립니다. 먼저 할 일을 5분 · 하루 · 한 달로 나눠 알려 드립니다.",
+  description: "네이버 플레이스 10칸과 손님이 찾는 말, 채널 현황을 직접 잰 숫자로 무료 진단합니다. 먼저 할 일도 순서대로 알려 드립니다.",
   alternates: { canonical: `${SITE.base}/free-check` },
   openGraph: {
     title: "무료 플레이스 진단 신청 | 하랑마케팅",

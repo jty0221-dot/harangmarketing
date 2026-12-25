@@ -2,7 +2,8 @@ import {clinicAd} from './clinic-ad';
 const SERVICES: Record<string, string> = {
   "google-business-profile": "구글 비즈니스 프로필 대행",
   place: "플레이스 마케팅",
-  review: "리뷰 마케팅",
+  review: "체험단 모집",
+  "review-marketing": "리뷰 마케팅",
   instagram: "인스타그램 마케팅",
   "detail-page": "상세페이지 제작",
   "cafe-distribution": "카페 배포",

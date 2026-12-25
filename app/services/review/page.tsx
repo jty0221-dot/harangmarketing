@@ -1,4 +1,5 @@
 import Film14 from "@/app/components/Film14";
+import ServiceFilm from "../../components/ServiceFilm";
 import Link from "next/link";
 import { Plain, SearchSketch } from "../../components/PlainBlock";
 import { PLAIN_TERMS } from "../../lib/plain-terms";
@@ -18,7 +19,8 @@ import {
 import { TRACK_RECORD } from "../../lib/track-record";
 
 /**
- * 체험단 · 리뷰 마케팅 랜딩.
+ * 체험단 랜딩. 네이버에서 「블로그체험단」 으로 보이는 주소라 옮기지 않는다. 리뷰 마케팅(/services/review-marketing)과 한 쪽이던 것을 나눴다 (2026-12-25 대표 지시).
+ * 어느 모집처를 쓰는지 화면에 적지 않는다 (같은 날 대표 지시).
  *
  * 왜 만들었나 (H-0118 1번) — 광고 키워드 실측에서 체험단 계열 월 검색량이
  * 63,000 인데 착지할 페이지가 없었다. 체험단은 app/services/page.tsx 의
@@ -92,7 +94,7 @@ const STEPS = [
   {
     icon: MessageSquare,
     name: "리뷰를 관리합니다",
-    text: "답글 방향을 잡아 드리고 부정 리뷰가 올라오면 어떻게 답할지 같이 정합니다. 월 2회 점검합니다.",
+    text: "올라온 글 주소를 모아 몇 편이 올라왔는지 알려 드리고, 답글 방향을 같이 잡습니다. 월 2회 점검합니다.",
   },
 ];
 
@@ -187,7 +189,7 @@ const LD = [
   breadcrumbLd([
     { name: "홈", path: "/" },
     { name: "서비스", path: "/services" },
-    { name: "체험단 · 리뷰 마케팅", path: PATH },
+    { name: "체험단 모집 대행", path: PATH },
   ]),
 ];
 
@@ -198,7 +200,7 @@ export default function ReviewServicePage() {
       <Header />
 
       <main className="pt-[104px] md:pt-[108px]">
-        <Film14 path="/services/review" />
+        <Film14 path={PATH} consultHref={CTA_HREF} media={<ServiceFilm name="campaign" />} />
         {/* 히어로 */}
         <section className="bg-[var(--w-blue-99)] py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">

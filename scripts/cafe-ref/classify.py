@@ -102,6 +102,21 @@ FALLBACK = "general"
 
 # 규칙보다 우선하는 예외 (문자열 완전일치)
 OVERRIDE = {
+    # 2026-12-25 복구분 · 10/13 분. 규칙이 없거나 다른 탭으로 새던 것 (OVERRIDE 안에 붙인다)
+    "카톡대화내용복구비용": "photo-mobile",
+    "합정 화덕 피자": "restaurant",
+    "속초 오징어순대": "restaurant",
+    "광주직장인도시락": "restaurant",
+    "서귀포하수구 막힘": "interior",
+    "권태기이별": "fortune",
+    "헤어진남자친구재회": "fortune",
+    "서귀포 애견동반": "restaurant",
+    "부천유리복원": "car",
+    "인천밧데리": "car",
+    "대구커플사진": "photo-mobile",
+    "내일배움카드": "edu",
+    "작명소유명한곳": "fortune",
+    "인천성인취미미술": "edu",
     # 2026-11-20 인플루언서 배치. 토큰 규칙에 안 걸려 기타로 가던 것
     "월피동 동태탕": "restaurant",
     "안산 동태탕": "restaurant",

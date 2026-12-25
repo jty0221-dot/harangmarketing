@@ -26,14 +26,14 @@ FONT = "C:/Windows/Fonts/malgunbd.ttf"
 TS = '''const REF_CATEGORIES_ALL: RefCategory[] = [
   {
     slug: "interior",
-    imagePrefix: "/cafe-ref/ref-x-",
+    imagePrefix: "/cafe-ref-m/ref-x-",
     keywords: [
       "기존 누수",
     ],
   },
   {
     slug: "general",
-    imagePrefix: "/cafe-ref/ref-g-",
+    imagePrefix: "/cafe-ref-m/ref-g-",
     keywords: [
       "대전 누수",
     ],
@@ -75,11 +75,11 @@ def main():
     code = os.path.join(tmp, "scripts", "cafe-ref")
     shutil.copytree(HERE, code, ignore=shutil.ignore_patterns("work", "__pycache__"))
     os.makedirs(os.path.join(tmp, "app", "lib"))
-    os.makedirs(os.path.join(tmp, "public", "cafe-ref"))
+    os.makedirs(os.path.join(tmp, "public", "cafe-ref-m"))
     with open(os.path.join(tmp, "app", "lib", "cafe-distribution.ts"), "w", encoding="utf-8") as f:
         f.write(TS)
     for name in ("ref-x-01.png", "ref-g-01.png"):      # ref-g-01 은 다른 업종에 이미 있는 같은 검색어
-        capture("기존 누수").save(os.path.join(tmp, "public", "cafe-ref", name))
+        capture("기존 누수").save(os.path.join(tmp, "public", "cafe-ref-m", name))
 
     sys.path.insert(0, code)
     sys.argv = ["test"]

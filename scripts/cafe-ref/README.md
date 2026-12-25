@@ -30,7 +30,7 @@ npm run refs:apply                # 실제 반영
 
 # 4) 빌드 확인 → 캡처까지 커밋 → 커밋 후 재검증
 npm run build
-git add public/cafe-ref app/lib/cafe-distribution.ts scripts/cafe-ref/classify.py
+git add public/cafe-ref-m app/lib/cafe-distribution.ts scripts/cafe-ref/classify.py
 git commit
 npm run refs:verify   # 0 이 나와야 배포해도 된다
 ```
@@ -52,9 +52,9 @@ npm run refs:verify   # 0 이 나와야 배포해도 된다
 훅을 repo 안에 두는 이유는 `.git/hooks` 가 clone 을 따라오지 않기 때문이다.
 급하면 `git push --no-verify` 로 건너뛸 수 있지만, 건너뛴 만큼 화면이 깨진다.
 
-### 4단계에서 `public/cafe-ref` 를 빼먹지 말 것
+### 4단계에서 `public/cafe-ref-m` 를 빼먹지 말 것
 
-`apply.py` 는 **캡처(`public/cafe-ref/*.png`)** 와 **데이터(`cafe-distribution.ts`)**
+`apply.py` 는 **캡처(`public/cafe-ref-m/*.png`)** 와 **데이터(`cafe-distribution.ts`)**
 두 곳을 같이 고친다. 둘 중 데이터만 커밋되면 로컬에는 파일이 남아 있어서
 `npm run build` 도 통과하고 눈으로 봐도 멀쩡하다. **배포 화면에서만 빈 칸이 된다.**
 
@@ -70,7 +70,7 @@ npm run refs:verify
 ## 인플루언서 배포(올인원 게시판) 레퍼런스
 
 같은 두 단계를 `--board allinone` 으로 돌린다. 기본값은 `cafe` 라 위 명령은 그대로다.
-작업 폴더(`work/allinone/`) · 캡처(`public/influencer-ref/inf-NNN.png`) ·
+작업 폴더(`work/allinone/`) · 캡처(`public/influencer-ref-m/inf-NNN.png`) ·
 데이터(`app/lib/influencer-ref.json`)가 카페와 따로 있다.
 
 ```bash
@@ -82,7 +82,7 @@ npm run refs:inf:collect -- --max-posts 14 --per-post 6
 # 3) 반영 · 검증
 npm run refs:inf:apply -- --dry-run
 npm run refs:inf:apply
-git add public/influencer-ref app/lib/influencer-ref.json
+git add public/influencer-ref-m app/lib/influencer-ref.json
 git commit
 npm run refs:inf:verify   # 0 이 나와야 한다
 ```

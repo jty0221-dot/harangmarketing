@@ -19,7 +19,7 @@ import { SITE, breadcrumbLd, ogImage, updatedAt, webPageLd } from "../../../lib/
 
 const PATH = INFLUENCER_REF_HREF;
 const URL = `${SITE.base}${PATH}`;
-const DESC = `네이버 인플루언서 배포 검색 화면 캡처 ${INFLUENCER_REF_TOTAL}건을 ${INFLUENCER_REF_CATEGORIES.map((c) => c.short).slice(0, 5).join(" · ")} 등 ${INFLUENCER_REF_CATEGORIES.length}개 업종으로 나눠 공개합니다.`;
+const DESC = `네이버 인플루언서 배포 검색 화면 캡처 ${INFLUENCER_REF_TOTAL}건을 ${INFLUENCER_REF_CATEGORIES.map((c) => c.short).slice(0, 3).join(" · ")} 등 ${INFLUENCER_REF_CATEGORIES.length}개 업종으로 나눠 공개합니다.`;
 
 export const metadata: Metadata = {
   title: "인플루언서 배포 레퍼런스 | 업종별 네이버 검색 화면 캡처",

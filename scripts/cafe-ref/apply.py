@@ -8,7 +8,7 @@
   1) work/pending/keywords.json 을 읽는다 ("" 는 버린다. 안 읽은 null 이 남아 있으면 멈춘다)
   2) 키워드로 업종을 판정한다 (classify.py)
   3) 이미 그 업종에 있는 키워드 / 이번 배치 안 중복은 버린다
-  4) 남은 캡처를 이름을 가려(mask.py) public/cafe-ref 에 다음 번호로 저장 (팔레트 축소로 용량 절감)
+  4) 남은 캡처를 이름을 가려(mask.py) public/cafe-ref-m 에 다음 번호로 저장 (팔레트 축소로 용량 절감)
   5) app/lib/cafe-distribution.ts 의 keywords 배열에 이어붙인다
   6) 키워드 개수와 캡처 파일이 1:1 로 맞는지 검증한다
   7) 묶음을 닫는다. 이때 처음으로 본 글이 ledger 에 적히고 원본은 work/batch_날짜 로 옮겨진다
@@ -28,7 +28,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (  # noqa: E402
     PUBLIC_REF, PUBLIC_DIR, WORK, PENDING, LEDGER, BATCH_LEDGER, TS_FILE, QUANTIZE, BOARD, INF_FILE,
-    read_categories, append_keywords, git_state, load_inf,
+    read_categories, hidden_files, append_keywords, git_state, load_inf,
 )
 from classify import classify  # noqa: E402
 
@@ -82,12 +82,14 @@ def verify():
                   git 을 쓸 수 없으면 None.
     """
     _, blocks = read_categories()
-    referenced, missing = set(), []
+    referenced, missing, hidden = set(), [], hidden_files()
     total = 0
     for slug, b in blocks.items():
         total += len(b["keywords"])
         for i in range(len(b["keywords"])):
             name = f"{b['prefix']}{i + 1:02d}.png"
+            if name in hidden:
+                continue
             referenced.add(name)
             if not os.path.exists(os.path.join(PUBLIC_REF, name)):
                 missing.append((slug, name))
@@ -128,7 +130,7 @@ def report_uncommitted(uncommitted):
         g = groups[prefix]
         print(f"    {g[0]} ~ {g[-1]}  ({len(g)}개)")
     print()
-    print("  git add public/cafe-ref app/lib/cafe-distribution.ts"
+    print("  git add public/cafe-ref-m app/lib/cafe-distribution.ts"
           " scripts/cafe-ref/classify.py")
 
 

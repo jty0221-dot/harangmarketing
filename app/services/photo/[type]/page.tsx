@@ -8,8 +8,9 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Header from '../../../components/Header';
 import Footer from '../../../components/Footer';
 import JsonLd from '../../../components/JsonLd';
-import { photoMetadata, PHOTO_UPDATED } from '../../../lib/photo-seo';
-import { breadcrumbLd, webPageLd, SITE } from '../../../lib/seo';
+import FaqAccordion from '../../../components/FaqAccordion';
+import { photoMetadata, PHOTO_UPDATED, STAY_FAQS, STAY_NOTES } from '../../../lib/photo-seo';
+import { breadcrumbLd, faqLd, webPageLd, SITE } from '../../../lib/seo';
 import { isPhotoType, PHOTO_TYPES, portfoliosFor } from '../../../lib/photo-portfolios';
 
 export function generateStaticParams() { return [{ type: 'food' }, { type: 'stay' }]; }
@@ -48,5 +49,12 @@ export default async function PhotoPortfolioPage({ params }: { params: Promise<{
         </Link>)}
       </div>
     </section>
+    {type === 'stay' && <>
+      <JsonLd data={faqLd(STAY_FAQS, SITE.base + path)} />
+      <section className="bg-[var(--w-bg-alt)] py-14 md:py-20"><div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 md:grid-cols-2 md:gap-6 md:px-6 lg:px-8">
+        {STAY_NOTES.map((note) => <div key={note.title} className="rounded-2xl border border-[var(--w-line)] bg-[var(--w-bg)] p-5 shadow-sm md:p-6"><h2 className="text-lg font-bold text-[var(--w-label-strong)] md:text-xl">{note.title}</h2><p className="mt-3 text-sm leading-relaxed text-[var(--w-label-alt)] md:text-base">{note.body}</p></div>)}
+      </div></section>
+      <FaqAccordion items={STAY_FAQS} title="숙소 사진촬영 자주 묻는 질문" />
+    </>}
   </main><Footer /></>;
 }

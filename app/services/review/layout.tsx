@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   keywords: [
     "블로그 체험단", "체험단", "체험단 모집", "체험단 대행", "네이버 체험단",
     "인플루언서 체험단", "리뷰 체험단", "블로그 협찬", "체험단 사이트",
-    "리뷰 마케팅", "플레이스 리뷰", "하랑마케팅 체험단",
+    "하랑마케팅 체험단",
   ],
   alternates: { canonical: URL },
   openGraph: {
@@ -30,6 +30,6 @@ export const metadata: Metadata = {
  * 구조화 데이터(JSON-LD)는 하위 경로가 생겼을 때 중복 상속되지 않도록 page.tsx 에서 선언한다.
  * (cafe-distribution 에서 /reference 가 FAQPage 를 상속받아 겪은 문제와 같은 이유)
  */
-export default function ReviewServiceLayout({ children }: { children: React.ReactNode }) {
+export default function CampaignLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

@@ -5,6 +5,18 @@ import { SITE } from './seo';
  * page 는 그 영상을 대표하는 주소 하나다. 같은 영상이 다른 쪽에도 나오지만 검색용 정보는 이 주소에만 둔다.
  */
 export const FILMS = {
+  review: {
+    page: '/services/review-marketing',
+    title: '매장 리뷰 안내 문구와 답글 예시',
+    label: '다녀간 손님에게 리뷰를 부탁하는 매장 안내 문구와 상황별 사장님 답글 예시, 답글 기준이 이어지는 영상',
+    note: '실제 매장에 쓰려고 만든 안내 문구와 답글 예시를 옮긴 화면입니다. 업체명은 가렸습니다.',
+  },
+  campaign: {
+    page: '/services/review',
+    title: '체험단 한 회차 진행 기록',
+    label: '106명의 신청자 가운데 10명을 고르고, 일정과 협찬 표시를 안내한 뒤 올라온 글 주소를 모으는 체험단 진행 영상',
+    note: '실제 체험단 진행 기록과 참여자 안내문을 옮긴 화면입니다. 업체명과 참여자 이름은 가렸고, 신청자 수는 매장마다 다릅니다.',
+  },
   homepage: {
     page: '/services/homepage',
     title: '병원 홈페이지 제작 시안과 실제로 열린 홈페이지',
