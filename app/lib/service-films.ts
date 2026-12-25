@@ -42,10 +42,28 @@ export const FILMS = {
     note: '협력 배포망이 올린 글의 실제 검색 화면입니다. 카페 이름과 본문은 가렸습니다.',
   },
   'blog-design': {
-    page: '/services',
+    page: '/services/blog-design',
     title: '홈페이지형 블로그 디자인 포트폴리오',
     label: '네이버 블로그를 홈페이지처럼 꾸민 디자인이 업종별로 이어지는 영상',
     note: '협력 디자이너와 실제로 만든 화면입니다. 업체명은 가렸습니다.',
+  },
+  'naver-ads': {
+    page: '/services/naver-ads',
+    title: '네이버 광고 세팅 순서를 보여 주는 실제 관리 화면',
+    label: '광고 종류를 고르고 검색어 묶음과 입찰가, 하루 예산, 제외 검색어, 지역과 시간대를 차례로 정하는 네이버 광고 관리 화면 영상',
+    note: '실제 광고 관리 화면입니다. 업체명과 계정 정보는 가렸고, 입찰가와 예산은 매장마다 다릅니다.',
+  },
+  kakaomap: {
+    page: '/services/kakaomap',
+    title: '카카오맵 매장 정보를 정리하는 실제 관리 화면',
+    label: '카카오맵 매장관리에서 지도 위치와 영업시간, 공휴일 휴무, 사진을 채우고 수정 신청까지 마치는 화면 영상',
+    note: '실제 매장관리 화면입니다. 업체명과 주소, 전화번호, 주변 상호는 가렸습니다.',
+  },
+  powercontents: {
+    page: '/services/powercontents',
+    title: '파워컨텐츠 반려 문장을 고친 실제 사례',
+    label: '검색어를 정하고, 네이버 검수에서 반려된 광고 문장을 찾아 사유에 맞게 고쳐 전달하는 파워컨텐츠 작업 영상',
+    note: '실제로 고친 문장을 옮긴 화면입니다. 업체명과 지역은 가렸습니다. 검수 판정은 네이버가 하며 결과는 원고마다 다릅니다.',
   },
   google: {
     page: '/services/google-business-profile',

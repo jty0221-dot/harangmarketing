@@ -19,12 +19,13 @@ const DESIGNS = [
 
 export default function BlogDesigns() {
   return (
-    <div className="border-t border-gray-100 p-4 md:p-6">
-      <h3 className="text-base md:text-lg font-bold text-gray-900">실제로 만든 홈페이지형 블로그</h3>
-      <p className="mt-1 text-sm text-gray-600 leading-relaxed">
+    <section className="border-t border-gray-100 bg-white py-14 md:py-20">
+     <div className="mx-auto max-w-5xl px-4 md:px-6 lg:px-8">
+      <h2 className="w-section-title text-gray-900">실제로 만든 홈페이지형 블로그</h2>
+      <p className="mt-3 text-sm md:text-base text-gray-600 leading-relaxed">
         협력 디자이너와 만든 화면입니다. 업체명과 연락처는 지우고 그 자리에 업종을 적었습니다.
       </p>
-      <ul className="mt-4 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
+      <ul className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
         {DESIGNS.map(([file, label]) => (
           <li key={file} className="min-w-0">
             <div className="relative aspect-[16/8] overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
@@ -40,6 +41,7 @@ export default function BlogDesigns() {
           </li>
         ))}
       </ul>
-    </div>
+     </div>
+    </section>
   );
 }

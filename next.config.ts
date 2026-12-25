@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
       /* 예전 홈페이지 주소. 구글 서치콘솔에 404 로 남아 있던 넷 (2026-12-22) */
       { source: "/products", destination: "/services", permanent: true },
       { source: "/product/blog-management", destination: "/services/blog-marketing", permanent: true },
-      { source: "/product/kakao-map", destination: "/services/place", permanent: true },
+      { source: "/product/kakao-map", destination: "/services/kakaomap", permanent: true },
       { source: "/services/blog-distribution", destination: "/services/cafe-distribution", permanent: true },
       /* 인플루언서 캡처를 따로 색인되는 주소로 옮겼다 (2026-12-22). 이미 보낸 옛 링크를 넘긴다 */
       { source: "/services/cafe-distribution/reference", has: [{ type: "query", key: "type", value: "influencer" }], destination: "/services/influencer-distribution/reference", permanent: true },

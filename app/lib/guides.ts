@@ -303,7 +303,7 @@ export const GUIDES: Guide[] = [
       { label: "홈페이지 제작 시안과 가격", href: "/services/homepage" },
       { label: "병원 홈페이지", href: "/services/homepage/clinic" },
       { label: "세무사 홈페이지", href: "/services/homepage/tax" },
-      { label: "홈페이지형 블로그", href: "/services#startup" },
+      { label: "홈페이지형 블로그", href: "/services/blog-design" },
       { label: "마케팅 대행사 고르는 법", href: "/guides/marketing-agency" },
     ],
   }),

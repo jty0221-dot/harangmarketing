@@ -50,9 +50,9 @@ const films:Record<string,string>={
   "/location/gyeonggi": "gyeonggi",
   "/location/incheon": "incheon",
   "/kakao-sender": "kakao-sender",
-  "/services#naver-ads": "services-naver-ads",
-  "/services#kakaomap": "services-kakaomap",
-  "/services#startup": "services-startup"
+  "/services/naver-ads": "services-naver-ads",
+  "/services/kakaomap": "services-kakaomap",
+  "/services/blog-design": "services-startup"
 };
 /** media 를 주면 연출 클립 자리에 그것을 놓는다 (실제 자료로 만든 영상을 쓰는 쪽). */
 export default function Film14({path,consultHref,media}:{path:string;consultHref?:string;media?:React.ReactNode}){
@@ -61,7 +61,6 @@ export default function Film14({path,consultHref,media}:{path:string;consultHref
  if(!film||!entry)return null;
  const [name,a,b,text]=entry;
  const agency=['restaurant','stay','beauty','academy','clinic','cafe','shopping','tax'].includes(film);
- const anchor=path.includes('#');
  const diagnostic=path==='/free-check';
  const contact=path==='/contact';
  const learn=path==='/services/review'||path==='/studio';
@@ -69,7 +68,7 @@ export default function Film14({path,consultHref,media}:{path:string;consultHref
  // 옛 머리 단추가 문의 폼에 넘기던 지역 · 업종 값. 그 단추를 걷어 낸 쪽은 영상 머리 단추가 대신 넘긴다.
  const prefill:Record<string,string>={'/location/seoul':'region=서울','/location/gyeonggi':'region=경기도','/location/incheon':'region=인천','/services/academy':'industry=학원','/services/photo':'industry=사진촬영','/services/restaurant':'industry=음식점','/services/shopping':'industry=쇼핑몰'};
  const href=diagnostic?'#instant':contact?'#consult-start':learn?'#service-body':place?'/free-check#instant':'/contact?mode=quick&service='+encodeURIComponent(name)+(prefill[path]?'&'+encodeURI(prefill[path]):'')+'#consult-start';
- const calls:Record<string,string>={'/services/academy':'지역 마케팅 상담','/services/beauty':'예약 동선 상담','/services/clinic':'병원 마케팅 상담','/services/instagram':'콘텐츠 방향 상담','/services/blog-marketing':'키워드 상담하기','/services/restaurant':'매장 마케팅 상담','/services/homepage':'제작 방향 상담','/services/detail-page':'상품 구성 상담','/services#naver-ads':'광고비 점검 상담','/services/cafe':'카페 마케팅 상담','/kakao-sender':'도입 문의하기'};
+ const calls:Record<string,string>={'/services/academy':'지역 마케팅 상담','/services/beauty':'예약 동선 상담','/services/clinic':'병원 마케팅 상담','/services/instagram':'콘텐츠 방향 상담','/services/blog-marketing':'키워드 상담하기','/services/restaurant':'매장 마케팅 상담','/services/homepage':'제작 방향 상담','/services/detail-page':'상품 구성 상담','/services/naver-ads':'광고비 점검 상담','/services/kakaomap':'등록 상태 점검 상담','/services/blog-design':'디자인 상담하기','/services/cafe':'카페 마케팅 상담','/kakao-sender':'도입 문의하기'};
  const action=calls[path]|| (diagnostic?'무료진단 시작하기':contact?'상담 내용 입력하기':learn?'자세히 보기':place?'우리 매장 무료진단':path.includes('/photo')?'촬영 상담하기':'상담 신청하기');
  const heading = <>
    <div className={s.tag}><span/>{name}</div>
@@ -77,7 +76,7 @@ export default function Film14({path,consultHref,media}:{path:string;consultHref
   </>;
  const bodySlot = <>
    <p className={s.lead}>{text}</p>
-   <div className={s.actions}><a href={consultHref || href}>{action}<ArrowUpRight size={18}/></a>{!learn&&!anchor&&<a href="#service-body">상세 보기<ArrowDown size={16}/></a>}</div>
+   <div className={s.actions}><a href={consultHref || href}>{action}<ArrowUpRight size={18}/></a>{!learn&&<a href="#service-body">상세 보기<ArrowDown size={16}/></a>}</div>
   </>;
  const stage = media ?? <>
     <ServicePlayer agency={agency} key={film} film={film} name={name} steps={entry.slice(4)}/>
@@ -96,6 +95,6 @@ export default function Film14({path,consultHref,media}:{path:string;consultHref
   <div className={s.copy}>{slot(bodySlot, false)}
   </div>
  </div>
- <div id={anchor?undefined:"service-body"} className={s.anchor}/>
+ <div id="service-body" className={s.anchor}/>
  </div>
 }

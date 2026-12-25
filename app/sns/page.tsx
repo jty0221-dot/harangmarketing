@@ -365,7 +365,7 @@ export default function SnsStorePage() {
                 이 스토어의 작업 범위는 주문하신 수치가 채워지는 것까지입니다. 검색 순위나
                 알고리즘 노출은 플랫폼이 결정하는 영역이라 약속드리지 않습니다. 계정 육성과
                 콘텐츠 전략까지 필요하시면{" "}
-                <Link href="/services#sns" className="font-bold text-blue-600 underline underline-offset-2">
+                <Link href="/services/instagram" className="font-bold text-blue-600 underline underline-offset-2">
                   SNS 마케팅 대행
                 </Link>
                 을 이용해 주세요.

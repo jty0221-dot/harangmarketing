@@ -8,13 +8,14 @@ import Footer from "./Footer";
 import AnswerBlock from "./AnswerBlock";
 import FaqAccordion from "./FaqAccordion";
 import JsonLd from "./JsonLd";
+import { UNIT_PRICES } from "../lib/unit-prices";
 import { SITE, ORG_ID, LOCAL_ID, faqLd, breadcrumbLd, webPageLd, updatedAt, howToLd, type FaqItem } from "../lib/seo";
 
 /**
  * 키워드 하나 = 페이지 하나 (스킬 seo-99-website 2단계) 서비스 페이지 틀.
  * 2026-10-08 대표 지시 「구글이든 네이버든 키워드에 대해 상위노출」 · 블로그마케팅 · 파워컨텐츠 전용 페이지가 없어서 만들었다.
  * 글은 아론 초안 (원고검사 종료 0) 을 데이터로 넣고, 이 틀은 자리 · 구조화 데이터만 맡는다 (민수).
- * 가격 숫자는 넣지 않는다. 단가는 /services 가격표 한 곳에서만 말한다 (C-35).
+ * 금액은 데이터에 적지 않는다. prices 에 적힌 항목만 단가표(lib/unit-prices.ts)에서 그대로 읽어 온다 (C-35).
  */
 
 export interface KeywordServiceData {
@@ -31,6 +32,8 @@ export interface KeywordServiceData {
   steps?: { name: string; text: string }[];
   stepsTitle?: string;
   costFactors?: string[];
+  /** 단가표(lib/unit-prices.ts) 항목 이름. 비용 칸에 그 줄을 그대로 보여 준다 */
+  prices?: string[];
   never?: { title: string; body: string }[];
   report?: string;
   /** 빵부스러기 경로. 없으면 홈 › 서비스 › badge */
@@ -53,6 +56,7 @@ export default function KeywordServicePage({ d, children, top, media }: { d: Key
   /** 안내 글은 연출 영상 머리가 없어 제목 옆에 영상을 놓는다 */
   const filmHero = Boolean(d.article && media);
   const questions = d.faqs.filter(item=>item.q!==d.answer.question || item.a!==d.answer.answer);
+  const prices = UNIT_PRICES.filter(row => d.prices?.includes(row.item));
   const URL = `${SITE.base}${d.path}`;
   const LD = [
     webPageLd({ path: d.path, name: d.h1, description: d.intro, dateModified: updatedAt(d.path) }),
@@ -191,6 +195,18 @@ export default function KeywordServicePage({ d, children, top, media }: { d: Key
               </div>
               <h2 className="w-section-title text-gray-900">비용을 정하는 것</h2>
             </div>
+            {prices.length > 0 && <>
+              <dl className="grid gap-3 md:gap-4 sm:grid-flow-col sm:auto-cols-fr">
+                {prices.map((row) => (
+                  <div key={row.item} className="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm">
+                    <dt className="text-sm font-bold text-gray-700">{row.item}</dt>
+                    <dd className="mt-2 text-xl md:text-2xl font-black text-gray-900">{row.price} <span className="text-sm font-semibold text-gray-600">{row.unit}</span></dd>
+                    {row.note && <dd className="mt-2 text-sm text-gray-600 leading-relaxed">{row.note}</dd>}
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 mb-6 text-sm text-gray-600">금액은 부가세 별도입니다.</p>
+            </>}
             <ul className="space-y-3 mb-6">
               {d.costFactors.map((c) => (
                 <li key={c} className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 leading-relaxed">{c}</li>

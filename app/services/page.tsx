@@ -1,30 +1,20 @@
 import { BLOG_EXPOSURE_LINK, INFLUENCER_PATH } from "../lib/exposure-pages";
 import { googleProfilePlans, profileWon } from "../lib/google-profile-prices";
 import Film14 from "@/app/components/Film14";
-import ServiceFinder from "../components/ServiceFinder";
+import ServiceFinder, { type ServiceDetail } from "../components/ServiceFinder";
 import { Plain, SearchSketch } from "../components/PlainBlock";
 import { PLAIN_TERMS } from "../lib/plain-terms";
 import { PUBLIC_SERVICES, isProgram } from "../lib/service-catalog";
-import ServiceFilm from "@/app/components/ServiceFilm";
-import BlogDesigns from "./BlogDesigns";
-import PortfolioCover from "./PortfolioCover";
 import { FOOD_PLANS, STAY_PLANS } from "../lib/photo-pricing";
 import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Link from "next/link";
 import {
-  BookOpen, MapPin, Star, AtSign,
-  CheckCircle2, ArrowRight, Clock, Package, TrendingUp,
-  ChevronDown, Users, BarChart3, MessageSquare,
-  Navigation, Palette, Layers, Calculator, ListChecks, LayoutTemplate, Globe2,
-  ScrollText, Camera, Calendar,
+  CheckCircle2, ArrowRight, Clock, Package, TrendingUp, ChevronDown, Users, MessageSquare, Layers, Calculator, ListChecks, Globe2, ScrollText, Calendar,
 } from "lucide-react";
 import JsonLd from "../components/JsonLd";
 import { UNIT_MIN, PACKAGES, packageLabel, won } from "../lib/cafe-distribution";
-import { REF_TOTAL as DP_TOTAL, REF_CUTS as DP_CUTS, REF_CATEGORIES as DP_CATEGORIES } from "../lib/detail-page-reference";
-import { HL_COVERS, HL_TOTAL, HL_SHOP_TOTAL } from "../lib/highlight-reference";
-import { FOOD_SHOTS, SPACE_SHOTS } from "../lib/photo-reference";
 import ServicePriceAnswer from "../components/ServicePriceAnswer";
 import { UNIT_PRICES } from "../lib/unit-prices";
 import { KS, KS_PLANS, won as ksWon } from "../lib/kakao-sender";
@@ -93,425 +83,35 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * 상세페이지 카드 커버 — 한 장이 아니라 여러 장을 세워 넣는다.
- *
- * 상세페이지는 세로로 긴 물건(560x747)인데 카드 커버는 가로로 넓다(960x176).
- * 한 장을 폭에 맞추면 높이가 1229px 로 늘어나 위쪽 14% 만 남고,
- * 상세페이지의 위쪽 14% 는 배경 여백이라 화면에는 빈 띠만 보인다.
- * 칸을 좁게 나누면 같은 높이에서 잘리는 비율이 준다 — 5칸이면 한 장당 90% 가 보인다.
- *
- * 고르는 기준은 종류마다 첫 건이다. 앞에서부터 자르면 생활·리빙만 나와서
- * 생활용품만 하는 곳으로 읽힌다.
- */
-/**
- * 커버 한 칸의 규격. 실치수를 같이 들고 다닌다.
- * 예전에는 렌더 쪽에 560x747 을 박아 뒀는데, 그 값은 상세페이지 썸네일 하나에만 맞는 값이라
- * 비율이 다른 커버를 걸면 그 커버가 잘렸다.
- */
-type ServiceCover = { src: string; alt: string; w: number; h: number };
+const manwon = (plans: readonly { price: number }[]) => plans.map((p) => `${p.price / 10000}만원`).join(" · ");
 
-const DP_COVERS: ServiceCover[] = DP_CATEGORIES.slice(0, 5).map((c) => ({
-  src: `/detail-ref/${c.works[0].slug}.jpg`,
-  alt: `${c.works[0].title} 상세페이지 실제 납품 화면`,
-  w: 560,
-  h: 747,
-}));
+/** 카드에 적는 작업 기간과 받게 되는 것. 이름 · 설명 · 주소는 service-catalog.ts 에서만 읽고, 자세한 내용은 품목마다 자기 페이지에 있다 (2026-12-25 대표 지시) */
+const DETAILS: Record<(typeof PUBLIC_SERVICES)[number]["id"], ServiceDetail> = {
+  place: { timeline: "정보 최적화 1~2주 · 이후 오후 2~3시 순위 계측", rows: [["플레이스 최적화", "초기 완성"], ["키워드 세팅", "20개 이상"], ["순위 모니터링", "주 1회"]] },
+  blog: { timeline: "첫 발행 1주 이내 · 이후 계약 물량대로 정기 발행", rows: [["월 콘텐츠", "4~60건"], ["SEO 최적화", "매 포스팅"], ["성과 리포트", "월 1회"]] },
+  "cafe-distribution": { timeline: "게시 시작 3~7일 · 수량별 순차 진행", rows: [["1건당 단가", `${won(UNIT_MIN)}~`], ["패키지", "10건 · 30건"], ["결과 보고", "게시 URL 전체"]] },
+  review: { timeline: "체험단 시작 1~2주 · 리뷰 쌓기 1개월", rows: [["체험단 모집", "회차당 5~30명"], ["리뷰 포스팅", "체험단 전원"], ["리뷰 관리", "월 2회 점검"]] },
+  sns: { timeline: "콘텐츠 세팅 1~2주 · 이후 정기 발행", rows: [["콘텐츠 제작", "월 12~16건"], ["맘카페 바이럴", "월 4~8건"], ["게시물 구성·발행", "해시태그 최적화"]] },
+  photo: { timeline: "상품별 작업 기간 5~9일 · 촬영 일정 협의", rows: [["음식점 촬영", manwon(FOOD_PLANS)], ["시설·숙박 촬영", manwon(STAY_PLANS)], ["보정·수정", "상품별 보정 · 수정 2회"]] },
+  homepage: { timeline: "계약금 입금일부터 15영업일", rows: [["제작비", "1,000,000원부터"], ["월 관리", "선택"], ["시안", "업종에 맞게"]] },
+  // 단가 · 일정은 /services/detail-page 의 PLANS 가 정본이고 여기는 요약만 적는다 (C-22)
+  "detail-page": { timeline: "기획형 3영업일 · 제작형 7영업일", rows: [["기획형", "150,000원"], ["제작형", "350,000원"], ["제작+영상형", "550,000원"]] },
+  powercontents: { timeline: "키워드와 원고 범위를 확인한 뒤 일정 협의", rows: [["기준 단가", "1편 5만원"], ["진행 범위", "원고 설계·검수 대응"], ["광고 집행", "별도 협의"]] },
+  "naver-ads": { timeline: "광고 계정과 진행 범위를 확인한 뒤 일정 협의", rows: [["운영대행 기준", "월 15만원"], ["광고 집행비", "실비 별도"], ["성과 리포트", "월 1회"]] },
+  "google-business-profile": { timeline: "소유자 인증과 구글 검토 일정에 따라 달라집니다", rows: googleProfilePlans.map(({ name, fee }) => [name, profileWon(fee)]) },
+  kakaomap: { timeline: "등록·정비 1~2주 · 이후 월간 리포트", rows: [["등록 · 정비", "1~2주"], ["카카오맵 등록", "무료 · 대행비 별도"], ["이후 보고", "월간 리포트"]] },
+  startup: { timeline: "제작 기간 1~2주 · 오픈 전 완성 가능", rows: [["홈페이지형 블로그", "스킨 · 위젯 · 모바일 커버"], ["로고·명함 디자인", "맞춤 제작"], ["메뉴판 제작", "인쇄 가능 파일"]] },
+  studio: { timeline: "설치 없음 · 받는 즉시 사용", rows: [["무료 체험", "100장"], ["한 달", "4,900원"], ["대행사 PC 3대", "1년 89,000원"]] },
+  "kakao-sender": { timeline: "PC 에서 내려받아 바로 사용", rows: [["무료 체험", `${KS.trialCount}건`], ["명절 한 달권", `${ksWon(KS_PLANS[0].price)}원`], ["사무실 PC 3대", `1년 ${ksWon(KS_PLANS[3].price)}원`]] },
+};
 
-/**
- * 하이라이트 세팅 카드 커버 — 곳마다 대표 한 장씩 다섯 곳.
- *
- * 상세페이지 커버와 달리 여기는 비율이 두 가지 섞여 있다.
- * 커버는 720x720(1:1) 이고 스토리는 540x960(9:16) 이다.
- * 그래서 이 카드만 object-contain 으로 받는다(coverFit). object-cover object-top 으로 받으면
- * 1:1 커버의 좌우가 잘려 나가 커버 안에 넣은 글자가 날아간다.
- *
- * 업체명은 어떤 업체든 화면에 올리지 않는다 (대표 지시 2026-09-07 (월)).
- * alt 도 데이터가 만든 문장을 그대로 쓴다. 여기서 상호를 붙이지 않는다.
- */
-const HL_CARD_COVERS: ServiceCover[] = HL_COVERS.slice(0, 5).map((c) => ({
-  src: c.src,
-  alt: c.alt,
-  w: c.w,
-  h: c.h,
-}));
-
-// Keep alternating food and spaces even when only two columns fit.
-const PHOTO_CARD_COVERS: ServiceCover[] = [
-  FOOD_SHOTS.find(x=>x.src.endsWith("/food-05.jpg"))!,
-  SPACE_SHOTS.find(x=>x.src.endsWith("/space-01.jpg"))!,
-  FOOD_SHOTS.find(x=>x.src.endsWith("/styled-dessert-water.webp"))!,
-  SPACE_SHOTS.find(x=>x.src.endsWith("/space-02.jpg"))!,
-  FOOD_SHOTS.find(x=>x.src.endsWith("/84/09.jpg"))!,
-].filter(Boolean).map(({src,alt,w,h})=>({src,alt,w,h}));
-
-const SERVICES = [
-  {
-    id: "powercontents", icon: ScrollText, color: "bg-[var(--w-primary-strong)]", tag: "광고 원고", href: "/services/powercontents",
-    title: "파워컨텐츠 원고 설계·검수", subtitle: "원고 설계와 검수 대응",
-    desc: "파워컨텐츠 광고에 사용할 원고를 설계하고 검수 대응을 준비합니다.",
-    timeline: "키워드와 원고 범위를 확인한 뒤 일정 협의",
-    deliverables: [{ label: "기준 단가", value: "1편 5만원", note: "부가세 별도" }, { label: "진행 범위", value: "원고 설계·검수 대응", note: "광고 집행은 별도 협의" }],
-    features: ["광고에 사용할 원고 설계", "검수 대응을 위한 문구 확인"],
-    rec: "파워컨텐츠 광고에 사용할 원고가 필요한 매장", result: "작업 범위를 정한 뒤 진행합니다",
-  },
-  {
-    id: "naver-ads", icon: BarChart3, color: "bg-[var(--w-primary-strong)]", tag: "광고 운영",
-    title: "네이버 광고 세팅·운영대행", subtitle: "광고 설정과 운영 관리",
-    desc: "네이버 광고 세팅과 운영을 대행합니다. 운영대행비와 광고 집행비를 구분해 안내합니다.",
-    timeline: "광고 계정과 진행 범위를 확인한 뒤 일정 협의",
-    deliverables: [{ label: "운영대행 기준", value: "월 15만원", note: "부가세 별도" }, { label: "광고 집행비", value: "실비 별도", note: "집행 예산은 상담 시 협의" }],
-    features: ["네이버 광고 세팅", "광고 운영대행", "집행비와 운영대행비 구분 안내"],
-    rec: "광고 설정과 운영 관리가 필요한 매장", result: "광고비와 대행비를 구분해 견적을 안내합니다",
-  },
-  {
-    id: "cafe-distribution",
-    icon: Layers,
-    color: "bg-[var(--w-primary-strong)]",
-    tag: "배포",
-    title: "블로그 원고 · 카페 게시 대행",
-    subtitle: "원고 작성과 게시 URL 보고",
-    desc: "업체의 실제 서비스에 맞는 원고를 작성하고 홍보가 허용된 블로그와 카페에 확정한 건수만큼 게시한 뒤 주소를 보고합니다. 검색 노출이나 순위는 약속하지 않으며, 25일 기록 기준의 통합검색 월 관리는 별도 상품으로 진행합니다.",
-    timeline: "게시 시작 3~7일 · 수량별 순차 진행",
-    deliverables: [
-      { label: "패키지", value: "10건 · 30건", note: "원고 포함 · 직접 제공" },
-      { label: "1건당 단가", value: `${won(UNIT_MIN)}~`, note: "부가세 별도" },
-      { label: "결과 보고", value: "게시 URL 전체", note: "노출 위치 확인 포함" },
-    ],
-    features: [
-      "업종·지역·목표 키워드 기준 카페 배정",
-      "원고 작성 포함 / 미포함 선택 가능",
-      "카페별 게시 형식에 맞춘 편집 처리",
-      "게시 완료 후 전체 URL 정리 보고",
-      "수량 분할 진행 협의 가능",
-      "통합검색 월 관리 (25일 기록 기준 · 월 300,000원부터) 별도 진행",
-      "회원이 많고 매일 새 글이 올라오는 대표 카페 배정",
-    ],
-    rec: "블로그 노출은 되는데 검색 유입이 더 필요한 매장",
-    // 결과 칸은 하랑이 넘기는 납품 항목으로 적는다. 레퍼런스 캡처 숫자는 레퍼런스 페이지에서만 보여 주고,
-    // 커버는 캡처 대신 브랜드 밴드로 둔다 (광고 착지 화면 문구 정리)
-    result: "게시 글 주소 전체 정리 보고 · 노출 위치 확인 포함",
-    href: "/services/cafe-distribution",
-  },
-  {
-    // 팔고 있는데 이 목록에 없어서 /services 에서 상세페이지로 가는 길이 없었다.
-    // 단가·일정은 /services/detail-page 의 PLANS 가 정본이고 여기는 요약만 적는다 (C-22).
-    id: "detail-page",
-    icon: LayoutTemplate,
-    color: "bg-[var(--w-primary-strong)]",
-    tag: "상세페이지",
-    title: "스마트스토어 상세페이지 제작",
-    subtitle: "기획 · 카피 · 이미지까지 9단 구성",
-    desc: "상품은 좋은데 안 팔리는 이유는 대부분 순서입니다. 어디서 멈추게 하고 어디서 불안을 지우고 어디서 결제로 넘길지를 먼저 짜고, 그 순서대로 이미지를 만듭니다.",
-    timeline: "기획형 3영업일 · 제작형 7영업일",
-    deliverables: [
-      { label: "기획형", value: "150,000원", note: "구성표·카피·프롬프트" },
-      { label: "제작형", value: "350,000원", note: "상세 이미지까지 · 기본 추천" },
-      { label: "제작+영상형", value: "550,000원", note: "첫 화면 GIF·숏폼 포함" },
-    ],
-    features: [
-      "9단 섹션 구성표 · 무엇을 몇 번째에 보여줄지 먼저 정합니다",
-      "섹션별 카피 작성 (확정 안 된 값은 비워 두고 여쭙습니다)",
-      "9단 상세 이미지 제작 · 모바일 가독성 판 별도 조정",
-      "슬라이스 파일 납품 · 받아서 바로 올리시면 됩니다",
-      "문구 수정 2회 · 이미지 재생성 컷당 3회 포함",
-      "식품은 표시사항(원재료·용량·소비기한·보관·제조원) 확인 후 등록",
-    ],
-    rec: "상품은 올렸는데 들어와서 그냥 나가는 스토어",
-    result: `실물 상세페이지 ${DP_TOTAL}건 · 원본 ${DP_CUTS}컷 전체 공개 (잘라낸 구간 없음)`,
-    href: "/services/detail-page",
-    covers: DP_COVERS,
-    coverFit: "cover" as const,
-    coverBadge: "실제 납품 화면",
-  },
-  {
-    // 대행 서비스가 아니라 자사 프로그램. 상세는 /studio 에 따로 있다.
-    id: "studio",
-    icon: Palette,
-    color: "bg-slate-800",
-    tag: "프로그램",
-    title: "하랑 스튜디오 · 사진·영상 정리 프로그램",
-    subtitle: "동영상 GIF 변환 · 사진 세탁 · 워터마크",
-    desc: "대행 일을 하면서 매일 겪는 문제라 직접 만들어 쓰는 윈도우 프로그램입니다. 현장 사진 100장을 1분 안에 정리하고, 영상은 끌어다 놓으면 움짤이 됩니다. 파일을 외부에 올리지 않고 내 컴퓨터 안에서 처리합니다.",
-    timeline: "설치 없음 · 받는 즉시 사용",
-    deliverables: [
-      { label: "무료 체험", value: "100장", note: "기능 제한 없음" },
-      { label: "한 달", value: "4,900원", note: "1년 39,000원" },
-      { label: "대행사 PC 3대", value: "89,000원", note: "1년 기준" },
-    ],
-    features: [
-      "동영상 GIF 변환 · 목표 용량 자동 맞춤",
-      "사진 100장 일괄 보정 (장마다 다른 값)",
-      "영상에서 사진 뽑기 · 장면 전환 감지",
-      "시공 전후 사진 한 장으로 붙이기",
-      "매장명·연락처 워터마크",
-      "영상 용량 줄이기 (카톡·블로그 규격)",
-    ],
-    rec: "현장 사진이 매일 쌓이는 대행사·청소·인테리어·설비",
-    result: "사진 100장 정리 2시간 → 1분 (사무실 노트북 실측)",
-    href: "/studio",
-    cover: "/studio/shot-files.png",
-    coverAlt: "하랑 스튜디오 사진 선택 화면",
-    coverBadge: "프로그램 화면",
-  },
-  {
-    // 대행 서비스가 아니라 자사 프로그램. 상세는 /kakao-sender 에 따로 있다.
-    // 가격 숫자는 app/lib/kakao-sender.ts (판매설정.json 옮김) 에서 가져온다. 여기에 박지 않는다.
-    // 커버는 실제 프로그램 캡처(1.6.0 · 예시 방 이름). 카드 머리와 태그 배지는 s.color 단색 배경이다
-    // (WDS · 그라데이션 금지 · 2026-10-03 전 카드를 bg-* 단색으로 바꿈).
-    id: "kakao-sender",
-    icon: MessageSquare,
-    color: "bg-slate-800",
-    tag: "프로그램",
-    title: "카톡 예약 발송 · 단체 · 예약 발송 프로그램",
-    subtitle: "거래처 · 고객 · 회원 카톡방에 한 번에, 원하는 시각에",
-    desc: "PC 카카오톡 채팅방 여러 곳에 같은 글을 한 번에 보내거나 원하는 시각에 예약해 보내는 윈도우 프로그램입니다. 명절 인사와 공지를 방마다 붙여 넣지 않아도 됩니다. 휴대폰에서는 쓸 수 없고 PC 에서 내려받습니다.",
-    timeline: "PC 에서 내려받아 바로 사용",
-    deliverables: [
-      { label: "무료 체험", value: `${KS.trialCount}건`, note: "방 1곳에 한 번이 1건" },
-      { label: "명절 한 달권", value: `${ksWon(KS_PLANS[0].price)}원`, note: `1년 ${ksWon(KS_PLANS[2].price)}원 · 부가세 별도` },
-      { label: "사무실 PC 3대", value: `${ksWon(KS_PLANS[3].price)}원`, note: "1년 기준" },
-    ],
-    features: [
-      "여러 방에 같은 글 한 번에 보내기",
-      "예약 발송 (한 번 · 매일 · 매주)",
-      "예약 목록에서 시각 · 방 · 글 바로 고치기",
-      "사진 · 동영상 · 파일 같이 보내기",
-      "방 목록 저장 · 그룹으로 묶기",
-      "보내기 전 확인 · 예약은 승인해야 발송",
-    ],
-    rec: "설 · 추석 · 연말에 거래처 방 여러 곳으로 인사를 보내는 보험 · 딜러 · 대행사",
-    result: `정품키 없이 ${KS.trialCount}건 무료 체험 · 자동 결제 없음`,
-    href: "/kakao-sender",
-    cover: "/kakao-sender/shot-send.png",
-    coverAlt: "카톡 예약 발송 보내기 화면. 보낼 카톡방을 고르고 글과 예약 시각을 넣는 화면",
-    coverBadge: "프로그램 화면",
-  },
-  {
-    id: "blog",
-    href: "/services/blog-marketing",
-    icon: BookOpen,
-    color: "bg-[var(--w-primary)]",
-    tag: "SEO",
-    title: "블로그 마케팅",
-    subtitle: "키워드 원고 → 원고 작성·게시 주소 보고",
-    desc: "네이버 블로그 지역 키워드에 맞춰 원고를 작성하고 게시 주소를 보고하는 콘텐츠 마케팅입니다.",
-    timeline: "첫 발행 1주 이내 · 이후 계약 물량대로 정기 발행",
-    deliverables: [
-      { label: "월 콘텐츠", value: "4~60건", note: "주 1편부터 매일 발행까지" },
-      { label: "SEO 최적화", value: "매 포스팅", note: "제목·본문·태그" },
-      { label: "성과 리포트", value: "월 1회", note: "순위·조회수 포함" },
-    ],
-    features: [
-      "업종·지역 키워드 분석 및 전략 수립",
-      "업종·지역에 맞는 원고 작성",
-      "사진·영상 첨부 고품질 콘텐츠",
-      "경쟁사 블로그 분석 및 차별화",
-      "월간 순위 변화 리포트 제공",
-    ],
-    rec: "네이버 검색으로 신규 고객을 유입하고 싶은 매장",
-    result: "게시 URL 전체 공개 · 순위 변동 월간 리포트",
-  },
-  {
-    id: "place",
-    icon: MapPin,
-    color: "bg-[var(--w-primary-strong)]",
-    tag: "플레이스",
-    title: "네이버 플레이스 SEO",
-    subtitle: "플레이스 정보 정비 → 지도 상단 노출 관리",
-    desc: "지금 근처 맛집을 찾는 손님이 보는 네이버 지도·플레이스에서 매장 정보와 키워드를 정리하고, 잰 순위를 매월 리포트로 보고합니다.",
-    timeline: "정보 최적화 1~2주 · 이후 오후 2~3시 순위 계측",
-    deliverables: [
-      { label: "플레이스 최적화", value: "초기 완성", note: "정보·사진·카테고리" },
-      { label: "키워드 세팅", value: "20개 이상", note: "지역·업종·특징" },
-      { label: "순위 모니터링", value: "주 1회", note: "측정일별 순위 기록" },
-    ],
-    features: [
-      "플레이스 정보 빈칸 없이 채우는 최적화",
-      "업종·지역·특징 키워드 세팅",
-      "경쟁 분석 기반 차별화 전략",
-      "사진 구성 및 업로드 가이드",
-      "주간 순위 모니터링 및 조정",
-    ],
-    rec: "근처 검색으로 당장 찾아오는 고객이 필요한 매장",
-    result: "오후 2~3시 순위 계측 · 밀린 날 원인까지 보고",
-    href: "/services/place",
-    // 플레이스 랜딩에도 가격이 없다. 기본 라벨(가격 보기)을 쓰면 없는 것을 약속하게 된다.
-    hrefLabel: "플레이스 안내 보기",
-  },
-  {
-    id: "review",
-    icon: Star,
-    color: "bg-[var(--w-primary)]",
-    tag: "리뷰",
-    title: "리뷰 마케팅 · 체험단",
-    subtitle: "리뷰 요청 동선 → 리뷰 축적 · 답글 관리",
-    desc: "체험단 모집부터 리뷰 답글 관리까지 맡습니다. 매장에 쌓인 후기와 답글이 처음 오는 손님의 결정을 돕습니다.",
-    timeline: "체험단 시작 1~2주 · 리뷰 쌓기 1개월",
-    deliverables: [
-      { label: "체험단 모집", value: "회차당 5~30명", note: "원하시는 규모로 구성" },
-      { label: "리뷰 포스팅", value: "체험단 전원", note: "블로그·플레이스" },
-      { label: "리뷰 관리", value: "월 2회 점검", note: "답글 가이드 포함" },
-    ],
-    features: [
-      "업종 맞춤 체험단 모집 및 관리",
-      "블로그·플레이스·카카오맵 실제 이용 후기 안내",
-      "체험단 안내자료·가이드 제작",
-      "부정 리뷰 모니터링 및 대응 전략",
-      "리뷰 답글 작성 대행",
-    ],
-    rec: "리뷰가 부족해 신규 고객 유입이 어려운 매장",
-    // 결과 칸은 납품 항목으로 적는다 (광고 착지 화면 문구 정리)
-    result: "리뷰 월 2회 점검 · 답글 가이드 포함",
-    href: "/services/review",
-    // 체험단 랜딩에는 가격이 없다. 기본 라벨(가격 보기)을 그대로 쓰면 없는 것을 약속하게 된다.
-    hrefLabel: "체험단 안내 보기",
-  },
-  {
-    id: "sns",
-    icon: AtSign,
-    color: "bg-[var(--w-primary-strong)]",
-    tag: "SNS",
-    title: "SNS · 인스타그램 마케팅",
-    subtitle: "릴스 · 피드 운영 → 예약 동선 연결",
-    desc: "인스타그램 계정 육성부터 맘카페 입소문 마케팅까지. 손님이 방문 전에 확인하는 채널을 꾸준히 채웁니다.",
-    timeline: "콘텐츠 세팅 1~2주 · 이후 정기 발행",
-    deliverables: [
-      { label: "콘텐츠 제작", value: "월 12~16건", note: "피드·스토리·릴스" },
-      { label: "맘카페 바이럴", value: "월 4~8건", note: "업종별 맞춤 전략" },
-      { label: "게시물 구성·발행", value: "해시태그 최적화", note: "지역·업종 태그" },
-    ],
-    features: [
-      "인스타그램 계정 육성 및 세팅",
-      "하이라이트 커버 제작 · 업종에 맞춘 칸 순서 설계",
-      "피드·스토리·릴스 콘텐츠 제작",
-      "게시물 구성과 발행 계획",
-      "맘카페·지역 커뮤니티 자연스러운 입소문",
-      "콘텐츠 공유·확산",
-    ],
-    rec: "비주얼 중심 업종(카페·미용·음식점)이나 주부 고객 타겟 매장",
-    result: `발행 수와 도달을 월간 리포트로 공개 · 하이라이트 세팅 실물 ${HL_SHOP_TOTAL}곳 ${HL_TOTAL}장 공개`,
-    href: "/services/instagram",
-    // 하이라이트 세팅은 마지막 불릿 한 줄에 묻혀 있었다. 파는 물건인데 화면이 없었다는 뜻이라
-    // 상세페이지 카드와 같은 방식으로 실물 커버를 건다 (2026-09-07 (월)).
-    covers: HL_CARD_COVERS,
-    coverFit: "contain" as const,
-    coverBadge: "실제 세팅 화면",
-    // 인스타 랜딩에도 가격이 없다. 기본 라벨(가격 보기)을 쓰면 없는 것을 약속하게 된다.
-    hrefLabel: "인스타 안내 보기",
-  },
-  {
-    id: "google-business-profile",
-    title: "구글 비즈니스 프로필 대행",
-    icon: MapPin, color: "bg-teal-800", tag: "구글 지도",
-    subtitle: "영업시간부터 길찾기까지, 방문 전에 보는 정보를 관리합니다.",
-    desc: "이전한 매장의 옛 주소, 휴무일에도 열려 있는 영업 표시, 다른 지점으로 걸리는 전화까지 구글 검색과 지도에서 직접 확인합니다.",
-    timeline: "소유자 인증과 구글 검토 일정에 따라 달라집니다.",
-    deliverables: googleProfilePlans.map(({name,fee,unit}) => ({
-      label:name,value:profileWon(fee),note:unit+" · 부가세 별도"
-    })),
-    features: ["신규 등록과 기존 프로필 관리 권한 확인", "방문 매장과 출장 업체에 맞는 주소·서비스 지역 설정", "사진과 서비스 설명 정리, 리뷰 답글 초안 작성"],
-    rec: "이전·개업을 앞두거나 여러 지점을 운영하는 사장님",
-    result: "고객이 원하는 지점으로 전화하고 길을 찾기 쉬워집니다.",
-    href: "/services/google-business-profile", hrefLabel: "대행 가격과 지점별 작업 사례 보기",
-  },
-  {
-    id: "kakaomap",
-    icon: Navigation,
-    color: "bg-[var(--w-primary)]",
-    tag: "카카오맵",
-    title: "카카오맵 매장 관리",
-    subtitle: "카카오맵 매장 정보 정비 → 카카오 검색 노출 관리",
-    desc: "카카오맵에서 매장을 찾는 고객이 정보를 확인할 수 있도록 매장 등록과 정보, 사진을 관리합니다.",
-    timeline: "등록·최적화 1~2주 · 이후 월간 리포트",
-    deliverables: [
-      { label: "매장 관리 등록", value: "대행 처리", note: "등록·최적화 1~2주" },
-      { label: "카카오맵 리뷰", value: "실유저 기반", note: "실사용자 후기" },
-      { label: "트렌드 랭킹", value: "정보 정비 관리", note: "매장 정보·사진 정비" },
-    ],
-    features: [
-      "카카오맵 매장 관리 등록 대행",
-      "매장 정보 완성도 최적화",
-      "실유저 기반 실제 이용 후기 안내",
-      "매장 정보와 사진 정비",
-      "카카오 플레이스 통합 관리",
-    ],
-    rec: "카카오맵으로 유입되는 고객을 놓치고 싶지 않은 매장",
-    result: "네이버에서 놓친 검색을 카카오에서 받는 구조",
-  },
-  {
-    id: "homepage",
-    icon: Globe2,
-    color: "bg-[var(--w-primary-strong)]",
-    tag: "홈페이지",
-    title: "홈페이지 제작",
-    subtitle: "업종별 디자인과 모바일 화면을 직접 비교해 보세요",
-    desc: `업종에 맞는 시안을 상담할 때 함께 고릅니다. 시안을 고르면 매장 사진과 소개 글을 담고, 방문자가 예약이나 견적 문의까지 쉽게 이어가도록 화면을 구성합니다.`,
-    timeline: "계약금 입금일부터 15영업일",
-    href: "/services/homepage",
-    deliverables: [
-      { label: "제작비", value: "1,000,000원부터", note: "부가세 별도 · 3단 구성" },
-      { label: "월 관리", value: "선택", note: "오픈 후 3개월 오류 수정 무상" },
-      { label: "시안", value: "업종에 맞게", note: "상담할 때 함께 고르기" },
-    ],
-    features: ["업종별 시안 중에서 선택", "상호 · 사진 · 문구 교체", "문의 전환 동선", "검색 노출 기본 세팅"],
-    rec: "블로그 말고 우리 업체 이름으로 된 홈페이지가 필요한 대표님",
-    result: "고른 시안 그대로의 구조로 15영업일 안에 넘겨 받는 홈페이지",
-  },
-  {
-    id: "startup",
-    icon: Palette,
-    color: "bg-[var(--w-primary-heavy)]",
-    tag: "창업지원",
-    title: "창업 지원 · 홈페이지형 블로그",
-    subtitle: "개업 전 온라인 세팅 → 오픈 첫날 정보 준비 완료",
-    desc: "개업 준비부터 브랜딩까지. 홈페이지형 블로그 제작, 로고·명함 디자인, 메뉴판 제작을 원스텝으로 해결합니다.",
-    timeline: "제작 기간 1~2주 · 오픈 전 완성 가능",
-    deliverables: [
-      { label: "홈페이지형 블로그", value: "전문 디자인", note: "네이버 블로그 기반" },
-      { label: "로고·명함 디자인", value: "맞춤 제작", note: "브랜드 아이덴티티" },
-      { label: "메뉴판 제작", value: "인쇄 가능 파일", note: "PDF·인쇄본" },
-    ],
-    features: [
-      "홈페이지형 블로그 디자인 제작",
-      "로고·명함·간판 디자인 지원",
-      "메뉴판·전단지 제작",
-      "플레이스·카카오맵 초기 세팅",
-      "개업 전 온라인 인지도 빌드업",
-    ],
-    rec: "개업 예정이거나 브랜드를 새로 만들고 싶은 대표님",
-    result: "개업 첫날 온라인 정보가 다 갖춰진 매장 세팅",
-  },
-  {
-    // 2026-09-21 대표 지시로 신설. 촬영 협력사와 함께 진행한다.
-    id: "photo",
-    icon: Camera,
-    color: "bg-[var(--w-primary-strong)]",
-    tag: "촬영",
-    title: "매장 사진촬영",
-    subtitle: "음식 사진 · 매장 공간 촬영",
-    desc: "음식점 메뉴와 시설 공간을 촬영합니다. 상품별 제공 컷과 촬영 시간, 모델 유무를 비교하고 실제 촬영 사례를 확인할 수 있습니다.",
-    timeline: "상품별 작업 기간 5~9일 · 촬영 일정 협의",
-    deliverables: [
-      { label: "음식점 촬영", value: FOOD_PLANS.map(p => `${p.price / 10000}만원`).join(" · "), note: "상품별 구성 · 부가세 별도" },
-      { label: "시설·숙박 촬영", value: STAY_PLANS.map(p => `${p.price / 10000}만원`).join(" · "), note: "모델 유무·면적별 구성 · 부가세 별도" },
-      { label: "보정·수정", value: "상품별 보정 · 수정 2회", note: "시설 촬영은 A컷 보정" },
-    ],
-    features: [
-      "대표 메뉴 단품 컷과 상차림 컷을 나눠 촬영",
-      "가로 컷과 세로 컷을 같이 확보해 채널마다 재단",
-      "매장 외관 · 홀 · 창가 자리 · 저녁 조명 분리 촬영",
-      "네이버 플레이스 등록 항목에 맞춘 컷 목록 사전 확인",
-      "영업에 지장이 없는 시간대로 일정 협의",
-      "촬영 협력사와 함께 진행",
-    ],
-    rec: "휴대폰으로 찍어 메신저로 넘긴 사진만 가지고 계신 매장",
-    result: "채널마다 다시 찍지 않고 한 번 촬영으로 나눠 쓰는 구조",
-    href: "/services/photo",
-    covers: PHOTO_CARD_COVERS,
-    coverBadge: "실제 촬영 컷",
-    hrefLabel: "촬영 서비스 안내",
-  },
+/** 품목 카드 아래에 붙는 하위 페이지 */
+const MORE_LINKS = [
+  { label: "사진촬영 가격표", href: "/services/photo/price" },
+  { label: "음식점 촬영 사례", href: "/services/photo/food" },
+  { label: "시설·숙박 촬영 사례", href: "/services/photo/stay" },
+  ...(BLOG_EXPOSURE_LINK ? [BLOG_EXPOSURE_LINK] : []),
+  { label: "인플루언서 배포로 준비하는 N사 블로그 상위노출", href: INFLUENCER_PATH },
 ];
 
 const FAQS = [
@@ -672,12 +272,11 @@ const WHY_PRICE_DIFFERS: { title: string; body: string }[] = [
 ];
 
 const SERVICES_LD = {
-  '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: SERVICES.length,
-  itemListElement: SERVICES.map((service, index) => ({
+  '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: PUBLIC_SERVICES.length,
+  itemListElement: PUBLIC_SERVICES.map((service, index) => ({
     '@type': 'ListItem', position: index + 1,
     item: { '@type': isProgram(service.id) ? 'SoftwareApplication' : 'Service',
-      name: service.title, description: service.desc,
-      url: SITE.base + (PUBLIC_SERVICES.find(item => item.id === service.id)?.href ?? '/services#' + service.id),
+      name: service.title, description: service.desc, url: SITE.base + service.href,
     },
   })),
 };
@@ -719,23 +318,29 @@ export default function ServicesPage() {
               <br />
               <span style={{ color: "var(--h-blue)" }}>결과로 증명합니다</span>
             </h1>
-            <p className="mb-8 max-w-xl text-[16px] leading-relaxed md:text-[18px]" style={{ color: "var(--h-muted)" }}>
+            <p className="max-w-xl text-[16px] leading-relaxed md:text-[18px]" style={{ color: "var(--h-muted)" }}>
               핵심 마케팅 채널을 단독 또는 패키지로 운영합니다.
               <br />
               모든 서비스는 대표가 직접 관리합니다.
             </p>
-            <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 md:flex md:flex-wrap">
-              {SERVICES.map((s) => {
-                const Icon = s.icon;
-                return (
-                  <a key={s.id} href={`#${s.id}`}
-                    className="flex min-h-[44px] w-full items-center gap-1.5 rounded-xl border border-blue-200 bg-white px-3.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-gray-100 md:w-auto">
-                    <Icon size={12} />
-                    {s.title}
-                  </a>
-                );
-              })}
-            </div>
+          </div>
+        </section>
+
+        {/* 품목 카드 · 누르면 품목마다 자기 페이지로 간다. 카드 id 는 예전 주소(/services#blog 같은)로 들어온 사람이 내리는 자리다 */}
+        <section className="bg-white py-10 md:py-14" aria-labelledby="service-finder-title">
+          <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
+            <h2 id="service-finder-title" className="w-section-title text-gray-900">필요한 서비스를 고르세요</h2>
+            <p className="mt-3 text-sm md:text-base leading-relaxed text-gray-600">
+              서비스마다 페이지가 따로 있습니다. 누르면 그 서비스만 자세히 볼 수 있습니다. 금액은 부가세 별도입니다.
+            </p>
+            <ServiceFinder details={DETAILS} />
+            <nav aria-label="더 자세한 안내" className="mt-6 flex flex-wrap gap-2">
+              {MORE_LINKS.map((item) => (
+                <Link key={item.href} href={item.href} className="inline-flex min-h-11 items-center rounded-xl border border-gray-200 px-4 text-sm font-semibold text-gray-700 transition-colors hover:border-[var(--w-primary)] hover:text-[var(--w-primary-heavy)]">
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
           </div>
         </section>
 
@@ -770,182 +375,6 @@ export default function ServicesPage() {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        <section className="bg-white py-10 md:py-14" aria-labelledby="service-finder-title">
-          <div className="mx-auto max-w-5xl px-4 md:px-6 lg:px-8">
-            <h2 id="service-finder-title" className="mb-5 w-title2 text-[var(--w-label-strong)]">필요한 목적부터 찾아보세요</h2>
-            <ServiceFinder />
-          </div>
-        </section>
-
-        {/* Service cards */}
-        <section className="py-10 md:py-14 bg-gray-50">
-          <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 space-y-8">
-            {SERVICES.map((s) => {
-              const Icon = s.icon;
-              return (
-                <div
-                  key={s.id}
-                  id={s.id}
-                  className="scroll-mt-32 overflow-hidden rounded-2xl bg-white shadow-sm"
-                  style={
-                    "href" in s && s.href
-                      ? { border: "2px solid var(--cd-primary)", boxShadow: "0 14px 34px rgba(0,102,255,.14)" }
-                      : { border: "1px solid var(--cd-border)" }
-                  }
-                >
-                  {["naver-ads","kakaomap","startup"].includes(s.id) ? <Film14 path={"/services#"+s.id} media={s.id === "startup" ? <ServiceFilm name="blog-design" lazy /> : undefined} /> : null}
-                  {s.id === "startup" ? <BlogDesigns /> : null}
-                  {/* 커버 — 상품마다 자기 화면을 쓴다. 캡처를 공용으로 돌려 쓰면
-                      다른 서비스의 화면이 붙어 고객을 오인시킨다. 없으면 브랜드 밴드.
-                      세로로 긴 화면(상세페이지)은 한 장을 눕히면 여백만 남아서 여러 칸으로 세워 넣는다. */}
-                  {s.id === "google-business-profile" ? <div className="p-4 md:p-6"><ServiceFilm name="google" lazy /></div> : s.id === "homepage" ? <PortfolioCover /> : "covers" in s && s.covers ? (
-                    <div className="relative h-48 md:h-60 bg-gray-100 p-3">
-                      {/* 칸 수와 보여줄 장수를 같이 움직인다. 칸만 줄이면 나머지가 아랫줄로
-                          흘러 한 장이 납작해진다 — 좁은 화면에서는 아예 장수를 줄인다. */}
-                      <div className="grid h-full grid-cols-2 grid-rows-1 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-                        {s.covers.map((c, i) => (
-                          <img
-                            key={c.src}
-                            src={c.src}
-                            alt={c.alt}
-                            width={c.w}
-                            height={c.h}
-                            loading="lazy"
-                            decoding="async"
-                            /* 세로로 긴 상세페이지는 위에서부터 잘라 담는다(cover).
-                               비율이 섞여 있는 커버는 잘리면 안에 넣은 글자가 날아가므로 통째로 담는다(contain). */
-                            className={`h-full w-full rounded-lg border border-gray-200 bg-white ${
-                              s.id === "photo" ? "object-cover object-center" : s.coverFit === "contain" ? "object-contain p-1" : "object-cover object-top"
-                            } ${
-                              i === 2 ? "hidden sm:block" : i === 3 ? "hidden md:block" : i >= 4 ? "hidden lg:block" : "block"
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <span
-                        className="absolute left-5 top-5 rounded-full px-3 py-1.5 text-xs font-black text-white"
-                        style={{ background: "var(--cd-primary)" }}
-                      >
-                        {s.coverBadge}
-                      </span>
-                    </div>
-                  ) : "cover" in s && s.cover ? (
-                    <div className="relative">
-                      <img
-                        src={s.cover}
-                        alt={s.coverAlt}
-                        width={1000}
-                        height={290}
-                        loading="lazy"
-                        decoding="async"
-                        className="block max-h-96 w-full object-contain bg-slate-100"
-                      />
-                      <span
-                        className="absolute left-4 top-4 rounded-full px-3 py-1.5 text-xs font-black text-white"
-                        style={{ background: "var(--cd-primary)" }}
-                      >
-                        {s.coverBadge}
-                      </span>
-                    </div>
-                  ) : (
-                    <div
-                      className={`flex h-24 items-center gap-3 px-6 md:px-8 ${s.color}`}
-                    >
-                      <Icon size={26} className="text-white/90" strokeWidth={1.5} />
-                      <span className="cd-display text-[22px] text-white md:text-[26px]" style={{ letterSpacing: "-1px" }}>
-                        {s.title}
-                      </span>
-                    </div>
-                  )}
-                  {/* Card header */}
-                  <div className="p-6 md:p-8 border-b border-gray-50">
-                    <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-6">
-                      <div className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm shrink-0" style={{ background: "var(--w-primary)" }}>
-                        <Icon size={22} className="text-white" strokeWidth={1.5} />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex flex-wrap items-center gap-2 mb-2">
-                          <span className={`px-2 py-0.5 rounded-full ${s.color} text-white text-xs font-black`}>
-                            {s.tag}
-                          </span>
-                          <span className="text-xs text-gray-500 flex items-center gap-1">
-                            <Clock size={10} />
-                            {s.timeline}
-                          </span>
-                        </div>
-                        <h2 className="w-section-subtitle text-gray-900 mb-1">{s.title}</h2>
-                        <p className="text-sm font-semibold text-blue-600 mb-2">{s.subtitle}</p>
-                        <p className="text-sm text-gray-500 leading-relaxed">{s.desc}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Deliverables */}
-                  <div className="p-6 md:p-8 border-b border-gray-50 bg-gray-50/50">
-                    <h3 className="text-xs font-black text-gray-500 uppercase tracking-widest mb-4 flex items-center gap-1.5">
-                      <Package size={12} />받게 되는 것
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {s.deliverables.map((d) => (
-                        <div key={d.label} className="bg-white rounded-xl p-4 border border-gray-100">
-                          <div className="text-xs text-gray-500 mb-1">{d.label}</div>
-                          <div className="text-base font-black text-gray-900">{d.value}</div>
-                          <div className="text-xs text-gray-500 mt-0.5">{d.note}</div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Features + rec */}
-                  <div className="p-6 md:p-8">
-                    <div className="grid grid-cols-1 md:grid-cols-[1fr_260px] gap-6">
-                      <div>
-                        <h3 className="text-xs font-black text-gray-500 uppercase tracking-widest mb-3 flex items-center gap-1.5">
-                          <BarChart3 size={12} />포함 서비스
-                        </h3>
-                        <ul className="space-y-2">
-                          {s.features.map((f) => (
-                            <li key={f} className="flex items-start gap-2 text-sm text-gray-600">
-                              <CheckCircle2 size={14} className="text-blue-500 mt-0.5 shrink-0" strokeWidth={2.5} />
-                              {f}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="space-y-3">
-                        <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
-                          <div className="text-xs font-bold text-blue-600 mb-1 flex items-center gap-1">
-                            <Users size={10} />이런 분께 추천
-                          </div>
-                          <p className="text-xs text-blue-800 leading-relaxed">{s.rec}</p>
-                        </div>
-                        <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
-                          <div className="text-xs font-bold text-blue-600 mb-1 flex items-center gap-1">
-                            <TrendingUp size={10} />기대 성과
-                          </div>
-                          <p className="text-xs text-blue-800 leading-relaxed font-semibold">{s.result}</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {s.id === 'photo' && <nav aria-label="사진촬영 상세 안내" className="mt-6 flex flex-wrap gap-3">{[['가격표', '/services/photo/price'], ['음식점 촬영 사례', '/services/photo/food'], ['시설·숙박 촬영 사례', '/services/photo/stay']].map(([label, href]) => <Link key={href} href={href} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--w-line)] px-4 py-2 text-sm font-semibold text-[var(--w-primary)]">{label}<ArrowRight size={14} /></Link>)}</nav>}
-                    {(s.id === 'blog' || s.id === 'cafe-distribution') && <nav aria-label="블로그 · 배포 상세 안내" className="mt-6 flex flex-wrap gap-3">{[...(BLOG_EXPOSURE_LINK ? [BLOG_EXPOSURE_LINK] : []), { label: '인플루언서 배포로 준비하는 N사 블로그 상위노출', href: INFLUENCER_PATH }].map(({ label, href }) => <Link key={href} href={href} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--w-line)] px-4 py-2 text-sm font-semibold text-[var(--w-primary)]">{label}<ArrowRight size={14} /></Link>)}</nav>}
-                    {/* 별도 상세페이지가 있는 서비스만 노출 */}
-                    {"href" in s && s.href && (
-                      <Link
-                        href={s.href}
-                        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-5 py-3 text-sm font-black text-white transition-colors hover:bg-[var(--w-primary-strong)] sm:w-auto"
-                      >
-                        {"hrefLabel" in s && s.hrefLabel ? s.hrefLabel : "상품 상세 · 가격 보기"} <ArrowRight size={14} />
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
           </div>
         </section>
 

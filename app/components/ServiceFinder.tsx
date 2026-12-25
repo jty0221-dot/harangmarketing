@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import styles from '../home.module.css';
 import { PUBLIC_SERVICES } from '../lib/service-catalog';
 
@@ -15,17 +15,19 @@ const goals = [
   { id: 'operation', label: '운영 효율', services: ['studio', 'kakao-sender', 'blog', 'sns', 'naver-ads'] },
 ];
 
-// 서비스별 영상 포스터 (public/films53/{이름}.webp). Film14.tsx 의 경로 → 영상 표와 같은 짝이다.
-// 블로그 · 파워컨텐츠는 홈에서 /services# 로 가지만 같은 서비스의 영상이 있어 그 포스터를 쓴다.
-// 포스터가 없는 서비스(구글 비즈니스 프로필)에는 그림을 지어내지 않고 아이콘 칸을 둔다.
+// 품목 그림 (public/ 아래). 실제 작업물로 만든 영상의 첫 그림을 쓰고, 그런 영상이 아직 없는 품목(리뷰 · 스튜디오)만 films53 포스터를 쓴다.
 const POSTER: Record<string, string> = {
-  place: 'place', blog: 'blog-marketing', 'cafe-distribution': 'cafe-distribution', review: 'review', sns: 'instagram',
-  photo: 'photo', homepage: 'homepage', 'detail-page': 'detail-page', powercontents: 'powercontents',
-  'naver-ads': 'services-naver-ads', kakaomap: 'services-kakaomap', startup: 'services-startup',
-  studio: 'studio', 'kakao-sender': 'kakao-sender',
+  place: 'rank-sets-m.webp', blog: 'film-blog-marketing.jpg', 'cafe-distribution': 'film-cafe-distribution.jpg', review: 'films53/review.webp', sns: 'film-instagram.jpg',
+  photo: 'film-photo.jpg', homepage: 'film-homepage.jpg', 'detail-page': 'film-detail-page.jpg', powercontents: 'film-powercontents.jpg',
+  'naver-ads': 'film-naver-ads.jpg', 'google-business-profile': 'film-google.jpg', kakaomap: 'film-kakaomap.jpg', startup: 'film-blog-design.jpg',
+  studio: 'films53/studio.webp', 'kakao-sender': 'film-kakao-sender.jpg',
 };
 
-export default function ServiceFinder() {
+/** 카드에 붙는 작업 기간과 받게 되는 것 */
+export type ServiceDetail = { timeline: string; rows: [label: string, value: string][] };
+
+/** details 를 주면(/services) 큰 그림 카드로, 안 주면(홈) 한 줄 목록으로 보여 준다 */
+export default function ServiceFinder({ details }: { details?: Record<string, ServiceDetail> }) {
   const [goal, setGoal] = useState('all');
   const selected = goals.find(item => item.id === goal)!;
   const services = selected.services.flatMap(id => PUBLIC_SERVICES.filter(service => service.id === id));
@@ -35,20 +37,33 @@ export default function ServiceFinder() {
         {goals.map(item => <button key={item.id} type="button" aria-pressed={goal === item.id} onClick={() => setGoal(item.id)}>{item.label}</button>)}
         <span role="status">{services.length}개 서비스</span>
       </div>
-      <div className={styles.list}>
-        {services.map(service => (
-          <Link key={service.id} href={service.href}>
-            {POSTER[service.id]
-              ? <Image className={styles.thumb} src={`/films53/${POSTER[service.id]}.webp`} alt="" width={176} height={112} sizes="88px" />
-              // shortcut: 포스터 없는 서비스가 구글 지도 하나뿐이라 지도 핀을 쓴다, 더 생기면 service.icon 으로 고른다
-              : <span className={`${styles.thumb} ${styles.thumbIcon}`} aria-hidden="true"><MapPin size={22} /></span>}
-            <div>
-              <h3>{service.title}</h3>
-              <p>{service.id === 'homepage' ? '업종별 시안에 매장 사진과 소개 글을 담아 제작합니다.' : service.desc}</p>
-            </div>
-            <ArrowUpRight size={20} />
-          </Link>
-        ))}
+      <div className={details ? styles.cards : styles.list}>
+        {services.map(service => {
+          const desc = service.id === 'homepage' ? '업종별 시안에 매장 사진과 소개 글을 담아 제작합니다.' : service.desc;
+          const detail = details?.[service.id];
+          return detail ? (
+            <Link key={service.id} id={service.id} href={service.href}>
+              <Image src={`/${POSTER[service.id]}`} alt="" width={1600} height={900} sizes="(max-width: 1023px) 47vw, 370px" />
+              <div>
+                <h3>{service.title}<ArrowUpRight size={20} /></h3>
+                <p>{desc}</p>
+                <dl>
+                  {detail.rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+                </dl>
+                <small>{detail.timeline}</small>
+              </div>
+            </Link>
+          ) : (
+            <Link key={service.id} href={service.href}>
+              <Image className={styles.thumb} src={`/${POSTER[service.id]}`} alt="" width={176} height={112} sizes="88px" />
+              <div>
+                <h3>{service.title}</h3>
+                <p>{desc}</p>
+              </div>
+              <ArrowUpRight size={20} />
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

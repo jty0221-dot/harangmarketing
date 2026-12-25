@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { ANSWER_SENTENCES } from "../lib/seo";
 import { BLOG_UNIT_WITH_COPY, BLOG_UNIT_WITHOUT_COPY, CAFE_TIER_MIN, won } from "../lib/cafe-distribution";
@@ -15,19 +16,19 @@ type Line = { unit: string; price: string };
 type Row = { name: string; href?: string; lines: Line[] };
 
 const ROWS: Row[] = [
-  { name: "플레이스 SEO 최적화", href: "#place", lines: [{ unit: "1회", price: "10~15만원 (업종별)" }] },
+  { name: "플레이스 SEO 최적화", href: "/services/place", lines: [{ unit: "1회", price: "10~15만원 (업종별)" }] },
   { name: "대표키워드 관리", lines: [{ unit: "", price: "키워드 확인 후 안내" }] },
-  { name: "블로그 관리대행", href: "#blog", lines: [{ unit: "편당", price: "평균 3~5만원" }] },
+  { name: "블로그 관리대행", href: "/services/blog-marketing", lines: [{ unit: "편당", price: "평균 3~5만원" }] },
   {
     name: "최적화 블로그 배포",
-    href: "#cafe-distribution",
+    href: "/services/cafe-distribution",
     lines: [
       { unit: "원고 포함 건당", price: won(BLOG_UNIT_WITH_COPY) },
       { unit: "원고 직접 제공 건당", price: won(BLOG_UNIT_WITHOUT_COPY) },
     ],
   },
-  { name: "카페 단건 배포 (등급별)", href: "#cafe-distribution", lines: [{ unit: "건당", price: `${won(CAFE_TIER_MIN)}부터` }] },
-  { name: "파워컨텐츠", href: "#powercontents", lines: [{ unit: "편당", price: "5만원" }] },
+  { name: "카페 단건 배포 (등급별)", href: "/services/cafe-distribution", lines: [{ unit: "건당", price: `${won(CAFE_TIER_MIN)}부터` }] },
+  { name: "파워컨텐츠", href: "/services/powercontents", lines: [{ unit: "편당", price: "5만원" }] },
 ];
 
 const NOTES = [
@@ -86,14 +87,14 @@ export default function ServicePriceAnswer() {
                   style={{ borderTop: "1px solid var(--h-border)" }}
                 >
                   {r.href ? (
-                    <a
+                    <Link
                       href={r.href}
                       className="group inline-flex items-center gap-0.5 min-w-0 text-sm md:text-[15px] font-semibold hover:text-blue-600 transition-colors"
                       style={{ color: "var(--h-dark)" }}
                     >
                       {r.name}
                       <ChevronRight size={14} className="shrink-0 opacity-40 group-hover:opacity-100" />
-                    </a>
+                    </Link>
                   ) : (
                     <span className="min-w-0 text-sm md:text-[15px] font-semibold" style={{ color: "var(--h-dark)" }}>
                       {r.name}

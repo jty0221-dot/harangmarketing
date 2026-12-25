@@ -19,18 +19,6 @@ export default function ServicePlayer({film,name,steps,agency=false}:Props){
   const [silent,setSilent]=useState(true);
   const seconds=agency?6:4;
   const src=(agency?'/agency59/':'/films53/')+film;
-  const deferred = film.startsWith('services-');
-  useEffect(()=>{
-    const video=ref.current;
-    if (!video || !deferred) return;
-    const poster=new IntersectionObserver(([entry])=>{
-      if (!entry.isIntersecting) return;
-      if (!video.poster) video.poster=src+'.webp';
-      poster.disconnect();
-    },{rootMargin:'480px 0px'});
-    poster.observe(video);
-    return ()=>poster.disconnect();
-  },[deferred,src]);
   function attach(v:HTMLVideoElement){
     if(v.hasAttribute('src'))return;
     const compact=window.matchMedia('(max-width: 900px)').matches;
@@ -103,7 +91,7 @@ export default function ServicePlayer({film,name,steps,agency=false}:Props){
   }
   return <div ref={player} className={s.player} role="group" aria-label={name+' 영상'}>
     <div className={s.screen}>
-      <video ref={ref} aria-label={name+' 소개 · '+steps.join(', ')} preload="none" poster={deferred?undefined:src+'.webp'} muted={silent} playsInline
+      <video ref={ref} aria-label={name+' 소개 · '+steps.join(', ')} preload="none" poster={src+'.webp'} muted={silent} playsInline
         onPlaying={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
         onEnded={()=>{setEnded(true);setPlaying(false);}} onError={()=>{setFailed(true);setPlaying(false);}}/>
     </div>

@@ -946,10 +946,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p className="text-blue-100 text-sm mb-7">상담 비용 0원 · 업종 분석 무료 · 카카오톡 24시간 접수</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
-                href={slug === "google-maps-seo" ? "/services/google-business-profile" : "/contact"}
+                href={slug === "google-maps-seo" ? "/services/google-business-profile" : slug === "kakaomap-marketing-guide" ? "/services/kakaomap" : "/contact"}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-blue-700 font-black text-sm hover:bg-blue-50 transition-colors shadow-sm"
               >
-                {slug === "google-maps-seo" ? "구글 지도 대행 범위 보기" : "무료 상담 신청"} <ArrowRight size={14} />
+                {slug === "google-maps-seo" ? "구글 지도 대행 범위 보기" : slug === "kakaomap-marketing-guide" ? "카카오맵 대행 범위 보기" : "무료 상담 신청"} <ArrowRight size={14} />
               </Link>
               <a
                 href="https://pf.kakao.com/_MuUkG/chat"

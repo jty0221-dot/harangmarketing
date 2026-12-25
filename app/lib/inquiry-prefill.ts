@@ -9,6 +9,11 @@ const SERVICES: Record<string, string> = {
   "influencer-distribution": "인플루언서 배포",
   homepage: "홈페이지 제작",
   photo: "사진촬영",
+  blog: "블로그 마케팅",
+  powercontents: "파워컨텐츠 원고",
+  "naver-ads": "네이버 광고 운영대행",
+  kakaomap: "카카오맵 매장관리",
+  "blog-design": "홈페이지형 블로그",
 };
 
 export function inquiryPrefill(query: URLSearchParams) {
