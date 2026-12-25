@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 // 만든 폴더를 실제 브라우저로 열어 본다. 하나라도 틀리면 종료 코드 1 (build.py 가 올릴 파일을 바꾸지 않는다)
-const fs = require('fs'), path = require('path'), http = require('http'), { open } = require('./browser.cjs')
+const fs = require('fs'), path = require('path'), http = require('http'), { open, listen } = require('./browser.cjs')
 const dir = path.resolve(process.argv[2]), type = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' }
 const server = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')), hit = f.startsWith(dir) && fs.existsSync(f); r.writeHead(hit ? 200 : 404, { 'content-type': type[path.extname(f)] || 'text/plain' }); r.end(hit ? fs.readFileSync(f) : '') })
 const bad = [], ok = (c, ...t) => { if (!c) bad.push(t.join(' ')) }
-server.listen(0, '127.0.0.1', async () => {
-  const B = 'http://127.0.0.1:' + server.address().port + '/', b = await open()
+listen(server).then(async B => {
+  const b = await open()
   const page = async w => { const c = await b.newContext({ viewport: { width: w, height: 850 }, reducedMotion: 'reduce' }), p = await c.newPage(); await c.route(u => !u.href.startsWith(B), r => r.abort()); p.on('pageerror', e => bad.push('화면 오류 ' + e.message)); p.on('response', r => { if (r.status() > 399) bad.push(r.status() + ' ' + r.url()) }); return p }
   const go = async (p, u) => { await p.goto(B + u); await p.waitForLoadState('load') }
   const look = p => p.evaluate(() => ({ n: document.querySelectorAll('#list h3 a').length, first: document.querySelector('#list h3 a')?.textContent, pins: document.querySelectorAll('.pin24').length, wide: document.documentElement.scrollWidth > innerWidth }))

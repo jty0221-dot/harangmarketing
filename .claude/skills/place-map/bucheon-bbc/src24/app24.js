@@ -14,7 +14,7 @@ el('zoom85').onclick=e=>{if(e.target===el('zoom85'))el('zoom85').close()};
 const group96=d=>gu96[d]?'부천':away96.includes(d)?'타지역':'상담·출장';
 
 // 화면 상태: 동네, 분류, 저장한 곳, 공유받은 목록, 지도에서 고른 업체, 공유로 들어온 업체, 가까운 순(ask 는 되돌아와서 다시 켤지)
-let area='',cat=0,mine=false,pick=[],at='',lead='',near=false,ask=false,me=null,saved=new Set(),counts={};
+let area='',cat=0,mine=false,pick=[],at='',lead='',near=false,ask=false,me=null,meAt=0,saved=new Set(),counts={};
 try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(n=>data.some(r=>r[0]===n)))}catch{}
 const query=()=>el('q').value.trim(),exact=()=>data.find(r=>r[0]===query());
 
@@ -37,15 +37,19 @@ const kinds={};labels.forEach((l,i)=>{if(i)for(const w of [l,...l.split(/[· ]/)
 // 한 글자는 낱말 전체가 같은 곳을 먼저 찾는다 ('회'가 세무회계에 걸리지 않게)
 const hit=(i,w)=>kinds[w]!==undefined?kinds[w]===data[i][2]:w.length>1?hay[i].some(h=>h.includes(w)):hay.some(h=>h.includes(w))?hay[i].includes(w):hay[i].some(h=>h.startsWith(w));
 const station=w=>stops.findIndex(([s])=>s===w||(alias[s]||[]).includes(w));
-const places=[...stops.map(s=>s[0]),...Object.values(alias).flat(),...Object.keys(gu96),'부천'].sort((a,b)=>b.length-a.length);
-const placed=()=>{const w=norm(query());return !!gu96[w]||station(w)>=0};
+// 지도에 그려진 24개 동. 아직 업체가 없는 동을 찾으면 그 둘레에서 가까운 곳을 보여 준다
+const lands=[...document.querySelectorAll('.land9 path[id^=dong-]')].map(p=>p.id.slice(5));
+const places=[...stops.map(s=>s[0]),...Object.values(alias).flat(),...lands,'부천'].sort((a,b)=>b.length-a.length);
+const placed=()=>{const w=norm(query());return lands.includes(w)||station(w)>=0};
 // score: 2 상호·업종·동네·메뉴에서 찾음, 1 소개 글에만 있음, 0 없음
 function find(q){
  const words=q.split(/\s+/).map(norm).map(w=>w.replace(/^부천시(?!청)/,'부천').replace(/(\D)\d동$/,'$1동')).filter(w=>w&&!['근처','주변','추천','가게','업체','곳'].includes(w));
- const test=list=>{const st=list.map(station);return {st:st.find(s=>s>=0)??-1,dong:list.find(w=>gu96[w])||'',has:i=>list.every((w,j)=>st[j]>=0||gu96[w]||hit(i,w)),score:i=>Math.min(2,...list.map((w,j)=>hit(i,w)||st[j]>=0&&gap(spot(data[i][0]),stops[st[j]].slice(1))<=1000?2:w.length>1&&intro[i].includes(w)?1:0))}};
- const f=test(words);if(!words.length||data.some((r,i)=>f.score(i)))return f;
- const g=test(words.flatMap(w=>{const p=places.find(p=>w.startsWith(p)&&w.length>p.length);if(p)return [p,w.slice(p.length).replace(/^(근처|주변|역)/,'')].filter(Boolean);const s=w.length>1&&stops.find(s=>s[0].startsWith(w));return s?[s[0]]:[w]}));
- return data.some((r,i)=>g.score(i))||f.st<0&&!f.dong&&(g.st>=0||g.dong)?g:f
+ // 한 글자는 앞뒤 낱말과 붙여 본다 ('네일 샵', '부천 역')
+ const known=w=>station(w)>=0||hay.some(h=>h.some(x=>x.includes(w)))||intro.some(t=>t.includes(w)),glue=l=>l.reduce((a,w)=>{const p=a[a.length-1];if(p&&(w.length===1||p.length===1)&&known(p+w))a[a.length-1]=p+w;else a.push(w);return a},[]);
+ const test=list=>{const st=list.map(station);return {st:st.find(s=>s>=0)??-1,dong:list.find(w=>gu96[w])||'',land:list.find(w=>lands.includes(w))||'',has:i=>list.every((w,j)=>st[j]>=0||lands.includes(w)||hit(i,w)),score:i=>Math.min(2,...list.map((w,j)=>hit(i,w)||st[j]>=0&&gap(spot(data[i][0]),stops[st[j]].slice(1))<=1000?2:w.length>1&&intro[i].includes(w)?1:0))}};
+ const f=test(glue(words));if(!words.length||data.some((r,i)=>f.score(i)))return f;
+ const g=test(glue(words).flatMap(w=>{const p=!lands.includes(w)&&places.find(p=>w.startsWith(p)&&w.length>p.length);if(p)return [p,w.slice(p.length).replace(/^(근처|주변|역)/,'')].filter(Boolean);const s=w.length>1&&stops.find(s=>s[0].startsWith(w));return s?[s[0]]:[w]}));
+ return data.some((r,i)=>g.score(i))||f.st<0&&!f.land&&(g.st>=0||g.land)?g:f
 }
 
 // 순서는 업종을 골고루 섞어 매일 한 칸씩 돌린다. 공유로 들어온 업체는 맨 앞, 따로 권하지 않는 두 곳은 맨 뒤
@@ -79,14 +83,17 @@ function link(){
 let seen=null,title='';
 function sync(){
  el('address9').value=link();document.title=(title?title+' | ':'')+'부천 사장님 지도';
- const a=args(false),u=location.pathname+(a?'?'+a:''),was=seen;if(u===was)return;
+ // 위치와 '저장한 곳' 화면은 주소에 넣지 않고 이 창의 방문 기록에만 적어 둔다. 업체를 보고 돌아오면 그대로 이어진다
+ const a=args(false),u=location.pathname+(a?'?'+a:''),was=seen,note=()=>{try{history.replaceState({...history.state,me:near?me:null,t:meAt,own:mine},'')}catch{}};if(u===was)return note();
  seen=u;
  // 전체 지도에서 들어간 첫 화면만 기록에 남겨, 휴대폰 뒤로 가기가 전체 지도로 돌아오게 한다
  try{if(a&&was===location.pathname)history.pushState({map:1},'',u);else if(!a&&!mine&&!near&&history.state?.map)history.back();else history.replaceState(history.state,'',u)}catch{}
+ note()
 }
 function read(){
  const p=new URLSearchParams(location.search),by=k=>Object.keys(keys24).find(n=>keys24[n]===k)||'',want=norm(p.get('shop')||''),s=want&&data.find(r=>[r[0],alias24[r[0]]||''].some(n=>norm(n)===want));
- near=false;ask=p.has('near');area='';cat=0;mine=false;pick=[];at='';el('q').value='';
+ const kept=history.state||{};near=!!kept.me&&Date.now()-kept.t<18e5;if(near){me=kept.me;meAt=kept.t}
+ ask=!near&&p.has('near');area='';cat=0;mine=!!kept.own&&saved.size>0;pick=[];at='';el('q').value='';
  if(s&&quiet24.includes(s[0]))el('q').value=s[0];
  else if(s){at=s[0];area=gu96[s[3]]?s[3]:group96(s[3])}
  else{
@@ -107,9 +114,9 @@ function render(){
 clearTimeout(wait);
 const q=query(),f=find(q),one=exact(),from=near&&me?me:f.st>=0?stops[f.st].slice(1):null;
 let base=data.filter((r,i)=>(!cat||cat===r[2]+1)&&(!mine||saved.has(r[0]))&&(!pick.length||pick.includes(r[0]))&&(one?r===one:f.score(i)));
-// 역이나 동네 안에 없으면 3km 안에서 가까운 세 곳까지 보여 준다
-const mid=f.st>=0?stops[f.st].slice(1):f.dong&&(b=>[b.x+106+b.width/2,b.y+9+b.height/2])(el('dong-'+f.dong).getBBox());let wider=false;
-if(!base.length&&q&&mid&&!one){base=data.filter((r,i)=>(!cat||cat===r[2]+1)&&(!mine||saved.has(r[0]))&&!quiet24.includes(r[0])&&f.has(i)&&gap(spot(r[0]),mid)<=3000).sort((x,y)=>gap(spot(x[0]),mid)-gap(spot(y[0]),mid)).slice(0,3);wider=base.length>0}
+// 역이나 동네 안에 없으면 3km 안에서 가까운 세 곳까지 보여 준다. 업체가 없는 동네 이름만 찾았으면 여섯 곳까지
+const bare=!!f.land&&!f.dong&&norm(q)===f.land,mid=f.st>=0?stops[f.st].slice(1):f.land&&(b=>[b.x+106+b.width/2,b.y+9+b.height/2])(el('dong-'+f.land).getBBox());let wider=false;
+if(!base.length&&q&&mid&&!one){base=data.filter((r,i)=>(!cat||cat===r[2]+1)&&(!mine||saved.has(r[0]))&&!quiet24.includes(r[0])&&f.has(i)&&gap(spot(r[0]),mid)<=3000).sort((x,y)=>gap(spot(x[0]),mid)-gap(spot(y[0]),mid)).slice(0,bare?6:3);wider=base.length>0}
 const size=d=>base.filter(r=>r[3]===d||group96(r[3])===d).length;
 let hits=base.filter(r=>!area||area===r[3]||area===group96(r[3]));
 if(from)hits.sort((a,b)=>{const x=gap(spot(a[0]),from),y=gap(spot(b[0]),from);return x===y?0:x-y});
@@ -129,7 +136,7 @@ for(const b of el('bydong').children){
 for(const [id,d] of [['other','상담·출장'],['outside','타지역'],['every','']]){el(id).textContent=(d||'전체')+' '+(d?size(d):base.length);press(el(id),area===d)}
 el('count').textContent=(title||'전체 업체')+' '+hits.length+'곳';
 el('jump').textContent='목록 '+hits.length+' ↓';
-el('found24').hidden=!title;el('found24').textContent=hits.length?hits.length+'곳 보기 ↓':'결과가 없어요';
+el('found24').hidden=!title;el('found24').className=hits.length?'':'late24';el('found24').textContent=hits.length?hits.length+'곳 보기 ↓':'결과가 없어요';
 
 // 확대할 범위: 동네, 업체 하나, 역 검색, 내 주변, 저장·공유받은 곳
 const pinned=hits.filter(r=>spot(r[0])),zone=gu96[area]?area:!area&&!one&&f.st<0&&!near?f.dong:'',points=l=>l.map(r=>spot(r[0]));let rows=[],frame=[];
@@ -143,10 +150,10 @@ if(!rows.some(r=>r[0]===at))at='';
 // 핀이 적으면 가까운 역까지 보이게 넓힌다
 if(frame.length&&rows.length<4)for(const s of stops)if(rows.some(r=>gap(spot(r[0]),s.slice(1))<=900))frame.push(s.slice(1));
 for(const p of document.querySelectorAll('.on24'))p.classList.remove('on24');
-const lit=zone||one&&gu96[one[3]]&&one[3];if(lit)el('dong-'+lit).classList.add('on24');
+const lit=zone||one&&gu96[one[3]]&&one[3]||wider&&f.land;if(lit)el('dong-'+lit).classList.add('on24');
 const no=new Map(rows.map((r,i)=>[r[0],i+1])),rest=frame.length?hits.length-rows.length:0,name=title||'내 주변';
-el('folio24').textContent=frame.length?name+' 위치':'부천시 동네별 업체';
-el('gu24').textContent=lit?gu96[lit]:'오정구 · 원미구 · 소사구';
+el('folio24').textContent=frame.length?name+' 위치':title?title+' '+hits.length+'곳':'부천시 동네별 업체';
+el('gu24').textContent=lit?gu96[lit]||'부천시':'오정구 · 원미구 · 소사구';
 el('caption').textContent=frame.length?name+' '+hits.length+'곳':'부천 '+size('부천')+'곳 · '+Object.values(counts).filter(Boolean).length+'개 동네';
 el('tip24').textContent=!frame.length?'동네를 누르면 가게 위치가 번호로 나옵니다. 숫자는 업체 수입니다.':rows.length?'번호는 가게 위치이고 목록 번호와 같습니다.'+(rest>0?' 나머지 '+rest+'곳은 목록에서 방문 방법을 확인하세요.':''):hits.length?'이 동네 업체는 방문 위치를 미리 문의해 주세요.':'조건에 맞는 업체가 없어요. 아래 목록에서 조건을 빼 보세요.';
 view(rows,frame);
@@ -156,7 +163,7 @@ const none=mine&&!saved.size?'저장한 업체가 없어요':q&&!gu96[norm(q)]&&
 const size0=(a,c,m,g,o)=>data.filter((r,i)=>(!c||c===r[2]+1)&&(!m||saved.has(r[0]))&&(!pick.length||pick.includes(r[0]))&&(!a||a===r[3]||a===group96(r[3]))&&(o?r===o:g.score(i))).length;
 const on=hits.length?[]:[area&&['area',area,size0('',cat,mine,f,one)],cat&&['cat',labels[cat],size0(area,0,mine,f,one)],mine&&['mine','저장한 곳',size0(area,cat,false,f,one)],q&&['q','검색어',size0(area,cat,mine,find(''))]].filter(Boolean);
 const less=on.length>1?on.filter(x=>x[2]).map(([k,t,n])=>'<button data-off="'+k+'">'+t+' 빼고 '+n+'곳 보기</button>').join(''):'';
-el('list').innerHTML=(wider?'<p class="got24">'+(f.st>=0?stops[f.st][0]+' 1km 안':f.dong)+'에는 없어요. 가까운 곳부터 보여 드려요.</p>':'')+(pick.some(n=>!saved.has(n))?'<p class="got24">공유받은 목록입니다. <button data-keep="1">내 저장한 곳에 담기</button></p>':'')+(hits.map((r,j)=>{let [n,k,c,d,t,u,s]=r,i=data.indexOf(r),m=[notes96[n],far(n,f.st)].filter(Boolean).join(' · ');return '<article data-name="'+h(n)+'" class="'+(roles631[n]?(roles631[n]==='방장'?'host631':'team631'):'')+(at===n?' at24':'')+'">'+cover85(n,i,j<3)+(no.has(n)?'<b class="no24 c'+c+'" title="지도 번호">'+no.get(n)+'</b>':'')+'<div class="detail85">'+badge631(n)+'<div class="row"><span class="tag">'+h(k)+'</span><small>'+(gu96[d]?gu96[d]+' '+d:d)+'</small><button class="save push" aria-pressed="'+saved.has(n)+'" aria-label="'+h(n)+' 저장" data-save="'+h(n)+'">'+(saved.has(n)?'저장됨':'저장')+'</button></div><h3><a href="/s/'+keys24[n]+'.html">'+h(n)+'</a></h3><p>'+h(t)+'</p>'+(m?'<span class="geo96">'+h(m)+'</span>':'')+'</div><div class="row links85"><a class="primary" rel="noopener noreferrer" target="_blank" href="'+h(u)+'">'+h(s)+' ↗</a>'+way(n)+'</div><div class="link9"><button data-send="'+h(n)+'">공유하기</button><button data-copy="'+i+'">소개 복사</button>'+(norank24.includes(n)?'':'<a href="/?m=place&amp;shop='+encodeURIComponent(n)+'">진단·순위 ↗</a>')+'</div></article>'}).join('')||'<article><h3>'+none+'</h3><p>동네, 역 이름, 업종으로 다시 찾아보세요. 예: 신중동역, 국수, 세무사</p>'+(less&&'<div class="link9 less24">'+less+'</div>')+'<div class="link9"><button data-reset="1">전체 업체 보기</button><button data-form="1">사장님이신가요? 등록 요청</button></div></article>');
+el('list').innerHTML=(wider?'<p class="got24">'+(f.st>=0?stops[f.st][0]+' 1km 안':f.land)+(bare?'에는 아직 등록된 업체가 없어요':'에는 없어요')+'. 가까운 곳부터 보여 드려요.</p>':'')+(pick.some(n=>!saved.has(n))?'<p class="got24">공유받은 목록입니다. <button data-keep="1">내 저장한 곳에 담기</button></p>':'')+(hits.map((r,j)=>{let [n,k,c,d,t,u,s]=r,i=data.indexOf(r),m=[notes96[n],far(n,f.st)].filter(Boolean).join(' · ');return '<article data-name="'+h(n)+'" class="'+(roles631[n]?(roles631[n]==='방장'?'host631':'team631'):'')+(at===n?' at24':'')+'">'+cover85(n,i,j<3)+(no.has(n)?'<b class="no24 c'+c+'" title="지도 번호">'+no.get(n)+'</b>':'')+'<div class="detail85">'+badge631(n)+'<div class="row"><span class="tag">'+h(k)+'</span><small>'+(gu96[d]?gu96[d]+' '+d:d)+'</small><button class="save push" aria-pressed="'+saved.has(n)+'" aria-label="'+h(n)+' 저장" data-save="'+h(n)+'">'+(saved.has(n)?'저장됨':'저장')+'</button></div><h3><a href="/s/'+keys24[n]+'.html">'+h(n)+'</a></h3><p>'+h(t)+'</p>'+(m?'<span class="geo96">'+h(m)+'</span>':'')+'</div><div class="row links85"><a class="primary" rel="noopener noreferrer" target="_blank" href="'+h(u)+'">'+h(s)+' ↗</a>'+way(n)+'</div><div class="link9"><button data-send="'+h(n)+'">공유하기</button><button data-copy="'+i+'">소개 복사</button>'+(norank24.includes(n)?'':'<a href="/?m=place&amp;shop='+encodeURIComponent(n)+'">진단·순위 ↗</a>')+'</div></article>'}).join('')||'<article><h3>'+none+'</h3><p>동네, 역 이름, 업종으로 다시 찾아보세요. 예: 신중동역, 국수, 세무사</p>'+(less&&'<div class="link9 less24">'+less+'</div>')+'<div class="link9"><button data-reset="1">전체 업체 보기</button><button data-form="1">사장님이신가요? 등록 요청</button></div></article>');
 sync()
 }
 
@@ -223,10 +230,13 @@ function card(rows){
 
 // 누르기
 function jump(){el('heading').scrollIntoView({block:'start'})}
-function show(){if(innerWidth<=800)last?el('chart').scrollIntoView({block:'nearest'}):jump()}
+function show(){if(innerWidth<=800||innerHeight<=480)last?el('chart').scrollIntoView({block:'nearest'}):jump()}
 function leave(place){if(exact()||place&&placed())el('q').value='';pick=[];lead='';at=''}
 function choose(d){leave(true);area=area===d?'':d;render();if(area)show()}
-function go(d){if(area!==d&&!counts[d]&&!exact()&&!placed()&&!pick.length)return toast(d+(all(d)?'에는 조건에 맞는 업체가 없어요.':'에는 아직 등록된 업체가 없어요.'));choose(d)}
+// 업체가 없는 동네를 누르면 그 둘레에서 가까운 곳을 보여 준다
+function go(d){
+ if(!gu96[d]){if(mine)return toast(d+'에는 아직 등록된 업체가 없어요.');leave(true);area='';near=ask=false;el('q').value=d;render();return show()}
+ if(area!==d&&!counts[d]&&!exact()&&!placed()&&!pick.length)return toast(d+'에는 조건에 맞는 업체가 없어요.');choose(d)}
 function reset(own){area='';cat=0;mine=own===true;pick=[];at='';lead='';near=ask=false;el('q').value='';render()}
 function send(n){const [,k,,d]=data.find(r=>r[0]===n);share(n+' · '+(gu96[d]?'부천 '+d+' ':'')+k,shopURL(n))}
 let wait=0;
@@ -254,19 +264,19 @@ el('chartMode').onclick=()=>{
 el('other').onclick=()=>choose('상담·출장');el('outside').onclick=()=>choose('타지역');el('every').onclick=()=>choose('');el('jump').onclick=el('found24').onclick=jump;el('up').onclick=()=>scrollTo(0,0);el('clear').onclick=reset;el('back74').onclick=()=>el('areas').scrollIntoView({block:'start'});
 el('mine').onclick=()=>{reset(!mine);if(mine)show()};
 // 한글을 치는 동안 화면이 깜빡이지 않게 잠깐 기다린다. 새로 찾으면 앞에서 고른 동네는 풀고, 분류는 맞는 곳이 있을 때만 남긴다
-el('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(()=>{area='';at='';lead='';mine=false;pick=[];const f=find(query());if(f.st>=0||f.dong)near=ask=false;if(cat&&!data.some((r,i)=>cat===r[2]+1&&f.score(i)))cat=0;render()},180)};
+el('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(()=>{area='';at='';lead='';mine=false;pick=[];const f=find(query()),spotted=f.st>=0||f.land;if(spotted)near=ask=false;if(cat&&!data.some((r,i)=>cat===r[2]+1&&(f.score(i)||spotted&&f.has(i))))cat=0;render()},180)};
 el('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.blur();setTimeout(show,200)}};
-// 가까운 순: 위치는 이 기기에서만 쓰고 저장하지 않는다. 주소에는 켰다는 표시만 남겨, 업체를 보고 돌아오면 허락해 둔 기기에서만 다시 켠다
+// 가까운 순: 위치는 이 기기에서만 쓰고 밖으로 보내지 않는다. 주소에는 켰다는 표시만 남기고, 30분이 지났으면 허락해 둔 기기에서만 다시 켠다
 function locate(back){
  const tip=' 신중동역처럼 역 이름으로 검색해 보세요.',stop=t=>back?drop():toast(t+tip),no=e=>stop(e?.code===1?'위치 사용이 꺼져 있어요.':'위치를 확인하지 못했어요.');
  if(!navigator.geolocation)return no();
- if(!back)toast('위치를 확인하고 있어요. 이 기기에서만 쓰고 저장하지 않아요.');
+ if(!back)toast('위치를 확인하고 있어요. 이 기기에서만 쓰고 밖으로 보내지 않아요.');
  navigator.geolocation.getCurrentPosition(({coords:c})=>{
   const a=map24.aff,x=c.longitude-126.78,y=c.latitude-37.5,here=[a[0]+a[1]*x+a[2]*y,a[3]+a[4]*x+a[5]*y];
   if(c.accuracy>3000)return stop('지금 잡힌 위치가 정확하지 않아요.');
   if(Math.min(...Object.values(map24.geo).map(p=>gap(p,here)))>15000)return stop('부천에서 멀리 계신 것 같아요.');
   if(back&&!ask)return;
-  me=here;near=true;ask=false;if(back)return render();
+  me=here;meAt=Date.now();near=true;ask=false;if(back)return render();
   area='';at='';lead='';if(placed()||exact())el('q').value='';render();show();toast('가까운 순으로 정리했어요. 거리는 직선 기준이에요.')
  },no,{timeout:15000,maximumAge:300000})
 }

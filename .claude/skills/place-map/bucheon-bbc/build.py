@@ -12,7 +12,7 @@ import hashlib, html, json, math, os, re, shutil, subprocess, sys, time, urllib.
 from datetime import datetime
 from pathlib import Path
 
-sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+sys.stdout.reconfigure(encoding='utf-8', errors='replace', line_buffering=True)
 HERE = Path(__file__).resolve().parent
 SITE = 'https://bucheon-bbc.vercel.app/'
 DATA = json.loads((HERE / 'data24.json').read_text(encoding='utf8'))
@@ -97,7 +97,7 @@ def take(p):
 NEW, QUIET, CLOSED, ITEM, ALIAS = DATA['new'], set(DATA['quiet']), set(DATA['closed']), DATA['item'], DATA['alias']
 # 업종별로 같이 찾는 말 (화면에는 보이지 않는다)
 TAG = {
-    '고깃집': '맛집 밥집 식당 식사 고기 구이 회식', '닭칼국수': '맛집 밥집 식당 식사 국수 점심', '오리 전문점': '맛집 밥집 식당 식사 오리고기 회식', '아구찜': '맛집 밥집 식당 식사 해물 아귀찜',
+    '고깃집': '맛집 밥집 식당 식사 고기 고기집 구이 회식', '닭칼국수': '맛집 밥집 식당 식사 국수 점심', '오리 전문점': '맛집 밥집 식당 식사 오리고기 회식', '아구찜': '맛집 밥집 식당 식사 해물 아귀찜',
     '이자카야': '맛집 술집 일식 회 사시미 회식', '주점': '맛집 술집 안주 회식', '수제 퓨전한식 주점': '맛집 술집 안주 한식주점 식사', '국수': '맛집 밥집 식당 식사 점심', '꼬마김밥 · 분식': '맛집 밥집 식당 식사 떡볶이 점심',
     '카페': '커피 디저트 케이크 빵 빵집', '파티룸': '모임 대관 공간대여 노래방 보드게임', '보드게임방': '보드게임카페 놀거리 모임 데이트',
     '미용실': '뷰티 헤어 머리 헤어샵 염색 탈색 파마 펌 컷 커트', '네일케어': '뷰티 네일샵 네일아트 손톱 발톱 뷰티샵', '속눈썹샵': '속눈썹펌 속눈썹연장 뷰티샵', '눈썹문신': '반영구 눈썹샵 뷰티샵', '토탈 뷰티테라피': '피부관리 속눈썹 뷰티샵 에스테틱', '재활 PT': '피티 헬스 헬스장 운동 트레이닝', '건강 뉴트리션': '영양제 건강식품',
@@ -191,9 +191,11 @@ def way(n):
         (a, b, c, d, f, g), (x, y) = geo['aff'], geo['geo'][n]
         x, y, z = x - a, y - d, b * g - c * f
         return 'https://map.kakao.com/link/to/' + urllib.request.quote(n.replace(',', ''), safe='') + f',{37.5 + (b * y - f * x) / z:.6f},{126.78 + (g * x - c * y) / z:.6f}'
-    return 'https://map.naver.com/p/entry/place/' + pid[n] if n in pid else ''
+    return naver.get(n, '')
 
 
+# 대표 링크가 네이버플레이스가 아닌 업체의 네이버 지도 주소 (전화·영업시간·리뷰를 볼 수 있게)
+naver = {r[0]: 'https://map.naver.com/p/entry/place/' + pid[r[0]] for r in data if r[0] in pid and r[6] != '네이버플레이스'}
 ways = {r[0]: way(r[0]) for r in data if way(r[0])}
 gap = lambda a, b: math.dist(a, b) * PX
 meter = lambda m: f'{max(10, round(m / 50) * 50)}m' if m < 975 else f'{m / 1000:.1f}km'
@@ -488,8 +490,10 @@ for r in data:
             o['address'] = {'@type': 'PostalAddress', 'addressCountry': 'KR', 'addressRegion': '경기도', 'addressLocality': '부천시 ' + gu[d], 'streetAddress': d}
         ld = '<script type="application/ld+json">' + Jm(o).replace('<', '\\u003c') + '</script>'
     # 지도에 핀이 없는 업체는 빈 동네나 다른 업체의 핀으로 보내지 않는다
-    back = (f'/map.html?dong={SLUG[d]}&at={k}', '부천 지도에서 같이 보기') if n in geo['geo'] else ('/map.html', '모임 업체 지도 보기')
+    back = (f'/map.html?dong={SLUG[d]}&at={k}', '부천 지도에서 같이 보기') if n in geo['geo'] else (f'/map.html?at={k}', '모임 업체 지도 보기')
     go = (f'<a class="go" rel="noopener noreferrer" target="_blank" href="{ways[n]}">{"길찾기" if n in geo["geo"] else "네이버 지도"} ↗</a>' if n in ways else '')
+    if n in naver and n in geo['geo']:
+        go += f'<a class="nv" rel="noopener noreferrer" target="_blank" href="{naver[n]}">네이버 지도 ↗</a>'
     more = ''
     if not quiet:
         more = '<section><h2>부천 사업자 모임의 다른 업체</h2><div class="more">' + ''.join(
