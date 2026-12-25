@@ -11,6 +11,7 @@ import re
 import sys
 import json
 import time
+import hashlib
 import subprocess
 import urllib.request
 
@@ -50,9 +51,6 @@ else:
 # 그래서 뱃지를 왼쪽 끝에서만 찾고 한 행의 높이를 막는다. 카페 게시판은 예전 그대로 둔다.
 BADGE_MAX_X = None if BOARD == "cafe" else 80
 MAX_ROW_H = None if BOARD == "cafe" else 400
-# 올인원 캡처는 서로 너무 닮아 12x12 해시로는 다른 캡처끼리 거리가 0 이 나온다 (2026-11-19 실측).
-# 32x32 에서는 다른 캡처 24 이상 · 같은 캡처(팔레트 축소 뒤) 6 이하라 12 로 가른다.
-HASH_N = 12 if BOARD == "cafe" else 32
 
 PUBLIC_REF = os.path.join(REPO, *PUBLIC_DIR.split("/"))
 TS_FILE = os.path.join(REPO, "app", "lib", "cafe-distribution.ts")
@@ -61,6 +59,7 @@ INF_FILE = os.path.join(REPO, "app", "lib", "influencer-ref.json")   # allinone 
 PENDING = os.path.join(WORK, "pending")      # 키워드 판독 대기 중인 조각
 SHEETS = os.path.join(WORK, "sheets")        # 판독용 대조표
 LEDGER = os.path.join(WORK, "ledger.json")   # 이미 훑은 게시글·이미지 기록
+BATCH_LEDGER = os.path.join(PENDING, "ledger.json")   # 이번 묶음까지 더한 기록. 반영이 끝나야 LEDGER 가 된다
 
 # ── 잘라내기 파라미터 ────────────────────────────────────────────────
 BANNER_SKIP = 900     # 상단 배너로 보고 무시할 높이
@@ -69,7 +68,7 @@ MIN_ROW_H = 200       # 이보다 짧으면 캡처 한 행으로 보지 않는�
 MAX_TAIL = 380        # 마지막 행의 최대 높이
 MIN_SRC_W = 900       # 본문 이미지 최소 폭 (배너·로고 걸러내기)
 MIN_SRC_H = 1500      # 본문 이미지 최소 높이
-HAMMING = 6 if BOARD == "cafe" else 12   # aHash 해밍거리 이 이하면 같은 캡처로 본다
+KEY_BOX = (54, 14, 780, 64)   # 검색창에서 N 로고와 날짜 딱지 사이, 검색어가 그려지는 자리
 QUANTIZE = 192        # 저장 시 팔레트 색 수 (용량 60% 절감, 육안 차이 없음)
 
 
@@ -80,16 +79,16 @@ def get(url, binary=False, timeout=120):
     return data if binary else data.decode("utf-8", "replace")
 
 
-def ahash(im, n=HASH_N):
-    """평균 해시. 재인코딩·팔레트 축소에도 값이 거의 변하지 않아 중복 판정에 쓴다."""
-    g = im.convert("L").resize((n, n), Image.LANCZOS)
-    px = list(g.getdata())
-    avg = sum(px) / len(px)
-    return "".join("1" if p > avg else "0" for p in px)
+def text_key(im):
+    """검색창에 그려진 검색어 글자 그림의 지문. 글자가 없으면 빈 문자열.
 
-
-def hamming(a, b):
-    return sum(1 for x, y in zip(a, b) if x != y)
+    화면 전체를 비교하면 검색어만 다른 캡처가 서로 같다고 나온다. 2026-12-25 실측에서
+    글 121건의 조각 2,560장 가운데 서로 다른 2,297장을 498장으로 줄여 버렸다.
+    게시판은 지난 캡처를 그대로 다시 붙이므로 글자 그림이 똑같을 때만 같은 캡처로 본다.
+    """
+    ink = im.convert("L").crop(KEY_BOX).point(lambda p: 255 if p < 110 else 0)
+    box = ink.getbbox()
+    return hashlib.md5(repr(box[2] - box[0]).encode() + ink.crop(box).tobytes()).hexdigest() if box else ""
 
 
 def row_starts(img):
@@ -277,7 +276,7 @@ def load_inf():
     return []
 
 
-def save_ledger(led):
+def save_ledger(led, path=LEDGER):
     os.makedirs(WORK, exist_ok=True)
-    with open(LEDGER, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(led, f, ensure_ascii=False, indent=1)
