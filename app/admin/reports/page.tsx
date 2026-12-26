@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { AdminHeader, AdminFooter } from "../AdminNav";
 import RichTextEditor from "../RichTextEditor";
+import { parseCharts, type ReportCharts } from "../../lib/report-charts";
 
 interface Metric {
   label: string;
@@ -23,6 +24,7 @@ interface Report {
   period: string;
   summary: string;
   metrics: Metric[];
+  charts: ReportCharts | null;
   body: string;
   requests: string;
   status: "draft" | "published";
@@ -77,6 +79,7 @@ const EMPTY: Form = {
   period: "",
   summary: "",
   metrics: [],
+  charts: null,
   body: "",
   requests: "",
   status: "draft",
@@ -162,6 +165,7 @@ export default function AdminReportsPage() {
       period: r.period,
       summary: r.summary,
       metrics: r.metrics,
+      charts: r.charts,
       body: r.body,
       requests: r.requests,
       status: r.status,
@@ -195,6 +199,8 @@ export default function AdminReportsPage() {
     if (!clientName || !title) return setMessage("JSON 에 clientName 과 title 이 있어야 합니다.");
     const code = str(raw.code);
     const existing = reports.find((r) => r.code === code);
+    const charts = raw.charts === undefined ? (existing?.charts ?? null) : parseCharts(raw.charts);
+    if (typeof charts === "string") return setMessage(charts);
     setForm({
       code: existing ? code : "",
       clientId: existing ? existing.clientId : null,
@@ -209,6 +215,7 @@ export default function AdminReportsPage() {
             after: str(m?.after),
           }))
         : [],
+      charts,
       body: str(raw.body),
       requests: str(raw.requests),
       status: existing ? existing.status : "draft",
@@ -243,6 +250,7 @@ export default function AdminReportsPage() {
       period: data.report.period,
       summary: data.report.summary,
       metrics: data.report.metrics,
+      charts: data.report.charts,
       body: data.report.body,
       requests: data.report.requests,
       status: data.report.status,
@@ -500,6 +508,21 @@ export default function AdminReportsPage() {
                 </div>
               )}
             </div>
+
+            {/* 그래프 : 값은 JSON 불러오기로 넣고 여기서는 들어 있는지 보고 뺀다 */}
+            {form.charts && (
+              <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-gray-200 px-3 py-2">
+                <p className="text-[13px] text-gray-600">
+                  그래프 : 순위 키워드 {form.charts.ranks.length}개 · 유입 경로 {form.charts.channels.length}개
+                </p>
+                <button
+                  onClick={() => setForm({ ...form, charts: null })}
+                  className="min-h-11 shrink-0 px-2 text-[13px] font-bold text-gray-500 hover:text-red-600"
+                >
+                  그래프 빼기
+                </button>
+              </div>
+            )}
 
             {/* 본문 */}
             <div className="mt-5">

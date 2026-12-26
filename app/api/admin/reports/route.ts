@@ -10,6 +10,7 @@ import {
   isValidCode,
   type ReportInput,
 } from "../../../lib/reports";
+import { parseCharts } from "../../../lib/report-charts";
 
 /**
  * 보고서 관리 API (관리자 전용)
@@ -45,6 +46,8 @@ function normalize(input: Record<string, unknown>): ReportInput | string {
   const title = String(input.title || "").trim();
   if (!clientName) return "업체명을 입력해주세요";
   if (!title) return "보고서 제목을 입력해주세요";
+  const charts = input.charts === undefined ? undefined : parseCharts(input.charts);
+  if (typeof charts === "string") return charts;
   return {
     clientId: input.clientId ? String(input.clientId).trim() : null,
     clientName,
@@ -52,6 +55,7 @@ function normalize(input: Record<string, unknown>): ReportInput | string {
     period: String(input.period || "").trim(),
     summary: String(input.summary || "").trim(),
     metrics: Array.isArray(input.metrics) ? (input.metrics as ReportInput["metrics"]) : [],
+    charts,
     body: String(input.body || ""),
     requests: String(input.requests || "").trim(),
     status: input.status === "published" ? "published" : "draft",

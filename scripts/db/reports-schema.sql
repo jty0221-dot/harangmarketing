@@ -20,5 +20,9 @@ create table if not exists reports (
   last_viewed_at timestamptz
 );
 
+-- 2026-12-26 날짜별 순위 그래프 · 유입에서 계약까지 그림. 앱이 첫 사용 때 스스로 붙인다 (reports.ts 의 ensureSchema)
+-- {ranks: [{label, points: [{date, rank}]}], channels: [{name, visits, leads, contracts}], note} · 규칙은 app/lib/report-charts.ts
+alter table reports add column if not exists charts jsonb;
+
 create index if not exists reports_client_idx on reports(client_name, created_at desc);
 create index if not exists reports_created_idx on reports(created_at desc);

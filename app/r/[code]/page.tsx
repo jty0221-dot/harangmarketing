@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, ArrowDownRight, MessageCircle, Phone } from "lucide-react";
 import { getPublishedReport, type ReportMetric } from "../../lib/reports";
 import PrintButton from "./PrintButton";
+import { FlowFigure, RankLines } from "./ReportCharts";
 
 /**
  * 클라이언트 진행 보고서 — 카카오 알림톡 버튼이 여는 페이지
@@ -175,9 +176,17 @@ function withColumnLabels(html: string): string {
   });
 }
 
+/** /r/sample 은 개발 서버에서만 여는 가상 보고서다. 운영에서는 코드 형식이 아니라 404 가 된다 */
+async function loadReport(code: string) {
+  if (process.env.NODE_ENV !== "production" && code === "sample") {
+    return (await import("../../lib/report-sample")).SAMPLE_REPORT;
+  }
+  return getPublishedReport(code);
+}
+
 export default async function ReportPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  const report = await getPublishedReport(code);
+  const report = await loadReport(code);
   if (!report) notFound();
 
   // 표지 날짜 — 공개한 뒤에 내용을 다시 쓴 보고서가 있다.
@@ -197,6 +206,8 @@ export default async function ReportPage({ params }: { params: Promise<{ code: s
   // 섹션 번호는 실제로 존재하는 블록에만 붙인다 (비어 있는 섹션 번호가 뜨면 문서가 이상해진다)
   const sections: string[] = [];
   if (report.metrics.length > 0) sections.push("metrics");
+  if (report.charts?.ranks.length) sections.push("ranks");
+  if (report.charts?.channels.length) sections.push("flow");
   if (report.body) sections.push("body");
   if (report.requests) sections.push("requests");
   const no = (key: string) => String(sections.indexOf(key) + 1).padStart(2, "0");
@@ -286,6 +297,23 @@ export default async function ReportPage({ params }: { params: Promise<{ code: s
               ))}
             </div>
           </Section>
+        )}
+
+        {/* ── 그림 : 날짜별 순위 · 유입에서 계약까지 ── */}
+        {report.charts && report.charts.ranks.length > 0 && (
+          <Section number={no("ranks")} title="날짜별 순위">
+            <RankLines ranks={report.charts.ranks} />
+          </Section>
+        )}
+        {report.charts && report.charts.channels.length > 0 && (
+          <Section number={no("flow")} title="유입에서 계약까지">
+            <FlowFigure channels={report.charts.channels} />
+          </Section>
+        )}
+        {report.charts?.note && (
+          <p className="w-caption1 mt-3" style={{ color: "var(--w-label-alt)", lineHeight: 1.7 }}>
+            {report.charts.note}
+          </p>
         )}
 
         {/* ── 본문 ── */}

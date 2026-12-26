@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import { getSql } from "./db";
+import { parseCharts, type ReportCharts } from "./report-charts";
 
 /**
  * 클라이언트 진행 보고서 데이터 계층 (서버 전용)
@@ -49,6 +50,7 @@ export interface Report {
   period: string;
   summary: string;
   metrics: ReportMetric[];
+  charts: ReportCharts | null;
   body: string;
   requests: string;
   status: "draft" | "published";
@@ -67,6 +69,8 @@ export interface ReportInput {
   period?: string;
   summary?: string;
   metrics?: ReportMetric[];
+  /** 값을 안 보내면(undefined) 저장된 그림을 그대로 두고, null 을 보내면 지운다 */
+  charts?: ReportCharts | null;
   body?: string;
   requests?: string;
   status?: "draft" | "published";
@@ -80,7 +84,8 @@ type Row = Record<string, unknown>;
  * 왜 이렇게 하나
  *   보고서 하나 쓰자고 Neon 콘솔에 들어가 SQL 을 붙여넣는 단계를 없애려는 것이다.
  *   create table if not exists 라서 이미 있으면 아무 일도 하지 않고, 데이터를 건드리지도 않는다.
- *   나중에 컬럼이 바뀌면 이 함수가 아니라 scripts/db/reports-schema.sql 을 고쳐 직접 반영해야 한다.
+ *   나중에 붙은 열은 아래처럼 add column if not exists 로 따로 건다 (inquiries.ts 의 memo 와 같은 방식).
+ *   scripts/db/reports-schema.sql 도 같이 고친다.
  */
 let schemaReady: Promise<void> | null = null;
 
@@ -107,6 +112,13 @@ function ensureSchema(): Promise<void> {
           last_viewed_at timestamptz
         )
       `;
+      // 그래프 자료 (2026-12-26 추가). 기본값 없는 nullable 열이라 기존 행을 다시 쓰지 않는다.
+      // 실패해도 이미 나간 보고서 링크는 열려야 하므로 여기서 막지 않는다. 저장할 때는 오류가 보인다.
+      try {
+        await sql`alter table reports add column if not exists charts jsonb`;
+      } catch (e) {
+        console.error("reports charts 열 추가 실패:", e);
+      }
       await sql`create index if not exists reports_client_idx on reports(client_name, created_at desc)`;
       await sql`create index if not exists reports_created_idx on reports(created_at desc)`;
     })().catch((e) => {
@@ -134,6 +146,7 @@ function mapReport(r: Row): Report {
   // 저장 규칙을 바꾸기 전에 들어간 줄(값 없이 라벨만 있는 것)이 DB 에 남아 있어도
   // 화면에 '- → -' 로 나오지 않게 하려는 것이다. 다시 저장하지 않아도 고쳐진다.
   const metrics = cleanMetrics(raw);
+  const charts = parseCharts(r.charts); // 컬럼이 없거나 형식이 틀리면 그림 없이 예전 그대로 보인다
   return {
     code: String(r.code),
     clientId: r.client_id == null ? null : String(r.client_id),
@@ -142,6 +155,7 @@ function mapReport(r: Row): Report {
     period: str(r.period),
     summary: str(r.summary),
     metrics,
+    charts: typeof charts === "string" ? null : charts,
     body: str(r.body),
     requests: str(r.requests),
     status: r.status === "published" ? "published" : "draft",
@@ -206,7 +220,7 @@ export async function createReport(input: ReportInput): Promise<Report> {
   const code = input.code && isValidCode(input.code) ? input.code : newCode();
   const status = input.status === "published" ? "published" : "draft";
   const rows = (await getSql()`
-    insert into reports (code, client_id, client_name, title, period, summary, metrics, body, requests, status, published_at)
+    insert into reports (code, client_id, client_name, title, period, summary, metrics, charts, body, requests, status, published_at)
     values (
       ${code},
       ${input.clientId || null},
@@ -215,6 +229,7 @@ export async function createReport(input: ReportInput): Promise<Report> {
       ${input.period || ""},
       ${input.summary || ""},
       ${JSON.stringify(cleanMetrics(input.metrics))}::jsonb,
+      ${input.charts ? JSON.stringify(input.charts) : null}::jsonb,
       ${input.body || ""},
       ${input.requests || ""},
       ${status},
@@ -238,6 +253,10 @@ export async function updateReport(code: string, input: ReportInput): Promise<Re
       period      = ${input.period || ""},
       summary     = ${input.summary || ""},
       metrics     = ${JSON.stringify(cleanMetrics(input.metrics))}::jsonb,
+      charts      = case
+        when ${input.charts === undefined}::boolean then charts
+        else ${input.charts ? JSON.stringify(input.charts) : null}::jsonb
+      end,
       body        = ${input.body || ""},
       requests    = ${input.requests || ""},
       status      = ${status},

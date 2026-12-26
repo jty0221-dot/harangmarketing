@@ -1,0 +1,10 @@
+import { parseCharts as p } from "../app/lib/report-charts.ts";
+import assert from "node:assert/strict";
+const pts=(...r)=>r.map((rank,i)=>({date:`2026-12-0${i+1}`,rank}));
+assert.equal(p(undefined),null); assert.equal(p({}),null); assert.equal(typeof p([]),"string"); assert.equal(typeof p("x"),"string");
+assert.deepEqual(p({ranks:[{label:"a",points:pts(3,null,1).reverse()}]}).ranks[0].points.map(x=>x.rank),[3,null,1]);
+for(const bad of [pts(3),pts(0,1),pts(1.5,2),[{date:"2026-02-30",rank:1},{date:"2026-03-01",rank:2}],[...pts(1,2),...pts(1)]]) assert.equal(typeof p({ranks:[{label:"a",points:bad}]}),"string",JSON.stringify(bad));
+const c=(o={})=>({name:"a",visits:10,leads:2,contracts:1,...o});
+assert.equal(p({channels:[c()]}).channels.length,1);
+for(const bad of [[c({visits:-1})],[c({leads:"3"})],[c({name:""})],[c({visits:0})],Array(5).fill(c())]) assert.equal(typeof p({channels:bad}),"string");
+console.log("parseCharts 통과");

@@ -22,8 +22,9 @@
 2026-08-21 배포 후 실제로 생성된 것을 확인했다.
 
 `scripts/db/reports-schema.sql` 은 같은 내용의 원본 정의다.
-**나중에 컬럼을 바꿀 때는** 이 파일을 고치고 Neon SQL Editor 에서 직접 반영해야 한다
-— `if not exists` 는 이미 있는 테이블의 구조를 바꾸지 않는다.
+**나중에 열을 더할 때는** 이 파일과 `app/lib/reports.ts` 의 `ensureSchema` 두 곳에
+`alter table reports add column if not exists ...` 를 같이 넣는다 (2026-12-26 `charts` 가 그렇게 들어갔다).
+열의 형식을 바꾸거나 지우는 일은 Neon SQL Editor 에서 직접 한다.
 
 ### 2) 환경변수
 
