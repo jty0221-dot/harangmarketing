@@ -11,6 +11,7 @@
  * 쓰는 법
  *   node scripts/report.js <보고서.json>          공개 상태로 등록
  *   node scripts/report.js <보고서.json> --draft  임시저장 (링크는 나오지만 열리지 않음)
+ *   node scripts/report.js <보고서.json> --out <새 파일.json>  등록하지 않고 완성된 JSON 만 만든다 (관리자 화면의 JSON 불러오기용)
  *   node scripts/report.js --list                 최근 보고서 목록
  *
  * 입력 JSON (필수는 clientName, title)
@@ -22,6 +23,8 @@
  *     "metrics": [{ "label": "00동 카페 순위", "before": "7위", "after": "3위" }],
  *     "body": "<h2>진행사항</h2><ul><li>…</li></ul>",
  *     "requests": "1. 신메뉴 사진 5장만 보내주세요.",
+ *     "rankShop": "00카페 00점",        // 있으면 순위모니터에서 period 기간의 날짜별 순위를 불러와 그래프로 넣는다. 이름이 완전히 같아야 한다
+ *     "rankKeywords": ["00동 카페"],    // 없으면 잰 날이 많은 키워드 3개
  *     "code": "e2zfhpyry2wj"   // 있으면 그 보고서를 수정한다
  *   }
  *
@@ -32,9 +35,11 @@
 
 const fs = require('fs')
 const path = require('path')
+const { execFileSync } = require('child_process')
 
 const ROOT = path.resolve(__dirname, '..')
 const DEFAULT_SITE = 'https://www.harangmarketing.com'
+const RANK_MONITOR = 'E:/하랑/순위모니터/보고서그래프.py'
 
 /** .env.local 에서 값 하나 읽기 (dotenv 없이) */
 function env(key) {
@@ -99,6 +104,33 @@ async function call(method, urlPath, body) {
   return { json, site }
 }
 
+/** '2026-11-28 ~ 2026-12-25' · '2026-12-01 ~ 12-25' → [시작, 끝] */
+function periodDates(period) {
+  const m = /(\d{4})-(\d{2}-\d{2})\D+?(?:(\d{4})-)?(\d{2}-\d{2})/.exec(period || '')
+  return m && [`${m[1]}-${m[2]}`, `${m[3] || m[1]}-${m[4]}`]
+}
+
+/** 순위모니터의 날짜별 순위를 그래프 자료로 넣는다. 못 불러오면 그래프 없이 내보내지 않고 멈춘다 */
+function loadRanks(input) {
+  const { rankShop, rankKeywords, ...report } = input
+  if (!rankShop) return input
+  const dates = periodDates(report.period)
+  if (!dates) die('순위 그래프를 넣으려면 period 에 기간이 있어야 합니다.', '예: "2026-11-28 ~ 2026-12-25"')
+  const args = [RANK_MONITOR, '--shop', rankShop, '--from', dates[0], '--to', dates[1]]
+  if (rankKeywords && rankKeywords.length) args.push('--keywords', rankKeywords.join(','))
+  if (process.env.RANK_ROOT) args.push('--root', process.env.RANK_ROOT) // 가상 자료로 시험할 때만
+  let got
+  try {
+    got = JSON.parse(execFileSync('python', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }))
+  } catch (e) {
+    die('날짜별 순위를 불러오지 못했습니다.', String(e.stderr || e.message).trim())
+  }
+  console.log(`\n  날짜별 순위 (${got.source} · ${dates[0]} ~ ${dates[1]})`)
+  for (const [label, n] of Object.entries(got.measured)) console.log(`    ${label}  ${got.days}일 중 ${n}일 잼`)
+  if (got.left_out.length) console.log(`    넣지 않은 키워드: ${got.left_out.join(', ')}`)
+  return { ...report, charts: { ...report.charts, ranks: got.ranks } }
+}
+
 async function main() {
   const args = process.argv.slice(2)
 
@@ -117,6 +149,10 @@ async function main() {
     return
   }
 
+  const outAt = args.indexOf('--out')
+  const out = outAt < 0 ? null : args.splice(outAt, 2)[1]
+  if (outAt >= 0 && !out) die('--out 뒤에 새 파일 이름이 필요합니다.')
+
   const file = args.find((a) => !a.startsWith('--'))
   if (!file) {
     die('보고서 JSON 파일 경로가 필요합니다.', 'node scripts/report.js <보고서.json> [--draft]')
@@ -131,6 +167,13 @@ async function main() {
 
   if (!input.clientName || !input.title) {
     die('clientName 과 title 은 반드시 있어야 합니다.')
+  }
+
+  input = loadRanks(input)
+  if (out) {
+    fs.writeFileSync(out, JSON.stringify(input, null, 2))
+    console.log(`\n  등록하지 않고 파일만 만들었습니다: ${out}\n`)
+    return
   }
 
   input.status = args.includes('--draft') ? 'draft' : 'published'
