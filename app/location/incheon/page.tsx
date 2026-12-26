@@ -1,9 +1,9 @@
 import KeywordServicePage from "../../components/KeywordServicePage";
-import RankSetsFilm from "../../components/RankSetsFilm";
+import ServiceFilm from "../../components/ServiceFilm";
 import { LOCATIONS, locationMetadata } from "../../lib/location-pages";
 
 export const metadata = locationMetadata(LOCATIONS.incheon);
 
 export default function Page() {
-  return <KeywordServicePage d={LOCATIONS.incheon} media={<RankSetsFilm hero note="영상의 기록은 이 지역 업체만 모은 것이 아닙니다." />} />;
+  return <KeywordServicePage d={LOCATIONS.incheon} media={<ServiceFilm name="incheon" />} />;
 }

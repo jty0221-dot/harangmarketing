@@ -13,7 +13,7 @@ import { RANK_LINES } from '../lib/rank-sets';
  * 좁은 화면(650px 이하)은 세로판을 쓴다. 가로판은 글자가 너무 작아진다.
  * hero 는 쪽 맨 위 머리 자리용이다. 세로판을 쓰면 상담 단추가 화면 밖으로 밀려서 좁은 화면에서도 가로판을 쓰고 설명을 줄인다.
  */
-export default function RankSetsFilm({ className = '', hero = false, note }: { className?: string; hero?: boolean; note?: string }) {
+export default function RankSetsFilm({ className = '', hero = false }: { className?: string; hero?: boolean }) {
   const video = useVisibleLoop();
 
   return (
@@ -43,7 +43,7 @@ export default function RankSetsFilm({ className = '', hero = false, note }: { c
         <span className="min-[651px]:hidden">
           업종별 네이버 플레이스 순위 기록을 담은 영상입니다. 지역 · 주소 · 업체 이름은 가렸고, 병 · 의원은 날짜와 순위만 실었습니다.
         </span>{' '}</>}
-        {note && <>{note} </>}개별 매장의 측정 사례이며 결과는 매장마다 다릅니다.
+        개별 매장의 측정 사례이며 결과는 매장마다 다릅니다.
       </figcaption>
     </figure>
   );

@@ -33,7 +33,7 @@ export default function Page() {
               {GUIDES.map((g) => (
                 <Link key={g.path} href={g.path} className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-colors hover:border-[var(--w-primary)] md:p-6">
                   <span className="relative -mx-5 -mt-5 mb-5 block aspect-video bg-[var(--w-primary)] md:-mx-6 md:-mt-6">
-                    <Image src={g.film === "rank" ? "/rank-sets-m.webp" : `/film-${g.film}.jpg`} alt="" fill sizes="(max-width: 767px) 92vw, 480px" className="object-cover" />
+                    <Image src={`/film-${g.film}.jpg`} alt="" fill sizes="(max-width: 767px) 92vw, 480px" className="object-cover" />
                   </span>
                   <span className="text-sm font-bold text-blue-700">{g.short}</span>
                   <h2 className="mt-2 text-base md:text-lg font-bold text-gray-900">{g.h1}</h2>

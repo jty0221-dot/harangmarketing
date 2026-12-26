@@ -1,6 +1,7 @@
 import { BLOG_EXPOSURE_LINK, INFLUENCER_PATH } from "../lib/exposure-pages";
 import { googleProfilePlans, profileWon } from "../lib/google-profile-prices";
 import Film14 from "@/app/components/Film14";
+import ServiceFilm from "@/app/components/ServiceFilm";
 import ServiceFinder, { type ServiceDetail } from "../components/ServiceFinder";
 import { Plain, SearchSketch } from "../components/PlainBlock";
 import { PLAIN_TERMS } from "../lib/plain-terms";
@@ -307,7 +308,7 @@ export default function ServicesPage() {
       <Header />
       {/* cafe-dist 스코프 — 카페 배포 상세페이지와 같은 토큰·서체를 쓴다 */}
       <main className="cafe-dist pt-[104px] md:pt-[108px]">
-        <Film14 path="/services" />
+        <Film14 path="/services" media={<ServiceFilm name="services" />} />
         {/* Hero */}
         <section
           className="relative overflow-hidden py-12 md:py-16"
