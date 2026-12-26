@@ -137,7 +137,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/services/homepage/clinic/derma": "2026-10-28",
   "/services/homepage/clinic/plastic": "2026-10-28",
   "/services/homepage/clinic/oriental": "2026-10-28",
-  "/services/homepage": "2026-12-25",
+  "/services/homepage": "2026-12-26",
   "/services/detail-page/reference": "2026-12-25",
   "/services/cafe-distribution": "2026-12-25",
   "/services/cafe-distribution/reference": "2026-12-25",

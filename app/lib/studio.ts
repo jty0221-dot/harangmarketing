@@ -12,7 +12,7 @@
 export const STUDIO = {
   name: "하랑 스튜디오",
   nameEn: "Harang Image Studio",
-  version: "1.19.1",
+  version: "1.19.2",
   tagline: "현장 사진은 한 번에, 영상은 끌어다 놓으면 움짤",
   /** 프로그램 안에서도 같은 값을 쓴다 */
   trialCount: 100,
@@ -22,7 +22,7 @@ export const STUDIO = {
    * 윈도우 보안 경고를 보신 분이 '내가 받은 게 진짜 그 파일인지' 확인하실 수 있게 공개한다.
    * 새 버전을 낼 때마다 버전정보.json 의 '지문' 값과 같이 갱신할 것.
    */
-  sha256: "80d851592fedb137ff72d5f1a7c8487c7adbd9c4746ae2019314a5f3c4f34733",
+  sha256: "98b7c5c7382d87715d69348e15556364a016c0d64cdeaeca76b17c5ebee0a09c",
 } as const;
 
 /**
