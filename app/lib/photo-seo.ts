@@ -3,7 +3,7 @@ import { SITE, LOCAL_ID, metaDesc } from './seo';
 import { FOOD_PLANS, STAY_PLANS } from './photo-pricing';
 import { PHOTO_TYPES, type PhotoPortfolio, type PhotoType } from './photo-portfolios';
 
-export const PHOTO_UPDATED = '2026-09-23';
+export const PHOTO_UPDATED = '2026-12-26';
 export function photoMetadata(path: string, title: string, rawDescription: string, image: string, ogTitle: string = title): Metadata {
   const url = SITE.base + path;
   const description = metaDesc(rawDescription); // 80자 넘으면 빌드에서 멈춘다 (meta-length.ts)

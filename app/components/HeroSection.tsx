@@ -9,9 +9,9 @@ import { RankProof, useRankCycle, type RankMotionCase } from './HeroRankMotion';
 import { RANK_LINES } from '../lib/rank-sets';
 
 const work = [
-  { image:'/photo-partner/restaurant/chunnam-gangnam/menu-15.jpg', alt:'장갑을 낀 손으로 들어 올린 양념 게 요리', caption:'음식 촬영 · 게 요리', href:'/services/photo/food/chunnam-gangnam' },
-  { image:'/photo-partner/stay/77/03.jpg', alt:'한옥 지붕 너머로 보이는 푸른 바다', caption:'숙소 촬영 · 바다 전망', href:'/services/photo/stay/77' },
-  { image:'/photo-partner/restaurant/104/03.jpg', alt:'여러 접시에 차린 고기와 곁들임', caption:'메뉴 촬영 · 모둠 한 상', href:'/services/photo/food/104' },
+  { image:'/photo-partner/restaurant/seafood-table/menu-15.jpg', alt:'장갑을 낀 손으로 들어 올린 양념 게 요리', caption:'음식 촬영 · 게 요리', href:'/services/photo/food/seafood-table' },
+  { image:'/photo-partner/stay/77/11.jpg', alt:'숲 사이로 내려다보이는 바닷가 마을과 푸른 바다', caption:'숙소 촬영 · 바다 전망', href:'/services/photo/stay/77' },
+  { image:'/photo-partner/restaurant/104/07.jpg', alt:'여러 접시에 차린 고기와 곁들임', caption:'메뉴 촬영 · 모둠 한 상', href:'/services/photo/food/104' },
   { image:'/photo-partner/stay/68/10.jpg', alt:'창가의 식탁과 한옥 실내', caption:'공간 촬영 · 한옥 다이닝', href:'/services/photo/stay/68' },
 ];
 

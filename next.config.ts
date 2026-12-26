@@ -29,6 +29,14 @@ const nextConfig: NextConfig = {
       { source: "/products", destination: "/services", permanent: true },
       { source: "/product/blog-management", destination: "/services/blog-marketing", permanent: true },
       { source: "/product/kakao-map", destination: "/services/kakaomap", permanent: true },
+      /* 촬영 사례 주소에서 업체 이름을 뺐다 (2026-12-25 대표 지시). 색인된 옛 주소를 넘긴다 */
+      { source: "/services/photo/food/salt-garden-ganghwa", destination: "/services/photo/food/ganghwa-cafe", permanent: true },
+      { source: "/services/photo/food/chungmuro-2cheungjip", destination: "/services/photo/food/korean-stew-grill", permanent: true },
+      { source: "/services/photo/food/yoon-galbi", destination: "/services/photo/food/charcoal-galbi", permanent: true },
+      { source: "/services/photo/food/chunnam-gangnam", destination: "/services/photo/food/seafood-table", permanent: true },
+      { source: "/services/photo/food/jingalmaegal", destination: "/services/photo/food/galbi-house", permanent: true },
+      { source: "/services/photo/stay/yongin-pyeonjip", destination: "/services/photo/stay/yongin-pool-villa", permanent: true },
+      { source: "/services/photo/stay/music-forest", destination: "/services/photo/stay/pet-pension", permanent: true },
       { source: "/services/blog-distribution", destination: "/services/cafe-distribution", permanent: true },
       /* 인플루언서 캡처를 따로 색인되는 주소로 옮겼다 (2026-12-22). 이미 보낸 옛 링크를 넘긴다 */
       { source: "/services/cafe-distribution/reference", has: [{ type: "query", key: "type", value: "influencer" }], destination: "/services/influencer-distribution/reference", permanent: true },

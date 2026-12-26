@@ -30,7 +30,7 @@ const SERVICES = [
 ] as const;
 
 const REVIEWS = [
-  ["부천 · 진갈매갈", "매장 검색이 안 되던 게 제일 답답했는데, 이제 '부천 고깃집' 치면 저희가 나옵니다."],
+  ["부천 · 갈비 전문점", "매장 검색이 안 되던 게 제일 답답했는데, 이제 '부천 고깃집' 치면 저희가 나옵니다."],
 ] as const;
 
 export default function HomeComparePage() {

@@ -2,8 +2,8 @@
   {
     "type": "stay",
     "id": "25",
-    "name": "향운",
-    "description": "독채 스테이 공간 촬영",
+    "name": "중정이 있는 한옥 스테이",
+    "description": "한옥 독채 스테이 공간 촬영",
     "cover": "/photo-pricing/covers/stay-25.jpg",
     "images": [
       {
@@ -61,8 +61,8 @@
   {
     "type": "stay",
     "id": "107",
-    "name": "지은정스테이",
-    "description": "독채 스테이 공간 촬영",
+    "name": "수영장이 있는 한옥 스테이",
+    "description": "한옥 독채 스테이 공간 촬영",
     "cover": "/photo-partner/stay/107/09.jpg",
     "images": [
       {
@@ -74,11 +74,6 @@
         "src": "/photo-partner/stay/107/01.jpg",
         "width": 1537,
         "height": 1023
-      },
-      {
-        "src": "/photo-partner/stay/107/02.jpg",
-        "width": 1448,
-        "height": 1086
       },
       {
         "src": "/photo-partner/stay/107/03.jpg",
@@ -115,8 +110,8 @@
   {
     "type": "stay",
     "id": "65",
-    "name": "연운",
-    "description": "독채 스테이 공간 촬영",
+    "name": "꽃나무 마당 한옥 스테이",
+    "description": "한옥 독채 스테이 공간 촬영",
     "cover": "/photo-pricing/covers/stay-65.jpg",
     "images": [
       {
@@ -179,8 +174,8 @@
   {
     "type": "stay",
     "id": "28",
-    "name": "화운",
-    "description": "독채 스테이 공간 촬영",
+    "name": "돌담 마당 한옥 스테이",
+    "description": "한옥 독채 스테이 공간 촬영",
     "cover": "/photo-partner/stay/28/01.jpg",
     "images": [
       {
@@ -228,8 +223,8 @@
   {
     "type": "stay",
     "id": "82",
-    "name": "유운",
-    "description": "독채 스테이 공간 촬영",
+    "name": "창호가 이어지는 한옥 스테이",
+    "description": "한옥 독채 스테이 공간 촬영",
     "cover": "/photo-partner/stay/82/04.jpg",
     "images": [
       {
@@ -272,8 +267,8 @@
   {
     "type": "stay",
     "id": "83",
-    "name": "자하",
-    "description": "독채 스테이 공간 촬영",
+    "name": "밤 마당이 있는 한옥 스테이",
+    "description": "한옥 독채 스테이 공간 촬영",
     "cover": "/photo-partner/stay/83/04.jpg",
     "images": [
       {
@@ -305,18 +300,13 @@
         "src": "/photo-partner/stay/83/06.jpg",
         "width": 1920,
         "height": 1280
-      },
-      {
-        "src": "/photo-partner/stay/83/07.jpg",
-        "width": 1920,
-        "height": 1280
       }
     ]
   },
   {
     "type": "stay",
     "id": "101",
-    "name": "에스티르",
+    "name": "차분한 침실의 독채 스테이",
     "description": "독채 스테이 공간 촬영",
     "cover": "/photo-partner/stay/101/03.jpg",
     "images": [
@@ -350,8 +340,8 @@
   {
     "type": "stay",
     "id": "49",
-    "name": "저동하녹",
-    "description": "독채 스테이 공간 촬영",
+    "name": "대나무 정원 한옥 스테이",
+    "description": "한옥 독채 스테이 공간 촬영",
     "cover": "/photo-pricing/covers/stay-49.jpg",
     "images": [
       {
@@ -389,8 +379,8 @@
   {
     "type": "stay",
     "id": "69",
-    "name": "송현다미",
-    "description": "독채 스테이 공간 촬영",
+    "name": "작은 안마당 한옥 스테이",
+    "description": "한옥 독채 스테이 공간 촬영",
     "cover": "/photo-pricing/covers/stay-69.jpg",
     "images": [
       {
@@ -448,8 +438,8 @@
   {
     "type": "stay",
     "id": "73",
-    "name": "북촌다미",
-    "description": "독채 스테이 공간 촬영",
+    "name": "툇마루가 있는 한옥 스테이",
+    "description": "한옥 독채 스테이 공간 촬영",
     "cover": "/photo-pricing/covers/stay-73.jpg",
     "images": [
       {
@@ -482,14 +472,14 @@
   {
     "type": "stay",
     "id": "39",
-    "name": "소소유유",
+    "name": "서까래가 보이는 시골집 스테이",
     "description": "독채 스테이 공간 촬영",
-    "cover": "/photo-partner/stay/39/14.jpg",
+    "cover": "/photo-pricing/covers/stay-39.jpg",
     "images": [
       {
-        "src": "/photo-partner/stay/39/14.jpg",
+        "src": "/photo-partner/stay/39/17.jpg",
         "width": 1920,
-        "height": 1280
+        "height": 1440
       },
       {
         "src": "/photo-partner/stay/39/01.jpg",
@@ -498,11 +488,6 @@
       },
       {
         "src": "/photo-partner/stay/39/02.jpg",
-        "width": 1920,
-        "height": 1280
-      },
-      {
-        "src": "/photo-partner/stay/39/03.jpg",
         "width": 1920,
         "height": 1280
       },
@@ -518,11 +503,6 @@
       },
       {
         "src": "/photo-partner/stay/39/06.jpg",
-        "width": 1920,
-        "height": 1280
-      },
-      {
-        "src": "/photo-partner/stay/39/07.jpg",
         "width": 1920,
         "height": 1280
       },
@@ -547,16 +527,6 @@
         "height": 1280
       },
       {
-        "src": "/photo-partner/stay/39/12.jpg",
-        "width": 1920,
-        "height": 1280
-      },
-      {
-        "src": "/photo-partner/stay/39/13.jpg",
-        "width": 1920,
-        "height": 1280
-      },
-      {
         "src": "/photo-partner/stay/39/15.jpg",
         "width": 1920,
         "height": 1280
@@ -565,19 +535,14 @@
         "src": "/photo-partner/stay/39/16.jpg",
         "width": 1920,
         "height": 1280
-      },
-      {
-        "src": "/photo-partner/stay/39/17.jpg",
-        "width": 1920,
-        "height": 1440
       }
     ]
   },
   {
     "type": "stay",
     "id": "67",
-    "name": "서향",
-    "description": "양평 독채 펜션",
+    "name": "양평 한옥 독채 펜션",
+    "description": "양평 독채 펜션 공간 촬영",
     "cover": "/photo-partner/stay/67/04.jpg",
     "images": [
       {
@@ -620,8 +585,8 @@
   {
     "type": "stay",
     "id": "77",
-    "name": "꿈같은날",
-    "description": "고성 독채 펜션",
+    "name": "고성 정원 독채 펜션",
+    "description": "고성 독채 펜션 공간 촬영",
     "cover": "/photo-pricing/covers/stay-77.jpg",
     "images": [
       {
@@ -631,11 +596,6 @@
       },
       {
         "src": "/photo-partner/stay/77/02.jpg",
-        "width": 1920,
-        "height": 1280
-      },
-      {
-        "src": "/photo-partner/stay/77/03.jpg",
         "width": 1920,
         "height": 1280
       },
@@ -689,8 +649,8 @@
   {
     "type": "stay",
     "id": "26",
-    "name": "시간토끼",
-    "description": "강화도 독채 펜션",
+    "name": "강화도 한옥 독채 펜션",
+    "description": "강화도 독채 펜션 공간 촬영",
     "cover": "/photo-partner/stay/26/05.jpg",
     "images": [
       {
@@ -728,8 +688,8 @@
   {
     "type": "stay",
     "id": "66",
-    "name": "구공스테이 숲결",
-    "description": "경주 독채 풀빌라",
+    "name": "경주 독채 풀빌라",
+    "description": "경주 풀빌라 공간 촬영",
     "cover": "/photo-partner/stay/66/01.jpg",
     "images": [
       {
@@ -776,13 +736,13 @@
   },
   {
     "type": "stay",
-    "id": "yongin-pyeonjip",
-    "name": "용인 편집",
-    "description": "용인 풀빌라 펜션",
-    "cover": "/photo-pricing/covers/stay-yongin-pyeonjip.jpg",
+    "id": "yongin-pool-villa",
+    "name": "용인 풀빌라 펜션",
+    "description": "실내 수영장 공간 촬영",
+    "cover": "/photo-pricing/covers/stay-yongin-pool-villa.jpg",
     "images": [
       {
-        "src": "/photo-pricing/covers/stay-yongin-pyeonjip.jpg",
+        "src": "/photo-pricing/covers/stay-yongin-pool-villa.jpg",
         "width": 1920,
         "height": 1280
       }
@@ -791,8 +751,8 @@
   {
     "type": "stay",
     "id": "68",
-    "name": "라운스테이",
-    "description": "청도 독채 풀빌라",
+    "name": "청도 독채 풀빌라",
+    "description": "청도 풀빌라 공간 촬영",
     "cover": "/photo-pricing/covers/stay-68.jpg",
     "images": [
       {
@@ -802,11 +762,6 @@
       },
       {
         "src": "/photo-partner/stay/68/02.jpg",
-        "width": 1920,
-        "height": 1280
-      },
-      {
-        "src": "/photo-partner/stay/68/03.jpg",
         "width": 1920,
         "height": 1280
       },
@@ -836,11 +791,6 @@
         "height": 1280
       },
       {
-        "src": "/photo-partner/stay/68/09.jpg",
-        "width": 1920,
-        "height": 1280
-      },
-      {
         "src": "/photo-partner/stay/68/10.jpg",
         "width": 1920,
         "height": 1280
@@ -850,19 +800,14 @@
   {
     "type": "stay",
     "id": "60",
-    "name": "소선",
-    "description": "삼척 독채 풀빌라",
+    "name": "삼척 독채 풀빌라",
+    "description": "삼척 풀빌라 공간 촬영",
     "cover": "/photo-partner/stay/60/02.jpg",
     "images": [
       {
         "src": "/photo-partner/stay/60/02.jpg",
         "width": 1920,
         "height": 1280
-      },
-      {
-        "src": "/photo-partner/stay/60/01.jpg",
-        "width": 1920,
-        "height": 2880
       },
       {
         "src": "/photo-partner/stay/60/03.jpg",
@@ -894,15 +839,10 @@
   {
     "type": "stay",
     "id": "100",
-    "name": "바인트리 호텔",
-    "description": "신림 호텔",
-    "cover": "/photo-partner/stay/100/04.jpg",
+    "name": "신림 도심 호텔",
+    "description": "객실과 라운지 촬영",
+    "cover": "/photo-partner/stay/100/01.jpg",
     "images": [
-      {
-        "src": "/photo-partner/stay/100/04.jpg",
-        "width": 1920,
-        "height": 1280
-      },
       {
         "src": "/photo-partner/stay/100/01.jpg",
         "width": 1920,
@@ -928,8 +868,8 @@
   {
     "type": "stay",
     "id": "108",
-    "name": "봉덕",
-    "description": "전북고창독채한옥",
+    "name": "고창 한옥 독채 스테이",
+    "description": "전북 고창 독채 한옥 공간 촬영",
     "cover": "/photo-partner/stay/108/05-clean.jpg",
     "images": [
       {
@@ -971,13 +911,13 @@
   },
   {
     "type": "stay",
-    "id": "music-forest",
-    "name": "음악의 숲",
-    "description": "애견 동반 독채 펜션",
-    "cover": "/photo-pricing/covers/stay-music-forest.jpg",
+    "id": "pet-pension",
+    "name": "애견 동반 독채 펜션",
+    "description": "잔디 마당이 있는 펜션 촬영",
+    "cover": "/photo-pricing/covers/stay-pet-pension.jpg",
     "images": [
       {
-        "src": "/photo-pricing/covers/stay-music-forest.jpg",
+        "src": "/photo-pricing/covers/stay-pet-pension.jpg",
         "width": 1920,
         "height": 1440
       }
@@ -986,8 +926,8 @@
   {
     "type": "stay",
     "id": "33",
-    "name": "벨 37",
-    "description": "연천 독채 풀빌라",
+    "name": "연천 독채 풀빌라",
+    "description": "연천 풀빌라 공간 촬영",
     "cover": "/photo-partner/stay/33/03.jpg",
     "images": [
       {
@@ -1035,8 +975,8 @@
   {
     "type": "stay",
     "id": "37",
-    "name": "힐조인 광안",
-    "description": "광안 독채 펜션",
+    "name": "광안 바다 전망 펜션",
+    "description": "광안 독채 펜션 공간 촬영",
     "cover": "/photo-partner/stay/37/01.jpg",
     "images": [
       {
@@ -1069,7 +1009,7 @@
   {
     "type": "stay",
     "id": "27",
-    "name": "스테이 춘몽",
+    "name": "이끼 정원 독채 스테이",
     "description": "독채 스테이 공간 촬영",
     "cover": "/photo-partner/stay/27/05.jpg",
     "images": [
@@ -1112,303 +1052,303 @@
   },
   {
     "type": "food",
-    "id": "salt-garden-ganghwa",
-    "name": "소금정원 강화점",
+    "id": "ganghwa-cafe",
+    "name": "강화도 전망 카페",
     "description": "강화도 카페 공간과 음료·커피·디저트·베이커리 메뉴 촬영",
-    "cover": "/photo-partner/restaurant/salt-garden-ganghwa/styled-dessert-water.webp",
+    "cover": "/photo-partner/restaurant/ganghwa-cafe/styled-dessert-water.webp",
     "images": [
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/styled-dessert-water.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/styled-dessert-water.webp",
         "width": 1920,
         "height": 1440
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/space-symmetry.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/space-symmetry.webp",
         "width": 1920,
         "height": 1280
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/styled-bread-sunlight.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/styled-bread-sunlight.webp",
         "width": 1920,
         "height": 1920
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/styled-bread-overhead.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/styled-bread-overhead.webp",
         "width": 1920,
         "height": 1920
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/styled-bread-water.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/styled-bread-water.webp",
         "width": 1920,
         "height": 1440
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/space-window.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/space-window.webp",
         "width": 1920,
         "height": 1280
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/space-garden.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/space-garden.webp",
         "width": 1920,
         "height": 1280
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/space-stair-view.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/space-stair-view.webp",
         "width": 1920,
         "height": 1280
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/space-wide-angle.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/space-wide-angle.webp",
         "width": 1920,
         "height": 1280
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-39.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-39.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-26.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-26.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-50.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-50.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-20.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-20.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-23.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-23.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-27.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-27.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-43.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-43.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-30.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-30.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-01.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-01.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-02.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-02.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-03.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-03.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-04.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-04.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-05.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-05.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-06.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-06.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-07.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-07.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-08.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-08.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-09.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-09.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-10.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-10.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-11.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-11.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-12.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-12.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-13.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-13.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-14.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-14.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-15.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-15.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-16.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-16.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-17.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-17.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-18.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-18.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-19.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-19.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-21.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-21.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-22.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-22.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-24.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-24.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-25.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-25.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-28.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-28.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-29.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-29.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-31.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-31.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-32.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-32.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-33.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-33.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-34.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-34.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-35.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-35.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-36.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-36.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-37.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-37.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-38.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-38.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-40.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-40.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-41.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-41.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-42.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-42.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-44.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-44.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-45.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-45.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-46.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-46.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-47.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-47.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-48.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-48.webp",
         "width": 1600,
         "height": 1600
       },
       {
-        "src": "/photo-partner/restaurant/salt-garden-ganghwa/menu-49.webp",
+        "src": "/photo-partner/restaurant/ganghwa-cafe/menu-49.webp",
         "width": 1600,
         "height": 1600
       }
@@ -1417,8 +1357,8 @@
   {
     "type": "food",
     "id": "62",
-    "name": "연이만두",
-    "description": "",
+    "name": "만두 전문점",
+    "description": "메뉴와 매장 촬영",
     "cover": "/photo-pricing/covers/food-62.jpg",
     "images": [
       {
@@ -1442,22 +1382,12 @@
         "height": 1280
       },
       {
-        "src": "/photo-partner/restaurant/62/05.jpg",
-        "width": 1920,
-        "height": 1280
-      },
-      {
         "src": "/photo-partner/restaurant/62/06.jpg",
-        "width": 1920,
+        "width": 1574,
         "height": 1280
       },
       {
         "src": "/photo-partner/restaurant/62/07.jpg",
-        "width": 1920,
-        "height": 1280
-      },
-      {
-        "src": "/photo-partner/restaurant/62/08.jpg",
         "width": 1920,
         "height": 1280
       },
@@ -1471,8 +1401,8 @@
   {
     "type": "food",
     "id": "63",
-    "name": "삼심육",
-    "description": "",
+    "name": "숯불 고기 전문점",
+    "description": "메뉴와 조리 장면 촬영",
     "cover": "/photo-pricing/covers/food-63.jpg",
     "images": [
       {
@@ -1489,11 +1419,6 @@
         "src": "/photo-partner/restaurant/63/03.jpg",
         "width": 1204,
         "height": 2158
-      },
-      {
-        "src": "/photo-partner/restaurant/63/04.jpg",
-        "width": 1354,
-        "height": 2048
       },
       {
         "src": "/photo-partner/restaurant/63/05.jpg",
@@ -1520,8 +1445,8 @@
   {
     "type": "food",
     "id": "84",
-    "name": "춘남식당",
-    "description": "",
+    "name": "꽃게 요리 전문점",
+    "description": "메뉴와 상차림 촬영",
     "cover": "/photo-pricing/covers/food-84.jpg",
     "images": [
       {
@@ -1574,8 +1499,8 @@
   {
     "type": "food",
     "id": "104",
-    "name": "훈이네 랭삼",
-    "description": "",
+    "name": "냉동삼겹살 전문점",
+    "description": "상차림과 매장 촬영",
     "cover": "/photo-partner/restaurant/104/07.jpg",
     "images": [
       {
@@ -1585,28 +1510,13 @@
       },
       {
         "src": "/photo-partner/restaurant/104/01.jpg",
-        "width": 1920,
-        "height": 1440
-      },
-      {
-        "src": "/photo-partner/restaurant/104/02.jpg",
-        "width": 1920,
-        "height": 1440
-      },
-      {
-        "src": "/photo-partner/restaurant/104/03.jpg",
-        "width": 1920,
+        "width": 1536,
         "height": 1440
       },
       {
         "src": "/photo-partner/restaurant/104/04.jpg",
         "width": 1920,
         "height": 1920
-      },
-      {
-        "src": "/photo-partner/restaurant/104/05.jpg",
-        "width": 1920,
-        "height": 1440
       },
       {
         "src": "/photo-partner/restaurant/104/06.jpg",
@@ -1617,123 +1527,123 @@
   },
   {
     "type": "food",
-    "id": "jingalmaegal",
-    "name": "진갈매갈",
-    "description": "",
-    "cover": "/photo-pricing/covers/food-jingalmaegal.jpg",
+    "id": "galbi-house",
+    "name": "갈비 전문점",
+    "description": "메뉴와 상차림 촬영",
+    "cover": "/photo-pricing/covers/food-galbi-house.jpg",
     "images": [
       {
-        "src": "/photo-pricing/covers/food-jingalmaegal.jpg",
+        "src": "/photo-pricing/covers/food-galbi-house.jpg",
         "width": 1920,
         "height": 1920
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-01.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-01.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-02.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-02.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-03.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-03.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-04.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-04.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-05.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-05.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-06.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-06.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-07.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-07.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-08.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-08.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-09.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-09.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-10.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-10.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-11.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-11.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-12.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-12.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-13.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-13.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-14.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-14.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-15.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-15.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-16.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-16.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-17.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-17.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-18.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-18.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-19.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-19.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-20.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-20.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-21.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-21.jpg",
         "width": 700,
         "height": 500
       },
       {
-        "src": "/photo-partner/restaurant/jingalmaegal/menu-22.jpg",
+        "src": "/photo-partner/restaurant/galbi-house/menu-22.jpg",
         "width": 2560,
         "height": 2560
       }
@@ -1741,208 +1651,208 @@
   },
   {
     "type": "food",
-    "id": "chungmuro-2cheungjip",
-    "name": "충무로 2층집",
+    "id": "korean-stew-grill",
+    "name": "찌개와 고기 한식당",
     "description": "한식 메뉴와 상차림 촬영",
-    "cover": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-08.jpg",
+    "cover": "/photo-partner/restaurant/korean-stew-grill/menu-08.jpg",
     "images": [
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-08.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-08.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-01.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-01.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-02.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-02.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-03.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-03.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-04.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-04.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-05.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-05.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-06.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-06.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-07.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-07.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-09.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-09.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-10.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-10.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-11.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-11.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-12.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-12.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-13.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-13.jpg",
         "width": 3000,
         "height": 3000
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-14.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-14.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-15.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-15.jpg",
         "width": 3000,
         "height": 3000
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-16.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-16.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-17.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-17.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-18.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-18.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-19.png",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-19.png",
         "width": 2000,
         "height": 1500
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-20.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-20.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-21.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-21.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-22.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-22.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-23.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-23.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-24.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-24.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-25.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-25.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-26.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-26.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-27.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-27.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-28.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-28.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-29.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-29.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-30.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-30.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-31.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-31.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-32.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-32.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-33.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-33.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-34.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-34.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-35.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-35.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-36.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-36.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-37.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-37.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-38.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-38.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-39.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-39.jpg",
         "width": 3000,
         "height": 2260
       },
       {
-        "src": "/photo-partner/restaurant/chungmuro-2cheungjip/menu-40.jpg",
+        "src": "/photo-partner/restaurant/korean-stew-grill/menu-40.jpg",
         "width": 3000,
         "height": 2260
       }
@@ -1950,198 +1860,198 @@
   },
   {
     "type": "food",
-    "id": "yoon-galbi",
-    "name": "윤갈비",
+    "id": "charcoal-galbi",
+    "name": "숯불갈비 한식당",
     "description": "고기 메뉴와 상차림 촬영",
-    "cover": "/photo-partner/restaurant/yoon-galbi/menu-03.jpg",
+    "cover": "/photo-partner/restaurant/charcoal-galbi/menu-03.jpg",
     "images": [
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-03.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-03.jpg",
         "width": 1024,
         "height": 771
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-01.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-01.jpg",
         "width": 1024,
         "height": 771
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-02.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-02.jpg",
         "width": 1024,
         "height": 771
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-04.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-04.jpg",
         "width": 1024,
         "height": 771
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-05.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-05.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-06.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-06.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-07.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-07.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-08.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-08.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-09.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-09.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-10.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-10.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-11.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-11.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-12.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-12.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-13.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-13.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-14.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-14.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-15.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-15.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-16.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-16.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-17.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-17.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-18.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-18.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-19.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-19.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-20.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-20.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-21.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-21.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-22.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-22.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-23.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-23.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-24.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-24.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-25.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-25.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-26.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-26.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-27.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-27.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-28.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-28.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-29.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-29.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-30.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-30.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-31.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-31.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-32.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-32.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-33.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-33.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-34.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-34.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-35.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-35.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-36.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-36.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-37.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-37.jpg",
         "width": 1024,
         "height": 1024
       },
       {
-        "src": "/photo-partner/restaurant/yoon-galbi/menu-38.jpg",
+        "src": "/photo-partner/restaurant/charcoal-galbi/menu-38.jpg",
         "width": 1024,
         "height": 1024
       }
@@ -2149,143 +2059,133 @@
   },
   {
     "type": "food",
-    "id": "chunnam-gangnam",
-    "name": "춘남식당 강남역점",
-    "description": "해산물 메뉴와 매장 촬영",
-    "cover": "/photo-partner/restaurant/chunnam-gangnam/menu-02.jpg",
+    "id": "seafood-table",
+    "name": "해산물 한 상 음식점",
+    "description": "해산물 메뉴와 상차림 촬영",
+    "cover": "/photo-partner/restaurant/seafood-table/menu-02.jpg",
     "images": [
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-02.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-02.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-01.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-01.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-03.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-03.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-04.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-04.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-05.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-05.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-06.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-06.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-07.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-07.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-08.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-08.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-09.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-09.jpg",
         "width": 2000,
         "height": 2000
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-10.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-10.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-11.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-11.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-12.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-12.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-13.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-13.jpg",
         "width": 2000,
         "height": 2000
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-14.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-14.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-15.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-15.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-16.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-16.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-17.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-17.jpg",
         "width": 2048,
         "height": 2048
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-18.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-18.jpg",
         "width": 2000,
         "height": 2000
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-19.jpg",
-        "width": 2048,
-        "height": 1536
-      },
-      {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-20.jpg",
-        "width": 2048,
-        "height": 1365
-      },
-      {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-21.jpg",
+        "src": "/photo-partner/restaurant/seafood-table/menu-21.jpg",
         "width": 2000,
         "height": 2000
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-22.gif",
+        "src": "/photo-partner/restaurant/seafood-table/menu-22.gif",
         "width": 640,
         "height": 640
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-23.gif",
+        "src": "/photo-partner/restaurant/seafood-table/menu-23.gif",
         "width": 640,
         "height": 640
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-24.gif",
+        "src": "/photo-partner/restaurant/seafood-table/menu-24.gif",
         "width": 640,
         "height": 640
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-25.gif",
+        "src": "/photo-partner/restaurant/seafood-table/menu-25.gif",
         "width": 640,
         "height": 640
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-26.gif",
+        "src": "/photo-partner/restaurant/seafood-table/menu-26.gif",
         "width": 640,
         "height": 640
       },
       {
-        "src": "/photo-partner/restaurant/chunnam-gangnam/menu-27.gif",
+        "src": "/photo-partner/restaurant/seafood-table/menu-27.gif",
         "width": 640,
         "height": 640
       }

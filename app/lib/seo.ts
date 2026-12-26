@@ -101,7 +101,7 @@ export function ogImage(alt?: string): { url: string; width: number; height: num
  * 새로 재는 페이지는 아래 updatedAt 으로 데이터 날짜까지 같이 본다 (2026-09-20 · 요청 69).
  */
 export const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-10-28",
+  "/": "2026-12-26",
   "/about": "2026-10-02",
   "/services": "2026-12-26",
   "/services/cafe": "2026-12-26",
@@ -109,10 +109,10 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/services/clinic/medical-ad-guide": "2026-10-28",
   "/services/beauty": "2026-12-26",
   "/services/restaurant": "2026-12-26",
-  "/services/photo": "2026-12-25",
-  "/services/photo/price": "2026-12-25",
-  "/services/photo/food": "2026-12-25",
-  "/services/photo/stay": "2026-12-25",
+  "/services/photo": "2026-12-26",
+  "/services/photo/price": "2026-12-26",
+  "/services/photo/food": "2026-12-26",
+  "/services/photo/stay": "2026-12-26",
   "/services/academy": "2026-12-26",
   "/services/shopping": "2026-12-26",
   "/services/review-marketing": "2026-12-25",

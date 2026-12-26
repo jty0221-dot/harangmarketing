@@ -83,7 +83,7 @@ export default function HomePage() {
           {[
             ['/services/photo/food/63','/photo-partner/restaurant/63/01.jpg','조리 현장 촬영','숯불에 불꽃이 튀는 순간'],
             ['/services/photo/stay/83','/photo-partner/stay/83/04.jpg','숙소 야경 촬영','저녁 불빛이 깃든 한옥 마당'],
-            ['/services/photo/food/chungmuro-2cheungjip','/photo-partner/restaurant/chungmuro-2cheungjip/menu-03.jpg','상차림 촬영','한 상에 담은 고기와 곁들임'],
+            ['/services/photo/food/korean-stew-grill','/photo-partner/restaurant/korean-stew-grill/menu-03.jpg','상차림 촬영','한 상에 담은 고기와 곁들임'],
           ].map(([href,src,label,text])=><Link href={href} key={src}>
             <div><Image src={src} alt={text} fill sizes="(max-width:650px) 74vw, (max-width:1340px) 30vw, 384px" /></div>
             <small>{label}</small><strong>{text}<ArrowUpRight size={18}/></strong>
