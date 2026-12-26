@@ -12,17 +12,17 @@
 export const STUDIO = {
   name: "하랑 스튜디오",
   nameEn: "Harang Image Studio",
-  version: "1.10.1",
-  tagline: "현장 사진 100장이 1분, 영상은 끌어다 놓으면 움짤",
+  version: "1.19.1",
+  tagline: "현장 사진은 한 번에, 영상은 끌어다 놓으면 움짤",
   /** 프로그램 안에서도 같은 값을 쓴다 */
   trialCount: 100,
-  fileSizeMb: 114,
+  fileSizeMb: 175,
   /**
    * 배포 파일의 SHA-256.
    * 윈도우 보안 경고를 보신 분이 '내가 받은 게 진짜 그 파일인지' 확인하실 수 있게 공개한다.
    * 새 버전을 낼 때마다 버전정보.json 의 '지문' 값과 같이 갱신할 것.
    */
-  sha256: "f87294a13e157c2d3f61f5004a68d72b6a2dc8058b9654801787c2eee497fa9c",
+  sha256: "80d851592fedb137ff72d5f1a7c8487c7adbd9c4746ae2019314a5f3c4f34733",
 } as const;
 
 /**
@@ -127,10 +127,10 @@ export const FEATURES: Feature[] = [
     id: "mark",
     tag: "워터마크",
     title: "매장명과 연락처를 넣습니다",
-    desc: "위치만 고르면 됩니다. 글꼴과 투명도를 조절할 수 있고, 원본 사진을 보존하고 결과물에 상호를 표시할 수 있습니다.",
+    desc: "위치만 고르면 됩니다. 글꼴과 진하기를 조절할 수 있고, 원본 사진을 보존하고 결과물에 상호를 표시할 수 있습니다.",
     shot: "shot-mark.png",
     alt: "하랑 스튜디오 워터마크 넣기 화면",
-    points: ["9방향 위치 지정", "투명도 · 글꼴 조절", "위치 미세 흔들기"],
+    points: ["9방향 위치 지정", "진하기 · 글꼴 조절", "위치 미세 흔들기"],
   },
   {
     id: "shrink",
@@ -148,7 +148,6 @@ export const FEATURES: Feature[] = [
    ──────────────────────────────────────────────── */
 
 export const MEASURED: { job: string; manual: string; withApp: string }[] = [
-  { job: "사진 100장 세탁", manual: "약 2시간", withApp: "1분 이내" },
   { job: "영상에서 사진 20장 뽑기", manual: "약 20분", withApp: "2초" },
   { job: "동영상 GIF 변환 1개", manual: "업로드 대기 포함 3~5분", withApp: "2초" },
   { job: "결과물 확인", manual: "눈으로 하나씩", withApp: "자동 검사" },
@@ -166,7 +165,7 @@ export const VS_ONLINE: { item: string; online: string; studio: string }[] = [
 export const FOR_WHOM: { who: string; why: string }[] = [
   { who: "마케팅 대행사", why: "클라이언트가 늘수록 정리 시간이 배로 늘어납니다. PC 3대를 1년 89,000원에 묶어 드립니다." },
   { who: "청소 · 인테리어 · 설비", why: "현장에서 찍은 전후 사진을 한 장으로 붙이고 상호까지 넣어 그날 바로 올릴 수 있습니다." },
-  { who: "직접 블로그를 쓰는 대표님", why: "사진 정리 때문에 글 쓰는 걸 미루지 않게 됩니다. 100장이 1분입니다." },
+  { who: "직접 블로그를 쓰는 대표님", why: "사진 정리 때문에 글 쓰는 걸 미루지 않게 됩니다. 폴더째 넣고 한 번에 처리합니다." },
   { who: "부동산 · 중고차 · 스마트스토어", why: "매물과 상품 사진을 규격에 맞춰 한 번에 정리하고 워터마크까지 넣습니다." },
 ];
 
@@ -223,6 +222,6 @@ export const SPECS: { label: string; value: string }[] = [
   { label: "설치", value: "없음 (파일 하나)" },
   { label: "파일 크기", value: `약 ${STUDIO.fileSizeMb}MB` },
   { label: "인터넷", value: "없어도 동작" },
-  { label: "업데이트", value: "프로그램이 알아서 받음" },
+  { label: "업데이트", value: "새 버전 나오면 프로그램에서 안내" },
   { label: "현재 버전", value: STUDIO.version },
 ];

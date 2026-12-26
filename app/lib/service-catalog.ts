@@ -12,7 +12,7 @@ export const PUBLIC_SERVICES = [
   { id: 'powercontents', title: '파워컨텐츠 원고 설계·검수', href: '/services/powercontents', icon: 'FileText', desc: '광고에 사용할 원고를 설계하고 검수 대응을 준비합니다.' },
   { id: 'naver-ads', title: '네이버 광고 세팅·운영대행', href: '/services/naver-ads', icon: 'BarChart3', desc: '광고 세팅과 운영을 대행합니다. 광고 집행비는 별도입니다.' },
   { id: 'google-business-profile', title: '구글 비즈니스 프로필 대행', href: '/services/google-business-profile', icon: 'MapPin', desc: '구글 지도 등록과 홈페이지 관리, 구글 마케팅에 필요한 SEO·GEO 점검을 안내합니다.' },
-  { id: 'kakaomap', title: '카카오맵 매장 관리', href: '/services/kakaomap', icon: 'MapPin', desc: '카카오맵의 매장 정보와 사진을 정리합니다.' },
+  { id: 'kakaomap', title: '카카오맵 매장관리(트렌드랭킹)', href: '/services/kakaomap', icon: 'MapPin', desc: '카카오맵 매장 정보와 사진을 채우고 트렌드 랭킹을 살핍니다.' },
   { id: 'startup', title: '창업 지원 · 홈페이지형 블로그', href: '/services/blog-design', icon: 'Palette', desc: '홈페이지형 블로그와 로고, 명함, 메뉴판 등 개업에 필요한 디자인을 안내합니다.' },
   { id: 'studio', title: '하랑 스튜디오', href: '/studio', icon: 'Camera', desc: '사진 정리와 동영상 GIF 변환을 위한 윈도우 프로그램입니다.' },
   { id: 'kakao-sender', title: '카톡 예약 발송', href: '/kakao-sender', icon: 'MessageSquare', desc: '거래처 · 고객 · 회원 카톡방 여러 곳에 공지와 인사를 한 번에, 원하는 시각에 보내는 윈도우 프로그램입니다.' },

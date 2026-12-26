@@ -124,23 +124,30 @@ export default function StudioPage() {
                   ))}
                 </div>
 
-                <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
+                <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                   <a
                     href={KAKAO}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-[var(--w-primary-strong)]"
+                    className="inline-flex items-center whitespace-nowrap justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-[var(--w-primary-strong)]"
                   >
                     <Download size={16} strokeWidth={2.2} />
                     윈도우 변환 프로그램 체험판 받기
                   </a>
                   <a
                     href="#price"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-black text-gray-700 ring-1 ring-gray-200 transition hover:bg-gray-50"
+                    className="inline-flex items-center whitespace-nowrap justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-black text-gray-700 ring-1 ring-gray-200 transition hover:bg-gray-50"
                   >
                     가격 보기
                     <ArrowRight size={15} strokeWidth={2.2} />
                   </a>
+                  <Link
+                    href="/studio/guide"
+                    className="inline-flex items-center whitespace-nowrap justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-black text-gray-700 ring-1 ring-gray-200 transition hover:bg-gray-50"
+                  >
+                    사용법 보기
+                    <ArrowRight size={15} strokeWidth={2.2} />
+                  </Link>
                 </div>
 
                 <p className="mt-3 text-xs text-gray-400">
@@ -170,7 +177,7 @@ export default function StudioPage() {
               말로만 하면 믿기 어려우니 같은 일을 손으로 했을 때와 나란히 두었습니다.
             </p>
 
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {MEASURED.map((m) => (
                 <div key={m.job} className="rounded-2xl bg-white border border-gray-200 p-4 ring-1 ring-gray-200 md:p-5">
                   <div className="text-sm font-bold text-gray-900">{m.job}</div>
@@ -416,7 +423,7 @@ export default function StudioPage() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <MonitorDown size={14} className="text-indigo-600" strokeWidth={2.2} />
-                새 버전은 프로그램이 알아서 받음
+                새 버전이 나오면 프로그램에서 안내
               </span>
             </div>
           </div>

@@ -1,0 +1,12 @@
+@font-face{font-family:P;src:url(p/PretendardVariable.woff2) format("woff2");font-weight:45 930}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{font-family:P,"Malgun Gothic",sans-serif;word-break:keep-all;line-height:1.6;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}
+.note{font-size:12px;text-align:center;padding:7px 16px;line-height:1.4}
+nav{position:absolute;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px 5vw}
+nav b{font-size:20px;letter-spacing:-.02em}nav div{display:flex;gap:36px;font-size:15px;font-weight:600}
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.ln>i{display:block;font-style:normal}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font-weight:700;font-size:16px;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+@media(max-width:700px){nav{padding:20px 22px}nav div{display:none}nav b{font-size:18px}}

@@ -62,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/services/influencer-distribution/reference`, lastModified: lm("/services/influencer-distribution/reference"), changeFrequency: "weekly", priority: 0.8, images: INFLUENCER_REFS.map((r) => BASE + r.image) },
     { url: `${BASE}/services/blog-exposure`, lastModified: lm("/services/blog-exposure"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/studio`,                  lastModified: lm("/studio"), changeFrequency: "weekly",  priority: 0.9 },
+    { url: `${BASE}/studio/guide`,            lastModified: lm("/studio/guide"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/kakao-sender`,            lastModified: lm("/kakao-sender"), changeFrequency: "weekly",  priority: 0.8 },
     { url: `${BASE}/sns`,                     lastModified: lm("/sns"), changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/portfolio`,               lastModified: new Date(updatedAt("/portfolio", PLACE_RANK_GENERATED)), changeFrequency: "weekly",  priority: 0.9 },

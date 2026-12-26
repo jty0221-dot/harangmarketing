@@ -7,7 +7,7 @@ const URL = `${SITE.base}${PATH}`;
 
 export const metadata: Metadata = {
   // 루트 layout 의 title.template 이 " | 하랑마케팅" 을 붙이므로 여기서는 브랜드명을 넣지 않는다
-  title: "동영상 GIF 변환 · 사진 세탁 프로그램 | 하랑 스튜디오",
+  title: "동영상 GIF 만들기 · 용량 줄이기 · 사진 정리 프로그램 | 하랑 스튜디오",
   description:
     `동영상 GIF 변환과 사진 보정·압축을 하는 윈도우 프로그램. AI 영상 생성은 제공하지 않습니다. 무료 ${STUDIO.trialCount}장 체험 후 한 달 ${won(CHEAPEST.price)}원.`,
   keywords: [

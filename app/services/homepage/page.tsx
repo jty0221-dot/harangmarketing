@@ -69,10 +69,10 @@ const STEPS: { title: string; desc: string; bold?: string }[] = [
 const PARTNER_SITES = [
   { id: "studio", kind: "건축 설계" },
   { id: "golf", kind: "골프 행사 대행" },
-  { id: "realestate", kind: "부동산 중개" },
-  { id: "translation", kind: "통역 · 번역" },
   { id: "edu", kind: "교육" },
+  { id: "realestate", kind: "부동산 중개" },
   { id: "bio", kind: "바이오 원료" },
+  { id: "translation", kind: "통역 · 번역" },
 ];
 
 // 진행 순서 다섯 단계의 아이콘 (STEPS 와 같은 순서)
@@ -134,6 +134,26 @@ export default function HomepageServicePage() {
         <Film14 path="/services/homepage" media={<ServiceFilm name="homepage" />} />
         <JsonLd data={LD} />
         <div className={layout74.page}>
+          {/* 실제 화면을 맨 앞에 (2026-12-26 대표 지시) */}
+          {/* 협력사와 함께 만들어 실제로 열린 홈페이지. 업체 이름과 로고는 지웠다 (홈페이지공장 partner_cover.py) */}
+          <section className="mb-16" aria-labelledby="hp-partners">
+            <h2 id="hp-partners" className="w-section-title" style={{ color: "var(--w-label-strong)" }}>실제로 열린 홈페이지</h2>
+            <p className="w-body-2 mt-2 mb-6 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
+              협력사와 함께 만든 협력 제작 사례입니다. 업체 이름과 로고는 지우고 보여 드립니다.
+            </p>
+            <ul aria-label="협력 제작 사례" tabIndex={0} className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto scrollbar-hide pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible">
+              {PARTNER_SITES.map((p) => (
+                <li key={p.id} className="w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl bg-white shadow-sm sm:w-auto">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 이름을 지운 캡처를 그대로 쓴다 */}
+                  <img src={`/hp-partners/${p.id}.jpg`} alt={`${p.kind} 홈페이지 첫 화면 (업체 이름은 지움)`} width={1280} height={800} loading="lazy" className="block h-auto w-full" />
+                  <p className="px-5 py-4 text-base font-bold" style={{ color: "var(--w-label-strong)" }}>{p.kind}<span className="ml-2 text-sm font-semibold" style={{ color: "var(--w-label-alt)" }}>협력 제작 사례</span></p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <HomepageGallery />
+
           {/* 소개 */}
           <section className="mb-10">
             <h1 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>
@@ -234,25 +254,8 @@ export default function HomepageServicePage() {
             <div className="w-card mt-4 p-5"><h3 className="w-title-3">상담할 때 함께 정하는 제작 범위</h3><p className="w-body-2 mt-2" style={{color:"var(--w-label-alt)"}}>업종별 페이지 구성안, 제목·설명과 사업 정보 정리, 질문·답변 초안, 문의 버튼 위치, 모바일 화면과 기본 검색 설정을 확인합니다. 페이지 수·연동·콘텐츠 추가·운영 점검은 선택한 제작 및 관리 계약을 기준으로 정합니다</p><p className="w-caption-1 mt-3" style={{color:"var(--w-label-alt)"}}>검색 순위·검색 서비스의 추천이나 인용·매출은 보장하지 않습니다. 오픈 후에도 실제 유입과 문의를 살펴 개선해야 합니다</p></div>
           </section>
 
-          {/* 협력사와 함께 만들어 실제로 열린 홈페이지. 업체 이름과 로고는 지웠다 (홈페이지공장 partner_cover.py) */}
-          <section className="mb-16" aria-labelledby="hp-partners">
-            <h2 id="hp-partners" className="w-section-title" style={{ color: "var(--w-label-strong)" }}>실제로 열린 홈페이지</h2>
-            <p className="w-body-2 mt-2 mb-6 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
-              협력사와 함께 만든 협력 제작 사례입니다. 업체 이름과 로고는 지우고 보여 드립니다.
-            </p>
-            <ul aria-label="협력 제작 사례" tabIndex={0} className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto scrollbar-hide pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible">
-              {PARTNER_SITES.map((p) => (
-                <li key={p.id} className="w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl bg-white shadow-sm sm:w-auto">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- 이름을 지운 캡처를 그대로 쓴다 */}
-                  <img src={`/hp-partners/${p.id}.jpg`} alt={`${p.kind} 홈페이지 첫 화면 (업체 이름은 지움)`} width={1280} height={800} loading="lazy" className="block h-auto w-full" />
-                  <p className="px-5 py-4 text-base font-bold" style={{ color: "var(--w-label-strong)" }}>{p.kind}<span className="ml-2 text-sm font-semibold" style={{ color: "var(--w-label-alt)" }}>협력 제작 사례</span></p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* 시안 갤러리 */}
-          <section id="gallery" className="scroll-mt-28">
+          {/* 제작 조건과 견적 */}
+          <section id="conditions" className="scroll-mt-28">
             <h2 className="w-section-title" style={{ color: "var(--w-label-strong)" }}>제작 조건과 견적</h2>
             <p className="w-body-2 mt-2 mb-6 max-w-[680px]" style={{ color: "var(--w-label-alt)" }}>
               업종별로 필요한 기능을 확인하고, 제작 목적과 페이지 수를 선택해 주세요.
@@ -273,7 +276,6 @@ export default function HomepageServicePage() {
             </Link>
             <Suspense fallback={<Link href="/services/homepage/clinic">병의원 홈페이지 제작</Link>}><ClinicEntry placement="directory" /></Suspense>
             </div>
-            <HomepageGallery />
             <IndustryPath />
             <HomepageBrief />
           </section>
