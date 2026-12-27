@@ -1,10 +1,11 @@
 "use client";
 
 import Film14 from "@/app/components/Film14";
-import { useState } from "react";
+import "./diagnosis-needs.css";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
-  CheckCircle2, ArrowRight, Phone, MessageCircle,
+  CalendarDays, SlidersHorizontal, ArrowUpRight, CheckCircle2, ArrowRight, Phone, MessageCircle,
   Search, TrendingUp, Star, Shield, Clock,
   MapPin, BarChart3, AlertCircle, Handshake, Store, FileText, Loader2,
 } from "lucide-react";
@@ -85,7 +86,140 @@ const STEPS = [
   { n: "3", text: "상담을 원하시면 우선순위와 예산에 맞춰 개별 견적 안내" },
 ];
 
+const needs = [
+  {
+    "id": "time",
+    "label": "홍보할 시간이 없어요",
+    "short": "시간이 부족해요",
+    "headline": "퇴근 후 글 쓰는 시간을 줄이세요",
+    "detail": "영업 중 찍어 둔 사진으로 글을 만들 수 있는지 먼저 봅니다. 새 촬영이 필요 없다면 원고와 게시만 맡기세요.",
+    "service": "블로그 운영",
+    "path": "blog-marketing"
+  },
+  {
+    "id": "start",
+    "label": "뭘 먼저 할지 모르겠어요",
+    "short": "처음이라 막막해요",
+    "headline": "가장 늘리고 싶은 문의부터 정해요",
+    "detail": "단체 예약이 목표라면 손님이 좌석 사진과 예약 방법을 찾을 수 있는지 살펴봅니다. 정보가 빠져 있다면 광고 전에 채울 수 있어요.",
+    "service": "플레이스 관리",
+    "path": "place"
+  },
+  {
+    "id": "partner",
+    "label": "실행을 맡길 팀이 필요해요",
+    "short": "실행할 팀이 필요해요",
+    "headline": "직접 정한 방향을 작업 목록으로 바꿔요",
+    "detail": "이미 정한 기획과 일정을 바탕으로 촬영할 장면, 받을 파일과 검수 시점을 정합니다. 기존에 잘되는 업무는 그대로 두세요.",
+    "service": "매장 촬영",
+    "path": "photo"
+  },
+  {
+    "id": "trust",
+    "label": "지난 대행이 아쉬웠어요",
+    "short": "맡긴 일이 안 보여요",
+    "headline": "맡기기 전에 보고 방식부터 확인하세요",
+    "detail": "지난달 보고서에서 확인이 어려웠던 항목을 알려주세요. 게시 주소와 변경 내역, 실제 문의 중 어떤 자료를 함께 볼지 정합니다.",
+    "service": "광고 운영",
+    "path": "naver-ads"
+  },
+  {
+    "id": "routine",
+    "label": "매번 챙기는 일이 버거워요",
+    "short": "반복 업무가 버거워요",
+    "headline": "매번 다시 설명하는 일을 줄여요",
+    "detail": "반복해서 올리는 소식은 미리 일정을 잡고, 가격 변경이나 휴무처럼 확인이 필요한 내용은 따로 모아봅니다.",
+    "service": "인스타그램 관리",
+    "path": "instagram"
+  },
+  {
+    "id": "growth",
+    "label": "방문은 늘어도 문의가 적어요",
+    "short": "문의가 늘지 않아요",
+    "headline": "손님이 문의하기까지 한 번 따라가요",
+    "detail": "광고에서 본 상품을 첫 화면에서 찾을 수 있는지, 휴대폰에서 예약 버튼이 보이는지 확인합니다. 바꾼 뒤 문의 수를 비교해요.",
+    "service": "홈페이지 제작",
+    "path": "homepage"
+  },
+  {
+    "id": "partial",
+    "label": "일부만 맡기고 싶어요",
+    "short": "일부만 맡길래요",
+    "headline": "필요한 작업만 골라 비용을 확인하세요",
+    "detail": "메뉴 사진만 필요하다면 메뉴 수와 사용할 곳부터 알려주세요. 직접 작성하실 소개 글과 매월 관리 업무는 견적에서 뺄 수 있어요.",
+    "service": "메뉴 사진 촬영",
+    "path": "photo"
+  },
+  {
+    "id": "open",
+    "label": "개업을 준비하고 있어요",
+    "short": "개업 준비 중이에요",
+    "headline": "오픈 날짜에서 거꾸로 일정을 잡아요",
+    "detail": "간판이 나오기 전에는 매장명과 위치, 영업시간을 정리합니다. 인테리어가 끝나면 매장 사진을 찍고 첫 방문 안내를 준비해요.",
+    "service": "플레이스 관리",
+    "path": "place"
+  }
+] as const;
+type Need = (typeof needs)[number];
+function listenNeed(refresh: () => void) {
+  window.addEventListener("popstate", refresh);
+  window.addEventListener("harang-need", refresh);
+  return () => {
+    window.removeEventListener("popstate", refresh);
+    window.removeEventListener("harang-need", refresh);
+  };
+}
+
+function readNeed() {
+  return new URLSearchParams(window.location.search).get("need") || "";
+}
+
+function chooseNeed(id: string) {
+  const url = new URL(window.location.href);
+  if (id) url.searchParams.set("need", id);
+  else url.searchParams.delete("need");
+  url.hash = "needs";
+  window.history.replaceState(window.history.state, "", url);
+  window.dispatchEvent(new Event("harang-need"));
+}
+
+const needIcons = [Clock, Search, Handshake, FileText, CalendarDays, TrendingUp, SlidersHorizontal, Store];
+
+function NeedsPanel({ active }: { active?: Need }) {
+  const query = new URLSearchParams({mode: "quick", service: active ? active.service + " (" + active.label + ")" : "마케팅 상담"});
+  return (
+    <section className="hm-needs" id="needs" aria-labelledby="needs-title">
+      <div className="hm-choices">
+        <p className="hm-eyebrow">맞춤 진단 <span>선택 사항</span></p>
+        <h2 id="needs-title">어떤 고민이 있으세요?</h2>
+        <div role="group" aria-label="지금 가장 가까운 상황">
+          {needs.map((item,i) => {
+            const Icon = needIcons[i];
+            return <button key={item.id} type="button" aria-pressed={active === item} aria-controls="need-result"
+              onClick={() => chooseNeed(active === item ? "" : item.id)}>
+              <Icon size={18} aria-hidden="true" />{item.short}
+            </button>;
+          })}
+        </div>
+      </div>
+      <div id="need-result" className="hm-result" aria-live="polite" aria-atomic="true">
+        <p className="hm-eyebrow">{active?.label ?? "내 가게에 맞는 첫 단계"}</p>
+        <h3>{active?.headline ?? "가장 가까운 상황을 골라보세요"}</h3>
+        <p>{active?.detail ?? "지금 먼저 할 일과 도움받을 수 있는 서비스를 안내해 드려요. 선택하지 않아도 매장 진단을 바로 시작할 수 있어요."}</p>
+        <div className="hm-links">
+          <a href="#instant">매장 진단 시작하기 <ArrowRight size={17} aria-hidden="true" /></a>
+          <Link href={"/contact?" + query.toString() + "#consult-start"} prefetch={false}>바로 상담하기</Link>
+        </div>
+        {active && <Link className="hm-related" href={"/services/" + active.path} prefetch={false}>{active.service} 자세히 보기 <ArrowUpRight size={14} aria-hidden="true" /></Link>}
+      </div>
+    </section>
+  );
+}
+
 export default function FreeCheckPage() {
+  const needId = useSyncExternalStore(listenNeed, readNeed, () => "");
+  const activeNeed = needs.find(item => item.id === needId);
+  const concern = activeNeed ? "상담 고민: " + activeNeed.label : "";
   const [name, setName] = useState("");
   const [links,setLinks]=useState({channel:"",homepage:"",keyword:""});
   const [shop, setShop] = useState("");
@@ -150,7 +284,7 @@ export default function FreeCheckPage() {
     }
     setSending(true);
     const rankInfo = rank ? `\n현재 플레이스 순위: ${rank}위권` : "";
-    const plain = `[무료 진단 신청]\n대표님 성함: ${name}\n매장명·업종: ${business}\n연락처: ${phone}${rankInfo}`;
+    const plain = `[무료 진단 신청]\n대표님 성함: ${name}\n매장명·업종: ${business}\n연락처: ${phone}${rankInfo}${concern ? "\n" + concern : ""}`;
     const msg = encodeURIComponent(plain);
     // 채널 주소의 text 미리 채우기는 카카오가 보장하지 않는다. 붙여넣기로도 보낼 수 있게 같은 내용을 복사해 둔다
     navigator.clipboard?.writeText(plain).then(
@@ -180,7 +314,7 @@ export default function FreeCheckPage() {
         blog: diag.blog.status==="ok"?diag.blog.total:null,
         keywords: diag.keywords.status==="ok"?diag.keywords.items.slice(0,8).map(k=>({ keyword:k.keyword.slice(0,70),pc:k.pc,mobile:k.mobile })):[]
       }):undefined,
-      message: rank ? `현재 플레이스 순위: ${rank}위권` : "",
+      message: [concern, rankInfo.trim()].filter(Boolean).join("\n"),
       source: attributionLabel() ? `free-check · ${attributionLabel()}` : "free-check",
       eventId,
       website: trap,
@@ -202,6 +336,7 @@ export default function FreeCheckPage() {
     {/* 다른 페이지와 같은 머리 · 바탕 (2026-12-10 대표 지시 「기존 홈페이지랑 맞춰서」) */}
     <main className="pt-[104px] md:pt-[108px] bg-[var(--w-blue-99)]">
         <Film14 path="/free-check" />
+      <NeedsPanel active={activeNeed} />
       <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 lg:gap-12 items-start">
 
@@ -383,6 +518,7 @@ export default function FreeCheckPage() {
 
                 {/* 1단계 · 업체명과 지역만으로 바로 보여 준다 */}
                 <form id="instant" style={{scrollMarginTop:112}} onSubmit={runDiag} className="p-6 space-y-4 border-b border-gray-100 scroll-mt-6">
+                  {activeNeed && <div className="hm-summary">{activeNeed.label}<a href="#needs">변경</a></div>}
                   <p className="text-sm font-black text-gray-900">1. 업체명으로 바로 진단</p>
                   <div>
                     <label htmlFor="check-shop" className="block text-sm font-bold text-gray-700 mb-1.5">업체명</label>
