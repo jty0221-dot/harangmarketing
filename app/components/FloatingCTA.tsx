@@ -1,10 +1,13 @@
 "use client";
+import { diagnosisHref } from "../lib/diagnosis-route";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Phone, MessageCircle, X, ChevronUp, ChevronDown, ArrowRight, Shield, Handshake, Clock } from "lucide-react";
 
 export default function FloatingCTA() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -123,11 +126,11 @@ export default function FloatingCTA() {
                 <span className="flex-1">010-7905-3788</span>
               </a>
               <Link
-                href="/free-check"
+                href={diagnosisHref(pathname)}
                 onClick={() => setExpanded(false)}
                 className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[var(--w-primary)] text-white font-bold text-sm hover:bg-[var(--w-primary-strong)] transition-colors shadow-sm"
               >
-                무료 플레이스 진단
+                무료 진단
                 <ArrowRight size={13} />
               </Link>
             </div>
@@ -161,7 +164,7 @@ export default function FloatingCTA() {
             카카오 상담
           </a>
           <Link
-            href="/free-check"
+            href={diagnosisHref(pathname)}
             className="flex-1 flex items-center justify-center gap-1 min-h-12 rounded-xl bg-[var(--w-primary)] hover:bg-[var(--w-primary-strong)] text-white font-black text-sm"
           >
             무료 진단

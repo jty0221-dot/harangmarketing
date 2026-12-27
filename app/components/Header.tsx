@@ -1,4 +1,5 @@
 "use client";
+import { diagnosisHref } from "../lib/diagnosis-route";
 
 import { useState, useEffect, useCallback, useRef, type ReactNode } from "react";
 import { PUBLIC_SERVICES } from "../lib/service-catalog";
@@ -372,7 +373,7 @@ export default function Header() {
                 <span className="hidden lg:inline">카카오 상담</span>
               </a>
               <Link
-                href="/free-check"
+                href={diagnosisHref(pathname)}
                 className="ml-1 flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-lg text-white text-sm font-bold transition-opacity hover:opacity-90"
                 style={{ background: "var(--h-blue)" }}
               >
@@ -434,7 +435,7 @@ export default function Header() {
             </div>
             <div className="px-4 pb-4 pt-2 border-t border-gray-100 space-y-2">
               <Link
-                href="/free-check"
+                href={diagnosisHref(pathname)}
                 className="flex items-center justify-center gap-1.5 w-full py-3.5 rounded-xl text-white font-bold text-sm transition-opacity hover:opacity-90"
                 style={{ background: "var(--h-blue)" }}
               >

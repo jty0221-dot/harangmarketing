@@ -2,6 +2,7 @@
 
 import Film14 from "@/app/components/Film14";
 import "./diagnosis-needs.css";
+import { diagnosisRoutes } from "../lib/diagnosis-route";
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
@@ -170,6 +171,10 @@ function listenNeed(refresh: () => void) {
   };
 }
 
+function readVia() {
+  return new URLSearchParams(window.location.search).get("via") || "";
+}
+
 function readNeed() {
   return new URLSearchParams(window.location.search).get("need") || "";
 }
@@ -185,12 +190,12 @@ function chooseNeed(id: string) {
 
 const needIcons = [Clock, Search, Handshake, FileText, CalendarDays, TrendingUp, SlidersHorizontal, Store];
 
-function NeedsPanel({ active }: { active?: Need }) {
-  const query = new URLSearchParams({mode: "quick", service: active ? active.service + " (" + active.label + ")" : "마케팅 상담"});
+function NeedsPanel({ active, via }: { active?: Need; via?: (typeof diagnosisRoutes)[number] }) {
+  const query = new URLSearchParams({mode: "quick", service: via ? via.title + (active ? " (" + active.label + ")" : " 맞춤 상담") : active ? active.service + " (" + active.label + ")" : "마케팅 상담"});
   return (
     <section className="hm-needs" id="needs" aria-labelledby="needs-title">
       <div className="hm-choices">
-        <p className="hm-eyebrow">맞춤 진단 <span>선택 사항</span></p>
+        <p className="hm-eyebrow">{via ? via.title + " 맞춤 진단" : "맞춤 진단"} <span>선택 사항</span></p>
         <h2 id="needs-title">어떤 고민이 있으세요?</h2>
         <div role="group" aria-label="지금 가장 가까운 상황">
           {needs.map((item,i) => {
@@ -203,8 +208,8 @@ function NeedsPanel({ active }: { active?: Need }) {
         </div>
       </div>
       <div id="need-result" className="hm-result" aria-live="polite" aria-atomic="true">
-        <p className="hm-eyebrow">{active?.label ?? "내 가게에 맞는 첫 단계"}</p>
-        <h3>{active?.headline ?? "가장 가까운 상황을 골라보세요"}</h3>
+        <p className="hm-eyebrow">{active?.label ?? via?.hook ?? "내 가게에 맞는 첫 단계"}</p>
+        <h3>{active?.headline ?? via?.copy ?? "가장 가까운 상황을 골라보세요"}</h3>
         <p>{active?.detail ?? "지금 먼저 할 일과 도움받을 수 있는 서비스를 안내해 드려요. 선택하지 않아도 매장 진단을 바로 시작할 수 있어요."}</p>
         <div className="hm-links">
           <a href="#instant">매장 진단 시작하기 <ArrowRight size={17} aria-hidden="true" /></a>
@@ -219,7 +224,9 @@ function NeedsPanel({ active }: { active?: Need }) {
 export default function FreeCheckPage() {
   const needId = useSyncExternalStore(listenNeed, readNeed, () => "");
   const activeNeed = needs.find(item => item.id === needId);
-  const concern = activeNeed ? "상담 고민: " + activeNeed.label : "";
+  const viaKey = useSyncExternalStore(listenNeed, readVia, () => "");
+  const via = diagnosisRoutes.find(item => item.key === viaKey);
+  const concern = [via && "유입 페이지: " + via.title, activeNeed && "상담 고민: " + activeNeed.label].filter(Boolean).join("\n");
   const [name, setName] = useState("");
   const [links,setLinks]=useState({channel:"",homepage:"",keyword:""});
   const [shop, setShop] = useState("");
@@ -336,7 +343,7 @@ export default function FreeCheckPage() {
     {/* 다른 페이지와 같은 머리 · 바탕 (2026-12-10 대표 지시 「기존 홈페이지랑 맞춰서」) */}
     <main className="pt-[104px] md:pt-[108px] bg-[var(--w-blue-99)]">
         <Film14 path="/free-check" />
-      <NeedsPanel active={activeNeed} />
+      <NeedsPanel active={activeNeed} via={via} />
       <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 lg:gap-12 items-start">
 

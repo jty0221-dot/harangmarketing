@@ -1,4 +1,5 @@
 'use client';
+import { diagnosisHref } from "../lib/diagnosis-route";
 
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
@@ -102,7 +103,7 @@ export default function HeroSection({ rankCases = [] }: { rankCases?: RankMotion
           <p className={styles.explain}>검색은 늘었는데 예약이 뜸한가요? 손님이 매장을 찾고 예약하기까지 어디서 망설이는지 살펴보고, 지금 손볼 일과 비용을 아껴도 될 일을 짚어드립니다.</p>
           {rankCases.length > 0 && <RankProof cases={rankCases} cycle={rankCycle} />}
           <div className={styles.actions}>
-            <Link className={styles.primary} href="/free-check">우리 매장 무료 진단 <ArrowRight size={18} /></Link>
+            <Link className={styles.primary} href={diagnosisHref("/")}>우리 매장 무료 진단 <ArrowRight size={18} /></Link>
             <button type="button" onClick={() => { setShot(0); setPlaying(false); setShowFilm(v => !v); }}>
               {showFilm ? '작업 사진' : '영상 보기'} {showFilm ? <ArrowUpRight size={17}/> : <Play size={16}/>}
             </button>

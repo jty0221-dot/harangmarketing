@@ -1,3 +1,4 @@
+import DiagnosisStrip from "./DiagnosisStrip";
 import { PUBLIC_SERVICES } from "../lib/service-catalog";
 import Link from "next/link";
 import { Phone, Mail, MapPin, ExternalLink, MessageCircle, ArrowRight, Handshake } from "lucide-react";
@@ -62,6 +63,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
         </div>
       </Link>
 
+      <DiagnosisStrip>
       {/* Pre-footer CTA strip */}
       <div style={{ background: "var(--w-blue-95)" }}>
         <div className="w-[90%] max-w-[1200px] mx-auto py-8 md:py-10">
@@ -94,6 +96,7 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
         </div>
       </div>
 
+      </DiagnosisStrip>
       </>)}
 
       {/* Top band */}
