@@ -103,6 +103,7 @@ const DETAILS: Record<(typeof PUBLIC_SERVICES)[number]["id"], ServiceDetail> = {
   "google-business-profile": { timeline: "소유자 인증과 구글 검토 일정에 따라 달라집니다", rows: googleProfilePlans.map(({ name, fee }) => [name, profileWon(fee)]) },
   kakaomap: { timeline: "등록·정비 1~2주 · 이후 월간 리포트", rows: [["등록 · 정비", "1~2주"], ["카카오맵 등록", "무료 · 대행비 별도"], ["이후 보고", "월간 리포트"]] },
   startup: { timeline: "제작 기간 1~2주 · 오픈 전 완성 가능", rows: [["홈페이지형 블로그", "스킨 · 위젯 · 모바일 커버"], ["로고·명함 디자인", "맞춤 제작"], ["메뉴판 제작", "인쇄 가능 파일"]] },
+  neighbor: { timeline: '윈도우 10 · 11에서 사용', rows: [['무료 체험', '신청 30건'], ['한 달', '5,900원'], ['1년', '49,000원']] },
   studio: { timeline: "설치 없음 · 받는 즉시 사용", rows: [["무료 체험", "100장"], ["한 달", "4,900원"], ["대행사 PC 3대", "1년 89,000원"]] },
   "kakao-sender": { timeline: "PC 에서 내려받아 바로 사용", rows: [["무료 체험", `${KS.trialCount}건`], ["명절 한 달권", `${ksWon(KS_PLANS[0].price)}원`], ["사무실 PC 3대", `1년 ${ksWon(KS_PLANS[3].price)}원`]] },
 };
