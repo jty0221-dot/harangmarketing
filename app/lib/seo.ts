@@ -142,6 +142,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/services/cafe-distribution": "2026-12-25",
   "/services/cafe-distribution/reference": "2026-12-25",
   "/kakao-sender": "2026-12-26",
+  "/neighbor": "2026-12-28",
   "/studio": "2026-12-26",
   "/studio/guide": "2026-12-26",
   "/sns": "2026-09-25",

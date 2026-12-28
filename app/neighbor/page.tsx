@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Download, ListChecks, MonitorSmartphone, ShieldAlert, Images, MessageCircle, MessageSquare, type LucideIcon } from "lucide-react";
+import JsonLd from '../components/JsonLd';
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import FaqAccordion from "../components/FaqAccordion";
@@ -8,15 +9,21 @@ import { NB, NB_CAUTIONS, NB_FAQ, NB_SHOTS, NB_STEPS, getNeighborRelease } from 
 import { FEEDBACK_KINDS } from "../lib/program-feedback";
 import FeedbackForm from "./FeedbackForm";
 
+const plans = [
+  { label: '1개월', days: 30, price: 5900 },
+  { label: '3개월', days: 90, price: 15900 },
+  { label: '6개월', days: 180, price: 29900 },
+  { label: '1년', days: 365, price: 49000 },
+];
+
 const URL = `${SITE.base}/neighbor`;
-const DESC = `네이버 블로그 서로이웃 신청과 이웃 정리를 도와주는 윈도우 프로그램. 무료 ${NB.trialCount}건 체험.`;
+const DESC = `네이버 블로그 서로이웃 신청과 이웃 정리를 도와주는 윈도우 프로그램. 신청 ${NB.trialCount}건 무료 체험, PC 1대 30일 5,900원부터. 설치 방법과 42초 사용 영상도 확인하세요.`;
 
 export const metadata: Metadata = {
   title: "하랑 이웃 매니저 내려받기",
   description: DESC,
   alternates: { canonical: URL },
-  // 링크를 받은 분만 오는 페이지다. 검색에 내보내는 것은 대표가 정한다.
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   openGraph: { type: "website", title: "하랑 이웃 매니저 내려받기", description: DESC, url: URL, images: [ogImage("하랑 이웃 매니저")] },
 };
 
@@ -45,6 +52,16 @@ export default async function NeighborPage() {
 
   return (
     <>
+      <JsonLd data={[
+        { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: NB.name, url: URL,
+          operatingSystem: 'Windows 10, Windows 11', applicationCategory: 'BusinessApplication',
+          softwareVersion: release.version ?? undefined, downloadUrl: release.downloadUrl,
+          offers: plans.map(plan => ({ '@type': 'Offer', name: 'PC 1대 ' + plan.days + '일 이용권', price: plan.price, priceCurrency: 'KRW', url: URL + '#price' })) },
+        { '@context': 'https://schema.org', '@type': 'VideoObject', name: '하랑 이웃 매니저 사용법',
+          description: '업체 등록부터 신청 대상 확인과 오래된 신청 정리까지 예시 화면으로 안내합니다.',
+          thumbnailUrl: SITE.base + '/neighbor/send.png', contentUrl: SITE.base + '/neighbor/guide.mp4',
+          uploadDate: '2026-12-28T19:38:00+09:00', duration: 'PT42S', inLanguage: 'ko' }
+      ]} />
       <Header />
       <main className="overflow-x-hidden pt-[104px] md:pt-[108px]">
         <section className="bg-gray-50 pb-12 pt-10 md:pb-16 md:pt-16">
@@ -67,8 +84,11 @@ export default async function NeighborPage() {
                 className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--w-primary)] px-6 text-sm font-black text-white shadow-sm transition hover:opacity-90 sm:w-auto"
               >
                 <Download size={16} strokeWidth={2.2} aria-hidden />
-                PC 에서 내려받기
+                윈도우용 ZIP 내려받기
               </a>
+              <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold text-[var(--w-primary)]">
+                <a href="#guide">42초 사용법 보기</a><a href="#price">요금 보기 · 카카오톡 문의</a>
+              </div>
               <p className="mt-3 text-xs text-gray-500">{facts.join(" · ")}</p>
               <p className="mt-4 flex items-start gap-2.5 rounded-xl bg-white px-4 py-3 text-sm text-gray-700 ring-1 ring-gray-200">
                 <MonitorSmartphone size={18} className="mt-0.5 shrink-0 text-[var(--w-primary)]" strokeWidth={2} aria-hidden />
@@ -85,9 +105,11 @@ export default async function NeighborPage() {
           </div>
         </section>
 
-        <section className="bg-white py-10 md:py-16">
+        <section id="guide" className="scroll-mt-28 bg-white py-10 md:py-16">
           <div className={wrap}>
-            <Heading icon={ListChecks}>이렇게 시작합니다</Heading>
+            <Heading icon={ListChecks}>42초로 보는 이웃 매니저 사용법</Heading>
+            <video className="aspect-video w-full rounded-2xl bg-gray-900" controls playsInline preload="none" poster="/neighbor/send.png" aria-label="하랑 이웃 매니저 사용법, 자막이 있는 무음 영상" src="/neighbor/guide.mp4" />
+            <p className="mb-6 mt-3 text-sm text-gray-600">소리 없이 자막으로 보는 영상입니다. 예시 업체를 사용했습니다.</p>
             <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {NB_STEPS.map((s, i) => (
                 <li key={s.step} className="rounded-2xl bg-gray-50 p-4 ring-1 ring-gray-200 md:p-5">
@@ -128,6 +150,27 @@ export default async function NeighborPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section id="price" className="scroll-mt-28 bg-white pb-12">
+          <div className={wrap}>
+            <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-gray-50 p-6 md:p-8">
+              <div className="max-w-xl">
+                <h2 className="w-section-subtitle text-gray-900">PC 1대 기준 이용 요금</h2>
+                <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {plans.map(plan => (
+                    <li key={plan.days} className="rounded-xl bg-white p-3 ring-1 ring-gray-200">
+                      <span className="text-sm text-gray-600">{plan.label} · {plan.days}일</span>
+                      <div className="mt-1 text-lg font-bold text-gray-900">{plan.price.toLocaleString('ko-KR')}원</div>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-sm leading-relaxed text-gray-700">서로이웃 신청 30건을 무료로 써 보세요. 대상 모으기와 이웃 정리는 체험 건수에서 빠집니다.</p>
+                <p className="mt-2 text-sm leading-relaxed text-gray-700">프로그램 왼쪽 ‘가격 · 구매 문의’에서 기간을 고르고 문의 문구를 복사해 카카오톡으로 보내 주세요. 받은 키는 ‘정품키 · 인증번호’에서 등록하세요. 네이버 비밀번호는 보내지 마세요.</p>
+              </div>
+              <a className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[var(--w-primary)] px-5 font-bold text-white" href={SITE.kakaoChat} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden />정품키 구매 문의</a>
+            </div>
           </div>
         </section>
 

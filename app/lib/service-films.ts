@@ -209,6 +209,12 @@ export function filmLd(name: FilmName) {
 
 /** 사이트맵에 붙이는 영상 정보. 해당 주소에 대표 영상이 없으면 undefined */
 export function sitemapVideos(url: string) {
+  if (url === SITE.base + '/neighbor') return [{
+    title: '하랑 이웃 매니저 사용법',
+    description: '업체 등록부터 서로이웃 신청과 오래된 신청 정리까지 예시 화면으로 안내합니다.',
+    thumbnail_loc: SITE.base + '/neighbor/send.png', content_loc: SITE.base + '/neighbor/guide.mp4',
+    duration: 42, publication_date: '2026-12-28T19:38:00+09:00',
+  }];
   const names = (Object.keys(FILMS) as FilmName[]).filter((name) => SITE.base + FILMS[name].page === url);
   if (!names.length) return undefined;
   return names.map((name) => ({

@@ -173,7 +173,8 @@ export default function Footer({ bands = true }: { bands?: boolean } = {}) {
                 {[
                   ["회사소개", "/about"],
                   ["마케팅상품", "/services"],
-                  ["프로그램", "/studio"],
+                  ["하랑 스튜디오", "/studio"],
+                  ["하랑 이웃 매니저", "/neighbor"],
                   ["진행사례", "/cases"],
                   ["업종별 사례", "/portfolio"],
                   ["FAQ", "/faq"],
