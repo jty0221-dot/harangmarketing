@@ -1,3 +1,4 @@
+import { guides } from '../lib/neighbor-guides';
 import type { Metadata } from "next";
 import { Download, ListChecks, MonitorSmartphone, ShieldAlert, Images, MessageCircle, MessageSquare, type LucideIcon } from "lucide-react";
 import JsonLd from '../components/JsonLd';
@@ -146,6 +147,10 @@ export default async function NeighborPage() {
           </div>
         </section>
 
+        <section id="help" className="mx-auto max-w-5xl scroll-mt-28 px-5 py-12">
+          <Heading icon={ListChecks}>블로그 이웃 관리 사용법</Heading>
+          {guides.map((g,i)=><a className="flex items-center gap-4 border-b border-gray-200 py-5 font-bold text-gray-900 hover:text-blue-700" key={g.slug} href={g.path}><span className="text-blue-700">0{i+1}</span>{g.title}<span className="ml-auto" aria-hidden>→</span></a>)}
+        </section>
         <section id="price" className="scroll-mt-28 bg-white pb-12">
           <div className={wrap}>
             <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-gray-50 p-6 md:p-8">

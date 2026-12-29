@@ -1,3 +1,4 @@
+import { guides } from './lib/neighbor-guides';
 import type { MetadataRoute } from "next";
 import { getBlogIndex } from "./lib/blog-index";
 import { PAGE_UPDATED, SITE, updatedAt } from "./lib/seo";
@@ -109,5 +110,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.7,
   }));
-  return [...staticPages.map((page) => ({ ...page, videos: sitemapVideos(page.url) })), ...blogPages, ...photoPages, ...resultCasePages];
+  return [...staticPages.map((page) => ({ ...page, videos: sitemapVideos(page.url) })), ...guides.map(g=>({url:BASE+g.path})), ...blogPages, ...photoPages, ...resultCasePages];
 }
