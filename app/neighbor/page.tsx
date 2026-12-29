@@ -11,14 +11,14 @@ import FeedbackForm from "./FeedbackForm";
 
 
 const URL = `${SITE.base}/neighbor`;
-const DESC = `네이버 블로그 서로이웃 신청과 이웃 정리를 도와주는 윈도우 프로그램. 신청 ${NB.trialCount}건을 무료로 체험하세요. 설치 방법과 42초 사용 영상도 확인하세요.`;
+const DESC = `네이버 블로그 서로이웃 추가 프로그램 하랑 이웃 매니저로 관심사가 비슷한 블로그를 찾고 서이추 신청 이력을 관리하세요. 오래된 신청 취소와 일반 이웃 정리도 지원합니다. 윈도우 PC에서 신청 ${NB.trialCount}건 무료 체험.`;
 
 export const metadata: Metadata = {
-  title: "하랑 이웃 매니저 내려받기",
+  title: "블로그 서이추 프로그램 · 서로이웃 추가와 관리 | 하랑 이웃 매니저",
   description: DESC,
   alternates: { canonical: URL },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: "하랑 이웃 매니저 내려받기", description: DESC, url: URL, images: [ogImage("하랑 이웃 매니저")] },
+  openGraph: { type: "website", title: "블로그 서이추 프로그램 · 서로이웃 추가와 관리 | 하랑 이웃 매니저", description: DESC, url: URL, images: [ogImage("하랑 이웃 매니저")] },
 };
 
 /** WDS 기준. 단색 배경 + 흰 아이콘 (그라데이션 금지) */
@@ -65,13 +65,12 @@ export default async function NeighborPage() {
                 하랑마케팅이 만든 윈도우 프로그램
               </p>
               <h1 className="mt-4 text-[28px] font-black leading-[1.3] tracking-tight text-gray-900 [word-break:keep-all] md:text-[40px] md:leading-[1.25]">
-                블로그 서로이웃,
+                네이버 블로그 서이추 프로그램
                 <br />
-                <span className="text-[var(--w-primary)]">찾고 신청하고 정리까지</span>
+                <span className="text-[var(--w-primary)]">서로이웃 추가부터 이웃 정리까지</span>
               </h1>
               <p className="mt-4 text-[15px] leading-relaxed text-gray-600 [word-break:keep-all] md:text-base">
-                하랑 이웃 매니저는 키워드로 블로그를 찾아 서로이웃을 신청하고, 답 없는 신청을 정리하도록 도와주는
-                프로그램입니다. 여러 업체를 관리하신다면 업체마다 계정과 신청 글을 따로 두실 수 있습니다.
+                하랑 이웃 매니저는 검색어로 블로그를 찾고, 선택한 상대에게 서로이웃을 신청하는 윈도우 프로그램입니다. 업체별로 계정과 신청 문구를 따로 저장하고, 답이 없는 신청은 날짜별로 확인할 수 있습니다.
               </p>
               <a
                 href={release.downloadUrl}
@@ -101,9 +100,9 @@ export default async function NeighborPage() {
 
         <section id="guide" className="scroll-mt-28 bg-white py-10 md:py-16">
           <div className={wrap}>
-            <Heading icon={ListChecks}>42초로 보는 이웃 매니저 사용법</Heading>
+            <Heading icon={ListChecks}>블로그 서로이웃 신청 방법과 이웃 정리</Heading>
             <video className="aspect-video w-full rounded-2xl bg-gray-900" controls playsInline preload="none" poster="/neighbor/send.png" aria-label="하랑 이웃 매니저 사용법, 한국어 음성 및 자막 안내" src="/neighbor/guide.mp4?v=214" />
-            <p className="mb-6 mt-3 text-sm text-gray-600">예시 업체로 신청부터 정리까지 보여 드립니다. 음성 안내와 자막이 함께 나옵니다.</p>
+            <p className="mb-6 mt-3 text-sm text-gray-600">블로그 이웃 늘리기가 목표라면 내 글과 관련된 주제로 시작하세요. 도자기 공방이라면 ‘도자기 수업’으로 검색한 뒤, 소통하고 싶은 블로그만 골라 신청할 수 있습니다. 영상에서 42초 동안 과정을 보여 드립니다.</p>
             <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {NB_STEPS.map((s, i) => (
                 <li key={s.step} className="rounded-2xl bg-gray-50 p-4 ring-1 ring-gray-200 md:p-5">
@@ -118,7 +117,7 @@ export default async function NeighborPage() {
 
         <section className="bg-gray-50 py-10 md:py-16">
           <div className={wrap}>
-            <Heading icon={Images}>화면 미리 보기</Heading>
+            <Heading icon={Images}>블로그 이웃 관리 화면 미리 보기</Heading>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {NB_SHOTS.slice(1).map((s) => (
                 <figure key={s.src} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
