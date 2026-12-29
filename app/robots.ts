@@ -85,7 +85,7 @@ export default function robots(): MetadataRoute.Robots {
       ...SEARCH_BOTS.map(userAgent => ({userAgent,allow:"/",disallow:searchable})),
       ...SOCIAL_BOTS.map(allow),
     ],
-    sitemap: [`${SITE.base}/sitemap.xml`, `${SITE.base}/rss.xml`],
+    sitemap: [`${SITE.base}/sitemap.xml`, `${SITE.base}/media-sitemap.xml`, `${SITE.base}/rss.xml`],
     host: SITE.base,
   };
 }
